@@ -57,11 +57,79 @@
         "a6",
         "a9"
       ],
-      "status": "planned",
-      "branch": null,
+      "status": "review",
+      "branch": "codex/trace-commands-capture-settings",
       "pr": null,
-      "evidence": {},
-      "note": "Scope, acceptance and risk-specific validation in design.md."
+      "evidence": {
+        "a6": {
+          "commit": "ccc0bab9881443691c6ff440aba7e1e1aaf25551",
+          "criterion": "Capture flag/settings/env precedence and sandbox forwarding",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/config/__tests__/runtimeConfig.test.ts",
+              "src/__tests__/sandboxDelegation.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/config/__tests__/runtimeConfig.test.ts src/__tests__/sandboxDelegation.test.ts"
+        },
+        "a9": {
+          "commit": "ccc0bab9881443691c6ff440aba7e1e1aaf25551",
+          "criterion": "Documented workflow, visibility alias migration and credential-free CLI acceptance",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/cli/__tests__/args.test.ts",
+              "src/cli/__tests__/traceStartup.test.ts"
+            ],
+            [
+              "node",
+              "-e",
+              "const {execFileSync} = require('node:child_process'); const {readFileSync} = require('node:fs'); const help = execFileSync(process.execPath, ['bin/propio.cjs', '--help'], {encoding: 'utf8', env: {PATH: process.env.PATH}}); for (const text of [help, readFileSync('README.md', 'utf8')]) for (const flag of ['--trace-capture', '--show-turn-details', '--show-trace']) require('node:assert/strict').ok(text.includes(flag), 'missing ' + flag);"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/cli/__tests__/args.test.ts src/cli/__tests__/traceStartup.test.ts, node -e 'const {execFileSync} = require('\"'\"'node:child_process'\"'\"'); const {readFileSync} = require('\"'\"'node:fs'\"'\"'); const help = execFileSync(process.execPath, ['\"'\"'bin/propio.cjs'\"'\"', '\"'\"'--help'\"'\"'], {encoding: '\"'\"'utf8'\"'\"', env: {PATH: process.env.PATH}}); for (const text of [help, readFileSync('\"'\"'README.md'\"'\"', '\"'\"'utf8'\"'\"')]) for (const flag of ['\"'\"'--trace-capture'\"'\"', '\"'\"'--show-turn-details'\"'\"', '\"'\"'--show-trace'\"'\"']) require('\"'\"'node:assert/strict'\"'\"').ok(text.includes(flag), '\"'\"'missing '\"'\"' + flag);'"
+        }
+      },
+      "note": "Local checks passed. claude approved: Approve. The diff covers the capture-settings part of a6 and a9, the tests exercise each criterion, and no test was weakened.\n\n**a6 \u2013 capture precedence, validation and sandbox forwarding**\n- `traceCaptureLevel` now goes through the existing configuration resolver (`resolveConfigValue`), so precedence is CLI > `PROPIO_TRACE_CAPTURE_LEVEL` > `runtime.traceCaptureLevel` > `standard`.\n- After precedence is resolved, any value other than exactly `standard` or `full` stops startup. The error names where the value came from.\n- The old env-only `traceCaptureLevel()` helper in `src/index.ts` is removed. `createInitializedAgent` now takes the resolved value. One `createTraceRun` closure builds every journal, background summary runs included, so all runs get the resolved level.\n- The origin can be inspected: `runtimeSources` is written into the trace configuration record (`src/agent.ts:1397`).\n- Existing users keep working: the env variable is still honoured, and the test shows unrelated settings fields survive.\n- `runtimeConfig.test.ts` checks:\n  - every precedence step, each with its reported origin;\n  - invalid settings values (`\"\"`, `off`, `FULL`, `null`, `1`);\n  - an invalid env value that throws unless a CLI value overrides it.\n- `args.test.ts` covers bad CLI input: missing value, empty, wrong case, and `off`.\n- Sandbox forwarding has three routes, all covered:\n  - **CLI flag:** forwarded in normal form, and an invalid value is rejected before the sandbox starts (`sandboxDelegation.test.ts`).\n  - **Env variable:** `bin/propio-sandbox` already passes it through.\n  - **Settings file:** `~/.propio` is always copied into a sandbox view. A plain settings file is copied whole. A linked one now contributes only `permissions` plus `runtime.traceCaptureLevel`, and the test still checks that unrelated runtime and secret fields stay out.\n- Standard remains the default and full capture is only ever an explicit choice.\n\n**a9 \u2013 visibility alias, docs and credential-free CLI tests**\n- `--show-turn-details` maps to the same `showTrace` flag. `--show-trace` stays as a deprecated alias, documented in the help text and README. Parse tests check that neither flag sets capture.\n- No deprecation message is printed, so answers and JSON output stay clean, as the design asks.\n- The README documents precedence, accepted values, a settings example, the privacy defaults and sandbox forwarding.\n- Process tests in `traceStartup.test.ts` run the real CLI without credentials:\n  - `--help` with each visibility flag plus `--trace-capture`;\n  - an invalid `--trace-capture` in JSON mode, which exits 1 with stdout empty. This relies on the small `reportParseErrors` change that sends JSON-mode parse errors to stderr.\n- The node check confirms all three flags appear in both `--help` and the README.\n\n**Intended files:** all 12 belong to the change. The one-line edit to `interactiveBashSession.test.ts` is needed because the `RuntimeConfig` type gained a required field.\n\n**Minor, non-blocking notes**\n1. `new Agent()` without an explicit `runtimeConfig` now throws if the env variable or settings hold an invalid capture value (`src/agent.ts:602`), even though `Agent` never reads that field itself. This is consistent with \"invalid values stop startup\", but it would be worth a line in the PR description.\n2. `--show-turn-details` is written as a literal in `src/cli/args.ts` rather than a named constant like the other flags. This is only a style point.\n3. Sandbox delegation now refuses to start on any parse error, not just capture errors (for example, an invalid `--permissions`). This is an improvement, but the PR description doesn't mention it.\n\nAll submitted checks (clean, both Fallow checks, format, build, the full test suite and the criterion checks) exited 0.",
+      "factory_checks": {
+        "a6": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/config/__tests__/runtimeConfig.test.ts",
+            "src/__tests__/sandboxDelegation.test.ts"
+          ]
+        ],
+        "a9": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/cli/__tests__/args.test.ts",
+            "src/cli/__tests__/traceStartup.test.ts"
+          ],
+          [
+            "node",
+            "-e",
+            "const {execFileSync} = require('node:child_process'); const {readFileSync} = require('node:fs'); const help = execFileSync(process.execPath, ['bin/propio.cjs', '--help'], {encoding: 'utf8', env: {PATH: process.env.PATH}}); for (const text of [help, readFileSync('README.md', 'utf8')]) for (const flag of ['--trace-capture', '--show-turn-details', '--show-trace']) require('node:assert/strict').ok(text.includes(flag), 'missing ' + flag);"
+          ]
+        ]
+      },
+      "start_order": 2
     },
     {
       "id": "session-inspection",
