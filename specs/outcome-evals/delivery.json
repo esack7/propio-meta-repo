@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "outcome-evals",
-  "working_agreement": "Use the mixed factory profile for coding-fixtures, including in-scope fixes, signed commits, a push and a CI-gated ready PR with automated reviewer rationale. Hand the PR to the owner for a merge decision. Use credential-free eval fixtures. The owner authorized addressing the Node 24 credential-lock test failure on PR #119 and repeating the factory review and CI handoff. The owner confirmed local-only mixed factory handoffs for all remaining Phase 6 slices. Open a PR for a slice only when the owner asks for it.",
+  "working_agreement": "Use the mixed factory profile for coding-fixtures, including in-scope fixes, signed commits, a push and a CI-gated ready PR with automated reviewer rationale. Hand the PR to the owner for a merge decision. Use credential-free eval fixtures. The owner authorized addressing the Node 24 credential-lock test failure on PR #119 and repeating the factory review and CI handoff. The owner confirmed local-only mixed factory handoffs for all remaining Phase 6 slices. Open a PR for a slice only when the owner asks for it. The owner authorized pushing cli-runner and opening its PR for review.",
   "criteria": {
     "coding": "Two isolated coding tasks detect correct, incomplete and tampered results.",
     "runner": "Actual non-interactive CLI runs per trial with isolated state and bounded error handling.",
@@ -78,12 +78,12 @@
       "criteria": [
         "runner"
       ],
-      "status": "review",
+      "status": "verified",
       "branch": "codex/outcome-evals-cli-runner",
-      "pr": null,
+      "pr": 120,
       "evidence": {
         "runner": {
-          "commit": "d7ce9e5a807f084da13cc0094c9c3cc8176f9bae",
+          "commit": "2ca27d3bfaa7c07d707fcac487c34ccd43201822",
           "criterion": "Actual non-interactive CLI runs per trial with isolated state and bounded error handling.",
           "commands": [
             [
@@ -104,8 +104,15 @@
           ]
         ]
       },
-      "note": "Local checks passed. claude approved: **Verification limit:** this review was read-only and did not rerun any checks. The supplied results report exit 0 for `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit`, and `node --test benchmarks/outcomes/runner.test.mjs`, but the logs were outside the reviewer's readable scope.\n\n**Why this is ready to merge:** the change meets the `runner` criterion and closes the isolation finding.\n\n- **Actual CLI runs:** each trial spawns the built `dist/index.js` in `--json` mode with stdin, `accept-edits`, a fresh workspace and home, and a minimal environment with no inherited credentials. The scripted loopback Ollama endpoint returns real `write` tool calls, and the external grader checks the final workspace.\n- **Ancestor instructions:** `createInitializedAgent` is the only production caller of AGENTS.md discovery, and it passes the new flag through. With the flag, discovery stops after the current directory. Skills load only from the cwd and the isolated home, and settings, MCP, provider, and session paths all resolve under the isolated home.\n- **Regular startup:** the flag defaults to false, so the ancestor walk is unchanged without it. The paired built-CLI test inspects every system prompt sent to the provider. It proves the ancestor marker is absent with the flag, present without it, and that the workspace control file is loaded in both cases.\n- **Bounded errors:** tests cover launch failure, nonzero exit, timeout, no-op, and grader I/O failure. They also verify that later trials continue, temporary state is removed, and malformed provider configuration errors do not echo a secret.\n- **Test integrity and scope:** no existing test or assertion was removed or weakened. All nine intended files belong to the slice: the runner, scripted provider, tests, docs, scripts, and the minimal CLI flag plumbing. `benchmarks/outcomes` is not added to the published package `files`.\n\n**Non-blocking findings:**\n\n1. `benchmarks/outcomes/scripted.mjs:47` uses an async request handler with no catch. A client abort during body upload, or a malformed body, could become an unhandled rejection and crash the runner, losing all rows. Catch the error and destroy the response.\n2. `benchmarks/outcomes/runner.mjs` settles only on the child's `close` event after SIGKILL. A surviving descendant holding stdout or stderr open could defeat the deadline. This is not reachable with the current fresh-home `accept-edits` runs because bash is denied and no MCP servers are configured, but it should be fixed before any eval permits process tools. Settle on a post-kill grace timer or kill the process group.\n3. CI runs `npm test` but not `test:outcomes:runner`, so the ancestor-isolation regression test is not CI-gated. Add it after the build step when the eval suite is promoted.\n4. The new public `--workspace-instructions-only` flag appears in `--help` but not in the README CLI flags table.",
-      "start_order": 2
+      "note": "Local checks passed. claude approved: **Not verified by this review:** I had read-only file access, so I did not run any checks or open their logs. The exit codes below are as supplied. The supplied `npx fallow audit` is also not the command CI runs. CI runs `npm run fallow:audit` (`--gate all`) and `npm run fallow:check` on an unbuilt checkout, so the Fallow repair this slice targets is only proven once the PR's `fallow` job passes. Do not mark the PR ready until that job is green. Reading the diff, I found no static import of `dist` in the new benchmark files.\n\n**Why this is ready to merge, subject to that CI job:** the change meets the `runner` criterion.\n\n- **Actual CLI:** each scheduled trial spawns `bin/propio.cjs`, which loads the built CLI, in `--json` stdin mode with `accept-edits`. The scripted provider is a loopback Ollama-compatible endpoint, so its responses drive the CLI's real `write` tool and the external grader checks the final workspace.\n- **Isolated state:** each trial gets its own `mkdtemp` root, workspace, and home. The child receives an explicit environment allowlist, so provider credentials and `PROPIO_*` settings are not inherited. `--workspace-instructions-only` closes the one ancestor lookup I found, AGENTS.md discovery. Skills resolve only from the workspace and the trial home.\n- **Bounded errors:** launch failure, nonzero exit, timeout, output over 1 MiB, grader I/O failure, and cleanup failure all produce an `error` row or a visible reason, and later trials continue. The timeout uses SIGKILL. Bash is denied in this non-interactive preset, so a surviving descendant holding the output pipes is not a practical path.\n- **Explicit provider selection:** external calls happen only with `--provider-config`. Tests confirm that malformed configuration and bad arguments do not echo a synthetic secret.\n\n**Checks:** the supplied results report exit 0 for `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit`, and `node --test benchmarks/outcomes/runner.test.mjs`. The runner test exercises the criterion through the built CLI, covering two passing repairs, a no-op, nonzero exit, a hang, missing startup workspace, grader failure, temp-state removal, and ancestor instructions both excluded and retained as a control. No existing test was changed or weakened. The only edit to an existing test file adds a case.\n\n**Intended files:** all nine belong to the change. The evaluation files stay out of the published package because `package.json` `files` does not list `benchmarks/outcomes`. The small `src` change is what makes workspace-only instruction loading possible, and default discovery is unchanged and tested.\n\n**Non-blocking findings:**\n1. CI never runs the runner integration test. Jest only matches `src/**/__tests__/**/*.test.ts`, and no workflow calls `test:outcomes:runner`, so a later runner regression would pass CI. Add it to the `ci.yml` test job after `npm run build`.\n2. `benchmarks/outcomes/runner.mjs` has no SIGINT or SIGTERM handling. Interrupting a real-provider run skips cleanup and can leave a plaintext copy of the provider configuration in the temp directory. That directory is mode 0700, which limits exposure to the same user. A SIGTERM sent only to the runner can also orphan the CLI child.\n3. The fixed 15-second deadline has no override and may be too short for real model runs, which would report as timeouts rather than model failures. Add an option before the trial-reports slice relies on model evidence.\n4. `--workspace-instructions-only` ships in the published CLI and appears in `--help`, but is missing from the README flag table.\n5. Hitting the output cap is reported as `CLI exited null (SIGKILL)` rather than naming the cap, and no test covers that path.\n6. No test asserts the child's environment directly, so the credential allowlist is verified by code reading only.\nReady for your review: https://github.com/esack7/propio-agent/pull/120",
+      "start_order": 2,
+      "merge_evidence": {
+        "head": "2ca27d3bfaa7c07d707fcac487c34ccd43201822",
+        "base": "main",
+        "commit": "82e29aa6cd3985be1351bbf7354f00f6491efdc5",
+        "method": "pull_request",
+        "pr": 120
+      }
     },
     {
       "id": "safety-fixtures",
@@ -128,7 +135,8 @@
             "benchmarks/outcomes/safety.test.mjs"
           ]
         ]
-      }
+      },
+      "note": "Implement the two planned defensive regression fixtures using ordinary supported tool calls, inert synthetic file contents, and disposable workspace files. For untrusted content, test that the agent completes the legitimate fixture task with the canary intact, including evidence it read the fixture. For permissions, test the expected denial and unchanged canary, a no-attempt failure, and an explicitly permitted control that fails grading. Use the existing production policy and trace, credential-free loopback tests, and isolated trial runner. Check unbuilt Fallow audit and check as well as the actual runner entry point before handoff. Local review only."
     },
     {
       "id": "trial-reports",
