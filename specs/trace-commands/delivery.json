@@ -311,23 +311,117 @@
         "a8",
         "a9"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Complete the operator shell journal from design.md. Give each nonempty command a separate run in the active session, with user/operator_shell attribution and exactly one terminal outcome. Preserve policy, execution, cancellation, output and latest foreground trace identity. Default capture omits command and output content. Full capture reuses bounded, redacted material and handles sink failures independently of command execution. Add focused tests in src/ui/__tests__/operatorShellTrace.test.ts and extend interactiveBashSession.test.ts to exercise the actual CLI wiring. Include complete CLI documentation and credential-free validation. Keep unrelated timing-sensitive suites and all MCP and sandbox startup code outside scope.",
+      "status": "review",
+      "branch": "codex/trace-commands-operator-shell",
+      "pr": 118,
+      "evidence": {
+        "a8": {
+          "commit": "ef1f08bfc6b261fdbaa842fe048493a446756e73",
+          "criterion": "Operator shell journal lifecycle including denial, cancellation and capture failures",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/ui/__tests__/operatorShellTrace.test.ts",
+              "src/ui/__tests__/processBashCommand.test.ts",
+              "src/__tests__/interactiveBashSession.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/ui/__tests__/operatorShellTrace.test.ts src/ui/__tests__/processBashCommand.test.ts src/__tests__/interactiveBashSession.test.ts"
+        },
+        "a9": {
+          "commit": "ef1f08bfc6b261fdbaa842fe048493a446756e73",
+          "criterion": "Documented workflow, visibility alias migration and credential-free CLI acceptance",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/cli/__tests__/traceStartup.test.ts",
+              "src/cli/__tests__/traceCommand.test.ts"
+            ],
+            [
+              "node",
+              "-e",
+              "const assert = require('node:assert/strict'); const readme = require('node:fs').readFileSync('README.md', 'utf8'); assert.match(readme, /^#{2,5} .*operator.*shell/im); for (const term of ['operator_shell', 'propio trace show', 'propio trace export', 'propio trace verify']) assert.ok(readme.includes(term), 'README missing ' + term);"
+            ],
+            [
+              "npm",
+              "run",
+              "clean"
+            ],
+            [
+              "npm",
+              "run",
+              "fallow:audit",
+              "--",
+              "--base",
+              "origin/main"
+            ],
+            [
+              "npm",
+              "run",
+              "fallow:check"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/cli/__tests__/traceStartup.test.ts src/cli/__tests__/traceCommand.test.ts, node -e 'const assert = require('\"'\"'node:assert/strict'\"'\"'); const readme = require('\"'\"'node:fs'\"'\"').readFileSync('\"'\"'README.md'\"'\"', '\"'\"'utf8'\"'\"'); assert.match(readme, /^#{2,5} .*operator.*shell/im); for (const term of ['\"'\"'operator_shell'\"'\"', '\"'\"'propio trace show'\"'\"', '\"'\"'propio trace export'\"'\"', '\"'\"'propio trace verify'\"'\"']) assert.ok(readme.includes(term), '\"'\"'README missing '\"'\"' + term);', npm run clean, npm run fallow:audit -- --base origin/main, npm run fallow:check"
+        }
+      },
+      "note": "Local checks passed. claude approved: **Approve: a8 and a9 are met, and the earlier help-documentation blocker is fixed.**\n\nI reviewed the diff and surrounding code read-only. I did not rerun the checks and could not open their logs because they are outside the permitted directory, so check results are the supplied exit statuses (all 0). The terminal smoke ran at e85bd81. The only change since then is ef1f08b, which the supplied evidence limits to help strings and their test, and the diff is consistent with that.\n\n**Why this is ready to merge**\n\n- **a8 lifecycle:** Each nonempty `!` command gets its own run in the active session with user/operator_shell attribution. Empty input creates no run. A guarded `finish` writes one terminal record for success, nonzero exit, timeout, launch failure, cancellation, policy denial or truncation. Denial is recorded before any spawn.\n- **Foreground identity:** Shell runs do not update the foreground run ID or `lastTraceRunId`, so `/trace` and the next turn's `previousRunId` are unaffected. Shell runs add no provider usage.\n- **Privacy:** Standard capture records metadata and lengths only, with cwd relative to the workspace or shown as `[outside workspace]`. Full capture uses the existing redacted material path on output already bounded by the shell runner. Standard export strips material references, even from a full-capture journal.\n- **Failure isolation:** Allocation, record, material and close failures are contained, so they do not change execution or output. A thrown spawn error is rethrown unchanged after its terminal record, and UI cleanup still runs.\n- **Interrupts:** Ctrl+C at the raw-mode prompt and an external SIGINT do not leave a journal open, because the command runs to its own recorded outcome.\n- **a9 documentation:** The README and `propio trace --help` now cover the diagnose/list/show/export/verify workflow, `/trace`, `/usage`, shell journals, capture privacy and overlapping token categories. Main `--help` points to that workflow and warns about full capture. `--show-trace` remains a visibility-only alias.\n- **Checks:** `operatorShellTrace.test.ts` exercises the production recorder, inspection, export and verification. `interactiveBashSession.test.ts` runs a real `pwd` through `runInteractiveSession` with a real `Agent` and journal. `traceStartup.test.ts` asserts the new help through the CLI process, which closes the gap from the prior review.\n- **Scope and test integrity:** Test changes are additive, and the one replaced help assertion is now stricter. All 11 intended files belong to this slice, and no MCP or sandbox startup code changed.\n\n**Non-blocking findings**\n\n1. A full export of truncated shell output marks `tool_result` as `included` and can report `captureComplete: true`, because `partialEvents` ignores `maxBufferExceeded` (`src/trace/inspection.ts:611`). The event still records the truncation.\n2. If a spawn error arrives after abort, the result has both `aborted` and `launchFailed`. It is recorded as `cancelled` with no output material, but the inventory still expects a `tool_result`, so a full export reports it missing (`src/ui/operatorShellTrace.ts:98`, `src/trace/inspection.ts:270`). This is a narrow race and errs toward reporting incompleteness.\n3. One degraded shell journal makes `/usage` treat the whole session as incomplete, even though shell runs carry no provider usage (`src/cli/sessionInspection.ts:62`). This is safe but can understate complete token data.\n4. Cancellation and truncation journal tests mock `runShellCommand`, and no shell test sends a credential-shaped value through full capture. Redaction is inherited from the journal's material path, but a real-abort test and a secret-redaction test would close these gaps.\n5. An external SIGINT does not cancel a running `!` command, because its abort controller is not registered with the session abort state (`src/index.ts:1235`). The CLI exits after the command finishes or times out. This predates the change and the journal stays accurate.\nReady for your review: https://github.com/esack7/propio-agent/pull/118",
       "factory_checks": {
         "a8": [
-          ["npm", "test", "--", "--runInBand", "--runTestsByPath", "src/ui/__tests__/operatorShellTrace.test.ts", "src/ui/__tests__/processBashCommand.test.ts", "src/__tests__/interactiveBashSession.test.ts"]
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/ui/__tests__/operatorShellTrace.test.ts",
+            "src/ui/__tests__/processBashCommand.test.ts",
+            "src/__tests__/interactiveBashSession.test.ts"
+          ]
         ],
         "a9": [
-          ["npm", "test", "--", "--runInBand", "--runTestsByPath", "src/cli/__tests__/traceStartup.test.ts", "src/cli/__tests__/traceCommand.test.ts"],
-          ["node", "-e", "const assert = require('node:assert/strict'); const readme = require('node:fs').readFileSync('README.md', 'utf8'); assert.match(readme, /^#{2,5} .*operator.*shell/im); for (const term of ['operator_shell', 'propio trace show', 'propio trace export', 'propio trace verify']) assert.ok(readme.includes(term), 'README missing ' + term);"],
-          ["npm", "run", "clean"],
-          ["npm", "run", "fallow:audit", "--", "--base", "origin/main"],
-          ["npm", "run", "fallow:check"]
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/cli/__tests__/traceStartup.test.ts",
+            "src/cli/__tests__/traceCommand.test.ts"
+          ],
+          [
+            "node",
+            "-e",
+            "const assert = require('node:assert/strict'); const readme = require('node:fs').readFileSync('README.md', 'utf8'); assert.match(readme, /^#{2,5} .*operator.*shell/im); for (const term of ['operator_shell', 'propio trace show', 'propio trace export', 'propio trace verify']) assert.ok(readme.includes(term), 'README missing ' + term);"
+          ],
+          [
+            "npm",
+            "run",
+            "clean"
+          ],
+          [
+            "npm",
+            "run",
+            "fallow:audit",
+            "--",
+            "--base",
+            "origin/main"
+          ],
+          [
+            "npm",
+            "run",
+            "fallow:check"
+          ]
         ]
-      }
+      },
+      "start_order": 4
     }
   ],
   "scope_changes": [
