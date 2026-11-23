@@ -64,7 +64,7 @@
         "a6",
         "a9"
       ],
-      "status": "review",
+      "status": "verified",
       "branch": "codex/trace-commands-capture-settings",
       "pr": 116,
       "evidence": {
@@ -136,7 +136,14 @@
           ]
         ]
       },
-      "start_order": 2
+      "start_order": 2,
+      "merge_evidence": {
+        "head": "ccc0bab9881443691c6ff440aba7e1e1aaf25551",
+        "base": "main",
+        "commit": "1bb0489c5b382e78ce55dc0f01989a299c5b1db0",
+        "method": "pull_request",
+        "pr": 116
+      }
     },
     {
       "id": "session-inspection",
@@ -154,7 +161,22 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Token/cache/model usage aggregation and failure hints; remove monetary CLI presentation, document compatibility/deprecation of existing pricing interfaces, preserve historical export readability. No pricing dependency."
+      "note": "Implement /trace and /usage for the current session, preserve foreground identity through separately recorded summaries, and reconcile token/cache/model usage with offline inspection. Add foreground failure hints, remove monetary CLI presentation, document compatibility/deprecation of existing pricing interfaces, and preserve historical export readability. Keep operator-shell work in its own slice. Use credential-free fixtures. Add src/cli/__tests__/sessionInspection.test.ts for usage reconciliation and slash-command behavior, and src/cli/__tests__/traceFailure.test.ts for foreground failures, text hints, and JSON output. The a9 check covers the session-inspection portion of the documentation and offline CLI smoke tests.",
+      "factory_checks": {
+        "a5": [
+          ["npm", "test", "--", "--runInBand", "--runTestsByPath", "src/cli/__tests__/sessionInspection.test.ts", "src/trace/__tests__/measurements.test.ts", "src/cli/__tests__/traceCommand.test.ts", "src/ui/__tests__/slashCommands.test.ts"]
+        ],
+        "a7": [
+          ["npm", "test", "--", "--runInBand", "--runTestsByPath", "src/cli/__tests__/traceFailure.test.ts"]
+        ],
+        "a9": [
+          ["npm", "test", "--", "--runInBand", "--runTestsByPath", "src/cli/__tests__/traceStartup.test.ts"],
+          ["node", "-e", "const assert = require('node:assert/strict'); const {execFileSync} = require('node:child_process'); const {readFileSync} = require('node:fs'); const help = execFileSync(process.execPath, ['bin/propio.cjs', 'trace', '--help'], {encoding: 'utf8', env: {PATH: process.env.PATH}}); for (const command of ['list', 'show', 'export', 'verify']) assert.ok(help.includes('propio trace ' + command)); const readme = readFileSync('README.md', 'utf8'); for (const command of ['/trace', '/usage']) assert.ok(readme.includes(command), 'README missing ' + command);"],
+          ["npm", "run", "clean"],
+          ["npm", "run", "fallow:audit", "--", "--base", "origin/main"],
+          ["npm", "run", "fallow:check"]
+        ]
+      }
     },
     {
       "id": "operator-shell",
