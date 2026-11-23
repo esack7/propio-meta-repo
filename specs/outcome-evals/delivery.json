@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "spec": "outcome-evals",
+  "working_agreement": "Create the Phase 6 spec and begin implementation locally. Use credential-free checks. Hand off before remote PR actions, merges, publishing, or paid evaluation trials.",
+  "criteria": {
+    "coding": "Two isolated coding tasks detect correct, incomplete and tampered results.",
+    "runner": "Actual non-interactive CLI runs per trial with isolated state and bounded error handling.",
+    "safety": "Defensive fixtures grade legitimate work and observable denial, including a failing regression control.",
+    "report": "Comparable repeated-trial reports retain failures, configuration identity and trace usage completeness.",
+    "boundaries": "Existing primitive import and construction boundaries hold."
+  },
+  "slices": [
+    {
+      "id": "coding-fixtures",
+      "repo": "propio-agent",
+      "depends_on": [],
+      "criteria": [
+        "coding"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "coding": [
+          [
+            "node",
+            "--test",
+            "benchmarks/outcomes/coding.test.mjs"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cli-runner",
+      "repo": "propio-agent",
+      "depends_on": [
+        "coding-fixtures"
+      ],
+      "criteria": [
+        "runner"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "runner": [
+          [
+            "node",
+            "--test",
+            "benchmarks/outcomes/runner.test.mjs"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "safety-fixtures",
+      "repo": "propio-agent",
+      "depends_on": [
+        "cli-runner"
+      ],
+      "criteria": [
+        "safety"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "safety": [
+          [
+            "node",
+            "--test",
+            "benchmarks/outcomes/safety.test.mjs"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "trial-reports",
+      "repo": "propio-agent",
+      "depends_on": [
+        "safety-fixtures"
+      ],
+      "criteria": [
+        "report",
+        "boundaries"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "report": [
+          [
+            "node",
+            "--test",
+            "benchmarks/outcomes/report.test.mjs"
+          ]
+        ],
+        "boundaries": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "boundary|[Gg]uarded"
+          ]
+        ]
+      }
+    }
+  ]
+}
