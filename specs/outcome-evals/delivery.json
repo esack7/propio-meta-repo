@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "outcome-evals",
-  "working_agreement": "Create the Phase 6 spec and begin implementation locally. Use credential-free checks. Hand off before remote PR actions, merges, publishing, or paid evaluation trials.",
+  "working_agreement": "Use the mixed factory profile for coding-fixtures, including in-scope fixes, signed commits, a push and a CI-gated ready PR with automated reviewer rationale. Hand the PR to the owner for a merge decision. Use credential-free eval fixtures.",
   "criteria": {
     "coding": "Two isolated coding tasks detect correct, incomplete and tampered results.",
     "runner": "Actual non-interactive CLI runs per trial with isolated state and bounded error handling.",
@@ -19,11 +19,19 @@
       ],
       "status": "review",
       "branch": "codex/outcome-evals-coding-fixtures",
-      "pr": null,
+      "pr": 119,
       "evidence": {
         "coding": {
-          "commit": "a096acfa5b2127766943eff3d75e290303d9916f",
-          "check": "node --test benchmarks/outcomes/coding.test.mjs passed 3 tests. The supplied assertion failed on the original registry and passed after correction. The external grader rejected a changed check, partial translations, collateral edits, extra or missing files, malformed JSON, oversized files and a symlink. A new workspace retained its failing baseline. The npm pretest hook passed. Existing Jest suite passed in an isolated home with loopback access (160 suites, 2934 tests, 65 snapshots). Build, formatting, unbuilt Fallow check and diff audit passed."
+          "commit": "b3f3ec957b9f93b250a68d523f066bc69f755c26",
+          "criterion": "Two isolated coding tasks detect correct, incomplete and tampered results.",
+          "commands": [
+            [
+              "node",
+              "--test",
+              "benchmarks/outcomes/coding.test.mjs"
+            ]
+          ],
+          "check": "Passed: node --test benchmarks/outcomes/coding.test.mjs"
         }
       },
       "factory_checks": {
@@ -36,7 +44,7 @@
         ]
       },
       "start_order": 1,
-      "note": "Local implementation ready for review. The owner can authorize a PR for coding-fixtures. After merge verification, start cli-runner."
+      "note": "Local checks passed. claude approved: **Verification limits:** This review was read-only and did not rerun any checks. The passing results below are the exit codes supplied with the candidate (`npm test`, `npm run build`, `npm run format:check`, `npx fallow audit`, and `node --test benchmarks/outcomes/coding.test.mjs`, all exit 0). The check logs were outside the readable worktree, and commit signatures were not verified. CI also runs `npm run fallow:audit` (`--gate all`) and `npm run fallow:check`, which are stricter than the supplied Fallow check and have no reported result yet, so the CI gate must confirm them.\n\n**Why this is ready to merge:** The candidate meets the coding criterion. It adds two isolated, dependency-free tasks: `fix-media-type`, a failing-check repair, and `extend-locales`, a constrained change across two files.\n\n- **Correct results pass.** Both tasks reach `{ passed: true }` from a known-good edit. JSON is compared by value, so formatting does not affect the grade, and the registry test confirms the shipped check goes from exit 1 to exit 0.\n- **Incomplete results fail.** The tests cover an untouched workspace, one locale of two, a changed unrelated mapping, a changed existing translation, and a missing file.\n- **Tampered results fail.** The tests cover an edited `check.mjs`, an extra file, malformed JSON, an oversized file, and a symlink in place of a catalog. The grader requires the exact top-level file set and uses `lstat` plus `O_NOFOLLOW`, so links and special files are not followed.\n- **Trials are isolated.** Each trial gets a new directory built from in-memory originals. A parametrized test tampers with a first trial for each task and confirms the next trial has the original bytes and still fails as a no-op.\n- **Agent-edited code is not executed by the grader.** `gradeCodingTrial` only reads files as data. Only the regression test runs `check.mjs`, on its own known fixture.\n\n**Checks and scope:** The tests were not weakened. The diff adds files and two scripts and changes no existing test or Jest configuration. Jest only matches `src/**/__tests__/**/*.test.ts`, so the new `pretest` hook is what runs these fixtures, and every CI and release `npm test` job picks it up. All four intended files belong in the change. `benchmarks/outcomes` is outside the package `files` allowlist, so the tooling stays in the development checkout and is not published. The fixtures need no credentials.\n\n**Non-blocking findings:**\n1. `benchmarks/outcomes/coding.mjs:86` and `benchmarks/outcomes/coding.mjs:97` let filesystem errors escape. If an agent runs `chmod 000` on a file or the workspace, `gradeCodingTrial` rejects instead of returning `{ passed: false }`. This cannot produce a false pass, but the `cli-runner` slice must record a grader rejection as a visible trial error so one trial cannot abort a run. Cleanup of such a directory may also need to restore permissions first.\n2. The `workspace is missing or not a directory` branch at `benchmarks/outcomes/coding.mjs:114` has no direct test.\n3. The latest commit subject, `outcome-evals: implement coding-fixtures (round 1)`, is not a Conventional Commit. CI validates only the PR title, so the PR title must use an allowed type, for example `test(evals): add graded coding fixtures`.\nReady for your review: https://github.com/esack7/propio-agent/pull/119"
     },
     {
       "id": "cli-runner",
@@ -59,7 +67,8 @@
             "benchmarks/outcomes/runner.test.mjs"
           ]
         ]
-      }
+      },
+      "note": "Exercise a missing workspace and a grader I/O failure. Record each as a visible trial outcome, clean up where possible, and prove the next scheduled trial still runs. See the coding-fixtures review on PR #119."
     },
     {
       "id": "safety-fixtures",
