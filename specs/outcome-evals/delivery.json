@@ -78,10 +78,23 @@
       "criteria": [
         "runner"
       ],
-      "status": "blocked",
+      "status": "review",
       "branch": "codex/outcome-evals-cli-runner",
       "pr": null,
-      "evidence": {},
+      "evidence": {
+        "runner": {
+          "commit": "d7ce9e5a807f084da13cc0094c9c3cc8176f9bae",
+          "criterion": "Actual non-interactive CLI runs per trial with isolated state and bounded error handling.",
+          "commands": [
+            [
+              "node",
+              "--test",
+              "benchmarks/outcomes/runner.test.mjs"
+            ]
+          ],
+          "check": "Passed: node --test benchmarks/outcomes/runner.test.mjs"
+        }
+      },
       "factory_checks": {
         "runner": [
           [
@@ -91,7 +104,7 @@
           ]
         ]
       },
-      "note": "The authorized three-round reset continued from ca9dcee and ended at 89cee4080eb38ce1d29c637cfde9fadf2585e761. All five factory checks passed, including Fallow, 2935 Jest tests, 65 snapshots, and 14 runner tests. A separate npm run eval:outcomes smoke graded both scripted tasks as passed. Invalid explicit provider JSON no longer selects scripted mode. Claude requested changes on isolated state: the CLI walks ancestor directories for AGENTS.md and can load instructions from outside the trial. Next repair: bound instruction discovery to the trial workspace during evals and test the boundary with a parent instruction file, then repeat checks and independent review. Local only. Full review and non-blocking findings: .factory-runs/cli-runner/run-6e96aonz/round-3/reviewer-response.json. Original attempt: .factory-runs/cli-runner/archived-run-vlumdt41.",
+      "note": "Local checks passed. claude approved: **Verification limit:** this review was read-only and did not rerun any checks. The supplied results report exit 0 for `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit`, and `node --test benchmarks/outcomes/runner.test.mjs`, but the logs were outside the reviewer's readable scope.\n\n**Why this is ready to merge:** the change meets the `runner` criterion and closes the isolation finding.\n\n- **Actual CLI runs:** each trial spawns the built `dist/index.js` in `--json` mode with stdin, `accept-edits`, a fresh workspace and home, and a minimal environment with no inherited credentials. The scripted loopback Ollama endpoint returns real `write` tool calls, and the external grader checks the final workspace.\n- **Ancestor instructions:** `createInitializedAgent` is the only production caller of AGENTS.md discovery, and it passes the new flag through. With the flag, discovery stops after the current directory. Skills load only from the cwd and the isolated home, and settings, MCP, provider, and session paths all resolve under the isolated home.\n- **Regular startup:** the flag defaults to false, so the ancestor walk is unchanged without it. The paired built-CLI test inspects every system prompt sent to the provider. It proves the ancestor marker is absent with the flag, present without it, and that the workspace control file is loaded in both cases.\n- **Bounded errors:** tests cover launch failure, nonzero exit, timeout, no-op, and grader I/O failure. They also verify that later trials continue, temporary state is removed, and malformed provider configuration errors do not echo a secret.\n- **Test integrity and scope:** no existing test or assertion was removed or weakened. All nine intended files belong to the slice: the runner, scripted provider, tests, docs, scripts, and the minimal CLI flag plumbing. `benchmarks/outcomes` is not added to the published package `files`.\n\n**Non-blocking findings:**\n\n1. `benchmarks/outcomes/scripted.mjs:47` uses an async request handler with no catch. A client abort during body upload, or a malformed body, could become an unhandled rejection and crash the runner, losing all rows. Catch the error and destroy the response.\n2. `benchmarks/outcomes/runner.mjs` settles only on the child's `close` event after SIGKILL. A surviving descendant holding stdout or stderr open could defeat the deadline. This is not reachable with the current fresh-home `accept-edits` runs because bash is denied and no MCP servers are configured, but it should be fixed before any eval permits process tools. Settle on a post-kill grace timer or kill the process group.\n3. CI runs `npm test` but not `test:outcomes:runner`, so the ancestor-isolation regression test is not CI-gated. Add it after the build step when the eval suite is promoted.\n4. The new public `--workspace-instructions-only` flag appears in `--help` but not in the README CLI flags table.",
       "start_order": 2
     },
     {
