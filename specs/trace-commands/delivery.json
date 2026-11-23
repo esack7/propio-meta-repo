@@ -157,26 +157,142 @@
         "a7",
         "a9"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Implement /trace and /usage for the current session, preserve foreground identity through separately recorded summaries, and reconcile token/cache/model usage with offline inspection. Add foreground failure hints, remove monetary CLI presentation, document compatibility/deprecation of existing pricing interfaces, and preserve historical export readability. Keep operator-shell work in its own slice. Use credential-free fixtures. Add src/cli/__tests__/sessionInspection.test.ts for usage reconciliation and slash-command behavior, and src/cli/__tests__/traceFailure.test.ts for foreground failures, text hints, and JSON output. The a9 check covers the session-inspection portion of the documentation and offline CLI smoke tests.",
+      "status": "review",
+      "branch": "codex/trace-commands-session-inspection",
+      "pr": 117,
+      "evidence": {
+        "a5": {
+          "commit": "6e29a1295f0da81cb1689630855417e524b64f75",
+          "criterion": "In-session model, token and cache measurements match offline inspection across foreground, summaries and retries, preserving identities, timestamps and per-metric completeness",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/cli/__tests__/sessionInspection.test.ts",
+              "src/trace/__tests__/measurements.test.ts",
+              "src/cli/__tests__/traceCommand.test.ts",
+              "src/ui/__tests__/slashCommands.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/cli/__tests__/sessionInspection.test.ts src/trace/__tests__/measurements.test.ts src/cli/__tests__/traceCommand.test.ts src/ui/__tests__/slashCommands.test.ts"
+        },
+        "a7": {
+          "commit": "6e29a1295f0da81cb1689630855417e524b64f75",
+          "criterion": "Actionable failure trace hints preserve original errors and JSON output",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/cli/__tests__/traceFailure.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/cli/__tests__/traceFailure.test.ts"
+        },
+        "a9": {
+          "commit": "6e29a1295f0da81cb1689630855417e524b64f75",
+          "criterion": "Documented workflow, visibility alias migration and credential-free CLI acceptance",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/cli/__tests__/traceStartup.test.ts"
+            ],
+            [
+              "node",
+              "-e",
+              "const assert = require('node:assert/strict'); const {execFileSync} = require('node:child_process'); const {readFileSync} = require('node:fs'); const help = execFileSync(process.execPath, ['bin/propio.cjs', 'trace', '--help'], {encoding: 'utf8', env: {PATH: process.env.PATH}}); for (const command of ['list', 'show', 'export', 'verify']) assert.ok(help.includes('propio trace ' + command)); const readme = readFileSync('README.md', 'utf8'); for (const line of ['| `/trace`', '| `/usage`']) assert.ok(readme.includes(line), 'README missing session command row ' + line);"
+            ],
+            [
+              "npm",
+              "run",
+              "clean"
+            ],
+            [
+              "npm",
+              "run",
+              "fallow:audit",
+              "--",
+              "--base",
+              "origin/main"
+            ],
+            [
+              "npm",
+              "run",
+              "fallow:check"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/cli/__tests__/traceStartup.test.ts, node -e 'const assert = require('\"'\"'node:assert/strict'\"'\"'); const {execFileSync} = require('\"'\"'node:child_process'\"'\"'); const {readFileSync} = require('\"'\"'node:fs'\"'\"'); const help = execFileSync(process.execPath, ['\"'\"'bin/propio.cjs'\"'\"', '\"'\"'trace'\"'\"', '\"'\"'--help'\"'\"'], {encoding: '\"'\"'utf8'\"'\"', env: {PATH: process.env.PATH}}); for (const command of ['\"'\"'list'\"'\"', '\"'\"'show'\"'\"', '\"'\"'export'\"'\"', '\"'\"'verify'\"'\"']) assert.ok(help.includes('\"'\"'propio trace '\"'\"' + command)); const readme = readFileSync('\"'\"'README.md'\"'\"', '\"'\"'utf8'\"'\"'); for (const line of ['\"'\"'| `/trace`'\"'\"', '\"'\"'| `/usage`'\"'\"']) assert.ok(readme.includes(line), '\"'\"'README missing session command row '\"'\"' + line);', npm run clean, npm run fallow:audit -- --base origin/main, npm run fallow:check"
+        }
+      },
+      "note": "Local checks passed. claude approved: **Verification limits:** This review was read-only. I did not rerun the checks or read their logs, which are outside the permitted directory, so check status comes from the supplied exit codes (all 11 exited 0). No supplied check drives the built CLI through a real interactive session, which the design asks for at UI handoffs.\n\n**Why this is ready to merge**\n\n- **a5, usage reconciliation:** `/usage` reads only the current session's journals and reuses `summarizeProviderMeasurements`. Request IDs are namespaced by run on an aggregation copy, so identical IDs in foreground and summary runs stay distinct while returned journals keep their original identities. Tests cover cumulative deduplication, retries, purposes, routed models, unknown metrics, and equality with `trace show --json` measurements.\n- **a5, foreground identity:** Foreground identity is stored separately from summary runs and survives a later summary and a session round trip. A real `Agent` test covers this. `observedAt` is now in the JSON timeline.\n- **a5, pricing removal:** Cost lines are gone from CLI text. JSON still retains historical cost fields, and `traceCommand.test.ts` asserts this. Export and verify code is unchanged, so historical bundle handling is not affected.\n- **a7, failure hints:** The original error is printed or returned first. The hint appears only when this turn allocated a new, readable run, so a pre-turn failure cannot point at the previous run. JSON errors carry structured `trace` metadata, and cancellation still exits 130 with no failure output.\n- **a9, docs and CLI:** The README documents `/trace`, `/usage`, measurement limits, failure hints, and pricing deprecation. The process test runs without credentials and uses the startup trace root.\n- **Scope and test integrity:** The diff touches exactly the 12 intended files. The only changed expectations are snapshot lines replacing cost output with token and cache metrics, which the owner's pricing decision requires. No test was removed or skipped.\n\n**Non-blocking findings**\n\n1. `src/cli/sessionInspection.ts:51` namespaces an empty `requestId` into a truthy value. The snapshot schema accepts `\"\"`, and offline measurement ignores that row, so `/usage` can count a malformed row that `trace show` does not. Leave empty IDs unnamespaced and add a fixture.\n2. `src/cli/tracePresentation.ts:176` prints reasoning and cache values in `/trace` and `trace show` text without per-metric completeness. A partial metric is identifiable only through the aggregate label or JSON. `/usage` already shows it per metric.\n3. `src/trace/inspection.ts:41` has no `@deprecated` tag on `pricingResolver`, although this is the option path the README names for `inspectTraceJournal` and `exportTraceJournal`.\n4. The failure-hint and slash-command process tests use a fake agent. Before the final acceptance pass, run the built CLI interactively with a scripted provider to cover `/trace`, `/usage`, and a failed turn.\nReady for your review: https://github.com/esack7/propio-agent/pull/117",
       "factory_checks": {
         "a5": [
-          ["npm", "test", "--", "--runInBand", "--runTestsByPath", "src/cli/__tests__/sessionInspection.test.ts", "src/trace/__tests__/measurements.test.ts", "src/cli/__tests__/traceCommand.test.ts", "src/ui/__tests__/slashCommands.test.ts"]
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/cli/__tests__/sessionInspection.test.ts",
+            "src/trace/__tests__/measurements.test.ts",
+            "src/cli/__tests__/traceCommand.test.ts",
+            "src/ui/__tests__/slashCommands.test.ts"
+          ]
         ],
         "a7": [
-          ["npm", "test", "--", "--runInBand", "--runTestsByPath", "src/cli/__tests__/traceFailure.test.ts"]
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/cli/__tests__/traceFailure.test.ts"
+          ]
         ],
         "a9": [
-          ["npm", "test", "--", "--runInBand", "--runTestsByPath", "src/cli/__tests__/traceStartup.test.ts"],
-          ["node", "-e", "const assert = require('node:assert/strict'); const {execFileSync} = require('node:child_process'); const {readFileSync} = require('node:fs'); const help = execFileSync(process.execPath, ['bin/propio.cjs', 'trace', '--help'], {encoding: 'utf8', env: {PATH: process.env.PATH}}); for (const command of ['list', 'show', 'export', 'verify']) assert.ok(help.includes('propio trace ' + command)); const readme = readFileSync('README.md', 'utf8'); for (const command of ['/trace', '/usage']) assert.ok(readme.includes(command), 'README missing ' + command);"],
-          ["npm", "run", "clean"],
-          ["npm", "run", "fallow:audit", "--", "--base", "origin/main"],
-          ["npm", "run", "fallow:check"]
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/cli/__tests__/traceStartup.test.ts"
+          ],
+          [
+            "node",
+            "-e",
+            "const assert = require('node:assert/strict'); const {execFileSync} = require('node:child_process'); const {readFileSync} = require('node:fs'); const help = execFileSync(process.execPath, ['bin/propio.cjs', 'trace', '--help'], {encoding: 'utf8', env: {PATH: process.env.PATH}}); for (const command of ['list', 'show', 'export', 'verify']) assert.ok(help.includes('propio trace ' + command)); const readme = readFileSync('README.md', 'utf8'); for (const line of ['| `/trace`', '| `/usage`']) assert.ok(readme.includes(line), 'README missing session command row ' + line);"
+          ],
+          [
+            "npm",
+            "run",
+            "clean"
+          ],
+          [
+            "npm",
+            "run",
+            "fallow:audit",
+            "--",
+            "--base",
+            "origin/main"
+          ],
+          [
+            "npm",
+            "run",
+            "fallow:check"
+          ]
         ]
-      }
+      },
+      "start_order": 3
     },
     {
       "id": "operator-shell",
