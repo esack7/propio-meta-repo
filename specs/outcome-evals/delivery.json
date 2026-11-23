@@ -17,10 +17,15 @@
       "criteria": [
         "coding"
       ],
-      "status": "planned",
-      "branch": null,
+      "status": "review",
+      "branch": "codex/outcome-evals-coding-fixtures",
       "pr": null,
-      "evidence": {},
+      "evidence": {
+        "coding": {
+          "commit": "a096acfa5b2127766943eff3d75e290303d9916f",
+          "check": "node --test benchmarks/outcomes/coding.test.mjs passed 3 tests. The supplied assertion failed on the original registry and passed after correction. The external grader rejected a changed check, partial translations, collateral edits, extra or missing files, malformed JSON, oversized files and a symlink. A new workspace retained its failing baseline. The npm pretest hook passed. Existing Jest suite passed in an isolated home with loopback access (160 suites, 2934 tests, 65 snapshots). Build, formatting, unbuilt Fallow check and diff audit passed."
+        }
+      },
       "factory_checks": {
         "coding": [
           [
@@ -29,7 +34,9 @@
             "benchmarks/outcomes/coding.test.mjs"
           ]
         ]
-      }
+      },
+      "start_order": 1,
+      "note": "Local implementation ready for review. The owner can authorize a PR for coding-fixtures. After merge verification, start cli-runner."
     },
     {
       "id": "cli-runner",
