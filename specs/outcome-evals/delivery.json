@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "outcome-evals",
-  "working_agreement": "Use the mixed factory profile for coding-fixtures, including in-scope fixes, signed commits, a push and a CI-gated ready PR with automated reviewer rationale. Hand the PR to the owner for a merge decision. Use credential-free eval fixtures. The owner authorized addressing the Node 24 credential-lock test failure on PR #119 and repeating the factory review and CI handoff.",
+  "working_agreement": "Use the mixed factory profile for coding-fixtures, including in-scope fixes, signed commits, a push and a CI-gated ready PR with automated reviewer rationale. Hand the PR to the owner for a merge decision. Use credential-free eval fixtures. The owner authorized addressing the Node 24 credential-lock test failure on PR #119 and repeating the factory review and CI handoff. The owner confirmed local-only mixed factory handoffs for all remaining Phase 6 slices. Open a PR for a slice only when the owner asks for it.",
   "criteria": {
     "coding": "Two isolated coding tasks detect correct, incomplete and tampered results.",
     "runner": "Actual non-interactive CLI runs per trial with isolated state and bounded error handling.",
@@ -78,8 +78,8 @@
       "criteria": [
         "runner"
       ],
-      "status": "planned",
-      "branch": null,
+      "status": "blocked",
+      "branch": "codex/outcome-evals-cli-runner",
       "pr": null,
       "evidence": {},
       "factory_checks": {
@@ -91,7 +91,8 @@
           ]
         ]
       },
-      "note": "Exercise a missing workspace and a grader I/O failure. Record each as a visible trial outcome, clean up where possible, and prove the next scheduled trial still runs. See the coding-fixtures review on PR #119."
+      "note": "The mixed factory reached its configured three-round limit at ca9dcee0c78085c786bcd99606c7023bc13ae72a before independent review. The last factory check failed in sandboxLifetime.test.ts. A focused rerun (19 tests) and full npm test rerun (160 suites, 2935 tests, 65 snapshots) passed at that unchanged head. Build, format and all six credential-free runner integration tests passed. Fallow still flags recordGrade, executeTrial and runTrial in benchmarks/outcomes/runner.mjs. Next action: a local repair pass on those functions followed by fresh checks and Claude review. Run diagnostics: .factory-runs/cli-runner/run-vlumdt41.",
+      "start_order": 2
     },
     {
       "id": "safety-fixtures",
