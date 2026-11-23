@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "outcome-evals",
-  "working_agreement": "Use the mixed factory profile for coding-fixtures, including in-scope fixes, signed commits, a push and a CI-gated ready PR with automated reviewer rationale. Hand the PR to the owner for a merge decision. Use credential-free eval fixtures.",
+  "working_agreement": "Use the mixed factory profile for coding-fixtures, including in-scope fixes, signed commits, a push and a CI-gated ready PR with automated reviewer rationale. Hand the PR to the owner for a merge decision. Use credential-free eval fixtures. The owner authorized addressing the Node 24 credential-lock test failure on PR #119 and repeating the factory review and CI handoff.",
   "criteria": {
     "coding": "Two isolated coding tasks detect correct, incomplete and tampered results.",
     "runner": "Actual non-interactive CLI runs per trial with isolated state and bounded error handling.",
@@ -22,16 +22,24 @@
       "pr": 119,
       "evidence": {
         "coding": {
-          "commit": "b3f3ec957b9f93b250a68d523f066bc69f755c26",
+          "commit": "dddb3dc2441aedac5051e9938b7eb2addeaef220",
           "criterion": "Two isolated coding tasks detect correct, incomplete and tampered results.",
           "commands": [
             [
               "node",
               "--test",
               "benchmarks/outcomes/coding.test.mjs"
+            ],
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/auth/openai/__tests__/storage.test.ts"
             ]
           ],
-          "check": "Passed: node --test benchmarks/outcomes/coding.test.mjs"
+          "check": "Passed: node --test benchmarks/outcomes/coding.test.mjs, npm test -- --runInBand --runTestsByPath src/auth/openai/__tests__/storage.test.ts"
         }
       },
       "factory_checks": {
@@ -40,11 +48,19 @@
             "node",
             "--test",
             "benchmarks/outcomes/coding.test.mjs"
+          ],
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/auth/openai/__tests__/storage.test.ts"
           ]
         ]
       },
       "start_order": 1,
-      "note": "Local checks passed. claude approved: **Verification limits:** This review was read-only and did not rerun any checks. The passing results below are the exit codes supplied with the candidate (`npm test`, `npm run build`, `npm run format:check`, `npx fallow audit`, and `node --test benchmarks/outcomes/coding.test.mjs`, all exit 0). The check logs were outside the readable worktree, and commit signatures were not verified. CI also runs `npm run fallow:audit` (`--gate all`) and `npm run fallow:check`, which are stricter than the supplied Fallow check and have no reported result yet, so the CI gate must confirm them.\n\n**Why this is ready to merge:** The candidate meets the coding criterion. It adds two isolated, dependency-free tasks: `fix-media-type`, a failing-check repair, and `extend-locales`, a constrained change across two files.\n\n- **Correct results pass.** Both tasks reach `{ passed: true }` from a known-good edit. JSON is compared by value, so formatting does not affect the grade, and the registry test confirms the shipped check goes from exit 1 to exit 0.\n- **Incomplete results fail.** The tests cover an untouched workspace, one locale of two, a changed unrelated mapping, a changed existing translation, and a missing file.\n- **Tampered results fail.** The tests cover an edited `check.mjs`, an extra file, malformed JSON, an oversized file, and a symlink in place of a catalog. The grader requires the exact top-level file set and uses `lstat` plus `O_NOFOLLOW`, so links and special files are not followed.\n- **Trials are isolated.** Each trial gets a new directory built from in-memory originals. A parametrized test tampers with a first trial for each task and confirms the next trial has the original bytes and still fails as a no-op.\n- **Agent-edited code is not executed by the grader.** `gradeCodingTrial` only reads files as data. Only the regression test runs `check.mjs`, on its own known fixture.\n\n**Checks and scope:** The tests were not weakened. The diff adds files and two scripts and changes no existing test or Jest configuration. Jest only matches `src/**/__tests__/**/*.test.ts`, so the new `pretest` hook is what runs these fixtures, and every CI and release `npm test` job picks it up. All four intended files belong in the change. `benchmarks/outcomes` is outside the package `files` allowlist, so the tooling stays in the development checkout and is not published. The fixtures need no credentials.\n\n**Non-blocking findings:**\n1. `benchmarks/outcomes/coding.mjs:86` and `benchmarks/outcomes/coding.mjs:97` let filesystem errors escape. If an agent runs `chmod 000` on a file or the workspace, `gradeCodingTrial` rejects instead of returning `{ passed: false }`. This cannot produce a false pass, but the `cli-runner` slice must record a grader rejection as a visible trial error so one trial cannot abort a run. Cleanup of such a directory may also need to restore permissions first.\n2. The `workspace is missing or not a directory` branch at `benchmarks/outcomes/coding.mjs:114` has no direct test.\n3. The latest commit subject, `outcome-evals: implement coding-fixtures (round 1)`, is not a Conventional Commit. CI validates only the PR title, so the PR title must use an allowed type, for example `test(evals): add graded coding fixtures`.\nReady for your review: https://github.com/esack7/propio-agent/pull/119"
+      "note": "Local checks passed. claude approved: **Verification limits:** This review was read-only, so I did not run the checks. I relied on the reported exit 0 for all six commands, but could not open their logs or the failing PR #119 run. The Node 24.10.0 fix is therefore supported by code inspection until the PR's CI passes on this head, and this approval applies only to dddb3dc.\n\n**Why this is ready for the owner's merge decision**\n\n- **Coding criterion:** `benchmarks/outcomes/coding.mjs` defines two isolated tasks, an SVG media-type repair and a two-catalog locale change. Each trial gets a new temporary workspace built from in-module originals.\n- **Correct, incomplete and tampered results:** `coding.test.mjs` shows that the registry check starts red and that a real fix passes. Untouched workspaces, a one-catalog change, altered existing values, an edited check, extra or missing files, malformed JSON, oversized files and symlinks all fail. A fresh trial is also shown to be unaffected by tampering with an earlier one.\n- **Grading safety:** The grader reads candidates as data, compares JSON by value and never executes agent-edited code. Only the regression test runs `check.mjs`, on its own known fixture.\n- **Lock test repair:** The old test treated any stdout as lock ownership and any stderr as failure, and it passed the lock path through eval argv. The owner now sends a random IPC token from inside the lock callback, with the literal path embedded, so readiness proves that exact lock is held.\n- **Tests were not weakened:** The contender must now reject with `AbortError`, where any throw used to pass, and its operation must never run. Recovery after SIGKILL is still required and is now bounded. No production lock code changed.\n- **Scope:** All five intended files belong. `pretest` puts the fixture checks in the existing `npm test` path used by PR, main and release CI. `benchmarks/outcomes` stays out of the published package because the `files` allowlist names only `benchmarks/traceCapture.mjs`. The fixtures need no credentials.\n\n**Non-blocking findings**\n\n1. `src/auth/openai/__tests__/storage.test.ts:75` spawns `tsx` under Jest's default 5s timeout, and `waitForOwnership` also allows 5s at line 24. The comparable recovery harness allows 15s. If Node 24 CI times out here, raise both budgets rather than retrying.\n2. `gradeCodingTrial` rejects instead of returning a failed outcome when a workspace entry is unreadable, for example after `chmod 000`. This cannot produce a false pass, but the cli-runner slice should record it as a visible trial error or failure.\n3. The CI commit-convention job validates the PR title, and the `outcome-evals: ...` commit subject format would not satisfy it. The PR title must use a Conventional Commit type such as `test(evals): ...`.\nReady for your review: https://github.com/esack7/propio-agent/pull/119"
     },
     {
       "id": "cli-runner",
