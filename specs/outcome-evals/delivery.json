@@ -91,7 +91,7 @@
           ]
         ]
       },
-      "note": "The mixed factory reached its configured three-round limit at ca9dcee0c78085c786bcd99606c7023bc13ae72a before independent review. The last factory check failed in sandboxLifetime.test.ts. A focused rerun (19 tests) and full npm test rerun (160 suites, 2935 tests, 65 snapshots) passed at that unchanged head. Build, format and all six credential-free runner integration tests passed. Fallow still flags recordGrade, executeTrial and runTrial in benchmarks/outcomes/runner.mjs. Next action: a local repair pass on those functions followed by fresh checks and Claude review. Run diagnostics: .factory-runs/cli-runner/run-vlumdt41.",
+      "note": "The authorized three-round reset continued from ca9dcee and ended at 89cee4080eb38ce1d29c637cfde9fadf2585e761. All five factory checks passed, including Fallow, 2935 Jest tests, 65 snapshots, and 14 runner tests. A separate npm run eval:outcomes smoke graded both scripted tasks as passed. Invalid explicit provider JSON no longer selects scripted mode. Claude requested changes on isolated state: the CLI walks ancestor directories for AGENTS.md and can load instructions from outside the trial. Next repair: bound instruction discovery to the trial workspace during evals and test the boundary with a parent instruction file, then repeat checks and independent review. Local only. Full review and non-blocking findings: .factory-runs/cli-runner/run-6e96aonz/round-3/reviewer-response.json. Original attempt: .factory-runs/cli-runner/archived-run-vlumdt41.",
       "start_order": 2
     },
     {
