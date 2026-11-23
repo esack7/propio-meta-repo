@@ -157,7 +157,7 @@
         "a7",
         "a9"
       ],
-      "status": "review",
+      "status": "verified",
       "branch": "codex/trace-commands-session-inspection",
       "pr": 117,
       "evidence": {
@@ -292,7 +292,14 @@
           ]
         ]
       },
-      "start_order": 3
+      "start_order": 3,
+      "merge_evidence": {
+        "head": "6e29a1295f0da81cb1689630855417e524b64f75",
+        "base": "main",
+        "commit": "791fe4a894c2f4ec6528e0f945011cdcd5fe3851",
+        "method": "pull_request",
+        "pr": 117
+      }
     },
     {
       "id": "operator-shell",
@@ -308,7 +315,19 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Scope, acceptance and risk-specific validation in design.md."
+      "note": "Complete the operator shell journal from design.md. Give each nonempty command a separate run in the active session, with user/operator_shell attribution and exactly one terminal outcome. Preserve policy, execution, cancellation, output and latest foreground trace identity. Default capture omits command and output content. Full capture reuses bounded, redacted material and handles sink failures independently of command execution. Add focused tests in src/ui/__tests__/operatorShellTrace.test.ts and extend interactiveBashSession.test.ts to exercise the actual CLI wiring. Include complete CLI documentation and credential-free validation. Keep unrelated timing-sensitive suites and all MCP and sandbox startup code outside scope.",
+      "factory_checks": {
+        "a8": [
+          ["npm", "test", "--", "--runInBand", "--runTestsByPath", "src/ui/__tests__/operatorShellTrace.test.ts", "src/ui/__tests__/processBashCommand.test.ts", "src/__tests__/interactiveBashSession.test.ts"]
+        ],
+        "a9": [
+          ["npm", "test", "--", "--runInBand", "--runTestsByPath", "src/cli/__tests__/traceStartup.test.ts", "src/cli/__tests__/traceCommand.test.ts"],
+          ["node", "-e", "const assert = require('node:assert/strict'); const readme = require('node:fs').readFileSync('README.md', 'utf8'); assert.match(readme, /^#{2,5} .*operator.*shell/im); for (const term of ['operator_shell', 'propio trace show', 'propio trace export', 'propio trace verify']) assert.ok(readme.includes(term), 'README missing ' + term);"],
+          ["npm", "run", "clean"],
+          ["npm", "run", "fallow:audit", "--", "--base", "origin/main"],
+          ["npm", "run", "fallow:check"]
+        ]
+      }
     }
   ],
   "scope_changes": [
