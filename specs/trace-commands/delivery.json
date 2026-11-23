@@ -311,7 +311,7 @@
         "a8",
         "a9"
       ],
-      "status": "review",
+      "status": "verified",
       "branch": "codex/trace-commands-operator-shell",
       "pr": 118,
       "evidence": {
@@ -421,7 +421,14 @@
           ]
         ]
       },
-      "start_order": 4
+      "start_order": 4,
+      "merge_evidence": {
+        "head": "ef1f08bfc6b261fdbaa842fe048493a446756e73",
+        "base": "main",
+        "commit": "daca17134907552c9078993f8d67f065b5c7c52e",
+        "method": "pull_request",
+        "pr": 118
+      }
     }
   ],
   "scope_changes": [
