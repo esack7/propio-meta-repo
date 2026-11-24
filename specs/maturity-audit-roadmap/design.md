@@ -279,7 +279,7 @@ Those gaps become acceptance criteria on the phases that follow.
 
 Acceptance: two sessions run concurrently in one server process without sharing
 state; the gap list is recorded in the spec; no workaround is merged into the
-agent as part of the spike.
+agent as part of the spike. The [Phase 5 findings](../chat-server-spike/findings.md) give follow-up acceptance checks for phases 8, 9, 12, 14 and 15.
 
 ### `outcome-evals`
 
@@ -416,9 +416,9 @@ consumes them.
 
 | Repository | Change |
 |------------|--------|
-| propio-agent | None in this spec. Every phase except 15 lands here. |
+| propio-agent | Phase 5 consumes its public exports from the server. Other agent-facing phases implement changes here. |
 | propio-providers | None in this spec. Phase 9 lands here first, then the agent adopts it. |
-| propio-server | Does not exist yet. Listed in the project map as a commented, planned entry; uncomment it with the real clone URL when the repository is created in phase 5. |
+| propio-server | Registered for the Phase 5 spike and the Phase 15 production consumer. |
 
 ## Decisions
 

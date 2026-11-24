@@ -65,6 +65,4 @@ The historical steps below describe how phase 1 was started.
 4. Two constraints from later phases bind the first three: approval requests,
    commands, and events must survive a JSON round trip, and no primitive may
    hold process-level state. See "Second consumer" and "Session protocol".
-5. Each later phase gets its own spec in roadmap order. `chat-server-spike`
-   needs the `propio-server` repository created first, and its planned entry in
-   `project-repositories.yaml` uncommented with the real clone URL.
+5. Each later phase gets its own spec. The [chat server spike](../chat-server-spike/requirements.md) uses the registered `propio-server` repository. Carry its [findings](../chat-server-spike/findings.md) into the listed follow-on phases.
