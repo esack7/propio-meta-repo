@@ -141,7 +141,7 @@
       "criteria": [
         "isolation"
       ],
-      "status": "review",
+      "status": "verified",
       "branch": "codex/mcp-remote-scoped-oauth",
       "pr": 124,
       "evidence": {
@@ -216,7 +216,14 @@
         ]
       },
       "note": "Local checks passed. claude approved: **Not verified by this review:** I did not rerun any checks, because this review had read-only file access. I also could not open the check logs, which sit outside the permitted directory. The passing results below are the exit codes supplied with the candidate (all 9 exited 0, including the focused suites, build, format and pinned Fallow checks). Required CI still needs to be confirmed on the PR.\n\n**Why this is ready to merge:** the `isolation` criterion is met by the code and exercised by `src/mcp/__tests__/scopedOAuth.test.ts`.\n\n- **Distinct credentials and connections:** grants are keyed by owner, server alias and normalized endpoint URL. Two managers log in to one protected loopback endpoint at the same time, and the test asserts different tokens, two server sessions and different server-side identities per owner.\n- **Refresh:** refresh is serialized per grant through the shared store lock. The test holds a rotated refresh open across two same-owner managers, confirms the other owner can still call tools, closes one manager mid-refresh, and asserts exactly one refresh with the rotated token kept.\n- **Sign-out:** clearing bumps the store revision, so a late refresh fails its compare-and-set and cannot restore the grant. The test covers that race, a reconnect and enable during clearing, and the other owner staying usable until its own grant is cleared.\n- **Endpoint changes:** reusing an alias for a different URL finds no grant and discovers no tools.\n- **SDK failure paths:** I traced the pinned SDK 1.29.0. A failed commit falls through to `redirectToAuthorization`, which throws without an interaction, so automatic connections never prompt. Raw OAuth error bodies are replaced by `connectionError` and `loginServer`, so they do not reach diagnostics.\n\n**Tests and scope:** no test was weakened. The removed `?secret=marker` assertions are replaced by a validation case, because query-bearing endpoints are now rejected before connection. The `boundary.test.ts` change only defers SDK imports in the hang fixture. All nine intended files belong to this slice, the public config variant exports are included, and durable storage and CLI login remain deferred to `cli-login`.\n\n**Non-blocking findings (the first three should be fixed in or before `cli-login`):**\n\n1. `src/mcp/oauth.ts:205` breaks login for servers without protected-resource metadata, a fallback the SDK supports. The exchange re-runs discovery, sees a bound record with no `resourceMetadata`, and throws after the user has already consented. The MCP spec requires this metadata, so compliant servers are unaffected, but these servers fail with a misleading sign-in error.\n2. `reconnectServer` clears `lastError` at `src/mcp/connectionManager.ts:813` before `connectServer` returns early during a clear, so the sign-in-required message is lost. Similarly, enabling a disabled server during a clear leaves `enabled: true` with status `disabled`. Both affect the status that `cli-login` will show.\n3. Client registration uses the static `clientMetadata.redirect_uris`, while each login uses `interaction.redirectUrl`, and the registered client is reused. A `cli-login` callback on an ephemeral loopback port would send an unregistered redirect URI unless the port is stable or the client is re-registered.\n4. The issuer-change test near `scopedOAuth.test.ts:555` does not exercise the reset. The token is still valid, so the fetch returns 200 and never rediscovers. The reset logic reads correctly, but a test should force a 401 after the issuer changes and assert the old refresh token is never sent.\n5. The README says login is bounded by the \"connection deadline\", but the code uses `loginTimeoutMs` (default five minutes, `src/mcp/connectionManager.ts:832`). That option should be documented. The bound also depends on the injected `authorize` honoring its abort signal.\n6. `clearServerCredentials` clears only the current endpoint's grant. If an alias moves from X to Y and the user signs out, the grant for X returns when the alias points back to X. `cli-login` should decide whether logout covers all endpoints for an alias.\nReady for your review: https://github.com/esack7/propio-agent/pull/124",
-      "start_order": 2
+      "start_order": 2,
+      "merge_evidence": {
+        "head": "0ad105bd9953fabcfd1123a0afdea637cec61893",
+        "base": "main",
+        "commit": "ac84c3b9a1ef0606194af17b7e6554c2ad2b7788",
+        "method": "pull_request",
+        "pr": 124
+      }
     },
     {
       "id": "cli-login",
@@ -252,10 +259,30 @@
             "--runTestsByPath",
             "src/config/__tests__/mcpCredentialStore.test.ts",
             "src/__tests__/mcpLogin.test.ts"
+          ],
+          [
+            "npm",
+            "run",
+            "clean"
+          ],
+          [
+            "npm",
+            "run",
+            "fallow:audit"
+          ],
+          [
+            "npm",
+            "run",
+            "fallow:check"
+          ],
+          [
+            "npm",
+            "run-script",
+            "build"
           ]
         ]
       },
-      "note": "Exercise CLI restart with a temporary home. Test cancelled login, stale refresh after logout, private storage, unrelated concurrent updates and sanitized operator output. Carry forward scoped-oauth review follow-ups from PR #124. Make callback redirect URIs match persisted client registration when ports change. Document loginTimeoutMs. Preserve actionable status when reconnect or enable overlaps credential clearing. Define logout behavior for historical endpoints under a server alias. Force a 401 in the issuer-change regression so rediscovery actually occurs."
+      "note": "Exercise CLI restart with a temporary home. Test cancelled login, stale refresh after logout, private storage, unrelated concurrent updates and sanitized operator output. Carry forward scoped-oauth review follow-ups from PR #124. Make callback redirect URIs match persisted client registration when ports change. Document loginTimeoutMs. Preserve actionable status when reconnect or enable overlaps credential clearing. Define logout behavior for historical endpoints under a server alias. Force a 401 in the issuer-change regression so rediscovery actually occurs. Run pinned clean-checkout Fallow checks and formatting before returning a candidate. The factory runner executes loopback tests outside the builder sandbox. Exercise user-visible entry points, bounded callback cleanup, and independent processes sharing a temporary home."
     },
     {
       "id": "tool-controls",
