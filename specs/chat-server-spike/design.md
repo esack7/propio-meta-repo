@@ -1,0 +1,9 @@
+# Spike design
+
+The server composes the public agent-core, context, MCP and policy/tool interfaces. Each session owns its runtime, context, numbered protocol stream, approval channel and MCP lifecycle. Route validated session commands by session identity. The page submits a message, renders streamed output and presents the pending approval for an explicit allow or deny. Bind locally, serve the page from the same origin and avoid giving browser input control over subprocess commands or provider endpoints.
+
+Exercise a real provider adapter with a deterministic loopback model endpoint, or support an explicitly configured provider alongside a deterministic offline demo. No external model account is required for checks. Use one harmless stdio tool such as echo. Assert its actual invocation and final result; do not synthesize session lifecycle or approval events.
+
+The published agent 1.4.0 lacks AgentSession. Build and consume the package from public agent commit 333d016c765e5c8526fa2b5f10ae516fab77953d with its locked dependencies. Make installation reproducible from a standalone clone and in CI without credentials or sibling checkout assumptions. Import through named public subpaths. The corresponding reference checkout and examples are available for inspection in the meta-repo under repos/propio-agent.
+
+One server PR includes setup, the page, provider and MCP wiring, integration tests and a short findings document (findings.md). Record each observed gap with reproduction/evidence and a downstream phase and acceptance condition. Explicitly cover internal imports, process-level state, JSON round trips and the published package mismatch. Copy verified findings into the meta spec after review. Use one short GitHub Actions PR job named required in workflow CI for the clean-install test. Keep dependencies and CI minutes proportional to this spike.

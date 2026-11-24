@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "spec": "chat-server-spike",
+  "working_agreement": "Build and review the Phase 5 spike with the mixed profile. Open the reviewed server PR and verify CI. The owner decides merge. Keep the agent read-only.",
+  "criteria": {
+    "browser-turn": "Submit from the served page, receive numbered JSON events, approve a real stdio call and see its result. Denial prevents invocation.",
+    "isolation": "Two simultaneous sessions in one server have independent approvals, transcripts, events and tool state.",
+    "gaps": "The evidence-backed findings cover internal imports, process state, serialization and packaging, with follow-up acceptance criteria."
+  },
+  "slices": [
+    {
+      "id": "http-spike",
+      "repo": "propio-server",
+      "depends_on": [],
+      "criteria": [
+        "browser-turn",
+        "isolation",
+        "gaps"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "browser-turn": [
+          [
+            "npm",
+            "run",
+            "test:turn"
+          ]
+        ],
+        "isolation": [
+          [
+            "npm",
+            "run",
+            "test:isolation"
+          ]
+        ],
+        "gaps": [
+          [
+            "git",
+            "ls-files",
+            "--error-unmatch",
+            "findings.md"
+          ]
+        ]
+      },
+      "pr_title": "feat: exercise the Propio session protocol from a browser"
+    }
+  ]
+}
