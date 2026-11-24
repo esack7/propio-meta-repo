@@ -243,10 +243,67 @@
         "report",
         "boundaries"
       ],
-      "status": "blocked",
+      "status": "review",
       "branch": "codex/outcome-evals-trial-reports",
-      "pr": null,
-      "evidence": {},
+      "pr": 122,
+      "evidence": {
+        "report": {
+          "commit": "f8730f49eb236758fbc5e3996e987a9295f302be",
+          "criterion": "Comparable repeated-trial reports retain failures, configuration identity and trace usage completeness.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "clean"
+            ],
+            [
+              "npm",
+              "run",
+              "fallow:audit"
+            ],
+            [
+              "npm",
+              "run",
+              "fallow:check"
+            ],
+            [
+              "npm",
+              "run-script",
+              "build"
+            ],
+            [
+              "npm",
+              "run",
+              "test:outcomes:runner"
+            ],
+            [
+              "npm",
+              "run",
+              "test:outcomes:safety"
+            ],
+            [
+              "node",
+              "--test",
+              "benchmarks/outcomes/report.test.mjs"
+            ]
+          ],
+          "check": "Passed: npm run clean, npm run fallow:audit, npm run fallow:check, npm run-script build, npm run test:outcomes:runner, npm run test:outcomes:safety, node --test benchmarks/outcomes/report.test.mjs"
+        },
+        "boundaries": {
+          "commit": "f8730f49eb236758fbc5e3996e987a9295f302be",
+          "criterion": "Existing primitive import and construction boundaries hold.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "boundary|[Gg]uarded"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand 'boundary|[Gg]uarded'"
+        }
+      },
       "factory_checks": {
         "report": [
           [
@@ -295,7 +352,7 @@
           ]
         ]
       },
-      "note": "build round limit reached. Outstanding feedback: npx fallow audit failed (exit 1).\nAudit scope: 6 changed files vs ddd7d0ec2128 (merge-base with origin/main) (99dd5c2..HEAD)\n\n\u2500\u2500 Complexity \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n\u25a0 Metrics: 1,064 LOC \u00b7 dead files 0.0% \u00b7 dead exports 0.0% \u00b7 avg cyclomatic 2.0 \u00b7 p90 cyclomatic 4 \u00b7 maintainability 89.9 (good)\n\n\u25cf High complexity functions (1)\n  CRAP scores are estimated from export references; run `fallow health --coverage <coverage-final.json>` for exact scores.\n  benchmarks/outcomes/report.test.mjs\n    :105 <arrow> HIGH\n           7 cyclomatic   11 cognitive   68 lines\n          56.0 CRAP\n  Functions exceeding cyclomatic, cognitive, or CRAP thresholds (https://docs.fallow.tools/explanations/health#complexity-metrics)\n\n\u2717 1 above threshold \u00b7 103 analyzed (0.00s)\nnote: skipped 180 files matching default duplicates ignores (use --explain-skipped for the list)\n\u2717 complexity: 1 finding \u00b7 6 changed files (0.53s)\nInspect .factory-runs/trial-reports/run-aja17wq5 and the slice worktree.",
+      "note": "Local checks passed. claude approved: **Verification limit:** this review was read-only. I did not rerun the checks and could not open their logs, so check results below are the supplied exit codes (all 12 exited 0). Required PR CI still has to be confirmed separately.\n\n**Why this is ready to merge**\n\n- **Failures stay in the report.** Every scheduled trial has a row or counts as missing, and pass rate divides by all scheduled trials. Tests cover real no-op failures, a real startup error, and an offline pass/fail/error/missing mix that yields 1 of 4.\n- **Comparison refuses unsound deltas.** `compareReports` recomputes summaries from the rows and returns no delta for unsupported report versions, different task-set versions or tasks, different schedules, or missing trials. The documented `run` and `compare` commands are exercised end to end with 2 credential-free repeats of all 4 tasks.\n- **Configuration identity is sanitized.** The identity hashes allowlisted settings only. Ollama host normalization matches the installed client's `formatHost`, and URL credentials, paths and queries are dropped. Tests confirm that canary secrets are not persisted and that changes to region, fallback models, routing or host change the identity while an API key change does not.\n- **Trace measurements stay honest.** `observeTrial` uses the stricter `readTraceSnapshot`, so empty, gapped or incomplete journals cannot claim complete capture. Each run keeps its run identity, observed time range, models, capture status and per-metric usage completeness. A scripted partial-usage run keeps input tokens at 7 and leaves output tokens unknown.\n- **Boundaries are untouched.** The diff changes nothing under `src/`, adds no package exports, and leaves `benchmarks/outcomes` out of the published `files` list. External providers still require `--provider-config`.\n- **Tests and scope are sound.** No existing test file was modified, so no test was weakened. All 7 intended files belong to this slice: the report tool and its tests, the runner and scripted-provider support, docs, the npm scripts, and the CI step. Clean-checkout Fallow audit and check are among the passing checks.\n\n**Non-blocking findings**\n\n1. The boundary check's `[Gg]uarded` filter matches nothing under `src/`, so that command runs only the five `boundary` suites and none for agent-core. This cannot affect this diff, but the filter overstates its coverage and should be corrected separately.\n2. If one journal read throws, `benchmarks/outcomes/runner.mjs:169` discards all runs for that trial and records `unavailable` with no reason. Keeping the readable runs and a warning would preserve evidence.\n3. Interrupting a run after `benchmarks/outcomes/report.mjs:333` can leave an empty output file, and rerunning to that path then fails with `EEXIST`. Writing to a temporary file and renaming it would avoid this.\n4. Timeout is tested at the runner level (`benchmarks/outcomes/runner.test.mjs:95`), but no report test asserts the partial trace left by a killed CLI.\n5. `compare` gives a delta between a scripted report and a real-model report without a warning. Both configurations are shown, but a warning would better guard against reading scripted results as model quality.\n6. Identity omits OpenAI `auth` mode and Cloudflare `accountId`, so configurations differing only there share an identity. The README documents using distinct `--label` values for this case.\nReady for your review: https://github.com/esack7/propio-agent/pull/122",
       "start_order": 4
     }
   ]
