@@ -19,7 +19,7 @@
         "http",
         "compatibility"
       ],
-      "status": "review",
+      "status": "verified",
       "branch": "codex/mcp-remote-http-transport",
       "pr": 123,
       "evidence": {
@@ -123,7 +123,14 @@
         ]
       },
       "note": "Local checks passed. claude approved: Verification limits: this review was read-only. I did not rerun the checks or open their logs, so check status comes from the supplied results, where all 10 commands exited 0. Required CI still needs to be confirmed on the PR.\n\n**Why this is ready to merge**\n\n`http` is met. One configuration now connects a Streamable HTTP server and a legacy stdio server through the existing manager. `remoteTransport.test.ts` uses a real loopback HTTP server and a real stdio child to list and call a tool on each.\n- Cleanup: disable, call timeout, lost connection and a hung DELETE all release the HTTP connection, and the stdio tool stays callable. Session termination and client close each have their own timeout.\n- No replay: SDK stream reconnection is off (`maxRetries: 0`), and redirects are refused, which the fixture proves by counting zero requests to the redirect target. Timeouts and lost connections report unknown completion, and server-side call counters show exactly one arrival. The connection then stays failed until an explicit reconnect.\n- Stale generations: connection IDs stop a late failure from tearing down a newer connection.\n- Credentials: URLs with embedded user info are rejected. Status and errors show only the origin, and raw SDK HTTP errors are replaced with fixed messages, which matters because they can contain response bodies.\n\n`compatibility` is met. Command entries, names, stdio error text and the child-kill path are unchanged, and a mixed file keeps both variants through the real CLI toggle path. Ambiguous entries, unsupported transports, non-loopback HTTP and malformed entries fail before connection. The HTTP transport is only constructed during connection, so import and construction stay free of side effects.\n\nTests were not weakened. The two edited assertions still require rejection and only track the new error text. All 12 intended files belong to this slice.\n\n**Non-blocking findings**\n1. `README.md:1153` tells consumers about `McpStdioConfigEntry` and `McpHttpConfigEntry`, but `src/mcp/index.ts:4` does not export them. Export both.\n2. `src/mcp/validation.ts:178` accepts secrets in query strings and keeps them in `mcp.json`. They are redacted from output, but the `credentials` criterion keeps tokens out of MCP configuration, so the cli-login slice should decide whether to reject them.\n3. With retries off, a closed background GET stream sets `lastError` through `connectionManager.ts:400` while the server stays `connected` and usable. `/mcp` then shows a misleading reconnect warning.\n4. A POST response stream that drops mid-call is only reported at the call deadline, 60 seconds by default, and is labeled `timed_out`. The result is safe but slow.\n5. `connectionManager.ts:43` also hides the server's message for JSON-RPC rejections, so a model sees only a code and gets less help correcting invalid parameters.\n6. `close()` does not wait for a disposal already in progress because `disposeRuntimeConnection` clears the client first (`connectionManager.ts:307`). The remaining work is time-bounded, but `close()` can resolve before it finishes.\n7. Any CLI toggle rewrites validated entries (`src/mcp/config.ts:57`), which removes the ignored `tools` field from legacy entries. The tool-controls slice must preserve filters through this path.\n8. The HTTP connect timeout has no direct test, and the 200 ms call deadline in the fixture could become flaky on a loaded CI runner.\n\nThe merge decision remains with the owner.\nReady for your review: https://github.com/esack7/propio-agent/pull/123",
-      "start_order": 1
+      "start_order": 1,
+      "merge_evidence": {
+        "head": "0b9b2f66ad2a1ae58dbd7d2e6b2c6b8e1435b711",
+        "base": "main",
+        "commit": "67abf7af9322d25f071375cc111f524523fbfe5d",
+        "method": "pull_request",
+        "pr": 123
+      }
     },
     {
       "id": "scoped-oauth",
@@ -148,10 +155,30 @@
             "--runTestsByPath",
             "src/mcp/__tests__/scopedOAuth.test.ts",
             "src/mcp/__tests__/boundary.test.ts"
+          ],
+          [
+            "npm",
+            "run",
+            "clean"
+          ],
+          [
+            "npm",
+            "run",
+            "fallow:audit"
+          ],
+          [
+            "npm",
+            "run",
+            "fallow:check"
+          ],
+          [
+            "npm",
+            "run-script",
+            "build"
           ]
         ]
       },
-      "note": "Use injected interaction and a shared in-memory credential store to test two owners, concurrent refresh and clearing one grant."
+      "note": "Use injected interaction and a shared in-memory credential store to test two owners, concurrent refresh and clearing one grant. Keep SDK OAuth integration and owner-scoped grants in this slice. Durable CLI storage and user login commands belong to cli-login. Cover refresh rotation and late responses after clearing a grant. Run pinned clean-checkout Fallow checks before returning the candidate. Review the preceding reviewer follow-ups relevant to this slice, including public config variant exports and avoiding token-bearing endpoints."
     },
     {
       "id": "cli-login",
