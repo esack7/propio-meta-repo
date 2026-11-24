@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "spec": "mcp-remote",
+  "working_agreement": "Authorized for Phase 7 specification and factory preview. When implementation is requested, use the mixed profile, in-scope fixes and credential-free local fixtures. Open reviewed PRs without separate PR authorization, verify required CI, and return each PR to the owner for the merge decision.",
+  "criteria": {
+    "http": "A Streamable HTTP tool and a legacy stdio tool work in one consumer, with bounded cleanup and no implicit replay of uncertain calls.",
+    "compatibility": "Legacy configuration, names, toggles, child cleanup and side-effect-free public construction retain their behavior.",
+    "isolation": "Two concurrent owners at one protected endpoint have distinct credentials and connections, including during refresh, sign-out and endpoint changes.",
+    "oauth": "Explicit CLI login enables a later session to reconnect and refresh without a second login. Cancelled or invalid grants and non-interactive startup yield actionable status.",
+    "credentials": "Private, atomic local storage and scoped logout preserve other entries and exclude synthetic secrets from configuration and diagnostics.",
+    "tool-controls": "Per-server exact-name filters govern discovery and invocation, and Phase 1 rules govern dispatch with observable approval and denial evidence."
+  },
+  "slices": [
+    {
+      "id": "http-transport",
+      "repo": "propio-agent",
+      "depends_on": [],
+      "criteria": [
+        "http",
+        "compatibility"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "http": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/remoteTransport.test.ts"
+          ]
+        ],
+        "compatibility": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/config.test.ts",
+            "src/mcp/__tests__/manager.test.ts",
+            "src/mcp/__tests__/cleanup.test.ts",
+            "src/mcp/__tests__/boundary.test.ts"
+          ]
+        ]
+      },
+      "note": "Extend the existing manager. Include a mixed transport config and a real loopback list/call fixture."
+    },
+    {
+      "id": "scoped-oauth",
+      "repo": "propio-agent",
+      "depends_on": [
+        "http-transport"
+      ],
+      "criteria": [
+        "isolation"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "isolation": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/scopedOAuth.test.ts",
+            "src/mcp/__tests__/boundary.test.ts"
+          ]
+        ]
+      },
+      "note": "Use injected interaction and a shared in-memory credential store to test two owners, concurrent refresh and clearing one grant."
+    },
+    {
+      "id": "cli-login",
+      "repo": "propio-agent",
+      "depends_on": [
+        "scoped-oauth"
+      ],
+      "criteria": [
+        "oauth",
+        "credentials"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "oauth": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/mcpLogin.test.ts"
+          ]
+        ],
+        "credentials": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/config/__tests__/mcpCredentialStore.test.ts",
+            "src/__tests__/mcpLogin.test.ts"
+          ]
+        ]
+      },
+      "note": "Exercise CLI restart with a temporary home. Test cancelled login, stale refresh after logout, private storage, unrelated concurrent updates and sanitized operator output."
+    },
+    {
+      "id": "tool-controls",
+      "repo": "propio-agent",
+      "depends_on": [
+        "cli-login"
+      ],
+      "criteria": [
+        "tool-controls"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "tool-controls": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/toolFilters.test.ts",
+            "src/__tests__/agentPermissions.test.ts"
+          ],
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/remoteTransport.test.ts",
+            "src/mcp/__tests__/scopedOAuth.test.ts",
+            "src/__tests__/mcpLogin.test.ts",
+            "src/mcp/__tests__/boundary.test.ts"
+          ]
+        ]
+      },
+      "note": "Count real dispatches at the local fixture through the agent permission path. Check stale tool handles after disable and filtered entries after reconnect."
+    }
+  ]
+}
