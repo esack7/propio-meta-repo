@@ -243,7 +243,7 @@
         "report",
         "boundaries"
       ],
-      "status": "review",
+      "status": "verified",
       "branch": "codex/outcome-evals-trial-reports",
       "pr": 122,
       "evidence": {
@@ -353,7 +353,14 @@
         ]
       },
       "note": "Local checks passed. claude approved: **Verification limit:** this review was read-only. I did not rerun the checks and could not open their logs, so check results below are the supplied exit codes (all 12 exited 0). Required PR CI still has to be confirmed separately.\n\n**Why this is ready to merge**\n\n- **Failures stay in the report.** Every scheduled trial has a row or counts as missing, and pass rate divides by all scheduled trials. Tests cover real no-op failures, a real startup error, and an offline pass/fail/error/missing mix that yields 1 of 4.\n- **Comparison refuses unsound deltas.** `compareReports` recomputes summaries from the rows and returns no delta for unsupported report versions, different task-set versions or tasks, different schedules, or missing trials. The documented `run` and `compare` commands are exercised end to end with 2 credential-free repeats of all 4 tasks.\n- **Configuration identity is sanitized.** The identity hashes allowlisted settings only. Ollama host normalization matches the installed client's `formatHost`, and URL credentials, paths and queries are dropped. Tests confirm that canary secrets are not persisted and that changes to region, fallback models, routing or host change the identity while an API key change does not.\n- **Trace measurements stay honest.** `observeTrial` uses the stricter `readTraceSnapshot`, so empty, gapped or incomplete journals cannot claim complete capture. Each run keeps its run identity, observed time range, models, capture status and per-metric usage completeness. A scripted partial-usage run keeps input tokens at 7 and leaves output tokens unknown.\n- **Boundaries are untouched.** The diff changes nothing under `src/`, adds no package exports, and leaves `benchmarks/outcomes` out of the published `files` list. External providers still require `--provider-config`.\n- **Tests and scope are sound.** No existing test file was modified, so no test was weakened. All 7 intended files belong to this slice: the report tool and its tests, the runner and scripted-provider support, docs, the npm scripts, and the CI step. Clean-checkout Fallow audit and check are among the passing checks.\n\n**Non-blocking findings**\n\n1. The boundary check's `[Gg]uarded` filter matches nothing under `src/`, so that command runs only the five `boundary` suites and none for agent-core. This cannot affect this diff, but the filter overstates its coverage and should be corrected separately.\n2. If one journal read throws, `benchmarks/outcomes/runner.mjs:169` discards all runs for that trial and records `unavailable` with no reason. Keeping the readable runs and a warning would preserve evidence.\n3. Interrupting a run after `benchmarks/outcomes/report.mjs:333` can leave an empty output file, and rerunning to that path then fails with `EEXIST`. Writing to a temporary file and renaming it would avoid this.\n4. Timeout is tested at the runner level (`benchmarks/outcomes/runner.test.mjs:95`), but no report test asserts the partial trace left by a killed CLI.\n5. `compare` gives a delta between a scripted report and a real-model report without a warning. Both configurations are shown, but a warning would better guard against reading scripted results as model quality.\n6. Identity omits OpenAI `auth` mode and Cloudflare `accountId`, so configurations differing only there share an identity. The README documents using distinct `--label` values for this case.\nReady for your review: https://github.com/esack7/propio-agent/pull/122",
-      "start_order": 4
+      "start_order": 4,
+      "merge_evidence": {
+        "head": "f8730f49eb236758fbc5e3996e987a9295f302be",
+        "base": "main",
+        "commit": "2372cb463fa3ae5dfb2341846602750b8f262ee5",
+        "method": "pull_request",
+        "pr": 122
+      }
     }
   ]
 }
