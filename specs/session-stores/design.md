@@ -1,0 +1,31 @@
+# Session storage and recovery
+
+## Starting point
+
+The planning baseline is `propio-agent` commit `333d016`. The CLI already lists and loads workspace snapshots through `src/sessions/sessionHistory.ts` and `sessionCommands.ts`. Its index distinguishes saved snapshot IDs, runtime session IDs and recovery entries. The application codec preserves conversation state and CLI metadata. `recoveryJournal.ts` records a baseline and incremental changes. Phase 8 should extend these paths so legacy sessions and slash-command callers share the recovery fixes.
+
+`AgentSession` emits numbered JSON records. Its in-memory log supports reading after a cursor, and `src/ui/replaySession.ts` renders recorded events. `JsonlTraceJournal` implements the existing trace sink. Protocol records, model context and diagnostic traces serve different readers. For example, a protocol error retains its name and message, and a prompt plan retains a summary. Neither contains enough information to reconstruct the next model request.
+
+## Store contracts and ownership
+
+Expose injectable contracts through named public package exports. Open a store handle with an explicit opaque owner and logical session identity. Scope listing and latest selection by owner and workspace. Bind snapshot writes, event appends, trace writes and recovery to that handle. Keep CLI path discovery at the application boundary. Provide memory implementations for embedding and file adapters over the existing layout. Exercise the contracts from a standalone consumer as well as through the CLI.
+
+Use the existing normalized event envelope and strict cursor semantics. Persist a session sequence across restarts. When a trace describes the same event, retain its session sequence so diagnostics can be correlated across turns while existing per-run trace ordering and offline readers keep working. Trace capture settings still control diagnostic content. Session persistence and replay must work with tracing disabled.
+
+## File lifecycle and writer ownership
+
+Resolve saved aliases and recovery entries to the underlying session before acquiring a writer. Use a cross-process exclusive lock whose ownership is released on process death; file existence or age alone cannot establish ownership. Acquire before the first mutation, including cleanup or index repair. Apply the same rule on new, continued and interactively loaded sessions. If a session switch fails, the current session remains usable. Readers of completed traces can still inspect them. Concurrent saves for distinct sessions must preserve both index entries.
+
+Keep atomic snapshot replacement, validated identifiers and private session data paths. Append event records incrementally; avoid rewriting the full transcript on each append. Persist the last covered event sequence with the checkpoint and validate it on reopen. Recovery may use the verified prefix of a torn final append. Report interior corruption or inconsistent checkpoint positions with the affected session and preserve recoverable data. If recording fails while a live turn continues, expose the gap on resume so partial replay cannot appear complete.
+
+## Restore and resume
+
+Load the newest coherent state for the chosen session, including a newer crash checkpoint when present. For `--continue`, order resumable sessions within the current workspace by saved activity, using a stable ID tie-break. An explicit ID always selects that session or returns an error. Keep the current semantics of `/session load` and `/session recover`. For legacy state with no event log, restore the supported snapshot and identify where numbered recording begins.
+
+Restore the model's structured context through the application codec and recovery journal. Restore session grants with the existing policy machinery so current deny rules still apply. Track accepted queued input by identity and delivery state. Return undelivered input to the operator on restart; a historical approval request never grants permission for a new action. Render replay through the existing UI renderer before enabling new submissions. Replay consumes only validated records.
+
+Checkpoint completed tool results by call ID. Treat a crash between dispatch and durable result recording as an uncertain outcome. Surface it as interrupted and require a new operator action before any retry. No storage protocol here can guarantee exactly-once external side effects across that crash window.
+
+## Verification fixtures
+
+Use temporary workspace roots and deterministic local providers. Capture requests at the model boundary after restart and compare messages and tool-call IDs. Count real fixture tool invocations externally so a new process cannot reset the counter. Kill a child after an acknowledged result and again while a separate call is pending. Synchronize on observable checkpoints instead of sleeps. Race two child writers behind a barrier and compare file contents after the loser exits. Run replay fixtures across two turns, incremental cursors, normalization losses and an interrupted final turn. Exercise the built CLI for flag parsing, workspace selection, restoration and rendering.

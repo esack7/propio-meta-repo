@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "spec": "session-stores",
+  "working_agreement": "Create and validate the Phase 8 specification. Implementation is a separate request. The established implementation workflow uses the mixed factory profile, checks and review for each PR, with the owner deciding merges.",
+  "criteria": {
+    "store-parity": "A consumer using public exports can supply owner-scoped stores for conversation snapshots, numbered protocol events and traces. The same behavioral suite passes on memory and file adapters. Two owners using the same session ID can list, load, append and inspect only their own data.",
+    "writer-exclusion": "Of two CLI processes opening one logical session for writing, exactly one succeeds. The loser reports the conflict before changing any session data. Other sessions remain writable. Both graceful exit and forced process death let a subsequent process acquire the session.",
+    "durable-replay": "A fresh process reads protocol records strictly after a supplied cursor and appends from the last durable sequence. Rendering a recorded turn reproduces its text, tool display and approval history. Replay performs zero model requests, tool calls or live approval prompts. JSON fixtures preserve documented error fields, prompt-plan summaries and loss indicators.",
+    "compatibility": "Existing workspace snapshots (CLI formats 1–4), recovery files, indexes, slash commands and trace inspection remain usable. A session predating protocol recording opens with its available history and a clear indication of replay coverage.",
+    "restore-state": "Restart restores conversation context, mode, session permission grants and accepted but undelivered input in order. A subsequent model request contains the earlier user message and committed tool result. Delivered guidance stays in history once. A different session inherits none of these values.",
+    "crash-recovery": "After a process is killed mid-turn, completed tool results remain available to the next model request exactly once. Recovery identifies interrupted or uncertain calls and never automatically executes them. Repeating recovery is safe.",
+    "cli-resume": "From a fresh CLI process, `propio --continue` opens the latest resumable session in this workspace and `propio --resume <id>` selects a particular session. Missing, conflicting and invalid selections give actionable diagnostics. Startup without either flag and existing interactive session commands retain their documented behavior."
+  },
+  "slices": [
+    {
+      "id": "scoped-stores",
+      "repo": "propio-agent",
+      "pr_title": "feat(sessions): expose owner-scoped session stores",
+      "depends_on": [],
+      "criteria": [
+        "store-parity"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "store-parity": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/sessions/__tests__/sessionStoreContract.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "durable-history",
+      "repo": "propio-agent",
+      "pr_title": "feat(sessions): persist replay history with single-writer ownership",
+      "depends_on": [
+        "scoped-stores"
+      ],
+      "criteria": [
+        "writer-exclusion",
+        "durable-replay",
+        "compatibility"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "writer-exclusion": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/sessions/__tests__/sessionWriter.test.ts"
+          ]
+        ],
+        "durable-replay": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/sessions/__tests__/durableEventLog.test.ts",
+            "src/ui/__tests__/replaySession.test.ts",
+            "src/trace/__tests__/journal.test.ts"
+          ]
+        ],
+        "compatibility": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/sessions/__tests__/sessionHistory.test.ts",
+            "src/sessions/__tests__/sessionCommands.test.ts",
+            "src/sessions/__tests__/sessionStoragePrune.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "restore-checkpoint",
+      "repo": "propio-agent",
+      "pr_title": "feat(sessions): restore interrupted conversations from checkpoints",
+      "depends_on": [
+        "durable-history"
+      ],
+      "criteria": [
+        "restore-state",
+        "crash-recovery"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "restore-state": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/sessions/__tests__/sessionRestore.test.ts"
+          ]
+        ],
+        "crash-recovery": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/sessions/__tests__/sessionCrashRecovery.test.ts",
+            "src/sessions/__tests__/recoveryJournalState.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cli-resume",
+      "repo": "propio-agent",
+      "pr_title": "feat(cli): continue or resume a workspace session",
+      "depends_on": [
+        "restore-checkpoint"
+      ],
+      "criteria": [
+        "cli-resume"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "cli-resume": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/cli/__tests__/resumeCli.test.ts",
+            "src/cli/__tests__/args.test.ts"
+          ]
+        ]
+      }
+    }
+  ]
+}
