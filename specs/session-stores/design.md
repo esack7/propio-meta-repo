@@ -41,3 +41,16 @@ The first slice was approved at `cac82261`. Carry these findings into the remain
 - The public consumer test runs a TypeScript build. Keep the standalone export check while keeping repeated builds within the existing CI budget.
 
 [Claude review](https://github.com/esack7/propio-agent/pull/127#issuecomment-7151148088)
+
+## Outstanding durable-history review
+
+The candidate at `8f7cab179b74184433a83f6a937a7aebd53fd9e1` passed all seven configured checks. Claude requested changes at the configured 12-round limit. The retained factory run is `.factory-runs/durable-history/run-gqex5q0d`.
+
+1. Under the index lock, rebuild a missing or corrupt index before saving a snapshot. Verify that old and new snapshots both remain discoverable after the save.
+2. Replace the append-cost test's ineffective ESM filesystem spies with instrumentation that observes the implementation's calls, or a behavioral test that detects rereading historical bytes.
+3. Inject an append failure during a live turn. Confirm the turn completes, reopened storage reports partial replay coverage, and session load presents that warning.
+4. Resolve the scope of changes to MCP child cleanup and startup timeouts. Explain the demonstrated dependency on them or deliver them separately with dedicated cleanup evidence.
+
+Carry forward the review's remaining observations. Strengthen writer-loss checks to compare all session data, document the mandatory os-lock runtime dependency in release notes, assess event-log and lock-file retention, and reconcile replay with checkpoint coverage in restore-checkpoint. cli-resume must test the actual terminal replay callback.
+
+The full review rationale is retained in the run's `round-12/reviewer-response.json`. The factory left durable-history blocked pending these repairs and a fresh review.

@@ -74,8 +74,8 @@
         "durable-replay",
         "compatibility"
       ],
-      "status": "planned",
-      "branch": null,
+      "status": "blocked",
+      "branch": "codex/session-stores-durable-history",
       "pr": null,
       "evidence": {},
       "factory_checks": {
@@ -113,7 +113,9 @@
             "src/sessions/__tests__/sessionStoragePrune.test.ts"
           ]
         ]
-      }
+      },
+      "start_order": 2,
+      "note": "build round limit reached. Outstanding feedback: The core design holds up. The writer lock uses os-lock on a permanent lock file under `writers/`, so the OS releases it when the process dies. `DurableEventLog` validates the file once on open, then appends and fsyncs incrementally. It recovers a torn tail and refuses interior corruption. Session load acquires the writer before replacing the active session, and legacy snapshots get a deterministic identity and a replay-coverage message. The replay test confirms zero model requests, tool calls and approval prompts. All seven reported checks exited 0. Three defects (one compatibility regression, two test gaps) and one scope issue need fixing before merge.\n\n**Required changes**\n\n1. **The index is no longer repaired (`compatibility`).** `listSessions` now rebuilds a missing or malformed index in memory only (`rebuildIndex(dir, false)`). But `writeSnapshot` (`src/sessions/sessionHistory.ts:216-219`) still starts from `readIndex(dir) ?? []`. So with a missing or corrupt `index.json`, the next exit save writes an index containing only the new entry. Every older snapshot drops out of `/session list` and `/session load` for good, because later reads find a valid index and never rebuild. The new comment \"an owned save repairs the index\" is not what the code does. Fix: in `writeSnapshot`, which already runs under `index.lock`, start from `readIndex(dir) ?? rebuildIndex(dir, false)`. Add a test that corrupts or deletes the index, saves, and asserts that both the old and new snapshots are listed. The changed test \"should discover snapshots without mutating a missing index\" is only sound once this is fixed.\n\n2. **The append-cost test passes no matter what (`durable-replay`, carried scoped-stores finding).** In `src/sessions/__tests__/durableEventLog.test.ts:45-46`, the test spies on the default `fs` export with `jest.spyOn(fs, \"readFileSync\")` and `readSync`. Under Jest ESM, a built-in module's named exports are copied once when th\nInspect .factory-runs/durable-history/run-gqex5q0d and the slice worktree."
     },
     {
       "id": "restore-checkpoint",
