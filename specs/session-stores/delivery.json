@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "session-stores",
-  "working_agreement": "Create and validate the Phase 8 specification. Implementation is a separate request. The established implementation workflow uses the mixed factory profile, checks and review for each PR, with the owner deciding merges.",
+  "working_agreement": "Implement Phase 8 slices with the mixed factory profile (Codex Sol 6.1 builder and Claude Opus 5.5 reviewer), fix in-scope findings, open reviewed PRs, and verify required CI. Advance dependent slices after their predecessors merge and verify. The owner decides merges.",
   "criteria": {
     "store-parity": "A consumer using public exports can supply owner-scoped stores for conversation snapshots, numbered protocol events and traces. The same behavioral suite passes on memory and file adapters. Two owners using the same session ID can list, load, append and inspect only their own data.",
     "writer-exclusion": "Of two CLI processes opening one logical session for writing, exactly one succeeds. The loser reports the conflict before changing any session data. Other sessions remain writable. Both graceful exit and forced process death let a subsequent process acquire the session.",
