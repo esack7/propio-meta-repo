@@ -29,3 +29,15 @@ Checkpoint completed tool results by call ID. Treat a crash between dispatch and
 ## Verification fixtures
 
 Use temporary workspace roots and deterministic local providers. Capture requests at the model boundary after restart and compare messages and tool-call IDs. Count real fixture tool invocations externally so a new process cannot reset the counter. Kill a child after an acknowledged result and again while a separate call is pending. Synchronize on observable checkpoints instead of sleeps. Race two child writers behind a barrier and compare file contents after the loser exits. Run replay fixtures across two turns, incremental cursors, normalization losses and an interrupted final turn. Exercise the built CLI for flag parsing, workspace selection, restoration and rendering.
+
+## Findings from scoped-stores review
+
+The first slice was approved at `cac82261`. Carry these findings into the remaining planned slices.
+
+- `durable-history` must avoid reparsing the full event file on every append or sequence lookup. Exercise increasing log sizes to show append cost stays proportional to the new data after initialization.
+- Recover the valid prefix of a torn final JSONL record before reading its last sequence or appending further events.
+- Assess snapshot fsync before atomic rename when establishing the durable checkpoint boundary.
+- Use a consistent code-unit comparison for session ID tie-breaks in listing and latest selection.
+- The public consumer test runs a TypeScript build. Keep the standalone export check while keeping repeated builds within the existing CI budget.
+
+[Claude review](https://github.com/esack7/propio-agent/pull/127#issuecomment-7151148088)
