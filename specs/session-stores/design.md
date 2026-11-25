@@ -42,7 +42,7 @@ The first slice was approved at `cac82261`. Carry these findings into the remain
 
 [Claude review](https://github.com/esack7/propio-agent/pull/127#issuecomment-7151148088)
 
-## Outstanding durable-history review
+## Durable-history review and resolution
 
 The candidate at `8f7cab179b74184433a83f6a937a7aebd53fd9e1` passed all seven configured checks. Claude requested changes at the configured 12-round limit. The retained factory run is `.factory-runs/durable-history/run-gqex5q0d`.
 
@@ -54,3 +54,9 @@ The candidate at `8f7cab179b74184433a83f6a937a7aebd53fd9e1` passed all seven con
 Carry forward the review's remaining observations. Strengthen writer-loss checks to compare all session data, document the mandatory os-lock runtime dependency in release notes, assess event-log and lock-file retention, and reconcile replay with checkpoint coverage in restore-checkpoint. cli-resume must test the actual terminal replay callback.
 
 The full review rationale is retained in the run's `round-12/reviewer-response.json`. The factory left durable-history blocked pending these repairs and a fresh review.
+
+The owner renewed the budget by 12 rounds, retaining the run history as rounds 13–24. The factory repaired the required findings, passed all seven checks, and obtained Claude approval in round 16 at `54d66d4024e0ce2308d03dc082b46629e3a638cd`. PR 128 contains the reviewed candidate. The MCP product cleanup change was reverted; the remaining test-only startup allowance is explained in the PR.
+
+Carry the approved review's follow-ups into the remaining slices. Handle protocol-log faults without losing the conversation checkpoint, catch exit-save lock failures, distinguish empty new sessions from legacy coverage, assess lock and event-log retention, and exercise the CLI's actual replay callback. Writer locking now requires os-lock for all CLI modes and is documented in the README and PR. Checkpoint reconciliation with recorded events belongs to restore-checkpoint.
+
+[Approved review](https://github.com/esack7/propio-agent/pull/128#issuecomment-7152653967)
