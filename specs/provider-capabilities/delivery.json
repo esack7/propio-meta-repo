@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "provider-capabilities",
-  "working_agreement": "Create and commit the Phase 9 specification. Implementation starts on a separate request. The established mixed factory profile uses Codex Sol 6.1 for builds and Claude Opus 5.5 for review. The owner decides merges. Live probes use explicitly selected accounts and models.",
+  "working_agreement": "Implement all Phase 9 slices using the mixed factory profile, Codex gpt-6.1-sol builder and Claude claude-opus-5-5 reviewer, with the configured 12 build rounds. Apply in-scope fixes, push reviewed slice branches and open ready PRs after CI passes. The owner decides merges. Reconcile merges before advancing dependent slices. Live probes use explicitly selected accounts and models. Package publication requires separate authorization.",
   "criteria": {
     "contract": "Every built-in adapter describes tool calling, parallel tool calls, exposed reasoning, prompt caching, structured output and usage for the selected model and transport. Existing provider implementations, request callers and configurations remain usable. Unknown capability has an explicit consumer fallback.",
     "options": "A caller can request tool choice, a positive output-token limit and typed provider-specific options. Supported controls reach the selected wire API. Invalid values, mismatched options and unsupported explicit requests have actionable errors before submission. Omitted options preserve existing defaults.",
