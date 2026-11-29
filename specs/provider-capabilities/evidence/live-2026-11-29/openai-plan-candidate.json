@@ -1,0 +1,164 @@
+{
+  "mode": "openai-plan",
+  "kind": "real-model",
+  "model": "gpt-6-luna",
+  "authMode": "chatgpt",
+  "providersCommit": "2a1c0e2ee52c09ddbfd3da24b309a2f55cf4e71b",
+  "configurationIdentity": "c9041bc7f101043eccb9a98a766124ea8caaff10fcbd0336a4ceb0bdbb97c4f2",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T21:33:04.828Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.1.4",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "success",
+    "reason": "second_request_hit",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:a8d8d38e-9ef3-4218-aa57-bc0c4a406f86",
+    "attempts": [
+      {
+        "requestId": "tool-turn:2f442ba1-d166-4497-ade3-70e7dd7c8e58",
+        "attemptId": "4e79dac2-7b62-4a48-bac6-e8edf36e7211",
+        "attemptNumber": 1,
+        "actualModel": "gpt-6-luna",
+        "requestedModel": "gpt-6-luna",
+        "endpointClass": "responses",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 8267,
+          "outputTokens": 15,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "reasoningTokens": 0,
+          "totalTokens": 8282
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "complete",
+          "reasoningTokens": "complete",
+          "totalTokens": "complete"
+        }
+      },
+      {
+        "requestId": "tool-turn:a8d8d38e-9ef3-4218-aa57-bc0c4a406f86",
+        "attemptId": "82c37e43-8d5b-451a-bc1e-d99ccda3a923",
+        "attemptNumber": 1,
+        "actualModel": "gpt-6-luna",
+        "requestedModel": "gpt-6-luna",
+        "endpointClass": "responses",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 8298,
+          "outputTokens": 5,
+          "cacheReadInputTokens": 8064,
+          "cacheWriteInputTokens": 0,
+          "reasoningTokens": 0,
+          "totalTokens": 8303
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "complete",
+          "reasoningTokens": "complete",
+          "totalTokens": "complete"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "gpt-6-luna",
+        "endpointClass": "responses",
+        "attemptId": "4e79dac2-7b62-4a48-bac6-e8edf36e7211"
+      },
+      {
+        "actualModel": "gpt-6-luna",
+        "endpointClass": "responses",
+        "attemptId": "82c37e43-8d5b-451a-bc1e-d99ccda3a923"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 8298,
+        "outputTokens": 5,
+        "cacheReadInputTokens": 8064,
+        "cacheWriteInputTokens": 0,
+        "reasoningTokens": 0,
+        "totalTokens": 8303
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "complete",
+        "reasoningTokens": "complete",
+        "totalTokens": "complete"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 16565,
+        "outputTokens": 20,
+        "cacheReadInputTokens": 8064,
+        "cacheWriteInputTokens": 0,
+        "reasoningTokens": 0,
+        "totalTokens": 16585
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "complete",
+        "reasoningTokens": "complete",
+        "totalTokens": "complete"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 16565 (complete)",
+      "outputTokens: 20 (complete)",
+      "cacheReadInputTokens: 8064 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 16585 (complete)",
+      "inputTokens: 16565 (complete)",
+      "outputTokens: 20 (complete)",
+      "cacheReadInputTokens: 8064 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 16585 (complete)",
+      "inputTokens: 16565 (complete)",
+      "outputTokens: 20 (complete)",
+      "cacheReadInputTokens: 8064 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 16585 (complete)",
+      "inputTokens: 8267 (complete)",
+      "outputTokens: 15 (complete)",
+      "cacheReadInputTokens: 0 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 8282 (complete)",
+      "inputTokens: 8298 (complete)",
+      "outputTokens: 5 (complete)",
+      "cacheReadInputTokens: 8064 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 8303 (complete)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": 8064,
+    "read": 8064
+  },
+  "counterVisibility": "observable",
+  "diagnostics": [],
+  "artifact": {
+    "commit": "2a1c0e2ee52c09ddbfd3da24b309a2f55cf4e71b",
+    "sha256": "6cdb81758d1cc4e289ef0972a276c8fc3376b9b8864a7632f9396b305e6d6481"
+  }
+}

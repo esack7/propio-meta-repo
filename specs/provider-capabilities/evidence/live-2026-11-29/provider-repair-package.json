@@ -1,0 +1,17 @@
+{
+  "mode": "candidate",
+  "producer": "propio-providers",
+  "producer_commit": "2a1c0e2ee52c09ddbfd3da24b309a2f55cf4e71b",
+  "consumer": "propio-agent",
+  "consumer_commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+  "package": "@propio-ai/providers",
+  "node": "v22.23.3",
+  "npm": "10.9.9",
+  "checks": [
+    "build",
+    "test"
+  ],
+  "passed": true,
+  "artifact_sha256": "6cdb81758d1cc4e289ef0972a276c8fc3376b9b8864a7632f9396b305e6d6481",
+  "installed_version": "0.1.4"
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "providersCommit": "e56c51d5e661ecb93482305d560e03754ae20497",
+  "agentCommit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+  "baselineAgentCommit": "d999d01f0f16d042684cb9f997a03be854a85c5e",
+  "notBefore": "2026-11-29T00:00:00Z",
+  "live": [],
+  "eval": [
+    {
+      "path": "scripted-pair.json",
+      "sha256": "507edea2d74aed997e693baecf9101a99d86145458a42e0dfa80506ec4a9d4ac"
+    },
+    {
+      "path": "real-model-pair.json",
+      "sha256": "fbc39070d6f1e95c292eb8437c59f384846483f41b0ca2eea6355f53f86b3c1f"
+    }
+  ]
+}

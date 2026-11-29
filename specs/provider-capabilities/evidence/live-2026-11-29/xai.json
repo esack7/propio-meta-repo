@@ -1,0 +1,127 @@
+{
+  "mode": "xai",
+  "kind": "real-model",
+  "model": "grok-4.6",
+  "authMode": "api-key",
+  "providersCommit": "e56c51d5e661ecb93482305d560e03754ae20497",
+  "configurationIdentity": "7cf4c24405d34b14d911d9912f6128246d8a0c5ffda4129c1046610b9dd46539",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T21:21:46.678Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.7.0",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "pending",
+    "reason": "missing_counter_or_cache_miss",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:7d5be4dc-5831-4a58-b15f-2b3ce6c21d06",
+    "attempts": [
+      {
+        "requestId": "tool-turn:a2ad05f0-0176-44c6-b11a-28ec9c023d85",
+        "attemptId": "eaf04ec6-3477-47a5-a43b-8a1ca5ec5774",
+        "attemptNumber": 1,
+        "actualModel": "grok-4.6",
+        "requestedModel": "grok-4.6",
+        "endpointClass": "chat_completions:global",
+        "outcome": "completed",
+        "usageAvailability": "unavailable",
+        "metricCompleteness": {
+          "inputTokens": "unavailable",
+          "outputTokens": "unavailable",
+          "cacheReadInputTokens": "unavailable",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "unavailable"
+        }
+      },
+      {
+        "requestId": "tool-turn:7d5be4dc-5831-4a58-b15f-2b3ce6c21d06",
+        "attemptId": "39b90b9e-6f23-427e-8483-bff1d0422670",
+        "attemptNumber": 1,
+        "actualModel": "grok-4.6",
+        "requestedModel": "grok-4.6",
+        "endpointClass": "chat_completions:global",
+        "outcome": "completed",
+        "usageAvailability": "unavailable",
+        "metricCompleteness": {
+          "inputTokens": "unavailable",
+          "outputTokens": "unavailable",
+          "cacheReadInputTokens": "unavailable",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "unavailable"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "grok-4.6",
+        "endpointClass": "chat_completions:global",
+        "attemptId": "eaf04ec6-3477-47a5-a43b-8a1ca5ec5774"
+      },
+      {
+        "actualModel": "grok-4.6",
+        "endpointClass": "chat_completions:global",
+        "attemptId": "39b90b9e-6f23-427e-8483-bff1d0422670"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "unavailable",
+      "metricCompleteness": {
+        "inputTokens": "unavailable",
+        "outputTokens": "unavailable",
+        "cacheReadInputTokens": "unavailable",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "unavailable"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "unavailable",
+      "metricCompleteness": {
+        "inputTokens": "unavailable",
+        "outputTokens": "unavailable",
+        "cacheReadInputTokens": "unavailable",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "unavailable"
+      }
+    },
+    "usageLines": [
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "read": null
+  },
+  "counterVisibility": "observable",
+  "diagnostics": []
+}

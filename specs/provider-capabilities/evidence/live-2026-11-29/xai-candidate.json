@@ -1,0 +1,160 @@
+{
+  "mode": "xai",
+  "kind": "real-model",
+  "model": "grok-4.6",
+  "authMode": "api-key",
+  "providersCommit": "2a1c0e2ee52c09ddbfd3da24b309a2f55cf4e71b",
+  "configurationIdentity": "7cf4c24405d34b14d911d9912f6128246d8a0c5ffda4129c1046610b9dd46539",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T21:33:05.537Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.1.4",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "success",
+    "reason": "second_request_hit",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:8afe2819-b72b-4617-8881-925c57f45d62",
+    "attempts": [
+      {
+        "requestId": "tool-turn:4e77e711-2ce6-4258-b828-c3a4d41c3398",
+        "attemptId": "90eff8e3-a2ed-414b-9c20-767331cb7812",
+        "attemptNumber": 1,
+        "actualModel": "grok-4.6",
+        "requestedModel": "grok-4.6",
+        "endpointClass": "chat_completions:global",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 9545,
+          "outputTokens": 9,
+          "cacheReadInputTokens": 1152,
+          "reasoningTokens": 57,
+          "totalTokens": 9611
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "complete",
+          "totalTokens": "complete"
+        }
+      },
+      {
+        "requestId": "tool-turn:8afe2819-b72b-4617-8881-925c57f45d62",
+        "attemptId": "27953ad1-ea20-45f8-9088-667654a3d8ec",
+        "attemptNumber": 1,
+        "actualModel": "grok-4.6",
+        "requestedModel": "grok-4.6",
+        "endpointClass": "chat_completions:global",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 9623,
+          "outputTokens": 1,
+          "cacheReadInputTokens": 9472,
+          "reasoningTokens": 34,
+          "totalTokens": 9658
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "complete",
+          "totalTokens": "complete"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "grok-4.6",
+        "endpointClass": "chat_completions:global",
+        "attemptId": "90eff8e3-a2ed-414b-9c20-767331cb7812"
+      },
+      {
+        "actualModel": "grok-4.6",
+        "endpointClass": "chat_completions:global",
+        "attemptId": "27953ad1-ea20-45f8-9088-667654a3d8ec"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 9623,
+        "outputTokens": 1,
+        "cacheReadInputTokens": 9472,
+        "reasoningTokens": 34,
+        "totalTokens": 9658
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "complete",
+        "totalTokens": "complete"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 19168,
+        "outputTokens": 10,
+        "cacheReadInputTokens": 10624,
+        "reasoningTokens": 91,
+        "totalTokens": 19269
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "complete",
+        "totalTokens": "complete"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 19168 (complete)",
+      "outputTokens: 10 (complete)",
+      "cacheReadInputTokens: 10624 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 19269 (complete)",
+      "inputTokens: 19168 (complete)",
+      "outputTokens: 10 (complete)",
+      "cacheReadInputTokens: 10624 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 19269 (complete)",
+      "inputTokens: 19168 (complete)",
+      "outputTokens: 10 (complete)",
+      "cacheReadInputTokens: 10624 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 19269 (complete)",
+      "inputTokens: 9545 (complete)",
+      "outputTokens: 9 (complete)",
+      "cacheReadInputTokens: 1152 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 9611 (complete)",
+      "inputTokens: 9623 (complete)",
+      "outputTokens: 1 (complete)",
+      "cacheReadInputTokens: 9472 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 9658 (complete)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": 10624,
+    "read": 10624
+  },
+  "counterVisibility": "observable",
+  "diagnostics": [],
+  "artifact": {
+    "commit": "2a1c0e2ee52c09ddbfd3da24b309a2f55cf4e71b",
+    "sha256": "6cdb81758d1cc4e289ef0972a276c8fc3376b9b8864a7632f9396b305e6d6481"
+  }
+}

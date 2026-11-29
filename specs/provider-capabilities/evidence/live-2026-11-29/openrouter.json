@@ -1,0 +1,172 @@
+{
+  "mode": "openrouter",
+  "kind": "real-model",
+  "model": "moonshotai/kimi-k2.6",
+  "authMode": "api-key",
+  "providersCommit": "e56c51d5e661ecb93482305d560e03754ae20497",
+  "configurationIdentity": "bc4ecce14e2e3961a23deebad503a3ac3358b02984f5de690e596094026c9102",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T21:21:42.840Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.7.0",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "success",
+    "reason": "second_request_hit",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:1268353a-af79-4085-b91b-31042b841961",
+    "attempts": [
+      {
+        "requestId": "tool-turn:ef6ada3f-e281-4eab-b631-b413c32b9e3b",
+        "attemptId": "596396a5-6fe6-4351-836a-c3f2cea8a9ce",
+        "attemptNumber": 1,
+        "actualModel": "moonshotai/kimi-k2.6",
+        "requestedModel": "moonshotai/kimi-k2.6",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 4186,
+          "outputTokens": 39,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "reasoningTokens": 25,
+          "totalTokens": 4225
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "complete",
+          "reasoningTokens": "complete",
+          "totalTokens": "complete"
+        }
+      },
+      {
+        "requestId": "tool-turn:1268353a-af79-4085-b91b-31042b841961",
+        "attemptId": "045bd275-ea11-419f-9d95-9400588791c2",
+        "attemptNumber": 1,
+        "actualModel": "moonshotai/kimi-k2.6",
+        "requestedModel": "moonshotai/kimi-k2.6",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 4247,
+          "outputTokens": 41,
+          "cacheReadInputTokens": 4176,
+          "cacheWriteInputTokens": 0,
+          "reasoningTokens": 38,
+          "totalTokens": 4288
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "complete",
+          "reasoningTokens": "complete",
+          "totalTokens": "complete"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "moonshotai/kimi-k2.6",
+        "upstreamProvider": "Inceptron",
+        "endpointClass": "chat_completions",
+        "attemptId": "596396a5-6fe6-4351-836a-c3f2cea8a9ce"
+      },
+      {
+        "actualModel": "moonshotai/kimi-k2.6",
+        "endpointClass": "chat_completions",
+        "attemptId": "596396a5-6fe6-4351-836a-c3f2cea8a9ce"
+      },
+      {
+        "actualModel": "moonshotai/kimi-k2.6",
+        "upstreamProvider": "Inceptron",
+        "endpointClass": "chat_completions",
+        "attemptId": "045bd275-ea11-419f-9d95-9400588791c2"
+      },
+      {
+        "actualModel": "moonshotai/kimi-k2.6",
+        "endpointClass": "chat_completions",
+        "attemptId": "045bd275-ea11-419f-9d95-9400588791c2"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 4247,
+        "outputTokens": 41,
+        "cacheReadInputTokens": 4176,
+        "cacheWriteInputTokens": 0,
+        "reasoningTokens": 38,
+        "totalTokens": 4288
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "complete",
+        "reasoningTokens": "complete",
+        "totalTokens": "complete"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 8433,
+        "outputTokens": 80,
+        "cacheReadInputTokens": 4176,
+        "cacheWriteInputTokens": 0,
+        "reasoningTokens": 63,
+        "totalTokens": 8513
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "complete",
+        "reasoningTokens": "complete",
+        "totalTokens": "complete"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 8433 (complete)",
+      "outputTokens: 80 (complete)",
+      "cacheReadInputTokens: 4176 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 8513 (complete)",
+      "inputTokens: 8433 (complete)",
+      "outputTokens: 80 (complete)",
+      "cacheReadInputTokens: 4176 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 8513 (complete)",
+      "inputTokens: 8433 (complete)",
+      "outputTokens: 80 (complete)",
+      "cacheReadInputTokens: 4176 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 8513 (complete)",
+      "inputTokens: 4186 (complete)",
+      "outputTokens: 39 (complete)",
+      "cacheReadInputTokens: 0 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 4225 (complete)",
+      "inputTokens: 4247 (complete)",
+      "outputTokens: 41 (complete)",
+      "cacheReadInputTokens: 4176 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 4288 (complete)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": 4176,
+    "read": 4176
+  },
+  "counterVisibility": "observable",
+  "diagnostics": []
+}

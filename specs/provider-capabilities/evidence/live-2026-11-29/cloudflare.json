@@ -1,0 +1,152 @@
+{
+  "mode": "cloudflare",
+  "kind": "real-model",
+  "model": "@cf/qwen/qwen3.8-27b",
+  "authMode": "api-key",
+  "providersCommit": "e56c51d5e661ecb93482305d560e03754ae20497",
+  "configurationIdentity": "381ec7e1891f486e642c26d5b560d1d058ea82c5a6a0e177009faf0780648be0",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T21:21:46.571Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.7.0",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "pending",
+    "reason": "missing_counter_or_cache_miss",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:34f183b9-7525-4911-8df9-0588d79ff7d4",
+    "attempts": [
+      {
+        "requestId": "tool-turn:4cfd4d1b-150c-41be-9586-f12a80290f0f",
+        "attemptId": "7f93e85e-d595-427d-a07e-4980072983d0",
+        "attemptNumber": 1,
+        "actualModel": "@cf/qwen/qwen3.8-27b",
+        "requestedModel": "@cf/qwen/qwen3.8-27b",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 4428,
+          "outputTokens": 52,
+          "cacheReadInputTokens": 0,
+          "totalTokens": 4480
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "complete"
+        }
+      },
+      {
+        "requestId": "tool-turn:34f183b9-7525-4911-8df9-0588d79ff7d4",
+        "attemptId": "ddc2cf5c-84c3-4ea7-bfa0-ddf5691a0f6a",
+        "attemptNumber": 1,
+        "actualModel": "@cf/qwen/qwen3.8-27b",
+        "requestedModel": "@cf/qwen/qwen3.8-27b",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 4466,
+          "outputTokens": 36,
+          "cacheReadInputTokens": 0,
+          "totalTokens": 4502
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "complete"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "@cf/qwen/qwen3.8-27b",
+        "endpointClass": "chat_completions",
+        "attemptId": "7f93e85e-d595-427d-a07e-4980072983d0"
+      },
+      {
+        "actualModel": "@cf/qwen/qwen3.8-27b",
+        "endpointClass": "chat_completions",
+        "attemptId": "ddc2cf5c-84c3-4ea7-bfa0-ddf5691a0f6a"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 4466,
+        "outputTokens": 36,
+        "cacheReadInputTokens": 0,
+        "totalTokens": 4502
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "complete"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 8894,
+        "outputTokens": 88,
+        "cacheReadInputTokens": 0,
+        "totalTokens": 8982
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "complete"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 8894 (complete)",
+      "outputTokens: 88 (complete)",
+      "cacheReadInputTokens: 0 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 8982 (complete)",
+      "inputTokens: 8894 (complete)",
+      "outputTokens: 88 (complete)",
+      "cacheReadInputTokens: 0 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 8982 (complete)",
+      "inputTokens: 8894 (complete)",
+      "outputTokens: 88 (complete)",
+      "cacheReadInputTokens: 0 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 8982 (complete)",
+      "inputTokens: 4428 (complete)",
+      "outputTokens: 52 (complete)",
+      "cacheReadInputTokens: 0 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 4480 (complete)",
+      "inputTokens: 4466 (complete)",
+      "outputTokens: 36 (complete)",
+      "cacheReadInputTokens: 0 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 4502 (complete)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": 0,
+    "read": 0
+  },
+  "counterVisibility": "observable",
+  "diagnostics": []
+}

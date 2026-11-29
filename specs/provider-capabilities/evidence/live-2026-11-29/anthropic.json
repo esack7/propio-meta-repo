@@ -1,0 +1,156 @@
+{
+  "mode": "anthropic",
+  "kind": "real-model",
+  "model": "claude-sonnet-5",
+  "authMode": "api-key",
+  "providersCommit": "e56c51d5e661ecb93482305d560e03754ae20497",
+  "configurationIdentity": "803bbd5be06352fc0ed08c0c2098420b12c31f12cc4d597ef8a2470b376efa6d",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T21:21:47.944Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.7.0",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "success",
+    "reason": "second_request_hit",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:a5c34b99-63d3-47ae-b310-988739e58e0a",
+    "attempts": [
+      {
+        "requestId": "tool-turn:74ba5381-f19e-4bf5-879f-85ce13ee040f",
+        "attemptId": "67cea239-9c3f-4b1f-8020-511520e7f623",
+        "attemptNumber": 1,
+        "actualModel": "claude-sonnet-5",
+        "requestedModel": "claude-sonnet-5",
+        "endpointClass": "messages",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 100,
+          "outputTokens": 32,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 8587,
+          "reasoningTokens": 0
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "complete",
+          "reasoningTokens": "complete",
+          "totalTokens": "unavailable"
+        }
+      },
+      {
+        "requestId": "tool-turn:a5c34b99-63d3-47ae-b310-988739e58e0a",
+        "attemptId": "1cddddc7-3e54-4c49-a6d6-b79389a8e13a",
+        "attemptNumber": 1,
+        "actualModel": "claude-sonnet-5",
+        "requestedModel": "claude-sonnet-5",
+        "endpointClass": "messages",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 146,
+          "outputTokens": 4,
+          "cacheReadInputTokens": 8587,
+          "cacheWriteInputTokens": 0,
+          "reasoningTokens": 0
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "complete",
+          "reasoningTokens": "complete",
+          "totalTokens": "unavailable"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "claude-sonnet-5",
+        "endpointClass": "messages",
+        "attemptId": "67cea239-9c3f-4b1f-8020-511520e7f623"
+      },
+      {
+        "actualModel": "claude-sonnet-5",
+        "endpointClass": "messages",
+        "attemptId": "1cddddc7-3e54-4c49-a6d6-b79389a8e13a"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 146,
+        "outputTokens": 4,
+        "cacheReadInputTokens": 8587,
+        "cacheWriteInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "complete",
+        "reasoningTokens": "complete",
+        "totalTokens": "unavailable"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 246,
+        "outputTokens": 36,
+        "cacheReadInputTokens": 8587,
+        "cacheWriteInputTokens": 8587,
+        "reasoningTokens": 0
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "complete",
+        "reasoningTokens": "complete",
+        "totalTokens": "unavailable"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 246 (complete)",
+      "outputTokens: 36 (complete)",
+      "cacheReadInputTokens: 8587 (complete)",
+      "cacheWriteInputTokens: 8587 (complete)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: 246 (complete)",
+      "outputTokens: 36 (complete)",
+      "cacheReadInputTokens: 8587 (complete)",
+      "cacheWriteInputTokens: 8587 (complete)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: 246 (complete)",
+      "outputTokens: 36 (complete)",
+      "cacheReadInputTokens: 8587 (complete)",
+      "cacheWriteInputTokens: 8587 (complete)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: 100 (complete)",
+      "outputTokens: 32 (complete)",
+      "cacheReadInputTokens: 0 (complete)",
+      "cacheWriteInputTokens: 8587 (complete)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: 146 (complete)",
+      "outputTokens: 4 (complete)",
+      "cacheReadInputTokens: 8587 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: unknown (unavailable)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": 8587,
+    "read": 8587
+  },
+  "counterVisibility": "observable",
+  "diagnostics": []
+}

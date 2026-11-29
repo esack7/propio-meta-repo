@@ -1,0 +1,144 @@
+{
+  "mode": "ollama",
+  "kind": "real-model",
+  "model": "qwen3.5:4b-mlx",
+  "authMode": "none",
+  "providersCommit": "2a1c0e2ee52c09ddbfd3da24b309a2f55cf4e71b",
+  "configurationIdentity": "2c1dbfd65095822903b5298ac056e89a6e23e31adcbc8eff33cc858a29c6c908",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T21:35:14.373Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.1.4",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "pending",
+    "reason": "missing_counter_or_cache_miss",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:6bb9faea-3013-443c-9368-9383659936b2",
+    "attempts": [
+      {
+        "requestId": "tool-turn:fea4c616-37ae-4104-867f-f54361317bda",
+        "attemptId": "b39e87f0-574e-4ee0-bc18-5c17b3c0cca0",
+        "attemptNumber": 1,
+        "actualModel": "qwen3.5:4b-mlx",
+        "requestedModel": "qwen3.5:4b-mlx",
+        "endpointClass": "ollama_chat",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 1347,
+          "outputTokens": 85
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "unavailable",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "unavailable"
+        }
+      },
+      {
+        "requestId": "tool-turn:6bb9faea-3013-443c-9368-9383659936b2",
+        "attemptId": "43805d44-bbcc-4373-b2c1-c677d95861e3",
+        "attemptNumber": 1,
+        "actualModel": "qwen3.5:4b-mlx",
+        "requestedModel": "qwen3.5:4b-mlx",
+        "endpointClass": "ollama_chat",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 1385,
+          "outputTokens": 61
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "unavailable",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "unavailable"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "qwen3.5:4b-mlx",
+        "endpointClass": "ollama_chat",
+        "attemptId": "b39e87f0-574e-4ee0-bc18-5c17b3c0cca0"
+      },
+      {
+        "actualModel": "qwen3.5:4b-mlx",
+        "endpointClass": "ollama_chat",
+        "attemptId": "43805d44-bbcc-4373-b2c1-c677d95861e3"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 1385,
+        "outputTokens": 61
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "unavailable",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "unavailable"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 2732,
+        "outputTokens": 146
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "unavailable",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "unavailable"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 2732 (complete)",
+      "outputTokens: 146 (complete)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: 2732 (complete)",
+      "outputTokens: 146 (complete)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: 2732 (complete)",
+      "outputTokens: 146 (complete)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: 1347 (complete)",
+      "outputTokens: 85 (complete)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: 1385 (complete)",
+      "outputTokens: 61 (complete)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0
+  },
+  "counterVisibility": "unavailable",
+  "diagnostics": [],
+  "promptVariant": "stable-tool-reminder-after-reference",
+  "endpointLimitation": "Ollama chat returns prompt/evaluation counts without a documented cache-read counter."
+}

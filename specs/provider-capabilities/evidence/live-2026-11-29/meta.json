@@ -1,0 +1,156 @@
+{
+  "mode": "meta",
+  "kind": "real-model",
+  "model": "muse-spark-1.1",
+  "authMode": "api-key",
+  "providersCommit": "e56c51d5e661ecb93482305d560e03754ae20497",
+  "configurationIdentity": "cb17e6f404ee7c8c1ff703ae3c9735e99ac6ba36a47dc8f85e8835e7fec939f6",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T21:21:51.077Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.7.0",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "success",
+    "reason": "second_request_hit",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:c9c87533-b039-4feb-bc8e-86624d02a7e2",
+    "attempts": [
+      {
+        "requestId": "tool-turn:cb205b2c-491b-4f43-b5a8-89d7fb004f97",
+        "attemptId": "b419a907-7d53-47e6-a81d-3b7573a7ff4e",
+        "attemptNumber": 1,
+        "actualModel": "muse-spark-1.1",
+        "requestedModel": "muse-spark-1.1",
+        "endpointClass": "responses",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 4655,
+          "outputTokens": 111,
+          "cacheReadInputTokens": 0,
+          "reasoningTokens": 51,
+          "totalTokens": 4766
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "complete",
+          "totalTokens": "complete"
+        }
+      },
+      {
+        "requestId": "tool-turn:c9c87533-b039-4feb-bc8e-86624d02a7e2",
+        "attemptId": "28ec0db6-8075-43aa-9913-6a86d9016576",
+        "attemptNumber": 1,
+        "actualModel": "muse-spark-1.1",
+        "requestedModel": "muse-spark-1.1",
+        "endpointClass": "responses",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 4797,
+          "outputTokens": 153,
+          "cacheReadInputTokens": 4593,
+          "reasoningTokens": 143,
+          "totalTokens": 4950
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "complete",
+          "totalTokens": "complete"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "muse-spark-1.1",
+        "endpointClass": "responses",
+        "attemptId": "b419a907-7d53-47e6-a81d-3b7573a7ff4e"
+      },
+      {
+        "actualModel": "muse-spark-1.1",
+        "endpointClass": "responses",
+        "attemptId": "28ec0db6-8075-43aa-9913-6a86d9016576"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 4797,
+        "outputTokens": 153,
+        "cacheReadInputTokens": 4593,
+        "reasoningTokens": 143,
+        "totalTokens": 4950
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "complete",
+        "totalTokens": "complete"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 9452,
+        "outputTokens": 264,
+        "cacheReadInputTokens": 4593,
+        "reasoningTokens": 194,
+        "totalTokens": 9716
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "complete",
+        "totalTokens": "complete"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 9452 (complete)",
+      "outputTokens: 264 (complete)",
+      "cacheReadInputTokens: 4593 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 9716 (complete)",
+      "inputTokens: 9452 (complete)",
+      "outputTokens: 264 (complete)",
+      "cacheReadInputTokens: 4593 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 9716 (complete)",
+      "inputTokens: 9452 (complete)",
+      "outputTokens: 264 (complete)",
+      "cacheReadInputTokens: 4593 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 9716 (complete)",
+      "inputTokens: 4655 (complete)",
+      "outputTokens: 111 (complete)",
+      "cacheReadInputTokens: 0 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 4766 (complete)",
+      "inputTokens: 4797 (complete)",
+      "outputTokens: 153 (complete)",
+      "cacheReadInputTokens: 4593 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 4950 (complete)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": 4593,
+    "read": 4593
+  },
+  "counterVisibility": "observable",
+  "diagnostics": []
+}
