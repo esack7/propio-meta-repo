@@ -1,0 +1,123 @@
+{
+  "mode": "cloudflare",
+  "kind": "real-model",
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "authMode": "api-key",
+  "providersCommit": "e56c51d5e661ecb93482305d560e03754ae20497",
+  "configurationIdentity": "4c94bde05ad72faad2341e3892c1bf2f5d55fbee1e2f642b41dc511f2e3f2bd5",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T22:14:29.381Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.7.0",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "failure",
+    "reason": "turn_or_tool_protocol_failed",
+    "toolExecutions": 0,
+    "attempts": [
+      {
+        "requestId": "tool-turn:5314810e-f6b8-4cd0-a2f8-64030931f3ac",
+        "attemptId": "3a0a4758-3352-48b2-b59e-221fe6ff6722",
+        "attemptNumber": 1,
+        "requestedModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "endpointClass": "chat_completions",
+        "outcome": "failed",
+        "usageAvailability": "unavailable",
+        "metricCompleteness": {
+          "inputTokens": "unavailable",
+          "outputTokens": "unavailable",
+          "cacheReadInputTokens": "unavailable",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "unavailable"
+        }
+      },
+      {
+        "requestId": "tool-turn:5314810e-f6b8-4cd0-a2f8-64030931f3ac",
+        "attemptId": "d0361d5a-424c-4c12-b220-0285c85bd504",
+        "attemptNumber": 2,
+        "requestedModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "endpointClass": "chat_completions",
+        "outcome": "failed",
+        "usageAvailability": "unavailable",
+        "metricCompleteness": {
+          "inputTokens": "unavailable",
+          "outputTokens": "unavailable",
+          "cacheReadInputTokens": "unavailable",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "unavailable"
+        }
+      }
+    ],
+    "routes": [],
+    "secondUsage": {
+      "completeness": "unavailable",
+      "metricCompleteness": {
+        "inputTokens": "unavailable",
+        "outputTokens": "unavailable",
+        "cacheReadInputTokens": "unavailable",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "unavailable"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "unavailable",
+      "metricCompleteness": {
+        "inputTokens": "unavailable",
+        "outputTokens": "unavailable",
+        "cacheReadInputTokens": "unavailable",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "unavailable"
+      }
+    },
+    "usageLines": [
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0
+  },
+  "counterVisibility": "observable",
+  "testParameters": {
+    "prefixTokens": 8192,
+    "providerOptions": {
+      "provider": "cloudflare",
+      "sessionAffinity": "phase9-live-cache"
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "ProviderError"
+    }
+  ]
+}

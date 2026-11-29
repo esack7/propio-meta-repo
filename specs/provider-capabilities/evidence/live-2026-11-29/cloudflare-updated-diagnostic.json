@@ -1,0 +1,169 @@
+{
+  "mode": "cloudflare",
+  "kind": "real-model",
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "authMode": "api-key",
+  "providersCommit": "e56c51d5e661ecb93482305d560e03754ae20497",
+  "configurationIdentity": "4c94bde05ad72faad2341e3892c1bf2f5d55fbee1e2f642b41dc511f2e3f2bd5",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T22:15:25.185Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.7.0",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "failure",
+    "reason": "turn_or_tool_protocol_failed",
+    "toolExecutions": 0,
+    "attempts": [
+      {
+        "requestId": "tool-turn:d2416242-b95e-49d0-ae32-d0ade533df0f",
+        "attemptId": "4ac6bcce-80d6-4195-bb6e-463b3169f6be",
+        "attemptNumber": 1,
+        "requestedModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "endpointClass": "chat_completions",
+        "outcome": "failed",
+        "usageAvailability": "unavailable",
+        "metricCompleteness": {
+          "inputTokens": "unavailable",
+          "outputTokens": "unavailable",
+          "cacheReadInputTokens": "unavailable",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "unavailable"
+        }
+      },
+      {
+        "requestId": "tool-turn:d2416242-b95e-49d0-ae32-d0ade533df0f",
+        "attemptId": "95c4e859-b58b-41df-9482-272c61e61c81",
+        "attemptNumber": 2,
+        "requestedModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "endpointClass": "chat_completions",
+        "outcome": "failed",
+        "usageAvailability": "unavailable",
+        "metricCompleteness": {
+          "inputTokens": "unavailable",
+          "outputTokens": "unavailable",
+          "cacheReadInputTokens": "unavailable",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "unavailable"
+        }
+      }
+    ],
+    "routes": [],
+    "secondUsage": {
+      "completeness": "unavailable",
+      "metricCompleteness": {
+        "inputTokens": "unavailable",
+        "outputTokens": "unavailable",
+        "cacheReadInputTokens": "unavailable",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "unavailable"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "unavailable",
+      "metricCompleteness": {
+        "inputTokens": "unavailable",
+        "outputTokens": "unavailable",
+        "cacheReadInputTokens": "unavailable",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "unavailable"
+      }
+    },
+    "usageLines": [
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0
+  },
+  "counterVisibility": "observable",
+  "testParameters": {
+    "prefixTokens": 8192,
+    "providerOptions": {
+      "provider": "cloudflare",
+      "sessionAffinity": "phase9-live-cache"
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "ProviderError"
+    }
+  ],
+  "networkDiagnostics": [
+    {
+      "mode": "cloudflare",
+      "status": 403,
+      "contentType": "application/json",
+      "bytes": 394,
+      "topLevelKeys": [
+        "errors",
+        "success",
+        "result",
+        "messages"
+      ],
+      "deltaKeys": [],
+      "finishReasons": [],
+      "usage": [],
+      "toolDeltas": 0,
+      "errors": [
+        {
+          "code": 5035,
+          "message": "AiError: Model @cf/deepseek-ai/deepseek-v4.1-flash-1017 is not available on the Workers Free plan: Model @cf/deepseek-ai/deepseek-v4.1-flash-1017 is not available on the Workers Free plan. Upgrade to access this model: https://dash.cloudflare.com/?to=/:account/workers/plans"
+        }
+      ]
+    },
+    {
+      "mode": "cloudflare",
+      "status": 403,
+      "contentType": "application/json",
+      "bytes": 394,
+      "topLevelKeys": [
+        "errors",
+        "success",
+        "result",
+        "messages"
+      ],
+      "deltaKeys": [],
+      "finishReasons": [],
+      "usage": [],
+      "toolDeltas": 0,
+      "errors": [
+        {
+          "code": 5035,
+          "message": "AiError: Model @cf/deepseek-ai/deepseek-v4.1-flash-1017 is not available on the Workers Free plan: Model @cf/deepseek-ai/deepseek-v4.1-flash-1017 is not available on the Workers Free plan. Upgrade to access this model: https://dash.cloudflare.com/?to=/:account/workers/plans"
+        }
+      ]
+    }
+  ]
+}

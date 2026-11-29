@@ -1,0 +1,101 @@
+{
+  "mode": "gemini",
+  "kind": "real-model",
+  "model": "gemini-3.8-flash",
+  "authMode": "api-key",
+  "providersCommit": "e56c51d5e661ecb93482305d560e03754ae20497",
+  "configurationIdentity": "373f9cff62236f1bb9a3e67cfd05b6320ece687b5c3df68058720ec7bedb233e",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T22:14:39.362Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.7.0",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "failure",
+    "reason": "turn_or_tool_protocol_failed",
+    "toolExecutions": 0,
+    "attempts": [
+      {
+        "requestId": "tool-turn:9c2fdfee-7065-4e60-b40d-a7e950cf43c3",
+        "attemptId": "2cfc3888-03c8-42bf-a805-385edf0021ce",
+        "attemptNumber": 1,
+        "actualModel": "gemini-3.8-flash",
+        "requestedModel": "gemini-3.8-flash",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "unavailable",
+        "metricCompleteness": {
+          "inputTokens": "unavailable",
+          "outputTokens": "unavailable",
+          "cacheReadInputTokens": "unavailable",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "unavailable"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "gemini-3.8-flash",
+        "endpointClass": "chat_completions",
+        "attemptId": "2cfc3888-03c8-42bf-a805-385edf0021ce"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "unavailable",
+      "metricCompleteness": {
+        "inputTokens": "unavailable",
+        "outputTokens": "unavailable",
+        "cacheReadInputTokens": "unavailable",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "unavailable"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "unavailable",
+      "metricCompleteness": {
+        "inputTokens": "unavailable",
+        "outputTokens": "unavailable",
+        "cacheReadInputTokens": "unavailable",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "unavailable"
+      }
+    },
+    "usageLines": [
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0
+  },
+  "counterVisibility": "observable",
+  "testParameters": {
+    "prefixTokens": 8192,
+    "providerOptions": null
+  },
+  "diagnostics": []
+}
