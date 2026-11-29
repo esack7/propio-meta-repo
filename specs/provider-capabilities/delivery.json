@@ -330,7 +330,7 @@
       "criteria": [
         "prefix"
       ],
-      "status": "review",
+      "status": "verified",
       "branch": "codex/provider-capabilities-stable-agent-prefix",
       "pr": 131,
       "evidence": {
@@ -388,7 +388,7 @@
           "producer": "propio-providers",
           "producer_commit": "e56c51d5e661ecb93482305d560e03754ae20497",
           "consumer": "propio-agent",
-          "consumer_commit": "fc5777320b3022862bc0363dc317d4495bc4875a",
+          "consumer_commit": "c115bca7ef8e8e848637713a0b912ddaf6cc5f9d",
           "package": "@propio-ai/providers",
           "node": "v22.23.3",
           "npm": "10.9.9",
@@ -405,7 +405,7 @@
           "producer": "propio-providers",
           "producer_commit": "e56c51d5e661ecb93482305d560e03754ae20497",
           "consumer": "propio-agent",
-          "consumer_commit": "fc5777320b3022862bc0363dc317d4495bc4875a",
+          "consumer_commit": "c115bca7ef8e8e848637713a0b912ddaf6cc5f9d",
           "package": "@propio-ai/providers",
           "node": "v22.23.3",
           "npm": "10.9.9",
@@ -416,7 +416,14 @@
           "passed": true,
           "installed_version": "0.7.0"
         }
-      ]
+      ],
+      "merge_evidence": {
+        "head": "fc5777320b3022862bc0363dc317d4495bc4875a",
+        "base": "main",
+        "commit": "c115bca7ef8e8e848637713a0b912ddaf6cc5f9d",
+        "method": "pull_request",
+        "pr": 131
+      }
     },
     {
       "id": "cache-usage",
