@@ -330,8 +330,8 @@
       "criteria": [
         "prefix"
       ],
-      "status": "planned",
-      "branch": null,
+      "status": "blocked",
+      "branch": "codex/provider-capabilities-stable-agent-prefix",
       "pr": null,
       "evidence": {},
       "factory_checks": {
@@ -364,7 +364,8 @@
           ]
         }
       ],
-      "note": "Carry forward PR #18 unknown capability fallback. Demonstrate that unknown optional features preserve ordinary tool use. PR #20 follow-up. Keep role serialization consistent across successive requests. Checkpointed Responses input maps system to developer and drops blank items, while ordinary input retains system roles. PR #21 follow-up. Gemini cachedContent resources own system instructions and tools, including runtime system context. Plan volatile context placement with the documented resource contract. OpenRouter checkpointed empty system blocks currently differ from native paths. PR #22 adoption requirement. Resolve sandbox Ollama endpoints in the agent before constructing providers. Explicit localhost now stays literal and beats OLLAMA_HOST. Preserve reachable sandbox behavior for legacy configs and update documentation. Check empty-string environment/host behavior as part of adoption. Pre-change scripted baseline captured at agent d999d01f0f16d042684cb9f997a03be854a85c5e with locked providers 0.6.0. Report evidence/scripted-baseline.json has 8/8 passing trials, two per task. Real-model comparison still needs explicitly selected configuration. Registry dependency adoption is pending a provider release containing e56c51d5e661ecb93482305d560e03754ae20497."
+      "note": "Adoption requires a published @propio-ai/providers release containing e56c51d5e661ecb93482305d560e03754ae20497. Manifest, shrinkwrap, and installed package remain at 0.6.0, which lacks the checkpoint contract. Which released version should be adopted? No source edits made; checks left to the runner.\nInspect .factory-runs/stable-agent-prefix/run-wd81yyfs and the slice worktree. Release preview passed for providers 0.7.0 at e56c51d5e661ecb93482305d560e03754ae20497: https://github.com/esack7/propio-providers/actions/runs/46231898214 . Next action is publish authorization, then adopt 0.7.0 and resume the existing mixed factory run. Pre-change scripted baseline remains evidence/scripted-baseline.json (8/8 passing).",
+      "start_order": 6
     },
     {
       "id": "cache-usage",
