@@ -202,10 +202,26 @@
       "criteria": [
         "routed"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
+      "status": "review",
+      "branch": "codex/provider-capabilities-routed-caching",
+      "pr": 21,
+      "evidence": {
+        "routed": {
+          "commit": "d9593ae52b209d364736ff6e3e1015b31e915232",
+          "criterion": "Gemini, OpenRouter, xAI and Cloudflare each implement their applicable controls and reported metrics on Propio's actual transports. The matrix covers implicit reuse, explicit references or breakpoints, routing affinity, and unknown or changed upstream routes.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/routedCaching.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/routedCaching.test.ts"
+        }
+      },
       "factory_checks": {
         "routed": [
           [
@@ -218,7 +234,8 @@
           ]
         ]
       },
-      "note": "Carry forward PR #18 OpenRouter fallbackModels feature resolution and xAI transport selection. Pin assertions for the actual route."
+      "note": "Local checks passed. claude approved: **Approve.** The routed-caching slice meets the `routed` criterion on Propio's existing transports. The change is additive and scoped to the slice. The slice note's carry-forward items are pinned in tests: OpenRouter resolves features across `fallbackModels`, and xAI selects its transport from the request.\n\n**Why it is ready**\n- **Gemini (OpenAI-compatible chat):**\n  - Implicit reuse is advertised only for Gemini 2.5/3 models.\n  - The explicit reference `providerOptions.cachedContent` is sent as `extra_body.google.cached_content`. It is merged with `thinking_config` instead of replacing it.\n  - The resource owns the instructions and tools. A request that also sends system messages or tools is rejected before I/O, so the two can't be duplicated.\n  - Undocumented models and malformed references are rejected before I/O.\n  - Expired or mismatched-model resources surface the upstream 400 in a single call, with no uncached replay.\n  - Thought signatures survive alongside a cache reference, and an empty `request.model` resolves to the configured model.\n  - Both usage shapes are tested with a missing, zero and positive cached count: `prompt_tokens_details.cached_tokens` and native `usage_metadata.cached_content_token_count`.\n- **OpenRouter:**\n  - Capabilities are the intersection across the requested model and the deduplicated fallback candidates.\n  - A checkpoint is accepted only when every candidate uses the same documented mechanism. Claude IDs are mapped to the bounded Anthropic allowlist, so an undocumented ID like `claude-sonnet-4.99` is rejected. Unknown candidates, mixed Claude/OpenAI routes and OpenAI routes are all rejected before I/O, and the transport mock confirms no call was made.\n  - Claude routes send block-level `cache_control` at the boundary, with an optional TTL.\n  - `session_id` sticky routing is sent alongside the configured `provider.order`/`allow_fallbacks` and `models`.\n  - `cache_write_tokens` is now kept separately from reads.\n  - A changed upstream is reported: a new `upstreamProvider` field on response metadata is emitted once per distinct upstream (deduplicated through the existing per-stream state). A changed `actualModel` is reported without rewriting the requested model.\n- **xAI:**\n  - The `x-grok-conv-id` header is sent on whichever transport is actually used: reasoning requests go to Responses, others to Chat Completions. Request options are now validated against that same transport.\n  - The fallback test pins both URLs (global `api.x.ai`, then `us-east-1.api.x.ai`) and checks that the header and model are kept on both attempts.\n  - Cached reads on Responses are tested as missing, zero and positive.\n- **Cloudflare:** `x-session-affinity` is sent on the Workers AI chat-completions URL (pinned in the test). Cache eligibility is limited to two listed models, and the README keeps Workers AI prefix reuse separate from AI Gateway response caching.\n\n**Checks**\n- All five supplied checks exited 0, including the criterion suite `src/__tests__/routedCaching.test.ts`. I relied on the reported exit codes and did not re-run them.\n- The tests use a fetch mock that counts calls, assert the actual URLs, headers and bodies, and cover each matrix axis: implicit reuse, explicit references/breakpoints, routing affinity, and unknown or changed routes.\n- Tests were not weakened. The one edit to `capabilityContract.test.ts` replaces a blanket `controls: []` with each provider's affinity control, and adds assertions that mechanisms are `[]` and support is `unknown` for unknown models.\n- All 13 files in intended_files belong to this change: the README, the two test files, the shared internals, the four adapters, and the additive `trace.ts`/`types.ts` contract fields.\n\n**Non-blocking findings**\n1. **OpenRouter resolves capability by model, not by upstream.** The design asks to \"resolve controls by routed model/upstream\", but `provider.order`/upstream constraints don't narrow the capability. The README covers this by saying reuse depends on the selected upstream, and the new `upstreamProvider` metadata makes it observable.\n2. **OpenAI breakpoints through OpenRouter are rejected as unverified, and top-level automatic caching for Claude routes isn't advertised.** Both are conservative and documented. They are reasonable follow-ups for live verification.\n3. **Empty system messages are handled differently on OpenRouter.** On its checkpoint path, empty non-boundary system messages are sent unchanged, whereas the native Anthropic and Bedrock paths omit them. This is harmless but inconsistent.\n4. **The Gemini model regex is duplicated.** `/^gemini-(?:2\\.5|3)[.-]/` appears in both `capabilities.ts` and `requestOptions.ts`; consider sharing it.\n5. **OpenRouter and xAI bodies now use `request.model || this.model`.** This matches the Anthropic, Bedrock, Ollama and Cloudflare adapters. Callers that relied on a differing `request.model` being ignored will see different behavior, so it's worth noting in the PR.\n6. **Cloudflare's eligible list depends on the linked docs.** The two model IDs (`llama-3.3-70b-instruct-fp8-fast`, `kimi-k2.6`) should be rechecked when live probes run. As the README says, live cache acceptance remains pending for all four adapters.\nReady for your review: https://github.com/esack7/propio-providers/pull/21",
+      "start_order": 4
     },
     {
       "id": "adapter-matrix",
@@ -256,7 +273,7 @@
           ]
         ]
       },
-      "note": "Carry forward PR #18 Ollama cache-counter unknown/unsupported discrepancy, configuration-time capability validation, invalid-provider error ordering and exhaustive selected-model assertions. PR #19 follow-up. Revisit the bounded Anthropic/Bedrock model list against current documented support, including Claude Opus 4.1. Describe Nova explicit and implicit counter visibility."
+      "note": "Carry forward PR #18 Ollama cache-counter unknown/unsupported discrepancy, configuration-time capability validation, invalid-provider error ordering and exhaustive selected-model assertions. PR #19 follow-up. Revisit the bounded Anthropic/Bedrock model list against current documented support, including Claude Opus 4.1. Describe Nova explicit and implicit counter visibility. PR #21 follow-up. Check upstream-specific OpenRouter capability refinement and empty system normalization, consolidate Gemini eligibility logic, and preserve honest unknown capability values."
     },
     {
       "id": "stable-agent-prefix",
@@ -301,7 +318,7 @@
           ]
         }
       ],
-      "note": "Carry forward PR #18 unknown capability fallback. Demonstrate that unknown optional features preserve ordinary tool use. PR #20 follow-up. Keep role serialization consistent across successive requests. Checkpointed Responses input maps system to developer and drops blank items, while ordinary input retains system roles."
+      "note": "Carry forward PR #18 unknown capability fallback. Demonstrate that unknown optional features preserve ordinary tool use. PR #20 follow-up. Keep role serialization consistent across successive requests. Checkpointed Responses input maps system to developer and drops blank items, while ordinary input retains system roles. PR #21 follow-up. Gemini cachedContent resources own system instructions and tools, including runtime system context. Plan volatile context placement with the documented resource contract. OpenRouter checkpointed empty system blocks currently differ from native paths."
     },
     {
       "id": "cache-usage",
@@ -380,7 +397,7 @@
           ]
         ]
       },
-      "note": "PR #20 follow-up. Live-check the model eligibility and retention mappings, including Meta in-memory to in_memory conversion."
+      "note": "PR #20 follow-up. Live-check the model eligibility and retention mappings, including Meta in-memory to in_memory conversion. PR #21 follow-up. Live-check Gemini resources, actual OpenRouter upstream behavior and OpenAI breakpoint mapping (currently rejected pending verification), xAI regional affinity and the two Cloudflare model IDs."
     }
   ]
 }
