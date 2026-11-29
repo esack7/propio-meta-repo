@@ -100,10 +100,26 @@
       "criteria": [
         "checkpoints"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
+      "status": "review",
+      "branch": "codex/provider-capabilities-cache-checkpoints",
+      "pr": 19,
+      "evidence": {
+        "checkpoints": {
+          "commit": "d3d6b757ee8c019f6cc20f54b7cc3ced12f9d2b7",
+          "criterion": "Anthropic Messages and eligible Bedrock Converse models receive a checkpoint at the last stable block. Fixtures cover model restrictions, changing runtime content and the native read/write counters.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/cacheCheckpoints.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/cacheCheckpoints.test.ts"
+        }
+      },
       "factory_checks": {
         "checkpoints": [
           [
@@ -116,7 +132,8 @@
           ]
         ]
       },
-      "note": "Carry forward the capability-contract review on PR #18. Move the capabilities documentation into the API section and strengthen selected-model transport assertions while implementing native checkpoints."
+      "note": "Local checks passed. claude approved: **Approve.** The `checkpoints` criterion is met, the slice-note follow-ups from PR #18 are done, and no existing tests were weakened. All five reported checks exited 0: `npm test`, build, format:check, fallow audit and the targeted `cacheCheckpoints.test.ts` run.\n\n**Why it is ready to merge**\n- **Native checkpoint at the last stable block.** The new `ChatRequest.cacheCheckpoint` field (`{ systemMessageIndex, ttl? }`) is additive.\n  - Anthropic sends system content as separate text blocks and puts one block-level `cache_control: { type: \"ephemeral\", ttl? }` on the chosen block (`src/providers/anthropic.ts:137-152`). The pinned SDK's non-beta types include `ttl?: '5m' | '1h'`.\n  - Bedrock adds one `cachePoint` after that block, with `ttl: \"1h\"` only when asked (`src/providers/bedrock.ts:164-178`). The pinned AWS SDK's `CachePointBlock` has `ttl`.\n  - Tools come before system content in both APIs' cached prefix, and one checkpoint stays under the four-checkpoint limit.\n- **Model restrictions.** `checkpointSupport` in `src/internal/cacheCheckpoints.ts` is a bounded allowlist: Claude 4/4.5/4.6 IDs on Anthropic, plus the matching Bedrock Claude profiles and Nova Micro/Lite/Pro v1 / Nova 2 Lite.\n  - Validation runs in the shared `validateRequestOptions`, using the adapter's fixed `name` (\"anthropic\"/\"bedrock\") and the effective model (`request.model || this.model`).\n  - Unknown models, a bad index or an empty target block, bad TTLs and Nova with `1h` are all rejected before any I/O. Every other adapter rejects an explicit checkpoint, so nothing is silently dropped.\n  - `getCapabilities` reports the checkpoint control and read/write counters only for eligible models, and Nova also lists implicit reuse.\n- **Fixtures cover what the criterion names** (`src/__tests__/cacheCheckpoints.test.ts`), all through the public factory with counting SDK mocks:\n  - two requests whose runtime system content changes (A, then B) keep an identical stable prefix, and the changed runtime text still reaches the model;\n  - omitting the checkpoint sends no `cache_control` or `cachePoint`;\n  - unsupported models and invalid indexes are rejected with zero SDK calls;\n  - Nova accepts the default TTL and rejects `1h`;\n  - an explicit `1h` TTL is sent on both adapters;\n  - read and write counters keep `undefined`, `0` and `1200` distinct in `provider_usage_reported` for both adapters.\n- **Slice note.** The capabilities docs moved from after \"License\" into the API section, next to a new \"Native cache checkpoints\" section. It explains how top-level automatic placement differs, the TTL rules, minimum prefix lengths, Nova limits, and that live acceptance is still pending. `capabilityContract.test.ts` now also checks the transport and model for both the selected model and an unknown model on every adapter; it only adds assertions.\n- **Intended files.** All nine files belong to this source change. No `dist/` output or unrelated files are included.\n\n**Non-blocking findings (worth a follow-up)**\n1. **Empty system blocks.** With a checkpoint, Anthropic now sends every system message as its own text block. Bedrock now does this on every request. An empty later system message (for example blank runtime context) becomes an empty text block, which both APIs reject. Without a checkpoint, the old Anthropic path joined them into one string and the old Bedrock path sent only the first message. Skip or merge empty non-boundary system messages.\n2. **Undocumented Bedrock change.** Bedrock used to send only the first system message (`find`); it now sends all of them, even without a checkpoint. This fixes instructions being silently dropped and matches Anthropic. But it changes the payload for existing callers, and the README and tests don't mention it.\n3. **Weak \"missing\" case.** The test for a missing counter passes simply because the field is absent; it doesn't check the usage record's completeness status. That is enough here, but the `usage` slice should check it.\n4. **Nova counters.** Nova reports `readTokens`/`writeTokens: \"supported\"`, while the README says implicit reuse may have no counters. That is consistent with the contract's \"observable when returned\" meaning, but consumers may need the explicit-versus-implicit difference later.\n5. **Narrow Anthropic allowlist.** It leaves out `claude-opus-4-1` and older cache-capable Claude models. That is a deliberate, documented choice (explicit checkpoints fail before I/O for them), but those models also lose the advertised control.\nReady for your review: https://github.com/esack7/propio-providers/pull/19",
+      "start_order": 2
     },
     {
       "id": "responses-caching",
@@ -143,7 +160,7 @@
           ]
         ]
       },
-      "note": "Carry forward PR #18 model-name rules for capability and temperature handling. Resolve support from documented model and transport behavior without a blanket regex that rejects valid controls."
+      "note": "Carry forward PR #18 model-name rules for capability and temperature handling. Resolve support from documented model and transport behavior without a blanket regex that rejects valid controls. PR #19 follow-up. Normalize empty non-boundary system blocks while preserving the checkpoint boundary and instruction roles. Add coverage for Anthropic and Bedrock and document Bedrock sending all system messages without a checkpoint."
     },
     {
       "id": "routed-caching",
@@ -208,7 +225,7 @@
           ]
         ]
       },
-      "note": "Carry forward PR #18 Ollama cache-counter unknown/unsupported discrepancy, configuration-time capability validation, invalid-provider error ordering and exhaustive selected-model assertions."
+      "note": "Carry forward PR #18 Ollama cache-counter unknown/unsupported discrepancy, configuration-time capability validation, invalid-provider error ordering and exhaustive selected-model assertions. PR #19 follow-up. Revisit the bounded Anthropic/Bedrock model list against current documented support, including Claude Opus 4.1. Describe Nova explicit and implicit counter visibility."
     },
     {
       "id": "stable-agent-prefix",
@@ -298,7 +315,8 @@
             "test"
           ]
         }
-      ]
+      ],
+      "note": "PR #19 follow-up. Assert usage completeness when a cache counter is missing, including Nova implicit reuse."
     },
     {
       "id": "coverage-evidence",
