@@ -12,7 +12,7 @@ The before/after real-model comparison used Anthropic claude-sonnet-5, two trial
 | ChatGPT plan | gpt-6-luna | 8064 | Positive read on local repair candidate |
 | Ollama | qwen3.5:4b-mlx | Unknown | Completed turn with a stable tool reminder after the reference prefix |
 | Gemini | gemini-3.8-flash | 9074 | Positive read on packed repair5be35e2 with structured reference and stable tool reminder |
-| Cloudflare | @cf/deepseek-ai/deepseek-v4.1-flash-1017 | Unavailable | Updated-config retry rejected with HTTP 403 / code 5035: Workers Free plan |
+| Cloudflare | @cf/deepseek-ai/deepseek-v4.1-flash-1017 | 10304 | Positive read through prepaid propio gateway on packed signed candidate34446ac |
 | Bedrock | us.amazon.nova-2-lite-v1:0 | Unavailable | Selected propio-bedrock profile / us-west-2; AWS support case179599373400756 pending for zero quotas |
 
 The local repair is signed commit 2a1c0e2ee52c09ddbfd3da24b309a2f55cf4e71b. xAI Chat Completions now requests streaming usage. ChatGPT-plan requests carry stable opaque session affinity. Live retests used the packed repair inside a disposable agent snapshot. The package verifier passed build and test against agent1504351. This candidate is unpublished and has no final factory review yet.
@@ -45,3 +45,17 @@ The production retest installed the packed signed repair into a disposable copy 
 New receipts: `cloudflare-retry2.json`, `gemini-retry2.json`, `gemini-usage-diagnostic.json`, `gemini-structured-reference-diagnostic.json` and `gemini-production-repair.json`. Existing observations and paired outcomes retain their original commit/version pins. A final coherent evidence manifest, remaining Cloudflare/Bedrock live acceptance and factory review are still required before spec completion.
 
 The exact packed repair passed consumer build and test via the bundled verify-packages helper against agent1504351; see `gemini-repair-package.json`. Its artifact hash matches the live retest artifact.
+
+## Prepaid Cloudflare gateway acceptance
+
+The owner created AI Gateway `propio` and explicitly approved resetting the exhausted factory counter for another12 mixed-profile rounds. The previous12 rounds and journal were archived under the existing run's `budget-resets/20261129T234016Z`; the saved run and branch were reused. Browser inspection verified the gateway is on the configured account, uses Unified billing, has10USD in prepaid credits and has Cache Responses disabled. The reset records do not authorize publication or merging.
+
+Signed providers candidate `34446ac2f74d8d829f1b6f38ccee68ef88e7fb64` adds validated optional `gatewayId` configuration through public createProvider, sends `cf-aig-gateway-id` on requests/continuations/retries, requests streaming usage, and recognizes the exact DeepSeek model's documented implicit caching capability. Omitted gateway configuration keeps direct routing; failures do not silently retry with direct billing. All669 provider tests, build, formatting and Fallow passed. The global default live manifest remains empty and failed as intended. Factory round2 additionally proposed an interleaved-attempt validator check and regression fixture, then stopped blocked; those two edits remain uncommitted for continued factory work.
+
+The local private providers configuration was backed up and only the Cloudflare `gatewayId: propio` field was added, preserving credentials, account, selected model and default provider. This requires the new adapter; published0.7.0 does not consume the field. No subscription upgrade, credit purchase or package publication occurred.
+
+The signed candidate was archived and built in a disposable directory, packed, then installed into the merged agent1504351 snapshot. The live tool-turn test used the structured384-record reference and stable tool reminder previously used for Gemini. Its observer did not rewrite requests/responses. DeepSeek completed exactly one lookup and two requests, bothHTTP200, both carrying the selected gateway header. First-request cache reads were0; second-request and session reads were10304, complete. Both gateway responses reported cf-aig-cache-status MISS, separating model prompt-cache reuse from gateway response caching. Sanitized log IDs and measurements are retained in `cloudflare-gateway-production.json`.
+
+The packed artifact SHA-256 is `0a5720454537c672dff88d8f5e0e8401ee817c13baf1a1e834274face7f31f57`. The bundled package verifier independently passed consumer build and test at the exact providers/agent commits and produced the same artifact hash; see `cloudflare-gateway-package.json`. Version0.1.4 is the source pack label; this candidate remains unpublished. Earlier direct-route403 failures are retained as historical diagnostics. Gemini's prior production success remains pinned to5be35e2. Bedrock AWS quota approval, a final coherent commit-pinned live manifest and final factory review/PR are still outstanding.
+
+The preserved round2 validator hardening passed all20 focused phase9Evidence tests after the factory stopped; those source edits remain uncommitted for the next factory continuation.

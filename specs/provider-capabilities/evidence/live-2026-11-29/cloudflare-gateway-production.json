@@ -1,0 +1,379 @@
+{
+  "mode": "cloudflare",
+  "kind": "real-model",
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "authMode": "api-key",
+  "providersCommit": "34446ac2f74d8d829f1b6f38ccee68ef88e7fb64",
+  "configurationIdentity": "6c7d7585504423d59230d4796d6437335b5d4d6dbcf92b1239f975d591eca810",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T23:44:43.384Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.1.4",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "success",
+    "reason": "second_request_hit",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:982912ed-4709-46ac-9b49-435e53f32a92",
+    "attempts": [
+      {
+        "requestId": "tool-turn:a9ce6477-aa36-4882-b655-366786881bbb",
+        "attemptId": "47736359-8521-44db-b994-c168a6b53f55",
+        "attemptNumber": 1,
+        "actualModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "requestedModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 10334,
+          "outputTokens": 26,
+          "cacheReadInputTokens": 0,
+          "totalTokens": 10360
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "complete"
+        }
+      },
+      {
+        "requestId": "tool-turn:982912ed-4709-46ac-9b49-435e53f32a92",
+        "attemptId": "73cc77e4-889a-4fff-b61d-f63fb74daf02",
+        "attemptNumber": 1,
+        "actualModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "requestedModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 10375,
+          "outputTokens": 3,
+          "cacheReadInputTokens": 10304,
+          "totalTokens": 10378
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "complete"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "endpointClass": "chat_completions",
+        "attemptId": "47736359-8521-44db-b994-c168a6b53f55"
+      },
+      {
+        "actualModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "endpointClass": "chat_completions",
+        "attemptId": "73cc77e4-889a-4fff-b61d-f63fb74daf02"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 10375,
+        "outputTokens": 3,
+        "cacheReadInputTokens": 10304,
+        "totalTokens": 10378
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "complete"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 20709,
+        "outputTokens": 29,
+        "cacheReadInputTokens": 10304,
+        "totalTokens": 20738
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "complete"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 20709 (complete)",
+      "outputTokens: 29 (complete)",
+      "cacheReadInputTokens: 10304 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 20738 (complete)",
+      "inputTokens: 20709 (complete)",
+      "outputTokens: 29 (complete)",
+      "cacheReadInputTokens: 10304 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 20738 (complete)",
+      "inputTokens: 20709 (complete)",
+      "outputTokens: 29 (complete)",
+      "cacheReadInputTokens: 10304 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 20738 (complete)",
+      "inputTokens: 10334 (complete)",
+      "outputTokens: 26 (complete)",
+      "cacheReadInputTokens: 0 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 10360 (complete)",
+      "inputTokens: 10375 (complete)",
+      "outputTokens: 3 (complete)",
+      "cacheReadInputTokens: 10304 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 10378 (complete)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": 10304,
+    "read": 10304
+  },
+  "counterVisibility": "observable",
+  "testParameters": {
+    "prefixTokens": 8192,
+    "providerOptions": {
+      "provider": "cloudflare",
+      "sessionAffinity": "phase9-live-cache"
+    },
+    "referenceRecords": 384,
+    "referenceTemplate": "Record <n>: The test inventory has a blue item, green item, and red item. All entries are synthetic reference data.",
+    "stableToolReminder": true,
+    "gatewayResponseCaching": "disabled"
+  },
+  "diagnostics": [],
+  "networkDiagnostics": [
+    {
+      "mode": "cloudflare",
+      "request": {
+        "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "stream": true,
+        "streamOptions": {
+          "include_usage": true
+        },
+        "tools": [
+          {
+            "name": "cache_probe_lookup",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "roles": [
+          "system",
+          "user"
+        ],
+        "messageLengths": [
+          44691,
+          72
+        ]
+      },
+      "gatewayRequestHeader": "propio",
+      "gatewayResponseHeaders": {
+        "cf-aig-cache-status": "MISS",
+        "cf-aig-log-id": "01a229b2-46c2-703e-b662-7ebd0c6458d8"
+      },
+      "status": 200,
+      "contentType": "text/event-stream",
+      "bytes": 2387,
+      "topLevelKeys": [
+        "id",
+        "created",
+        "model",
+        "object",
+        "choices",
+        "usage"
+      ],
+      "deltaKeys": [
+        "role",
+        "content",
+        "tool_calls"
+      ],
+      "finishReasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "usage": [
+        {
+          "prompt_tokens": 10334,
+          "completion_tokens": 0,
+          "total_tokens": 10334,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 281.8363952636719
+        },
+        {
+          "prompt_tokens": 0,
+          "completion_tokens": 19,
+          "total_tokens": 19,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 2.0727272033691406
+        },
+        {
+          "prompt_tokens": 0,
+          "completion_tokens": 6,
+          "total_tokens": 6,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 0.6545454263687134
+        },
+        {
+          "prompt_tokens": 0,
+          "completion_tokens": 1,
+          "total_tokens": 1,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 0.1090909093618393
+        },
+        {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 0
+        },
+        {
+          "prompt_tokens": 10334,
+          "completion_tokens": 26,
+          "total_tokens": 10360,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 284.67275880277157
+        }
+      ],
+      "toolDeltas": 2
+    },
+    {
+      "mode": "cloudflare",
+      "request": {
+        "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "stream": true,
+        "streamOptions": {
+          "include_usage": true
+        },
+        "tools": [
+          {
+            "name": "cache_probe_lookup",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool"
+        ],
+        "messageLengths": [
+          44691,
+          72,
+          0,
+          23
+        ]
+      },
+      "gatewayRequestHeader": "propio",
+      "gatewayResponseHeaders": {
+        "cf-aig-cache-status": "MISS",
+        "cf-aig-log-id": "01a229b2-52c2-7280-84b8-b18f7f602309"
+      },
+      "status": 200,
+      "contentType": "text/event-stream",
+      "bytes": 1477,
+      "topLevelKeys": [
+        "id",
+        "created",
+        "model",
+        "object",
+        "choices",
+        "usage"
+      ],
+      "deltaKeys": [
+        "role",
+        "content"
+      ],
+      "finishReasons": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "usage": [
+        {
+          "prompt_tokens": 10375,
+          "completion_tokens": 0,
+          "total_tokens": 10375,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 7.556680679321289
+        },
+        {
+          "prompt_tokens": 0,
+          "completion_tokens": 3,
+          "total_tokens": 3,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 0.3272727131843567
+        },
+        {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "prompt_tokens_details": {
+            "cached_tokens": 10304
+          },
+          "neurons": 0
+        },
+        {
+          "prompt_tokens": 10375,
+          "completion_tokens": 3,
+          "total_tokens": 10378,
+          "prompt_tokens_details": {
+            "cached_tokens": 10304
+          },
+          "neurons": 7.883953392505646
+        }
+      ],
+      "toolDeltas": 0
+    }
+  ],
+  "promptVariant": "structured-reference-and-stable-tool-reminder-production-adapter",
+  "gatewayId": "propio",
+  "artifact": {
+    "providersCommit": "34446ac2f74d8d829f1b6f38ccee68ef88e7fb64",
+    "sha256": "0a5720454537c672dff88d8f5e0e8401ee817c13baf1a1e834274face7f31f57",
+    "kind": "npm-pack"
+  }
+}
