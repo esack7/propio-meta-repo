@@ -11,9 +11,9 @@ The before/after real-model comparison used Anthropic claude-sonnet-5, two trial
 | xAI | grok-4.6 | 9472 | Positive read on local repair candidate |
 | ChatGPT plan | gpt-6-luna | 8064 | Positive read on local repair candidate |
 | Ollama | qwen3.5:4b-mlx | Unknown | Completed turn with a stable tool reminder after the reference prefix |
-| Gemini | gemini-3.8-flash | Unavailable | Updated-config retry accepted (HTTP 200), but no tool calls or usage counters |
+| Gemini | gemini-3.8-flash | 9074 | Positive read on packed repair5be35e2 with structured reference and stable tool reminder |
 | Cloudflare | @cf/deepseek-ai/deepseek-v4.1-flash-1017 | Unavailable | Updated-config retry rejected with HTTP 403 / code 5035: Workers Free plan |
-| Bedrock | Unselected | Unavailable | Requires AWS profile, model and region selection |
+| Bedrock | us.amazon.nova-2-lite-v1:0 | Unavailable | Selected propio-bedrock profile / us-west-2; AWS support case179599373400756 pending for zero quotas |
 
 The local repair is signed commit 2a1c0e2ee52c09ddbfd3da24b309a2f55cf4e71b. xAI Chat Completions now requests streaming usage. ChatGPT-plan requests carry stable opaque session affinity. Live retests used the packed repair inside a disposable agent snapshot. The package verifier passed build and test against agent1504351. This candidate is unpublished and has no final factory review yet.
 
@@ -29,3 +29,19 @@ The owner authorized another live test after changing payment accounts and model
 - Gemini selected `gemini-3.8-flash`. The initial run and bounded diagnostic retry returned a completed response without executing the lookup tool. The diagnostic captured HTTP 200 and SSE text deltas ending with `stop`, zero tool-call deltas and no usage fields. This resolves the previous HTTP 402 symptom for this request, but does not establish tool-turn or caching acceptance. Investigate the long-prefix prompt/tool behavior and streaming usage request before another acceptance run.
 
 Receipts are `cloudflare-updated-config.json`, `cloudflare-updated-diagnostic.json`, `gemini-updated-config.json` and `gemini-updated-diagnostic.json`. The diagnostic wrapper observed HTTP responses without rewriting requests or responses. These are failed acceptance observations and are not added as passing live evidence. Bedrock also remains unselected, so the global live gate is still blocked.
+
+## Gemini repair and second authorized retry
+
+The owner asked for another Cloudflare/Gemini retry and debugging, and referenced Claude session `bff1c7d6-8b7e-4d31-bddf-a38216c303d5` for Bedrock setup. That session records successful SSO setup for profile `propio-bedrock`, region `us-west-2`, and selected `us.amazon.nova-2-lite-v1:0`. Prior Nova calls failed `ValidationException: Operation not allowed` with applied account quotas of zero. AWS support case `179599373400756` was submitted and was work in progress at the end of that session. Bedrock was not called during this Cloudflare/Gemini retry; current AWS case resolution has not been independently checked.
+
+Cloudflare still rejected the configured DeepSeek model with HTTP403/code5035, saying the account is on Workers Free. No billing or plan change was made. Check Workers Paid on the account matching `accountId`; adding a payment method alone has not removed the restriction on the direct Workers AI endpoint used by this adapter.
+
+Gemini's unchanged production retry completed one lookup and two requests but exposed no usage fields. A diagnostic requesting `stream_options.include_usage` revealed actual usage and cache reads, following Google's OpenAI compatibility documentation. The repetitive-word reference also caused inconsistent model behavior, including a text-only `content_filter: OTHER` response. A structured 384-record synthetic reference with a stable tool reminder completed the tool turn and reported9069 second-request reads with that diagnostic option injected. This is retained as diagnostic evidence, separately from production acceptance.
+
+The existing mixed factory run used round12/12 to repair the Gemini request builder and preserve its previously uncommitted validator hardening. Signed providers commit `5be35e28ae279ed03d7dc9cb0fff79ebfbc5a71e` requests streaming usage. Wire tests cover signed tool continuation and missing, zero, and positive compatibility cache reads. All658 provider tests, build, format check and Fallow audit passed. The unpopulated global live manifest still failed, as intended. No gate was weakened and the build-round budget was not reset. Claude's final review and PR handoff remain pending.
+
+The production retest installed the packed signed repair into a disposable copy of merged agent `1504351337c453fb55ef4dd3735e5dd21a37ae5f`. The fetch wrapper observed metadata without rewriting requests or responses. The same structured reference/tool-reminder variant completed one lookup and two requests. The first request reported9077 cache reads, the second9074, and session `/usage` reported18151, all complete. The packed artifact SHA-256 is `25ecfb341c5a51f0996e1e80be7129140d2866454653d52ebc57dbd3e9a19b2d`. Package version0.1.4 is the unbumped source label; the exact commit identifies this unpublished repair. This proves the selected Gemini model on this variant and transport, not every Gemini model or the original repetitive-word prompt.
+
+New receipts: `cloudflare-retry2.json`, `gemini-retry2.json`, `gemini-usage-diagnostic.json`, `gemini-structured-reference-diagnostic.json` and `gemini-production-repair.json`. Existing observations and paired outcomes retain their original commit/version pins. A final coherent evidence manifest, remaining Cloudflare/Bedrock live acceptance and factory review are still required before spec completion.
+
+The exact packed repair passed consumer build and test via the bundled verify-packages helper against agent1504351; see `gemini-repair-package.json`. Its artifact hash matches the live retest artifact.

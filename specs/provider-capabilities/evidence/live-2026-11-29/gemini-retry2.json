@@ -1,0 +1,180 @@
+{
+  "mode": "gemini",
+  "kind": "real-model",
+  "model": "gemini-3.8-flash",
+  "authMode": "api-key",
+  "providersCommit": "e56c51d5e661ecb93482305d560e03754ae20497",
+  "configurationIdentity": "373f9cff62236f1bb9a3e67cfd05b6320ece687b5c3df68058720ec7bedb233e",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T23:12:58.067Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.7.0",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "pending",
+    "reason": "missing_counter_or_cache_miss",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:a3d32d9a-6969-4e1d-83ce-474ab8894042",
+    "attempts": [
+      {
+        "requestId": "tool-turn:b7e76650-3a41-4799-8ed0-dbf788f85572",
+        "attemptId": "ce00034e-5d93-441f-aac1-77777cbec234",
+        "attemptNumber": 1,
+        "actualModel": "gemini-3.8-flash",
+        "requestedModel": "gemini-3.8-flash",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "unavailable",
+        "metricCompleteness": {
+          "inputTokens": "unavailable",
+          "outputTokens": "unavailable",
+          "cacheReadInputTokens": "unavailable",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "unavailable"
+        }
+      },
+      {
+        "requestId": "tool-turn:a3d32d9a-6969-4e1d-83ce-474ab8894042",
+        "attemptId": "2e45fc03-32e8-472c-b634-42916346f868",
+        "attemptNumber": 1,
+        "actualModel": "gemini-3.8-flash",
+        "requestedModel": "gemini-3.8-flash",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "unavailable",
+        "metricCompleteness": {
+          "inputTokens": "unavailable",
+          "outputTokens": "unavailable",
+          "cacheReadInputTokens": "unavailable",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "unavailable"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "gemini-3.8-flash",
+        "endpointClass": "chat_completions",
+        "attemptId": "ce00034e-5d93-441f-aac1-77777cbec234"
+      },
+      {
+        "actualModel": "gemini-3.8-flash",
+        "endpointClass": "chat_completions",
+        "attemptId": "2e45fc03-32e8-472c-b634-42916346f868"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "unavailable",
+      "metricCompleteness": {
+        "inputTokens": "unavailable",
+        "outputTokens": "unavailable",
+        "cacheReadInputTokens": "unavailable",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "unavailable"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "unavailable",
+      "metricCompleteness": {
+        "inputTokens": "unavailable",
+        "outputTokens": "unavailable",
+        "cacheReadInputTokens": "unavailable",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "unavailable"
+      }
+    },
+    "usageLines": [
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: unknown (unavailable)",
+      "outputTokens: unknown (unavailable)",
+      "cacheReadInputTokens: unknown (unavailable)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: unknown (unavailable)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": null,
+    "read": null
+  },
+  "counterVisibility": "observable",
+  "testParameters": {
+    "prefixTokens": 8192,
+    "providerOptions": null
+  },
+  "diagnostics": [],
+  "networkDiagnostics": [
+    {
+      "mode": "gemini",
+      "status": 200,
+      "contentType": "text/event-stream",
+      "bytes": 89836,
+      "topLevelKeys": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object"
+      ],
+      "deltaKeys": [
+        "content",
+        "role",
+        "tool_calls"
+      ],
+      "finishReasons": [
+        "stop"
+      ],
+      "usage": [],
+      "toolDeltas": 1
+    },
+    {
+      "mode": "gemini",
+      "status": 200,
+      "contentType": "text/event-stream",
+      "bytes": 5064,
+      "topLevelKeys": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object"
+      ],
+      "deltaKeys": [
+        "content",
+        "role",
+        "extra_content"
+      ],
+      "finishReasons": [
+        "stop"
+      ],
+      "usage": [],
+      "toolDeltas": 0
+    }
+  ]
+}

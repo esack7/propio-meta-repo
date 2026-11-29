@@ -1,0 +1,302 @@
+{
+  "mode": "gemini",
+  "kind": "real-model",
+  "model": "gemini-3.8-flash",
+  "authMode": "api-key",
+  "providersCommit": "5be35e28ae279ed03d7dc9cb0fff79ebfbc5a71e",
+  "configurationIdentity": "373f9cff62236f1bb9a3e67cfd05b6320ece687b5c3df68058720ec7bedb233e",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T23:16:33.674Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.1.4",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "success",
+    "reason": "second_request_hit",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:8733afce-17dc-4d3a-a2be-021a847bdc1c",
+    "attempts": [
+      {
+        "requestId": "tool-turn:013f7d8c-0c38-4333-9580-2b6cb2606b84",
+        "attemptId": "dab9c415-3945-4055-a2f3-cb234205775e",
+        "attemptNumber": 1,
+        "actualModel": "gemini-3.8-flash",
+        "requestedModel": "gemini-3.8-flash",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 11125,
+          "outputTokens": 12,
+          "cacheReadInputTokens": 9077,
+          "totalTokens": 11172
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "complete"
+        }
+      },
+      {
+        "requestId": "tool-turn:8733afce-17dc-4d3a-a2be-021a847bdc1c",
+        "attemptId": "1df4074c-f2d2-4622-92f0-61ce091a7500",
+        "attemptNumber": 1,
+        "actualModel": "gemini-3.8-flash",
+        "requestedModel": "gemini-3.8-flash",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 11191,
+          "outputTokens": 1,
+          "cacheReadInputTokens": 9074,
+          "totalTokens": 11226
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "complete"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "gemini-3.8-flash",
+        "endpointClass": "chat_completions",
+        "attemptId": "dab9c415-3945-4055-a2f3-cb234205775e"
+      },
+      {
+        "actualModel": "gemini-3.8-flash",
+        "endpointClass": "chat_completions",
+        "attemptId": "1df4074c-f2d2-4622-92f0-61ce091a7500"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 11191,
+        "outputTokens": 1,
+        "cacheReadInputTokens": 9074,
+        "totalTokens": 11226
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "complete"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 22316,
+        "outputTokens": 13,
+        "cacheReadInputTokens": 18151,
+        "totalTokens": 22398
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "complete"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 22316 (complete)",
+      "outputTokens: 13 (complete)",
+      "cacheReadInputTokens: 18151 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 22398 (complete)",
+      "inputTokens: 22316 (complete)",
+      "outputTokens: 13 (complete)",
+      "cacheReadInputTokens: 18151 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 22398 (complete)",
+      "inputTokens: 22316 (complete)",
+      "outputTokens: 13 (complete)",
+      "cacheReadInputTokens: 18151 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 22398 (complete)",
+      "inputTokens: 11125 (complete)",
+      "outputTokens: 12 (complete)",
+      "cacheReadInputTokens: 9077 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 11172 (complete)",
+      "inputTokens: 11191 (complete)",
+      "outputTokens: 1 (complete)",
+      "cacheReadInputTokens: 9074 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 11226 (complete)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": 18151,
+    "read": 18151
+  },
+  "counterVisibility": "observable",
+  "testParameters": {
+    "prefixTokens": 8192,
+    "providerOptions": null,
+    "referenceRecords": 384,
+    "referenceTemplate": "Record <n>: The test inventory has a blue item, green item, and red item. All entries are synthetic reference data.",
+    "stableToolReminder": true
+  },
+  "diagnostics": [],
+  "networkDiagnostics": [
+    {
+      "mode": "gemini",
+      "request": {
+        "model": "gemini-3.8-flash",
+        "stream": true,
+        "streamOptions": {
+          "include_usage": true
+        },
+        "tools": [
+          {
+            "name": "cache_probe_lookup",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "roles": [
+          "system",
+          "user"
+        ],
+        "messageLengths": [
+          44691,
+          72
+        ]
+      },
+      "status": 200,
+      "contentType": "text/event-stream",
+      "bytes": 1241,
+      "topLevelKeys": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "usage"
+      ],
+      "deltaKeys": [
+        "role",
+        "tool_calls"
+      ],
+      "finishReasons": [
+        "stop"
+      ],
+      "usage": [
+        {
+          "completion_tokens": 12,
+          "prompt_tokens": 11125,
+          "prompt_tokens_details": {
+            "cached_tokens": 9077
+          },
+          "total_tokens": 11172
+        },
+        {
+          "completion_tokens": 12,
+          "prompt_tokens": 11125,
+          "prompt_tokens_details": {
+            "cached_tokens": 9077
+          },
+          "total_tokens": 11172
+        }
+      ],
+      "toolDeltas": 1
+    },
+    {
+      "mode": "gemini",
+      "request": {
+        "model": "gemini-3.8-flash",
+        "stream": true,
+        "streamOptions": {
+          "include_usage": true
+        },
+        "tools": [
+          {
+            "name": "cache_probe_lookup",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool"
+        ],
+        "messageLengths": [
+          44691,
+          72,
+          0,
+          23
+        ]
+      },
+      "status": 200,
+      "contentType": "text/event-stream",
+      "bytes": 1159,
+      "topLevelKeys": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "usage"
+      ],
+      "deltaKeys": [
+        "content",
+        "role",
+        "extra_content"
+      ],
+      "finishReasons": [
+        "stop"
+      ],
+      "usage": [
+        {
+          "completion_tokens": 1,
+          "prompt_tokens": 11191,
+          "prompt_tokens_details": {
+            "cached_tokens": 9074
+          },
+          "total_tokens": 11226
+        },
+        {
+          "completion_tokens": 1,
+          "prompt_tokens": 11191,
+          "prompt_tokens_details": {
+            "cached_tokens": 9074
+          },
+          "total_tokens": 11226
+        }
+      ],
+      "toolDeltas": 0
+    }
+  ],
+  "promptVariant": "structured-reference-and-stable-tool-reminder-production-adapter",
+  "artifact": {
+    "sha256": "25ecfb341c5a51f0996e1e80be7129140d2866454653d52ebc57dbd3e9a19b2d",
+    "kind": "npm-pack",
+    "providersCommit": "5be35e28ae279ed03d7dc9cb0fff79ebfbc5a71e"
+  }
+}

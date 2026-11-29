@@ -1,0 +1,190 @@
+{
+  "mode": "gemini",
+  "kind": "real-model",
+  "model": "gemini-3.8-flash",
+  "authMode": "api-key",
+  "providersCommit": "e56c51d5e661ecb93482305d560e03754ae20497",
+  "configurationIdentity": "373f9cff62236f1bb9a3e67cfd05b6320ece687b5c3df68058720ec7bedb233e",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-29T23:12:55.250Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.7.0",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "failure",
+    "reason": "turn_or_tool_protocol_failed",
+    "toolExecutions": 0,
+    "attempts": [
+      {
+        "requestId": "tool-turn:04be9827-0fea-444d-8e0e-1406bce246b0",
+        "attemptId": "6fb1fb30-d390-4b77-bcd1-9e4a182afda1",
+        "attemptNumber": 1,
+        "actualModel": "gemini-3.8-flash",
+        "requestedModel": "gemini-3.8-flash",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 8261,
+          "outputTokens": 44,
+          "cacheReadInputTokens": 6215,
+          "totalTokens": 8305
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "complete"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "gemini-3.8-flash",
+        "endpointClass": "chat_completions",
+        "attemptId": "6fb1fb30-d390-4b77-bcd1-9e4a182afda1"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "unavailable",
+      "metricCompleteness": {
+        "inputTokens": "unavailable",
+        "outputTokens": "unavailable",
+        "cacheReadInputTokens": "unavailable",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "unavailable"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 8261,
+        "outputTokens": 44,
+        "cacheReadInputTokens": 6215,
+        "totalTokens": 8305
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "complete"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 8261 (complete)",
+      "outputTokens: 44 (complete)",
+      "cacheReadInputTokens: 6215 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 8305 (complete)",
+      "inputTokens: 8261 (complete)",
+      "outputTokens: 44 (complete)",
+      "cacheReadInputTokens: 6215 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 8305 (complete)",
+      "inputTokens: 8261 (complete)",
+      "outputTokens: 44 (complete)",
+      "cacheReadInputTokens: 6215 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 8305 (complete)",
+      "inputTokens: 8261 (complete)",
+      "outputTokens: 44 (complete)",
+      "cacheReadInputTokens: 6215 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 8305 (complete)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": 6215,
+    "read": 6215
+  },
+  "counterVisibility": "observable",
+  "testParameters": {
+    "prefixTokens": 8192,
+    "providerOptions": null
+  },
+  "diagnostics": [],
+  "networkDiagnostics": [
+    {
+      "mode": "gemini",
+      "request": {
+        "model": "gemini-3.8-flash",
+        "stream": true,
+        "streamOptions": {
+          "include_usage": true
+        },
+        "tools": [
+          {
+            "name": "cache_probe_lookup",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "roles": [
+          "system",
+          "user"
+        ],
+        "messageLengths": [
+          82031,
+          72
+        ]
+      },
+      "status": 200,
+      "contentType": "text/event-stream",
+      "bytes": 1266,
+      "topLevelKeys": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "usage"
+      ],
+      "deltaKeys": [
+        "content",
+        "role"
+      ],
+      "finishReasons": [
+        "content_filter: OTHER"
+      ],
+      "usage": [
+        {
+          "completion_tokens": 1,
+          "prompt_tokens": 8261,
+          "total_tokens": 8262
+        },
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 8261,
+          "total_tokens": 8278
+        },
+        {
+          "completion_tokens": 44,
+          "prompt_tokens": 8261,
+          "total_tokens": 8305
+        },
+        {
+          "completion_tokens": 44,
+          "prompt_tokens": 8261,
+          "prompt_tokens_details": {
+            "cached_tokens": 6215
+          },
+          "total_tokens": 8305
+        }
+      ],
+      "toolDeltas": 0
+    }
+  ],
+  "diagnosticVariant": "fetch-injected-stream-options-include-usage"
+}
