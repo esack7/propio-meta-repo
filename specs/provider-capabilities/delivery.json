@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "spec": "provider-capabilities",
+  "working_agreement": "Create and commit the Phase 9 specification. Implementation starts on a separate request. The established mixed factory profile uses Codex Sol 6.1 for builds and Claude Opus 5.5 for review. The owner decides merges. Live probes use explicitly selected accounts and models.",
+  "criteria": {
+    "contract": "Every built-in adapter describes tool calling, parallel tool calls, exposed reasoning, prompt caching, structured output and usage for the selected model and transport. Existing provider implementations, request callers and configurations remain usable. Unknown capability has an explicit consumer fallback.",
+    "options": "A caller can request tool choice, a positive output-token limit and typed provider-specific options. Supported controls reach the selected wire API. Invalid values, mismatched options and unsupported explicit requests have actionable errors before submission. Omitted options preserve existing defaults.",
+    "checkpoints": "Anthropic Messages and eligible Bedrock Converse models receive a checkpoint at the last stable block. Fixtures cover model restrictions, changing runtime content and the native read/write counters.",
+    "responses": "OpenAI API, OpenAI ChatGPT-plan access and Meta each have independent request, continuation, capability and usage coverage. Supported OpenAI models can use automatic or explicit caching. Meta supports automatic prefixes and its documented routing and retention hints. The selected OpenAI account and billing mode survive a cache miss, rejection or retry.",
+    "routed": "Gemini, OpenRouter, xAI and Cloudflare each implement their applicable controls and reported metrics on Propio's actual transports. The matrix covers implicit reuse, explicit references or breakpoints, routing affinity, and unknown or changed upstream routes.",
+    "local": "Two Ollama instances with different explicit endpoints each reach their own endpoint under conflicting OLLAMA_HOST and IS_SANDBOX. Construction and use preserve process environment. The capability accurately describes available cache controls and measurements.",
+    "matrix": "A factory-driven coverage test and the providers README account for every adapter and OpenAI access mode. Each row identifies model/transport conditions, request controls, usage visibility and verified or experimental status with the scope of the evidence.",
+    "prefix": "Two production agent iterations separated by a tool result emit byte-identical stable instructions and unchanged tool definitions, even as runtime context changes. Changed instructions or tool schemas take effect on the next request. All routes retain instruction roles, current runtime context and prompt-budget behavior.",
+    "usage": "Per-attempt observed cache reads and writes survive streaming, retries, tracing and session /usage. A reported zero, a missing field and a positive count render distinctly, including when reading a legacy journal. Cache categories never inflate total tokens.",
+    "live-cache": "For each supported adapter path with observable cache reads, a representative eligible model shows a positive second-iteration read in a real tool turn and in the same session's /usage. For paths with unavailable counters, record the endpoint limitation and demonstrate unknown usage. Document skipped or unsuccessful live cases as pending.",
+    "outcomes": "Against a recorded pre-change baseline, Phase 6 reports on identical fixtures, schedules and selected model configuration show no reduction in per-task or overall pass rate. Credential-free scripted trials also pass."
+  },
+  "slices": [
+    {
+      "id": "capability-contract",
+      "repo": "propio-providers",
+      "depends_on": [],
+      "criteria": [
+        "contract",
+        "options"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "contract": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/capabilityContract.test.ts"
+          ]
+        ],
+        "options": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/requestOptions.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cache-checkpoints",
+      "repo": "propio-providers",
+      "depends_on": [
+        "capability-contract"
+      ],
+      "criteria": [
+        "checkpoints"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "checkpoints": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/cacheCheckpoints.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "responses-caching",
+      "repo": "propio-providers",
+      "depends_on": [
+        "cache-checkpoints"
+      ],
+      "criteria": [
+        "responses"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "responses": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/responsesCaching.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "routed-caching",
+      "repo": "propio-providers",
+      "depends_on": [
+        "responses-caching"
+      ],
+      "criteria": [
+        "routed"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "routed": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/routedCaching.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "adapter-matrix",
+      "repo": "propio-providers",
+      "depends_on": [
+        "routed-caching"
+      ],
+      "criteria": [
+        "local",
+        "matrix"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "local": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/ollamaEndpointIsolation.test.ts"
+          ]
+        ],
+        "matrix": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/adapterCacheMatrix.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stable-agent-prefix",
+      "repo": "propio-agent",
+      "depends_on": [
+        "adapter-matrix"
+      ],
+      "criteria": [
+        "prefix"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "prefix": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/stableAgentPrefix.test.ts"
+          ]
+        ]
+      },
+      "package_checks": [
+        {
+          "producer_slice": "adapter-matrix",
+          "mode": "candidate",
+          "checks": [
+            "build",
+            "test"
+          ]
+        },
+        {
+          "producer_slice": "adapter-matrix",
+          "mode": "published",
+          "checks": [
+            "build",
+            "test"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cache-usage",
+      "repo": "propio-agent",
+      "depends_on": [
+        "stable-agent-prefix",
+        "adapter-matrix"
+      ],
+      "criteria": [
+        "usage"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "usage": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/sessionCacheUsage.test.ts"
+          ]
+        ]
+      },
+      "package_checks": [
+        {
+          "producer_slice": "adapter-matrix",
+          "mode": "candidate",
+          "checks": [
+            "build",
+            "test"
+          ]
+        },
+        {
+          "producer_slice": "adapter-matrix",
+          "mode": "published",
+          "checks": [
+            "build",
+            "test"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coverage-evidence",
+      "repo": "propio-providers",
+      "depends_on": [
+        "adapter-matrix",
+        "cache-usage"
+      ],
+      "criteria": [
+        "live-cache",
+        "outcomes"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "live-cache": [
+          [
+            "node",
+            "scripts/verify-phase9-evidence.mjs",
+            "live"
+          ]
+        ],
+        "outcomes": [
+          [
+            "node",
+            "scripts/verify-phase9-evidence.mjs",
+            "eval"
+          ]
+        ]
+      }
+    }
+  ]
+}
