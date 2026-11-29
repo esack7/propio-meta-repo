@@ -541,8 +541,8 @@
         "live-cache",
         "outcomes"
       ],
-      "status": "planned",
-      "branch": null,
+      "status": "blocked",
+      "branch": "codex/provider-capabilities-coverage-evidence",
       "pr": null,
       "evidence": {},
       "factory_checks": {
@@ -561,7 +561,8 @@
           ]
         ]
       },
-      "note": "PR #20 follow-up. Live-check the model eligibility and retention mappings, including Meta in-memory to in_memory conversion. PR #21 follow-up. Live-check Gemini resources, actual OpenRouter upstream behavior and OpenAI breakpoint mapping (currently rejected pending verification), xAI regional affinity and the two Cloudflare model IDs. PR #22 follow-up. Confirm the newly documented Anthropic and Bedrock model-ID spellings and suffixes against primary docs and live probes. All rows remain experimental. Check conservative OpenRouter upstream aliases and isolation-test network portability if relevant. PR #131 follow-up. Candidate pack label is 0.1.4 from unbumped source; exact producer commit is authoritative and published 0.7.0 compatibility passed. Preserve distinction between 8/8 scripted comparison and pending real-model evidence. PR #132 follow-up. Add or derive auth mode and Bedrock region in receipts, make session usage delta explicit, exercise checkpoint-aware probe behavior, and preserve unknown versus pending results. Probe tooling is available; real-model cache and outcome receipts still need selected live configurations. Implementation may begin with strict offline evidence validation and regression fixtures while live account/model selection is pending. Preserve all nine provider types plus separate OpenAI plan mode in the required coverage set. Implement scripts/verify-phase9-evidence.mjs live/eval and meaningful missing/stale/zero-hit rejection tests. Never fabricate live receipts or downgrade missing results to verified. Implement tooling before reporting a blocker for genuinely missing operator-selected configurations. Meta evidence/scripted-baseline.json and scripted-cache-usage*.json are scripted-only and cannot satisfy real-model comparison. Live calls require explicitly selected accounts/models; none have yet been confirmed for this slice."
+      "note": "Hardened evidence validation and regression fixtures to reject inconsistent session totals and reported attempt reads labeled unknown. Live/eval acceptance remains blocked: which accounts/models and paired real-model baseline/candidate reports should supply evidence? No receipts fabricated; all rows remain experimental. Checks left to the runner as requested.\nInspect .factory-runs/coverage-evidence/run-08dxwpx8 and the slice worktree. Final uncommitted hardening independently checked: 16 evidence tests passed, formatting, Fallow audit and full Fallow scan passed. Offline source work is preserved in the existing factory run; live/eval criterion gates intentionally remain unsatisfied until model/account selection and receipts are supplied. No paid live calls have run.",
+      "start_order": 8
     }
   ]
 }
