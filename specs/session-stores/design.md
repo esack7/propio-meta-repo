@@ -70,3 +70,13 @@ For cli-resume, clarify that a selected snapshot may be upgraded to the same run
 The review also notes fsync cost at checkpoint boundaries, retention of event logs and lock files, and the overlapping recovered/undelivered guidance queues. The test-only MCP changes address repeated startup/process-observation flakes with behavioral assertions intact.
 
 [Approved review](https://github.com/esack7/propio-agent/pull/129#issuecomment-7153356679)
+
+## CLI resume handoff
+
+Claude approved `699b28311ed321c13b9db12dce5a775960029599` after all five local checks passed (3,036 tests across 173 suites). Built-CLI fixtures produce conversation/tool activity and resume after closed stdin or SIGKILL. They verify replay before input, no additional requests, marker cleanup and pruning. Fresh-process error and writer-conflict tests cover startup diagnostics. PR 130 is the final planned slice.
+
+The first Node 24 CI attempt failed in the existing OpenAI credential-lock cross-process test. A retry of failed jobs on the identical reviewed commit passed. The factory reused the saved review and promoted the same PR.
+
+Retain these observations for maintenance. The built-CLI fixtures stop after replay; a subsequent model request after restore is proven by the preceding Agent tests. Interactive /exit and queued-guidance startup coverage could be strengthened. Consider sharing TypeScript builds across consumer suites to reduce test time, and revisit MCP fixture startup allowances once build load is lower. Saved-snapshot and recovery ties currently compare deterministic file identifiers. Improve an error that says resume failed if replay throws after successful import. Event-log and lock-file retention and checkpoint fsync cost remain open maintenance items. Sandbox sessions have a separate workspace identity.
+
+[Approved review](https://github.com/esack7/propio-agent/pull/130#issuecomment-7248650119)
