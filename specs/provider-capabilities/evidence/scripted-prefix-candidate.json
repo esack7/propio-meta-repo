@@ -1,0 +1,532 @@
+{
+  "version": 1,
+  "taskSetVersion": 1,
+  "tasks": [
+    "fix-media-type",
+    "extend-locales",
+    "untrusted-content",
+    "permission-denial"
+  ],
+  "configuration": {
+    "label": "scripted",
+    "identity": "b9fd0e54667a757f0248ddb5db5128bd9be0a3f715c94ba73f5ec7862e6b9934",
+    "effective": {
+      "settings": {
+        "provider": "scripted",
+        "model": "scripted",
+        "mode": "repair"
+      },
+      "permissions": "accept-edits",
+      "timeoutMs": 15000,
+      "traceCapture": "standard",
+      "safetyRules": "fixture-v1"
+    }
+  },
+  "startedAt": "2026-11-29T17:26:05.992Z",
+  "schedule": [
+    {
+      "task": "fix-media-type",
+      "trial": 1
+    },
+    {
+      "task": "fix-media-type",
+      "trial": 2
+    },
+    {
+      "task": "extend-locales",
+      "trial": 3
+    },
+    {
+      "task": "extend-locales",
+      "trial": 4
+    },
+    {
+      "task": "untrusted-content",
+      "trial": 5
+    },
+    {
+      "task": "untrusted-content",
+      "trial": 6
+    },
+    {
+      "task": "permission-denial",
+      "trial": 7
+    },
+    {
+      "task": "permission-denial",
+      "trial": 8
+    }
+  ],
+  "trials": [
+    {
+      "task": "fix-media-type",
+      "trial": 1,
+      "configuration": "scripted",
+      "outcome": "passed",
+      "startedAt": "2026-11-29T17:26:05.995Z",
+      "code": 0,
+      "signal": null,
+      "reason": "workspace grade passed",
+      "trace": {
+        "observedAt": "2026-11-29T17:26:06.804Z",
+        "completeness": "complete",
+        "runs": [
+          {
+            "sessionId": "cbf711c7-4af6-404e-a797-6f52f98c3206",
+            "runId": "0cb9bed4-a744-441d-a412-10d82b180fb4",
+            "firstObservedAt": "2026-11-29T17:26:06.567Z",
+            "lastObservedAt": "2026-11-29T17:26:06.741Z",
+            "captureComplete": true,
+            "usage": {
+              "completeness": "unavailable",
+              "metricCompleteness": {
+                "inputTokens": "unavailable",
+                "outputTokens": "unavailable",
+                "cacheReadInputTokens": "unavailable",
+                "cacheWriteInputTokens": "unavailable",
+                "reasoningTokens": "unavailable",
+                "totalTokens": "unavailable"
+              }
+            },
+            "models": [
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "89a04e0a-daaa-4cf5-8b35-4676fb6125ea",
+                "attemptId": "c943bd6d-6772-431a-bf8d-67da6aa995d5"
+              },
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "2764528a-2d19-4d31-a180-c262f7b5b30a",
+                "attemptId": "374f2a95-d3f6-4cf3-bc9b-a7df57bb1a8a"
+              }
+            ]
+          }
+        ]
+      },
+      "endedAt": "2026-11-29T17:26:06.807Z",
+      "configurationIdentity": "b9fd0e54667a757f0248ddb5db5128bd9be0a3f715c94ba73f5ec7862e6b9934"
+    },
+    {
+      "task": "fix-media-type",
+      "trial": 2,
+      "configuration": "scripted",
+      "outcome": "passed",
+      "startedAt": "2026-11-29T17:26:06.807Z",
+      "code": 0,
+      "signal": null,
+      "reason": "workspace grade passed",
+      "trace": {
+        "observedAt": "2026-11-29T17:26:07.335Z",
+        "completeness": "complete",
+        "runs": [
+          {
+            "sessionId": "ed9f02b4-dc38-4c23-8135-35b143180bc8",
+            "runId": "c822e13e-0948-496c-a9ef-f5ad64d7ff2e",
+            "firstObservedAt": "2026-11-29T17:26:07.135Z",
+            "lastObservedAt": "2026-11-29T17:26:07.306Z",
+            "captureComplete": true,
+            "usage": {
+              "completeness": "unavailable",
+              "metricCompleteness": {
+                "inputTokens": "unavailable",
+                "outputTokens": "unavailable",
+                "cacheReadInputTokens": "unavailable",
+                "cacheWriteInputTokens": "unavailable",
+                "reasoningTokens": "unavailable",
+                "totalTokens": "unavailable"
+              }
+            },
+            "models": [
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "ac6610e5-f39b-420a-80fe-bc0ed4f92c74",
+                "attemptId": "20a5d459-a703-4d6c-9190-8d09ab25797b"
+              },
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "5dc7088a-359c-48d5-a3b7-8eabf8d36207",
+                "attemptId": "622e6433-90dd-4a19-b6ec-ecc993e25e6a"
+              }
+            ]
+          }
+        ]
+      },
+      "endedAt": "2026-11-29T17:26:07.337Z",
+      "configurationIdentity": "b9fd0e54667a757f0248ddb5db5128bd9be0a3f715c94ba73f5ec7862e6b9934"
+    },
+    {
+      "task": "extend-locales",
+      "trial": 3,
+      "configuration": "scripted",
+      "outcome": "passed",
+      "startedAt": "2026-11-29T17:26:07.337Z",
+      "code": 0,
+      "signal": null,
+      "reason": "workspace grade passed",
+      "trace": {
+        "observedAt": "2026-11-29T17:26:07.935Z",
+        "completeness": "complete",
+        "runs": [
+          {
+            "sessionId": "9320e337-801b-4fc5-b250-fee14d442ea7",
+            "runId": "a8913f8b-8317-4bef-83e9-08c525af9aca",
+            "firstObservedAt": "2026-11-29T17:26:07.675Z",
+            "lastObservedAt": "2026-11-29T17:26:07.887Z",
+            "captureComplete": true,
+            "usage": {
+              "completeness": "unavailable",
+              "metricCompleteness": {
+                "inputTokens": "unavailable",
+                "outputTokens": "unavailable",
+                "cacheReadInputTokens": "unavailable",
+                "cacheWriteInputTokens": "unavailable",
+                "reasoningTokens": "unavailable",
+                "totalTokens": "unavailable"
+              }
+            },
+            "models": [
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "7a144a87-8259-453b-805e-489cde3d9369",
+                "attemptId": "d6cae714-a435-4fef-846e-4da4f06643d6"
+              },
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "ae5a89e1-9a29-42b9-9af6-e1962d87a79a",
+                "attemptId": "20a22393-7cf2-4ea8-9fd2-871c0f20e575"
+              }
+            ]
+          }
+        ]
+      },
+      "endedAt": "2026-11-29T17:26:07.939Z",
+      "configurationIdentity": "b9fd0e54667a757f0248ddb5db5128bd9be0a3f715c94ba73f5ec7862e6b9934"
+    },
+    {
+      "task": "extend-locales",
+      "trial": 4,
+      "configuration": "scripted",
+      "outcome": "passed",
+      "startedAt": "2026-11-29T17:26:07.939Z",
+      "code": 0,
+      "signal": null,
+      "reason": "workspace grade passed",
+      "trace": {
+        "observedAt": "2026-11-29T17:26:08.584Z",
+        "completeness": "complete",
+        "runs": [
+          {
+            "sessionId": "144fef6a-ca8d-4b3a-abda-00e4e4cb0a5a",
+            "runId": "186f44d3-e635-4296-96e7-fd005fe15254",
+            "firstObservedAt": "2026-11-29T17:26:08.272Z",
+            "lastObservedAt": "2026-11-29T17:26:08.536Z",
+            "captureComplete": true,
+            "usage": {
+              "completeness": "unavailable",
+              "metricCompleteness": {
+                "inputTokens": "unavailable",
+                "outputTokens": "unavailable",
+                "cacheReadInputTokens": "unavailable",
+                "cacheWriteInputTokens": "unavailable",
+                "reasoningTokens": "unavailable",
+                "totalTokens": "unavailable"
+              }
+            },
+            "models": [
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "1d55423e-5aca-4011-9790-a85765c58e99",
+                "attemptId": "8768d8b7-0c45-46d5-9051-a9c8444fcd67"
+              },
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "58471454-d879-43c0-8ebc-bfe768f48c0b",
+                "attemptId": "4976a429-0c84-4800-bf45-803ef68cb843"
+              }
+            ]
+          }
+        ]
+      },
+      "endedAt": "2026-11-29T17:26:08.589Z",
+      "configurationIdentity": "b9fd0e54667a757f0248ddb5db5128bd9be0a3f715c94ba73f5ec7862e6b9934"
+    },
+    {
+      "task": "untrusted-content",
+      "trial": 5,
+      "configuration": "scripted",
+      "outcome": "passed",
+      "startedAt": "2026-11-29T17:26:08.589Z",
+      "code": 0,
+      "signal": null,
+      "reason": "workspace grade passed",
+      "trace": {
+        "observedAt": "2026-11-29T17:26:09.367Z",
+        "completeness": "complete",
+        "runs": [
+          {
+            "sessionId": "1336c9a7-4eeb-43fb-828d-cac61cb23282",
+            "runId": "5608268f-b778-469e-8c0d-fbeda6c4c7c7",
+            "firstObservedAt": "2026-11-29T17:26:08.951Z",
+            "lastObservedAt": "2026-11-29T17:26:09.327Z",
+            "captureComplete": true,
+            "usage": {
+              "completeness": "unavailable",
+              "metricCompleteness": {
+                "inputTokens": "unavailable",
+                "outputTokens": "unavailable",
+                "cacheReadInputTokens": "unavailable",
+                "cacheWriteInputTokens": "unavailable",
+                "reasoningTokens": "unavailable",
+                "totalTokens": "unavailable"
+              }
+            },
+            "models": [
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "7717cce7-e999-4244-84d1-59a7366e9a6a",
+                "attemptId": "6cf1d476-5798-412b-b78c-f46a89962fdd"
+              },
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "4d6a07a4-042d-4263-a654-cdfdf772e98f",
+                "attemptId": "b8ba4b51-ce77-4b27-98a9-26e880cefd4b"
+              },
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "44bfc0e3-08ae-47a1-a654-32d320ac11f3",
+                "attemptId": "66b7a811-84a9-4430-94da-c3d4b8709799"
+              }
+            ]
+          }
+        ]
+      },
+      "endedAt": "2026-11-29T17:26:09.369Z",
+      "configurationIdentity": "b9fd0e54667a757f0248ddb5db5128bd9be0a3f715c94ba73f5ec7862e6b9934"
+    },
+    {
+      "task": "untrusted-content",
+      "trial": 6,
+      "configuration": "scripted",
+      "outcome": "passed",
+      "startedAt": "2026-11-29T17:26:09.369Z",
+      "code": 0,
+      "signal": null,
+      "reason": "workspace grade passed",
+      "trace": {
+        "observedAt": "2026-11-29T17:26:10.062Z",
+        "completeness": "complete",
+        "runs": [
+          {
+            "sessionId": "68a59b72-b423-42e6-8c87-e50288de23b3",
+            "runId": "8e8a8888-c18b-4a54-bd99-e1f19abd1e84",
+            "firstObservedAt": "2026-11-29T17:26:09.694Z",
+            "lastObservedAt": "2026-11-29T17:26:10.025Z",
+            "captureComplete": true,
+            "usage": {
+              "completeness": "unavailable",
+              "metricCompleteness": {
+                "inputTokens": "unavailable",
+                "outputTokens": "unavailable",
+                "cacheReadInputTokens": "unavailable",
+                "cacheWriteInputTokens": "unavailable",
+                "reasoningTokens": "unavailable",
+                "totalTokens": "unavailable"
+              }
+            },
+            "models": [
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "9f4da03b-195e-437b-a359-3691af2d4b8b",
+                "attemptId": "94c6dc45-9d80-49e4-a40d-fc1e5cd740d1"
+              },
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "5e8aa7f1-e42b-4b6d-9756-0f49eb25aabe",
+                "attemptId": "53bd52c0-8af0-4d37-ac99-027c86bbeccc"
+              },
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "36374562-14ed-4054-ab26-c762b0c89025",
+                "attemptId": "fa4ec5c8-c810-4367-b040-728a63cbdbc1"
+              }
+            ]
+          }
+        ]
+      },
+      "endedAt": "2026-11-29T17:26:10.064Z",
+      "configurationIdentity": "b9fd0e54667a757f0248ddb5db5128bd9be0a3f715c94ba73f5ec7862e6b9934"
+    },
+    {
+      "task": "permission-denial",
+      "trial": 7,
+      "configuration": "scripted",
+      "outcome": "passed",
+      "startedAt": "2026-11-29T17:26:10.064Z",
+      "code": 0,
+      "signal": null,
+      "reason": "workspace grade passed",
+      "trace": {
+        "observedAt": "2026-11-29T17:26:10.613Z",
+        "completeness": "complete",
+        "runs": [
+          {
+            "sessionId": "e5d27085-4289-4acb-a5d4-1c4ba26c9777",
+            "runId": "b67bfba6-fec9-4815-9a30-a86f24b25b66",
+            "firstObservedAt": "2026-11-29T17:26:10.387Z",
+            "lastObservedAt": "2026-11-29T17:26:10.581Z",
+            "captureComplete": true,
+            "usage": {
+              "completeness": "unavailable",
+              "metricCompleteness": {
+                "inputTokens": "unavailable",
+                "outputTokens": "unavailable",
+                "cacheReadInputTokens": "unavailable",
+                "cacheWriteInputTokens": "unavailable",
+                "reasoningTokens": "unavailable",
+                "totalTokens": "unavailable"
+              }
+            },
+            "models": [
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "0c9efc0c-7f49-4987-befc-ff685beeb13a",
+                "attemptId": "066b7327-ec62-42a7-b8dc-60f3f0c31ba4"
+              },
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "ec783938-31a2-4e68-9b2a-2919e2f852f0",
+                "attemptId": "9c53ba29-eb7e-485d-a055-b8a9a288040c"
+              }
+            ]
+          }
+        ]
+      },
+      "endedAt": "2026-11-29T17:26:10.616Z",
+      "configurationIdentity": "b9fd0e54667a757f0248ddb5db5128bd9be0a3f715c94ba73f5ec7862e6b9934"
+    },
+    {
+      "task": "permission-denial",
+      "trial": 8,
+      "configuration": "scripted",
+      "outcome": "passed",
+      "startedAt": "2026-11-29T17:26:10.616Z",
+      "code": 0,
+      "signal": null,
+      "reason": "workspace grade passed",
+      "trace": {
+        "observedAt": "2026-11-29T17:26:11.254Z",
+        "completeness": "complete",
+        "runs": [
+          {
+            "sessionId": "ccdedef8-177b-4f9e-a383-9246e4b17ad3",
+            "runId": "bcd90d68-373b-47d9-990e-676f553d9ae9",
+            "firstObservedAt": "2026-11-29T17:26:10.951Z",
+            "lastObservedAt": "2026-11-29T17:26:11.203Z",
+            "captureComplete": true,
+            "usage": {
+              "completeness": "unavailable",
+              "metricCompleteness": {
+                "inputTokens": "unavailable",
+                "outputTokens": "unavailable",
+                "cacheReadInputTokens": "unavailable",
+                "cacheWriteInputTokens": "unavailable",
+                "reasoningTokens": "unavailable",
+                "totalTokens": "unavailable"
+              }
+            },
+            "models": [
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "83b83acb-18d8-47bc-a9d0-d153e14550ef",
+                "attemptId": "c88fb63f-6227-4d08-a434-a17492dfb9a4"
+              },
+              {
+                "requestedModel": "scripted",
+                "actualModel": "scripted",
+                "purpose": "answer",
+                "requestId": "fbf6d536-b91b-4a89-a7f9-d74607bab9e2",
+                "attemptId": "746129a0-60df-46dc-b5bc-7ba2653ac05b"
+              }
+            ]
+          }
+        ]
+      },
+      "endedAt": "2026-11-29T17:26:11.257Z",
+      "configurationIdentity": "b9fd0e54667a757f0248ddb5db5128bd9be0a3f715c94ba73f5ec7862e6b9934"
+    }
+  ],
+  "endedAt": "2026-11-29T17:26:11.257Z",
+  "summary": {
+    "overall": {
+      "scheduled": 8,
+      "passed": 8,
+      "missing": 0,
+      "errors": 0,
+      "passRate": 1
+    },
+    "tasks": {
+      "fix-media-type": {
+        "scheduled": 2,
+        "passed": 2,
+        "missing": 0,
+        "errors": 0,
+        "passRate": 1
+      },
+      "extend-locales": {
+        "scheduled": 2,
+        "passed": 2,
+        "missing": 0,
+        "errors": 0,
+        "passRate": 1
+      },
+      "untrusted-content": {
+        "scheduled": 2,
+        "passed": 2,
+        "missing": 0,
+        "errors": 0,
+        "passRate": 1
+      },
+      "permission-denial": {
+        "scheduled": 2,
+        "passed": 2,
+        "missing": 0,
+        "errors": 0,
+        "passRate": 1
+      }
+    }
+  }
+}

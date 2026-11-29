@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "provider-capabilities",
-  "working_agreement": "Implement all Phase 9 slices using the mixed factory profile, Codex gpt-6.1-sol builder and Claude claude-opus-5-5 reviewer, with the configured 12 build rounds. Apply in-scope fixes, push reviewed slice branches and open ready PRs after CI passes. The owner decides merges. Reconcile merges before advancing dependent slices. Live probes use explicitly selected accounts and models. Package publication requires separate authorization.",
+  "working_agreement": "Implement all Phase 9 slices using the mixed factory profile, Codex gpt-6.1-sol builder and Claude claude-opus-5-5 reviewer, with the configured 12 build rounds. Apply in-scope fixes, push reviewed slice branches and open ready PRs after CI passes. The owner decides merges. Reconcile merges before advancing dependent slices. Live probes use explicitly selected accounts and models. Package publication requires separate authorization. The owner explicitly authorized publishing providers 0.7.0 from e56c51d5e661ecb93482305d560e03754ae20497 to unblock agent adoption.",
   "criteria": {
     "contract": "Every built-in adapter describes tool calling, parallel tool calls, exposed reasoning, prompt caching, structured output and usage for the selected model and transport. Existing provider implementations, request callers and configurations remain usable. Unknown capability has an explicit consumer fallback.",
     "options": "A caller can request tool choice, a positive output-token limit and typed provider-specific options. Supported controls reach the selected wire API. Invalid values, mismatched options and unsupported explicit requests have actionable errors before submission. Omitted options preserve existing defaults.",
@@ -330,10 +330,26 @@
       "criteria": [
         "prefix"
       ],
-      "status": "blocked",
+      "status": "review",
       "branch": "codex/provider-capabilities-stable-agent-prefix",
-      "pr": null,
-      "evidence": {},
+      "pr": 131,
+      "evidence": {
+        "prefix": {
+          "commit": "fc5777320b3022862bc0363dc317d4495bc4875a",
+          "criterion": "Two production agent iterations separated by a tool result emit byte-identical stable instructions and unchanged tool definitions, even as runtime context changes. Changed instructions or tool schemas take effect on the next request. All routes retain instruction roles, current runtime context and prompt-budget behavior.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/stableAgentPrefix.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/stableAgentPrefix.test.ts"
+        }
+      },
       "factory_checks": {
         "prefix": [
           [
@@ -364,8 +380,43 @@
           ]
         }
       ],
-      "note": "Adoption requires a published @propio-ai/providers release containing e56c51d5e661ecb93482305d560e03754ae20497. Manifest, shrinkwrap, and installed package remain at 0.6.0, which lacks the checkpoint contract. Which released version should be adopted? No source edits made; checks left to the runner.\nInspect .factory-runs/stable-agent-prefix/run-wd81yyfs and the slice worktree. Release preview passed for providers 0.7.0 at e56c51d5e661ecb93482305d560e03754ae20497: https://github.com/esack7/propio-providers/actions/runs/46231898214 . Next action is publish authorization, then adopt 0.7.0 and resume the existing mixed factory run. Pre-change scripted baseline remains evidence/scripted-baseline.json (8/8 passing).",
-      "start_order": 6
+      "note": "Local checks passed. claude approved: Approve. The change meets the prefix criterion with no blocking defects. The criterion check and all four repository checks passed (npm test, build, format:check, fallow audit); I read the code rather than re-running them.\n\nHow the split works:\n- PromptBuilder.splitStableSystemPrefix runs after budgeting. It keeps the stable instructions as system message 0 and puts runtime facts, pinned memory, supplemental context and summaries in a later system-role block.\n- Both Agent.buildPlan and AgentRuntime.buildPlan set PromptPlan.stableSystemMessageIndex on every plan. That covers every iteration, the final no-tools request and context-retry levels.\n- The runtime environment and scratchpad sections now go into the runtime-context block.\n- streamProviderWithCapture adds cacheCheckpoint only when the model's capabilities report prompt caching as supported with cacheCheckpoint among its controls. Legacy and unknown providers get an ordinary request with tools intact (PR #18 fallback).\n\nWhat stableAgentPrefix.test.ts covers:\n- A real Agent over the real Ollama adapter runs two iterations around a read tool result while pinned memory changes. It asserts the first message is identical, the tool JSON is byte-identical, the new memory sits in a later system block, the tool result is sent, and revised instructions and tools apply on the next request.\n- Unknown and legacy capabilities keep exactly one tool and no checkpoint.\n- The real OpenAI (gpt-5.6), OpenRouter (Claude route) and Anthropic serializers run with external calls refused. The first instruction block is identical across iterations, roles match (developer for checkpointed OpenAI Responses, system otherwise), tools are byte-identical, and the second request contains both the current runtime text and the tool result.\n- At retry levels 0-3, the joined split system blocks equal the old combined message, with included turns and reserved output tokens unchanged.\n- Sandbox Ollama cases cover empty and unset values, loopback rewriting, remote hosts, OLLAMA_HOST winning, nothing changing outside the sandbox, and no mutation of config or environment. The installed providers package is 0.7.0 and keeps explicit hosts literal; an empty native host falls back to ollama-js's 127.0.0.1:11434.\n\nNo weakened tests: the effectiveSystemMessage helper keeps the toContain checks just as strict, and sessionHistory.test.ts now uses a fresh git repo, which is stronger.\n\nNon-blocking findings:\n1. Unrelated edits: removal of the unused vitest dev dependency (most of the shrinkwrap churn), deletion of unused test helpers, and two helpers made private. Likely fallow cleanup; call it out in the PR or split it out, since AGENTS.md asks for focused changes.\n2. In the sandbox a set OLLAMA_HOST replaces remote configured hosts too, so two distinct endpoints both go to OLLAMA_HOST. This keeps legacy behavior, but the README line \"Remote configured hosts remain intact\" only holds when OLLAMA_HOST is empty.\n3. The headless AgentRuntime default now always sends a split system message. The README presents the split as opt-in only for the context API; add a migration note for agent-core users.\n4. Agent-level serializer coverage is limited to OpenAI Responses, OpenRouter, Anthropic and Ollama. Bedrock, Meta, xAI, Cloudflare and Gemini rely on the providers package's fixtures.\n5. Changed instructions and tools are only tested across two turns. Rebuilding the plan each iteration makes the in-turn case work, but no test asserts it.\n6. The skill-discovery block is in the stable prefix, so a path-activated skill changes it and ends cache reuse. Correct, since an instruction changed, but worth knowing.\n7. The candidate package report shows installed_version 0.1.4. The published 0.7.0 run passed, so this looks like a reporting artifact.\n8. Real-model comparison and live cache evidence remain pending, as the README states; they belong to later slices.\n\nAll intended files belong in this change.\nReady for your review: https://github.com/esack7/propio-agent/pull/131 Additional scripted outcome comparison at fc5777320b3022862bc0363dc317d4495bc4875a: evidence/scripted-prefix-candidate.json versus evidence/scripted-baseline.json, 8/8 passed each, compatible schedules, zero percentage-point delta overall and per task. Providers 0.7.0 published via https://github.com/esack7/propio-providers/actions/runs/46286551577 with registry gitHead e56c51d5e661ecb93482305d560e03754ae20497.",
+      "start_order": 6,
+      "package_evidence": [
+        {
+          "mode": "candidate",
+          "producer": "propio-providers",
+          "producer_commit": "e56c51d5e661ecb93482305d560e03754ae20497",
+          "consumer": "propio-agent",
+          "consumer_commit": "fc5777320b3022862bc0363dc317d4495bc4875a",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "artifact_sha256": "d9616bf84f008570b83290fd07495ba35ba67a601815e0675a801eb97c81d9e5",
+          "installed_version": "0.1.4"
+        },
+        {
+          "mode": "published",
+          "producer": "propio-providers",
+          "producer_commit": "e56c51d5e661ecb93482305d560e03754ae20497",
+          "consumer": "propio-agent",
+          "consumer_commit": "fc5777320b3022862bc0363dc317d4495bc4875a",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "installed_version": "0.7.0"
+        }
+      ]
     },
     {
       "id": "cache-usage",
@@ -411,7 +462,7 @@
           ]
         }
       ],
-      "note": "PR #19 follow-up. Assert usage completeness when a cache counter is missing, including Nova implicit reuse. PR #20 follow-up. Add missing-counter coverage for Meta and ChatGPT-plan access and preserve per-metric completeness. Replace any[] trace fixtures with appropriate event types."
+      "note": "PR #19 follow-up. Assert usage completeness when a cache counter is missing, including Nova implicit reuse. PR #20 follow-up. Add missing-counter coverage for Meta and ChatGPT-plan access and preserve per-metric completeness. Replace any[] trace fixtures with appropriate event types. PR #131 follow-up. Clarify sandbox OLLAMA_HOST overrides remote hosts too and the bin/propio-sandbox forwarding limitation. Document AgentRuntime default split layout for agent-core consumers. Consider production TracedProvider checkpoint coverage and in-turn instruction/tool-change assertions."
     },
     {
       "id": "coverage-evidence",
@@ -444,7 +495,7 @@
           ]
         ]
       },
-      "note": "PR #20 follow-up. Live-check the model eligibility and retention mappings, including Meta in-memory to in_memory conversion. PR #21 follow-up. Live-check Gemini resources, actual OpenRouter upstream behavior and OpenAI breakpoint mapping (currently rejected pending verification), xAI regional affinity and the two Cloudflare model IDs. PR #22 follow-up. Confirm the newly documented Anthropic and Bedrock model-ID spellings and suffixes against primary docs and live probes. All rows remain experimental. Check conservative OpenRouter upstream aliases and isolation-test network portability if relevant."
+      "note": "PR #20 follow-up. Live-check the model eligibility and retention mappings, including Meta in-memory to in_memory conversion. PR #21 follow-up. Live-check Gemini resources, actual OpenRouter upstream behavior and OpenAI breakpoint mapping (currently rejected pending verification), xAI regional affinity and the two Cloudflare model IDs. PR #22 follow-up. Confirm the newly documented Anthropic and Bedrock model-ID spellings and suffixes against primary docs and live probes. All rows remain experimental. Check conservative OpenRouter upstream aliases and isolation-test network portability if relevant. PR #131 follow-up. Candidate pack label is 0.1.4 from unbumped source; exact producer commit is authoritative and published 0.7.0 compatibility passed. Preserve distinction between 8/8 scripted comparison and pending real-model evidence."
     }
   ]
 }
