@@ -185,10 +185,42 @@
         "restore-state",
         "crash-recovery"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
+      "status": "verified",
+      "branch": "codex/session-stores-restore-checkpoint",
+      "pr": 129,
+      "evidence": {
+        "restore-state": {
+          "commit": "c887473b21c58653a4c8908b3754b44fda48c0a2",
+          "criterion": "Restart restores conversation context, mode, session permission grants and accepted but undelivered input in order. A subsequent model request contains the earlier user message and committed tool result. Delivered guidance stays in history once. A different session inherits none of these values.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/sessions/__tests__/sessionRestore.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/sessions/__tests__/sessionRestore.test.ts"
+        },
+        "crash-recovery": {
+          "commit": "c887473b21c58653a4c8908b3754b44fda48c0a2",
+          "criterion": "After a process is killed mid-turn, completed tool results remain available to the next model request exactly once. Recovery identifies interrupted or uncertain calls and never automatically executes them. Repeating recovery is safe.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/sessions/__tests__/sessionCrashRecovery.test.ts",
+              "src/sessions/__tests__/recoveryJournalState.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/sessions/__tests__/sessionCrashRecovery.test.ts src/sessions/__tests__/recoveryJournalState.test.ts"
+        }
+      },
       "factory_checks": {
         "restore-state": [
           [
@@ -211,6 +243,15 @@
             "src/sessions/__tests__/recoveryJournalState.test.ts"
           ]
         ]
+      },
+      "start_order": 3,
+      "note": "Local checks passed. claude approved: **Approve. restore-checkpoint at c887473 meets `restore-state` and `crash-recovery`, and all six configured checks exited 0.** I reviewed the code read-only; I did not rerun the checks.\n\n**Why it is ready**\n\n- **One checkpoint drives the restore.** `Agent.importParsedSessionWithWriter` (`src/agent.ts:793-830`) acquires the writer lock first. It then picks the newer of the saved snapshot and the coherent recovery journal for the same runtime ID (`newestRecoveryCheckpoint`) and validates it against the durable event log. After importing it, it reconciles protocol events recorded past the checkpoint (`reconcileCheckpointEvents`). This is the restore-checkpoint reconciliation that the durable-history review assigned to this slice.\n- **Every piece of state the criteria name is restored.** Context, mode and session grants come back through the existing codec and policy path in `importSession`. Accepted guidance is tracked by command ID in `pendingGuidance`, persisted in the snapshot metadata (validated in `persistence.ts`), and given back to the prompt in order. That happens both through `takeUndelivered` and through the top of the interactive loop.\n- **Checkpoints no longer depend on tracing.** A checkpoint is written at each prompt plan, tool start, completed result, and guidance queue or delivery. When reading the protocol sequence fails, the conversation checkpoint is still written and a partial-coverage warning is shown (a durable-history follow-up). The exit-save lock failure is now caught in `saveSessionSnapshot`, another follow-up.\n\n**How the checks exercise each criterion**\n\n- **`restore-state`** (`sessionRestore.test.ts`):\n  - It restores a checkpoint holding a committed tool result, delivered guidance, mode `discover`, a `bash` grant and two queued messages. It confirms mode and grants, that the queue comes back in order exactly once, and that the next captured request contains the earlier user message, the committed result and the delivered guidance once each.\n  - Loading a different session ID then yields no turns, mode `execute`, no grants and no queued input.\n  - A second test puts queued and delivered guidance in the event log after `protocolSequence`. It shows the delivered guidance lands in history once, even after a re-import, and only the undelivered message comes back.\n  - A third test injects a `lastSequence` failure and shows the conversation checkpoint survives.\n- **`crash-recovery`** (`sessionCrashRecovery.test.ts` with the `checkpointChild.mjs` fixture):\n  - A real child process is SIGKILLed at two points: while a second call is blocked before running, and after it has run but is hanging. The child signals each point over IPC, so there are no sleeps.\n  - Tool calls are counted in a file outside both processes. The parent process takes the writer lock after the kill, restores, and re-imports twice. It then checks that:\n    - the completed result appears exactly once in the next request;\n    - the pending call is marked \"Completion is unknown\";\n    - the call count is unchanged, so nothing ran again;\n    - the original user message appears once;\n    - the queued guidance comes back once.\n- **Tests were not weakened.** In `recoveryBehavior.test.ts`, the assertion \"no journal without tracing\" is flipped deliberately, because the design requires persistence to work with tracing off. The expected journal line count is still exact (`2*count+3`); it only reflects the new checkpoint points.\n\n**Non-blocking findings to carry forward**\n\n1. **Out-of-scope MCP test.** `src/mcp/__tests__/boundary.test.ts` changes are test-only: Linux zombie detection and wider observation timeouts, with the runtime cleanup deadline unchanged. They are unrelated to this slice. Per the earlier MCP scoping finding, explain them in the PR as a CI flake fix or move them to a separate PR.\n2. **README wording.**\n   - The paragraph says `/session load` \"continues to mean the latest normally saved snapshot\" and also that it picks up a newer recovery journal. Reword it to say the selected snapshot is upgraded to a newer crash checkpoint for the same runtime session.\n   - The sentence \"Embedders that omit `createTraceRun` do not write recovery journals by default\" should say that setting `sessionsDir` alone turns journals on.\n3. **A corrupt journal blocks loading.** `newestRecoveryCheckpoint` throws when a recovery journal exists but has no coherent baseline, so a valid saved snapshot can't be loaded either. The baseline is written atomically, so only real corruption triggers this. Still, consider falling back to the snapshot with a warning, in line with the design's \"preserve recoverable data\".\n4. **Changed behavior for normal loads.** `importSession` now marks unresolved tool calls on every load, not only recovery checkpoints. That is reasonable, but it changes `/session load` for snapshots saved mid-tool (for example after Ctrl+C), and no test covers it.\n5. **Test fidelity.**\n   - The restore-state fixture builds its earlier turn by hand with `ContextManager` and restores in the same process. The cross-process path is covered only by the crash test.\n   - \"Repeating recovery\" is shown by re-importing within one process, not by a second restart.\n   - Neither test checks that current deny rules still override a restored grant; that relies on the existing policy tests.\n6. **Write cost.** Every prompt plan, tool start and guidance event now does an fsync'd journal append. Keep an eye on it in `benchmark:trace` and on the lock and event-log retention item already carried to cli-resume.\n7. **Dropped return value.** When both lists are non-empty, `takeUndelivered` discards `agent.takeRecoveredGuidance()`. They hold the same messages in a live process, so nothing is lost, but a comment would help.\n\nAll 12 files in `intended_files` belong to this change, apart from item 1. `recoveryJournalState.test.ts`, named in the crash-recovery check, already exists and was not modified.\nReady for your review: https://github.com/esack7/propio-agent/pull/129",
+      "merge_evidence": {
+        "head": "c887473b21c58653a4c8908b3754b44fda48c0a2",
+        "base": "main",
+        "commit": "47750b86e0f275047b1d4e2ddada13c36d16b8df",
+        "method": "pull_request",
+        "pr": 129
       }
     },
     {

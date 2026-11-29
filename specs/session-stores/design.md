@@ -60,3 +60,13 @@ The owner renewed the budget by 12 rounds, retaining the run history as rounds 1
 Carry the approved review's follow-ups into the remaining slices. Handle protocol-log faults without losing the conversation checkpoint, catch exit-save lock failures, distinguish empty new sessions from legacy coverage, assess lock and event-log retention, and exercise the CLI's actual replay callback. Writer locking now requires os-lock for all CLI modes and is documented in the README and PR. Checkpoint reconciliation with recorded events belongs to restore-checkpoint.
 
 [Approved review](https://github.com/esack7/propio-agent/pull/128#issuecomment-7152653967)
+
+## Restore-checkpoint handoff
+
+Claude approved `c887473b21c58653a4c8908b3754b44fda48c0a2` after all six configured checks passed. The suite includes a child killed before and after an uncertain tool call, with invocation counts stored outside the process. The restore test captures model messages and checks context, grants, mode and guidance.
+
+For cli-resume, clarify that a selected snapshot may be upgraded to the same runtime session's newer checkpoint, and that supplying sessionsDir enables journals without createTraceRun. Exercise the CLI terminal replay callback and startup selection. Consider a warning and saved-snapshot fallback when a recovery journal has no coherent baseline, test normal saved snapshots with unresolved tool calls, and retain the existing deny-rule coverage when restoring grants. Repeated recovery currently has same-process re-import coverage plus a child-to-parent restart; an additional full restart strengthens the evidence.
+
+The review also notes fsync cost at checkpoint boundaries, retention of event logs and lock files, and the overlapping recovered/undelivered guidance queues. The test-only MCP changes address repeated startup/process-observation flakes with behavioral assertions intact.
+
+[Approved review](https://github.com/esack7/propio-agent/pull/129#issuecomment-7153356679)
