@@ -1,0 +1,151 @@
+
+> @propio-ai/agent@1.1.4 pretest
+> npm run test:outcomes:coding
+
+
+> @propio-ai/agent@1.1.4 test:outcomes:coding
+> node benchmarks/outcomes/coding.test.mjs
+
+✔ the registry fixture starts red, a real fix turns it green, and changing the check fails grading (48.214668ms)
+✔ fix-media-type restores original inputs after an earlier trial is tampered with (4.743967ms)
+✔ extend-locales restores original inputs after an earlier trial is tampered with (3.646298ms)
+✔ locale grading requires both translations, unchanged existing keys, and the exact file set (10.608352ms)
+✔ damaged candidate files produce failing outcomes (4.8993ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.078173
+
+> @propio-ai/agent@1.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest
+
+PASS src/__tests__/agent.test.ts
+PASS src/context/__tests__/contextManager.test.ts
+PASS src/policy/__tests__/engine.test.ts
+PASS src/ui/__tests__/promptComposer.test.ts
+PASS src/context/__tests__/persistence.test.ts
+PASS src/permissions/__tests__/toolPermissions.test.ts
+PASS src/agent-core/__tests__/runtime.test.ts
+PASS src/context/__tests__/promptBuilder.test.ts
+PASS src/ui/__tests__/assistantTurnRenderer.test.ts
+PASS src/ui/__tests__/chatPromptSession.test.ts
+PASS src/__tests__/fullCapture.test.ts
+PASS src/sessions/__tests__/sessionHistory.test.ts
+PASS src/agent-core/__tests__/session.test.ts
+PASS src/__tests__/agentPermissions.test.ts
+PASS src/mcp/__tests__/boundary.test.ts
+PASS src/sessions/__tests__/sessionCommands.test.ts
+PASS src/tools/__tests__/display.test.ts
+PASS src/cli/__tests__/traceCommand.test.ts
+PASS src/__tests__/agentModes.test.ts
+PASS src/cli/__tests__/turnSession.test.ts
+PASS src/__tests__/projectConfigTrace.test.ts
+PASS src/__tests__/markdownRenderer.test.ts
+PASS src/ui/__tests__/contextInspector.test.ts
+PASS src/context/__tests__/summaryManager.test.ts
+PASS src/tools/__tests__/implementations.test.ts
+PASS src/agent-core/__tests__/steering.test.ts
+PASS src/trace/__tests__/journal.test.ts
+PASS src/__tests__/integration.test.ts
+PASS src/ui/__tests__/approvalPrompt.test.ts
+PASS src/mcp/__tests__/scopedOAuth.test.ts
+PASS src/tools/__tests__/argumentValidation.test.ts
+PASS src/auth/openai/__tests__/auth.test.ts
+PASS src/trace/__tests__/measurements.test.ts
+PASS src/config/__tests__/sandboxConfiguration.test.ts
+PASS src/config/__tests__/permissionStore.test.ts
+PASS src/auth/openai/__tests__/sandboxLifetime.test.ts
+PASS src/tools/__tests__/boundary.test.ts
+PASS src/auth/openai/__tests__/workflow.test.ts
+PASS src/ui/__tests__/turnInput.test.ts
+PASS src/ui/__tests__/operatorShellTrace.test.ts
+PASS src/cli/__tests__/resumeCli.test.ts (8.785 s)
+PASS src/agent-core/__tests__/toolDisplay.test.ts
+PASS src/ui/__tests__/subscriptionBudgets.test.ts
+PASS src/ui/__tests__/formatting.test.ts
+PASS src/__tests__/projectConfigReproduction.test.ts (5.398 s)
+PASS src/context/__tests__/memoryManager.test.ts
+PASS src/__tests__/interactiveSteering.test.ts
+PASS src/ui/__tests__/terminal.test.ts
+PASS src/skills/__tests__/loader.test.ts
+PASS src/__tests__/stableAgentPrefix.test.ts
+PASS src/ui/__tests__/colors.test.ts
+PASS src/__tests__/mcpLogin.test.ts
+PASS src/sessions/__tests__/sessionStoragePrune.test.ts
+PASS src/ui/input/__tests__/pasteHandler.test.ts
+PASS src/cli/__tests__/sessionInspection.test.ts
+PASS src/config/__tests__/projectPermissions.test.ts
+PASS src/cli/__tests__/traceStartup.test.ts (6.537 s)
+PASS src/mcp/__tests__/manager.test.ts (5.425 s)
+PASS src/ui/toolDisplay/__tests__/render.test.ts
+PASS src/agent-core/__tests__/protocol.test.ts
+PASS src/ui/__tests__/toolDisplayIntegration.test.ts
+PASS src/ui/__tests__/permissionsCommand.test.ts
+PASS src/ui/__tests__/replaySession.test.ts
+PASS src/policy/__tests__/rules.test.ts
+PASS src/ui/__tests__/replUi.test.ts
+PASS src/__tests__/recoveryBehavior.test.ts
+PASS src/__tests__/interactiveBashSession.test.ts
+PASS src/sessions/__tests__/sessionStoreContract.test.ts
+PASS src/sessions/__tests__/agentDurableHistory.test.ts
+PASS src/skills/__tests__/boundary.test.ts
+PASS src/__tests__/agentToolDisplay.test.ts
+PASS src/ui/__tests__/typeahead.test.ts
+PASS src/mcp/__tests__/remoteTransport.test.ts
+PASS src/__tests__/recovery.integration.test.ts
+PASS src/cli/__tests__/args.test.ts
+PASS src/ui/input/__tests__/clipboardImage.test.ts
+PASS src/tools/__tests__/runShellCommand.test.ts
+PASS src/__tests__/agentsMd.test.ts
+PASS src/context/__tests__/boundary.test.ts
+PASS src/tools/__tests__/lineDiff.test.ts
+PASS src/ui/__tests__/symbols.test.ts
+PASS src/tools/__tests__/registry.test.ts
+PASS src/ui/__tests__/interactiveInput.test.ts
+PASS src/__tests__/openrouter.integration.test.ts
+PASS src/sessions/__tests__/recoveryJournalState.test.ts
+PASS src/config/__tests__/configurationValidation.test.ts
+PASS src/config/__tests__/configuredDiscovery.test.ts
+PASS src/sessions/__tests__/sessionRestore.test.ts
+PASS src/mcp/__tests__/toolFilters.test.ts
+PASS src/config/__tests__/runtimeConfig.test.ts
+PASS src/tools/__tests__/processGroup.test.ts
+PASS src/config/__tests__/providersConfig.test.ts
+PASS src/__tests__/scratchpadAgent.test.ts
+PASS src/tools/__tests__/globalInstallGuard.test.ts
+PASS src/ui/__tests__/spinner.test.ts
+PASS src/ui/__tests__/toolMenu.test.ts
+PASS src/__tests__/sessionCacheUsage.test.ts
+PASS src/tools/__tests__/searchContainment.test.ts
+PASS src/__tests__/sandboxDelegation.test.ts
+PASS src/__tests__/chatSubmission.test.ts
+PASS src/__tests__/projectConfigStartup.test.ts (7.369 s)
+PASS src/config/__tests__/configuredRuntime.test.ts
+PASS src/config/__tests__/projectPermissionWrites.test.ts
+PASS src/__tests__/agentSteering.test.ts
+PASS src/cli/__tests__/traceFailure.test.ts
+PASS src/ui/__tests__/pasteCache.test.ts
+PASS src/ui/input/__tests__/parseKeypress.test.ts
+
+<--- Last few GCs --->
+
+[346:0xe9820e480000]    94622 ms: Mark-Compact 952.0 (985.8) -> 948.8 (988.1) MB, pooled: 0 MB, 410.59 / 0.04 ms  (average mu = 0.318, current mu = 0.260) allocation failure; scavenge might not succeed
+[346:0xe9820e480000]    95130 ms: Mark-Compact 952.6 (988.6) -> 949.6 (989.1) MB, pooled: 0 MB, 398.02 / 0.10 ms  (average mu = 0.272, current mu = 0.217) allocation failure; GC in old space requested
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0xf0546c node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+ 2: 0x13057bc v8::Utils::ReportOOMFailure(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [node]
+ 3: 0x1305894 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [node]
+ 4: 0x158097c  [node]
+ 5: 0x15809ac  [node]
+ 6: 0x1580d04 v8::internal::Heap::RecomputeLimits(v8::internal::GarbageCollector, v8::base::TimeTicks) [node]
+ 7: 0x15904a4  [node]
+ 8: 0x1594104  [node]
+ 9: 0x1f7a934  [node]
+Aborted (core dumped)

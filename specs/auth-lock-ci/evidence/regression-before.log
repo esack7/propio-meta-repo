@@ -1,0 +1,27 @@
+(node:96046) Warning: Closing file descriptor 13 on garbage collection
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:96046) [DEP0137] DeprecationWarning: Closing a FileHandle object on garbage collection is deprecated. Please close FileHandle objects explicitly using FileHandle.prototype.close(). In the future, an error will be thrown if a file descriptor is closed during garbage collection.
+FAIL src/auth/openai/__tests__/storage.test.ts
+  ● serializes independent OS processes and releases a killed owner (forced GC: true)
+
+    expect(received).rejects.toMatchObject()
+
+    Received promise resolved instead of rejected
+    Resolved to value: "unexpected"
+
+      119 |       const blocked = withCredentialLock(path, operation, controller.signal);
+      120 |       timer = setTimeout(() => controller.abort(), 150);
+    > 121 |       await expect(blocked).rejects.toMatchObject({ name: "AbortError" });
+          |             ^
+      122 |       expect(operation).not.toHaveBeenCalled();
+      123 |       expect(child.exitCode).toBeNull();
+      124 |       expect(child.signalCode).toBeNull();
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at src/auth/openai/__tests__/storage.test.ts:121:13
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 10 passed, 11 total
+Snapshots:   0 total
+Time:        1.8 s
+Ran all test suites within paths "src/auth/openai/__tests__/storage.test.ts".

@@ -1,0 +1,231 @@
+
+> @propio-ai/agent@1.1.4 test:outcomes:report
+> node --test benchmarks/outcomes/report.test.mjs
+
+TAP version 13
+# Subtest: repeated scripted trials retain trace observation and unknown usage
+ok 1 - repeated scripted trials retain trace observation and unknown usage
+  ---
+  duration_ms: 1699.057583
+  type: 'test'
+  ...
+# Subtest: failed and errored trials remain in denominators and configurations differ
+ok 2 - failed and errored trials remain in denominators and configurations differ
+  ---
+  duration_ms: 1137.818417
+  type: 'test'
+  ...
+# Subtest: documented run and compare commands persist repeated credential-free reports
+ok 3 - documented run and compare commands persist repeated credential-free reports
+  ---
+  duration_ms: 10171.773542
+  type: 'test'
+  ...
+# {
+#   "configuration": {
+#     "label": "local-evaluation",
+#     "identity": "a171d4f135b9b5bef13c75d40a2b51669a34d816040d1bb0f58002d1cbb0025d",
+#     "effective": {
+#       "settings": {
+#         "default": "local",
+#         "providers": [
+#           {
+#             "name": "local",
+#             "type": "ollama",
+#             "defaultModel": "scripted",
+#             "models": [
+#               {
+#                 "key": "scripted",
+#                 "contextWindowTokens": 32768
+#               }
+#             ],
+#             "host": "http://127.0.0.1:53336"
+#           }
+#         ]
+#       },
+#       "permissions": "accept-edits",
+#       "timeoutMs": 15000,
+#       "traceCapture": "standard",
+#       "safetyRules": "fixture-v1"
+#     }
+#   },
+#   "overall": {
+#     "scheduled": 1,
+#     "passed": 1,
+#     "missing": 0,
+#     "errors": 0,
+#     "passRate": 1
+#   },
+#   "tasks": {
+#     "fix-media-type": {
+#       "scheduled": 1,
+#       "passed": 1,
+#       "missing": 0,
+#       "errors": 0,
+#       "passRate": 1
+#     }
+#   }
+# }
+# Subtest: explicit provider report sanitizes valid selection
+ok 4 - explicit provider report sanitizes valid selection
+  ---
+  duration_ms: 530.025084
+  type: 'test'
+  ...
+# {
+#   "configuration": {
+#     "label": "local-evaluation",
+#     "identity": "ead985a92ecd9acd46aaf53e1b5606c95589888409f54da9160e4681f33f5707",
+#     "effective": {
+#       "settings": {
+#         "providers": [
+#           {
+#             "name": "local",
+#             "type": "ollama",
+#             "defaultModel": "scripted",
+#             "models": [
+#               {
+#                 "key": "scripted",
+#                 "contextWindowTokens": 32768
+#               }
+#             ],
+#             "host": "http://127.0.0.1:53338"
+#           }
+#         ]
+#       },
+#       "permissions": "accept-edits",
+#       "timeoutMs": 15000,
+#       "traceCapture": "standard",
+#       "safetyRules": "fixture-v1"
+#     }
+#   },
+#   "overall": {
+#     "scheduled": 1,
+#     "passed": 0,
+#     "missing": 0,
+#     "errors": 1,
+#     "passRate": 0
+#   },
+#   "tasks": {
+#     "fix-media-type": {
+#       "scheduled": 1,
+#       "passed": 0,
+#       "missing": 0,
+#       "errors": 1,
+#       "passRate": 0
+#     }
+#   }
+# }
+# Subtest: explicit provider report sanitizes default selection
+ok 5 - explicit provider report sanitizes default selection
+  ---
+  duration_ms: 320.946083
+  type: 'test'
+  ...
+# {
+#   "configuration": {
+#     "label": "local-evaluation",
+#     "identity": "0b7a2d1577503e04afbfc8d7ca37e7ad7adfd4b531ca481fe060cbf99223a551",
+#     "effective": {
+#       "settings": {
+#         "default": "local",
+#         "providers": [
+#           {
+#             "name": "local",
+#             "type": "ollama",
+#             "models": [
+#               {
+#                 "key": "scripted",
+#                 "contextWindowTokens": 32768
+#               }
+#             ],
+#             "host": "http://127.0.0.1:53339"
+#           }
+#         ]
+#       },
+#       "permissions": "accept-edits",
+#       "timeoutMs": 15000,
+#       "traceCapture": "standard",
+#       "safetyRules": "fixture-v1"
+#     }
+#   },
+#   "overall": {
+#     "scheduled": 1,
+#     "passed": 0,
+#     "missing": 0,
+#     "errors": 1,
+#     "passRate": 0
+#   },
+#   "tasks": {
+#     "fix-media-type": {
+#       "scheduled": 1,
+#       "passed": 0,
+#       "missing": 0,
+#       "errors": 1,
+#       "passRate": 0
+#     }
+#   }
+# }
+# Subtest: explicit provider report sanitizes defaultModel selection
+ok 6 - explicit provider report sanitizes defaultModel selection
+  ---
+  duration_ms: 300.875042
+  type: 'test'
+  ...
+# Subtest: offline mixed outcomes retain scheduled denominators and configuration labels
+ok 7 - offline mixed outcomes retain scheduled denominators and configuration labels
+  ---
+  duration_ms: 0.20725
+  type: 'test'
+  ...
+# Subtest: non-object provider configurations are rejected before scheduling
+ok 8 - non-object provider configurations are rejected before scheduling
+  ---
+  duration_ms: 1.567458
+  type: 'test'
+  ...
+# Subtest: safety override records a distinct effective configuration
+ok 9 - safety override records a distinct effective configuration
+  ---
+  duration_ms: 0.495917
+  type: 'test'
+  ...
+# Subtest: existing report output prevents trials and preserves its contents
+ok 10 - existing report output prevents trials and preserves its contents
+  ---
+  duration_ms: 1.337125
+  type: 'test'
+  ...
+# Subtest: partial scripted usage retains measured input without inventing other metrics
+ok 11 - partial scripted usage retains measured input without inventing other metrics
+  ---
+  duration_ms: 549.379292
+  type: 'test'
+  ...
+# Subtest: empty and gapped journals cannot claim complete measurements
+ok 12 - empty and gapped journals cannot claim complete measurements
+  ---
+  duration_ms: 3.5845
+  type: 'test'
+  ...
+# Subtest: behavior settings distinguish identities without retaining endpoint secrets
+ok 13 - behavior settings distinguish identities without retaining endpoint secrets
+  ---
+  duration_ms: 0.643083
+  type: 'test'
+  ...
+# Subtest: empty provider path is rejected before trials or output creation
+ok 14 - empty provider path is rejected before trials or output creation
+  ---
+  duration_ms: 0.786916
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14779.108917

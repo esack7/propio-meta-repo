@@ -17,10 +17,23 @@
         "lock-safety",
         "quality"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
+      "status": "review",
+      "branch": "codex/auth-lock-ci-lock-serialization",
+      "pr": 141,
+      "evidence": {
+        "linux-reproduction": {
+          "commit": "8842f9f28dfa89da3ac43e509efe5532dbb8671f",
+          "check": "evidence/docker-baseline-9d0630cc.json and docker-candidate-8842f9f2.json: Linux x64/ARM64 forced-GC baseline live-owner exclusion failure, corrected probes and 11 storage tests pass on each; ARM64 full suite 3,200 tests passes with 2 workers and 256MB idle recycling. Full Ubuntu x64 PR CI passes on Node 20 and 24.10.0 (evidence/pr-ci-46522312272.json)."
+        },
+        "lock-safety": {
+          "commit": "8842f9f28dfa89da3ac43e509efe5532dbb8671f",
+          "check": "Candidate storage.test.ts regression: forced GC while owner stays alive; contender abort never invokes callback; SIGKILL recovery, original non-forced scenario and private/permanent path cases pass. New test failed old lock.ts (evidence/regression-before.log)."
+        },
+        "quality": {
+          "commit": "8842f9f28dfa89da3ac43e509efe5532dbb8671f",
+          "check": "evidence/native-checks.json: 186 suites / 3,200 tests / 65 snapshots, build, format, Fallow audit/check and outcome runner/safety/report pass. PR #141 all required checks pass in run 46522312272 at this exact head (evidence/pr-141.json and pr-ci-46522312272.json); independent owner review requested."
+        }
+      },
       "factory_checks": {
         "linux-reproduction": [
           [
@@ -46,8 +59,9 @@
           ]
         ]
       },
-      "pr_title": "fix(auth): preserve cross-process credential lock exclusion",
-      "note": "Diagnose exact Linux failure before selecting test or production repair. Keep independent-process cancellation/recovery proofs and record Docker before/after evidence."
+      "pr_title": "fix(auth): retain credential lock handles until release",
+      "note": "Ready PR #141 at signed head 8842f9f28dfa89da3ac43e509efe5532dbb8671f. Native/Docker checks and all required Ubuntu x64 CI checks pass, including Node 20 and 24.10.0 (run 46522312272, attempt 1). Independent owner review and merge decision pending. Keep worktree open and Phase 10 closed; no automated factory approval is claimed.",
+      "start_order": 1
     }
   ]
 }

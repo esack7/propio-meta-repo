@@ -1,0 +1,42 @@
+
+> @propio-ai/agent@1.1.4 pretest
+> npm run test:outcomes:coding
+
+
+> @propio-ai/agent@1.1.4 test:outcomes:coding
+> node benchmarks/outcomes/coding.test.mjs
+
+✔ the registry fixture starts red, a real fix turns it green, and changing the check fails grading (48.897084ms)
+✔ fix-media-type restores original inputs after an earlier trial is tampered with (4.828467ms)
+✔ extend-locales restores original inputs after an earlier trial is tampered with (2.381379ms)
+✔ locale grading requires both translations, unchanged existing keys, and the exact file set (9.52485ms)
+✔ damaged candidate files produce failing outcomes (5.133509ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.839794
+
+> @propio-ai/agent@1.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest --runInBand --runTestsByPath src/auth/openai/__tests__/storage.test.ts
+
+PASS src/auth/openai/__tests__/storage.test.ts
+  ✓ does not treat startup output or unrelated IPC as lock ownership (127 ms)
+  ✓ serializes independent OS processes and releases a killed owner without age or PID inference (321 ms)
+  ✓ migrates under both protocols, retains registration/host and retires only the selected source (62 ms)
+  ✓ refuses a POC lock collision without copying a second rotating token set (7 ms)
+  ✓ keeps defaults intact for cancelled and session-only API setup (4 ms)
+  ✓ cancels API setup before changing configuration for replies %j (1 ms)
+  ✓ cancels API setup before changing configuration for replies "1"
+  ✓ cancels API setup before changing configuration for replies "1" (1 ms)
+  ✓ cancels API setup before changing configuration for replies "1" (18 ms)
+  ✓ retains a session selection and reports a failed default save (32 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        1.152 s
+Ran all test suites within paths "src/auth/openai/__tests__/storage.test.ts".

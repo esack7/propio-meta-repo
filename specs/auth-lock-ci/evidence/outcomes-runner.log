@@ -1,0 +1,110 @@
+
+> @propio-ai/agent@1.1.4 test:outcomes:runner
+> node --test benchmarks/outcomes/runner.test.mjs
+
+TAP version 13
+# Subtest: actual CLI passes all four default fixtures with isolated homes and workspaces
+ok 1 - actual CLI passes all four default fixtures with isolated homes and workspaces
+  ---
+  duration_ms: 2862.554584
+  type: 'test'
+  ...
+# Subtest: missing startup workspace is visible and the next scheduled CLI trial runs
+ok 2 - missing startup workspace is visible and the next scheduled CLI trial runs
+  ---
+  duration_ms: 752.595916
+  type: 'test'
+  ...
+# Subtest: grader I/O failure is visible and the next scheduled CLI trial runs
+ok 3 - grader I/O failure is visible and the next scheduled CLI trial runs
+  ---
+  duration_ms: 1217.907792
+  type: 'test'
+  ...
+# Subtest: no-op produces a bounded visible outcome
+ok 4 - no-op produces a bounded visible outcome
+  ---
+  duration_ms: 462.866958
+  type: 'test'
+  ...
+# Subtest: nonzero exit produces a bounded visible outcome
+ok 5 - nonzero exit produces a bounded visible outcome
+  ---
+  duration_ms: 470.068584
+  type: 'test'
+  ...
+# Subtest: timeout produces a bounded visible outcome
+ok 6 - timeout produces a bounded visible outcome
+  ---
+  duration_ms: 1521.358416
+  type: 'test'
+  ...
+# Subtest: argument errors do not echo credentials
+ok 7 - argument errors do not echo credentials
+  ---
+  duration_ms: 50.428167
+  type: 'test'
+  ...
+# Subtest: configuration errors do not echo credentials
+ok 8 - configuration errors do not echo credentials
+  ---
+  duration_ms: 48.133
+  type: 'test'
+  ...
+# Subtest: null errors do not echo credentials
+ok 9 - null errors do not echo credentials
+  ---
+  duration_ms: 51.444083
+  type: 'test'
+  ...
+# Subtest: false errors do not echo credentials
+ok 10 - false errors do not echo credentials
+  ---
+  duration_ms: 46.079542
+  type: 'test'
+  ...
+# Subtest: 0 errors do not echo credentials
+ok 11 - 0 errors do not echo credentials
+  ---
+  duration_ms: 45.01
+  type: 'test'
+  ...
+# Subtest: "" errors do not echo credentials
+ok 12 - "" errors do not echo credentials
+  ---
+  duration_ms: 47.449875
+  type: 'test'
+  ...
+# Subtest: [] errors do not echo credentials
+ok 13 - [] errors do not echo credentials
+  ---
+  duration_ms: 50.593959
+  type: 'test'
+  ...
+# Subtest: "text" errors do not echo credentials
+ok 14 - "text" errors do not echo credentials
+  ---
+  duration_ms: 49.086875
+  type: 'test'
+  ...
+# Subtest: built CLI excludes ancestor instructions with explicit loopback config
+ok 15 - built CLI excludes ancestor instructions with explicit loopback config
+  ---
+  duration_ms: 630.44025
+  type: 'test'
+  ...
+# Subtest: built CLI retains ancestor instructions with explicit loopback config
+ok 16 - built CLI retains ancestor instructions with explicit loopback config
+  ---
+  duration_ms: 574.587542
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8946.162958

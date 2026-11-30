@@ -1,0 +1,217 @@
+
+> @propio-ai/agent@1.1.4 pretest
+> npm run test:outcomes:coding
+
+
+> @propio-ai/agent@1.1.4 test:outcomes:coding
+> node benchmarks/outcomes/coding.test.mjs
+
+✔ the registry fixture starts red, a real fix turns it green, and changing the check fails grading (46.0365ms)
+✔ fix-media-type restores original inputs after an earlier trial is tampered with (4.540374ms)
+✔ extend-locales restores original inputs after an earlier trial is tampered with (3.993649ms)
+✔ locale grading requires both translations, unchanged existing keys, and the exact file set (10.516806ms)
+✔ damaged candidate files produce failing outcomes (4.796737ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.688936
+
+> @propio-ai/agent@1.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest --config {"preset":"ts-jest/presets/default-esm","testEnvironment":"node","injectGlobals":true,"setupFilesAfterEnv":["<rootDir>/jest.setup.js"],"extensionsToTreatAsEsm":[".ts"],"moduleNameMapper":{"^(\\.{1,2}/.*)\\.js$":"$1"},"transform":{"^.+\\.tsx?$":["ts-jest",{"useESM":true}]},"roots":["<rootDir>/src"],"testMatch":["**/__tests__/**/*.test.ts"],"moduleFileExtensions":["ts","tsx","js","jsx","json","node"],"collectCoverageFrom":["src/**/*.ts","!src/**/*.test.ts","!src/**/index.ts"],"maxWorkers":2,"workerIdleMemoryLimit":"256MB"}
+
+PASS src/context/__tests__/contextManager.test.ts
+PASS src/policy/__tests__/engine.test.ts
+PASS src/ui/__tests__/promptComposer.test.ts
+PASS src/context/__tests__/persistence.test.ts
+PASS src/permissions/__tests__/toolPermissions.test.ts
+PASS src/__tests__/agent.test.ts
+PASS src/agent-core/__tests__/runtime.test.ts
+PASS src/context/__tests__/promptBuilder.test.ts
+PASS src/ui/__tests__/chatPromptSession.test.ts
+PASS src/ui/__tests__/assistantTurnRenderer.test.ts
+PASS src/sessions/__tests__/sessionHistory.test.ts
+PASS src/__tests__/fullCapture.test.ts
+PASS src/agent-core/__tests__/session.test.ts
+PASS src/__tests__/agentPermissions.test.ts
+PASS src/sessions/__tests__/sessionCommands.test.ts
+PASS src/tools/__tests__/display.test.ts
+PASS src/cli/__tests__/traceCommand.test.ts
+PASS src/mcp/__tests__/boundary.test.ts
+PASS src/cli/__tests__/turnSession.test.ts
+PASS src/__tests__/agentModes.test.ts
+PASS src/__tests__/projectConfigTrace.test.ts
+PASS src/ui/__tests__/contextInspector.test.ts
+PASS src/context/__tests__/summaryManager.test.ts
+PASS src/tools/__tests__/implementations.test.ts
+PASS src/__tests__/markdownRenderer.test.ts
+PASS src/agent-core/__tests__/steering.test.ts
+PASS src/trace/__tests__/journal.test.ts
+PASS src/ui/__tests__/approvalPrompt.test.ts
+PASS src/__tests__/integration.test.ts
+PASS src/tools/__tests__/argumentValidation.test.ts
+PASS src/mcp/__tests__/scopedOAuth.test.ts
+PASS src/trace/__tests__/measurements.test.ts
+PASS src/config/__tests__/sandboxConfiguration.test.ts
+PASS src/config/__tests__/permissionStore.test.ts
+PASS src/auth/openai/__tests__/auth.test.ts
+PASS src/tools/__tests__/boundary.test.ts
+PASS src/auth/openai/__tests__/workflow.test.ts
+PASS src/ui/__tests__/turnInput.test.ts
+PASS src/ui/__tests__/operatorShellTrace.test.ts
+PASS src/auth/openai/__tests__/sandboxLifetime.test.ts (5.84 s)
+PASS src/agent-core/__tests__/toolDisplay.test.ts
+PASS src/ui/__tests__/subscriptionBudgets.test.ts
+PASS src/ui/__tests__/formatting.test.ts
+PASS src/cli/__tests__/resumeCli.test.ts (12.552 s)
+PASS src/context/__tests__/memoryManager.test.ts
+PASS src/__tests__/interactiveSteering.test.ts
+PASS src/ui/__tests__/terminal.test.ts
+PASS src/skills/__tests__/loader.test.ts
+PASS src/__tests__/stableAgentPrefix.test.ts
+PASS src/__tests__/projectConfigReproduction.test.ts (8.154 s)
+PASS src/ui/__tests__/colors.test.ts
+PASS src/sessions/__tests__/sessionStoragePrune.test.ts
+PASS src/ui/input/__tests__/pasteHandler.test.ts
+PASS src/cli/__tests__/sessionInspection.test.ts
+PASS src/__tests__/mcpLogin.test.ts
+PASS src/config/__tests__/projectPermissions.test.ts
+PASS src/mcp/__tests__/manager.test.ts (5.091 s)
+PASS src/ui/toolDisplay/__tests__/render.test.ts
+PASS src/agent-core/__tests__/protocol.test.ts
+PASS src/ui/__tests__/toolDisplayIntegration.test.ts
+PASS src/ui/__tests__/permissionsCommand.test.ts
+PASS src/ui/__tests__/replaySession.test.ts
+PASS src/policy/__tests__/rules.test.ts
+PASS src/ui/__tests__/replUi.test.ts
+PASS src/cli/__tests__/traceStartup.test.ts (7.241 s)
+PASS src/__tests__/recoveryBehavior.test.ts
+PASS src/auth/openai/__tests__/storage.test.ts
+PASS src/__tests__/interactiveBashSession.test.ts
+PASS src/sessions/__tests__/agentDurableHistory.test.ts
+PASS src/skills/__tests__/boundary.test.ts
+PASS src/__tests__/agentToolDisplay.test.ts
+PASS src/ui/__tests__/typeahead.test.ts
+PASS src/mcp/__tests__/remoteTransport.test.ts
+PASS src/sessions/__tests__/sessionStoreContract.test.ts (6.545 s)
+PASS src/cli/__tests__/args.test.ts
+PASS src/ui/input/__tests__/clipboardImage.test.ts
+PASS src/tools/__tests__/runShellCommand.test.ts
+PASS src/__tests__/agentsMd.test.ts
+PASS src/context/__tests__/boundary.test.ts
+PASS src/__tests__/recovery.integration.test.ts
+PASS src/ui/__tests__/symbols.test.ts
+PASS src/tools/__tests__/registry.test.ts
+PASS src/tools/__tests__/lineDiff.test.ts
+PASS src/ui/__tests__/interactiveInput.test.ts
+PASS src/__tests__/openrouter.integration.test.ts
+PASS src/sessions/__tests__/recoveryJournalState.test.ts
+PASS src/config/__tests__/configurationValidation.test.ts
+PASS src/config/__tests__/configuredDiscovery.test.ts
+PASS src/sessions/__tests__/sessionRestore.test.ts
+PASS src/mcp/__tests__/toolFilters.test.ts
+PASS src/config/__tests__/runtimeConfig.test.ts
+PASS src/config/__tests__/providersConfig.test.ts
+PASS src/__tests__/scratchpadAgent.test.ts
+PASS src/tools/__tests__/globalInstallGuard.test.ts
+PASS src/ui/__tests__/spinner.test.ts
+PASS src/ui/__tests__/toolMenu.test.ts
+PASS src/__tests__/sessionCacheUsage.test.ts
+PASS src/tools/__tests__/searchContainment.test.ts
+PASS src/__tests__/sandboxDelegation.test.ts
+PASS src/__tests__/chatSubmission.test.ts
+PASS src/tools/__tests__/processGroup.test.ts
+PASS src/config/__tests__/configuredRuntime.test.ts
+PASS src/config/__tests__/projectPermissionWrites.test.ts
+PASS src/__tests__/agentSteering.test.ts
+PASS src/cli/__tests__/traceFailure.test.ts
+PASS src/ui/__tests__/pasteCache.test.ts
+PASS src/ui/input/__tests__/parseKeypress.test.ts
+PASS src/__tests__/commandImages.test.ts
+PASS src/ui/__tests__/mcpMenu.test.ts
+PASS src/agent-core/__tests__/protocolFixtures.test.ts
+PASS src/ui/__tests__/modelMenu.test.ts
+PASS src/ui/__tests__/keyLineReader.test.ts
+PASS src/__tests__/interactiveEscape.test.ts
+PASS src/permissions/__tests__/sandboxPaths.test.ts
+PASS src/__tests__/providerGuidanceShape.test.ts
+PASS src/__tests__/projectConfigStartup.test.ts (8.459 s)
+PASS src/permissions/__tests__/targets.test.ts
+PASS src/ui/__tests__/promptHistory.test.ts
+PASS src/sessions/__tests__/durableEventLog.test.ts
+PASS src/context/__tests__/tokenEstimatorRegression.test.ts
+PASS src/fileSearch/__tests__/fileSearchIndex.test.ts
+PASS src/ui/input/__tests__/parseDroppedPaths.test.ts
+PASS src/skills/__tests__/registry.test.ts
+PASS src/ui/__tests__/slashCommands.test.ts
+PASS src/scratchpad/__tests__/scratchpad.test.ts
+PASS src/fileSearch/__tests__/syntheticMention.test.ts
+PASS src/config/__tests__/mcpCredentialStore.test.ts
+PASS src/auth/openai/__tests__/budgets.test.ts
+PASS src/__tests__/permissionsStartup.test.ts
+PASS src/sessions/__tests__/sessionCrashRecovery.test.ts
+PASS src/__tests__/approvalRendering.test.ts
+PASS src/sessions/__tests__/sessionWriter.test.ts (9.601 s)
+PASS src/modes/__tests__/policies.test.ts
+PASS src/prompt/__tests__/compileSystemPrompt.test.ts
+PASS src/tools/__tests__/metadata.test.ts
+PASS src/__tests__/agentLiveOutput.test.ts
+PASS src/__tests__/agentSyntheticMention.test.ts
+PASS src/ui/input/__tests__/expandSubmit.test.ts
+PASS src/ui/input/__tests__/promptSubmission.test.ts
+PASS src/ui/input/__tests__/imagePaste.test.ts
+PASS src/__tests__/cacheUsageProbe.test.ts
+PASS src/config/__tests__/projectConfig.test.ts
+PASS src/modes/__tests__/prompts.test.ts
+PASS src/ui/__tests__/promptState.test.ts
+PASS src/modes/__tests__/bashPolicy.test.ts
+PASS src/ui/__tests__/historySearch.test.ts
+PASS src/mcp/__tests__/cleanup.test.ts
+PASS src/agent-core/__tests__/toolOutput.test.ts
+PASS src/cli/__tests__/exit.test.ts (5.68 s)
+PASS src/__tests__/cliDefaultSystemPrompt.test.ts
+PASS src/mcp/__tests__/config.test.ts
+PASS src/ui/__tests__/statusRenderer.test.ts
+PASS src/ui/__tests__/processBashCommand.test.ts
+PASS src/__tests__/packageVersion.test.ts
+PASS src/config/__tests__/fileLockUnavailable.test.ts
+PASS src/fileSearch/__tests__/attachmentResolver.test.ts
+PASS src/auth/openai/__tests__/runtimeReview.test.ts
+PASS src/prompt/__tests__/systemPromptSectionRegistry.test.ts
+PASS src/prompt/__tests__/gitOverflow.test.ts
+PASS src/ui/__tests__/abortState.test.ts
+PASS src/ui/__tests__/promptEditor.test.ts
+PASS src/mcp/__tests__/tool.test.ts
+PASS src/auth/openai/__tests__/catalog.test.ts
+PASS src/policy/__tests__/boundary.test.ts
+PASS src/modes/__tests__/planFile.test.ts
+PASS src/ui/__tests__/turnCancelListener.test.ts
+PASS src/tools/__tests__/shellParity.test.ts
+PASS src/fileSearch/__tests__/mentionParser.test.ts
+PASS src/prompt/__tests__/systemPromptContext.test.ts
+PASS src/__tests__/index.test.ts
+PASS src/ui/__tests__/liveOutput.test.ts
+PASS src/skills/__tests__/discovery.test.ts
+PASS src/ui/__tests__/transcriptRenderer.test.ts
+PASS src/ui/__tests__/sessionVisibility.test.ts
+PASS src/modes/__tests__/types.test.ts
+PASS src/__tests__/indexHelpers.test.ts
+PASS src/ui/__tests__/typeahead.skill.test.ts
+PASS src/ui/__tests__/terminalWriter.test.ts
+PASS src/ui/input/__tests__/collapsePaste.test.ts
+PASS src/ui/__tests__/inputModes.test.ts
+PASS src/ui/__tests__/banner.test.ts
+PASS src/mcp/__tests__/toolName.test.ts
+PASS src/__tests__/diagnostics.test.ts
+PASS src/ui/input/__tests__/bracketedPaste.test.ts
+PASS src/sessions/__tests__/sessionId.test.ts
+PASS src/sessions/__tests__/sessionWriterUnavailable.test.ts
+
+Test Suites: 186 passed, 186 total
+Tests:       3200 passed, 3200 total
+Snapshots:   65 passed, 65 total
+Time:        78.409 s
+Ran all test suites.

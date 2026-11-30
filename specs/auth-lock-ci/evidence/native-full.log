@@ -1,0 +1,58 @@
+
+> @propio-ai/agent@1.1.4 pretest
+> npm run test:outcomes:coding
+
+
+> @propio-ai/agent@1.1.4 test:outcomes:coding
+> node benchmarks/outcomes/coding.test.mjs
+
+TAP version 13
+# Subtest: the registry fixture starts red, a real fix turns it green, and changing the check fails grading
+ok 1 - the registry fixture starts red, a real fix turns it green, and changing the check fails grading
+  ---
+  duration_ms: 63.091083
+  type: 'test'
+  ...
+# Subtest: fix-media-type restores original inputs after an earlier trial is tampered with
+ok 2 - fix-media-type restores original inputs after an earlier trial is tampered with
+  ---
+  duration_ms: 4.219208
+  type: 'test'
+  ...
+# Subtest: extend-locales restores original inputs after an earlier trial is tampered with
+ok 3 - extend-locales restores original inputs after an earlier trial is tampered with
+  ---
+  duration_ms: 2.705542
+  type: 'test'
+  ...
+# Subtest: locale grading requires both translations, unchanged existing keys, and the exact file set
+ok 4 - locale grading requires both translations, unchanged existing keys, and the exact file set
+  ---
+  duration_ms: 4.52675
+  type: 'test'
+  ...
+# Subtest: damaged candidate files produce failing outcomes
+ok 5 - damaged candidate files produce failing outcomes
+  ---
+  duration_ms: 3.094625
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 83.005083
+
+> @propio-ai/agent@1.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest --maxWorkers=2
+
+
+Test Suites: 186 passed, 186 total
+Tests:       3200 passed, 3200 total
+Snapshots:   65 passed, 65 total
+Time:        83.659 s
+Ran all test suites.

@@ -1,0 +1,43 @@
+
+> @propio-ai/agent@1.1.4 pretest
+> npm run test:outcomes:coding
+
+
+> @propio-ai/agent@1.1.4 test:outcomes:coding
+> node benchmarks/outcomes/coding.test.mjs
+
+✔ the registry fixture starts red, a real fix turns it green, and changing the check fails grading (1144.013072ms)
+✔ fix-media-type restores original inputs after an earlier trial is tampered with (45.436545ms)
+✔ extend-locales restores original inputs after an earlier trial is tampered with (18.078107ms)
+✔ locale grading requires both translations, unchanged existing keys, and the exact file set (55.725745ms)
+✔ damaged candidate files produce failing outcomes (30.352833ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1340.305866
+
+> @propio-ai/agent@1.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest --runInBand --runTestsByPath src/auth/openai/__tests__/storage.test.ts
+
+PASS src/auth/openai/__tests__/storage.test.ts (13.424 s)
+  ✓ does not treat startup output or unrelated IPC as lock ownership (2250 ms)
+  ✓ serializes independent OS processes and releases a killed owner (forced GC: false) (2482 ms)
+  ✓ serializes independent OS processes and releases a killed owner (forced GC: true) (2726 ms)
+  ✓ migrates under both protocols, retains registration/host and retires only the selected source (120 ms)
+  ✓ refuses a POC lock collision without copying a second rotating token set (45 ms)
+  ✓ keeps defaults intact for cancelled and session-only API setup (25 ms)
+  ✓ cancels API setup before changing configuration for replies %j (6 ms)
+  ✓ cancels API setup before changing configuration for replies "1" (5 ms)
+  ✓ cancels API setup before changing configuration for replies "1" (3 ms)
+  ✓ cancels API setup before changing configuration for replies "1" (4 ms)
+  ✓ retains a session selection and reports a failed default save (7 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        14.662 s
+Ran all test suites within paths "src/auth/openai/__tests__/storage.test.ts".

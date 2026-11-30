@@ -1,0 +1,44 @@
+{
+  "commit": "8842f9f28dfa89da3ac43e509efe5532dbb8671f",
+  "baseline": "9d0630ccb77d1e15682443c7b17b62e293e26cb0",
+  "nativeRuntime": "v22.23.3",
+  "checks": {
+    "regressionBefore": {
+      "node": "v24.10.0",
+      "exit": 1,
+      "passed": 10,
+      "failed": 1,
+      "scope": "Candidate test with unchanged baseline lock.ts; forced GC let the contender run while owner remained alive."
+    },
+    "regressionAfter": {
+      "exit": 0,
+      "passed": 11
+    },
+    "fullSuite": {
+      "exit": 0,
+      "suites": 186,
+      "tests": 3200,
+      "snapshots": 65,
+      "arguments": [
+        "--maxWorkers=2"
+      ]
+    },
+    "build": 0,
+    "format:check": 0,
+    "fallow:audit": 0,
+    "fallow:check": 0,
+    "outcomes-runner": {
+      "exit": 0,
+      "tests": 16
+    },
+    "outcomes-safety": {
+      "exit": 0,
+      "tests": 15
+    },
+    "outcomes-report": {
+      "exit": 0,
+      "tests": 14
+    }
+  },
+  "review": "Ready PR requests independent owner review; no factory reviewer approval is claimed."
+}

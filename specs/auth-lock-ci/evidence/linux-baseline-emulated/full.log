@@ -1,0 +1,92 @@
+
+> @propio-ai/agent@1.1.4 pretest
+> npm run test:outcomes:coding
+
+
+> @propio-ai/agent@1.1.4 test:outcomes:coding
+> node benchmarks/outcomes/coding.test.mjs
+
+✔ the registry fixture starts red, a real fix turns it green, and changing the check fails grading (1223.826207ms)
+✔ fix-media-type restores original inputs after an earlier trial is tampered with (47.538911ms)
+✔ extend-locales restores original inputs after an earlier trial is tampered with (19.214767ms)
+✔ locale grading requires both translations, unchanged existing keys, and the exact file set (52.6105ms)
+✔ damaged candidate files produce failing outcomes (30.939811ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1425.216613
+
+> @propio-ai/agent@1.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest
+
+PASS src/__tests__/agent.test.ts (30.173 s)
+PASS src/context/__tests__/contextManager.test.ts
+PASS src/policy/__tests__/engine.test.ts
+PASS src/ui/__tests__/promptComposer.test.ts (5.704 s)
+PASS src/context/__tests__/persistence.test.ts
+PASS src/permissions/__tests__/toolPermissions.test.ts
+PASS src/agent-core/__tests__/runtime.test.ts
+PASS src/context/__tests__/promptBuilder.test.ts
+PASS src/ui/__tests__/assistantTurnRenderer.test.ts
+PASS src/ui/__tests__/chatPromptSession.test.ts
+PASS src/__tests__/fullCapture.test.ts (5.762 s)
+PASS src/sessions/__tests__/sessionHistory.test.ts
+PASS src/agent-core/__tests__/session.test.ts (5.003 s)
+PASS src/__tests__/agentPermissions.test.ts (9.197 s)
+FAIL src/mcp/__tests__/boundary.test.ts (49.612 s)
+  ● supports in-memory enable/disable and reconnect without a configuration file
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      153 | });
+      154 |
+    > 155 | it("supports in-memory enable/disable and reconnect without a configuration file", async () => {
+          | ^
+      156 |   const { manager, pidFile } = fixture();
+      157 |   await manager.initialize();
+      158 |   const first = readPid(pidFile);
+
+      at src/mcp/__tests__/boundary.test.ts:155:1
+
+PASS src/sessions/__tests__/sessionCommands.test.ts
+PASS src/tools/__tests__/display.test.ts (13.759 s)
+PASS src/cli/__tests__/traceCommand.test.ts
+PASS src/__tests__/agentModes.test.ts (10.76 s)
+PASS src/cli/__tests__/turnSession.test.ts
+PASS src/__tests__/projectConfigTrace.test.ts
+PASS src/__tests__/markdownRenderer.test.ts
+PASS src/ui/__tests__/contextInspector.test.ts
+PASS src/context/__tests__/summaryManager.test.ts
+PASS src/tools/__tests__/implementations.test.ts
+PASS src/agent-core/__tests__/steering.test.ts
+PASS src/trace/__tests__/journal.test.ts
+PASS src/__tests__/integration.test.ts
+PASS src/ui/__tests__/approvalPrompt.test.ts
+FAIL src/mcp/__tests__/scopedOAuth.test.ts (6.154 s)
+  ● isolates owners, serializes rotated refresh, and rejects late responses after clearing
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      82 |       (await store.load(key("b"))).tokens,
+      83 |     );
+    > 84 |     expect(local.sessions.size).toBe(2);
+         |                                 ^
+      85 |     expect((await call(a)).status).toBe("success");
+      86 |     expect((await call(b)).status).toBe("success");
+      87 |     expect((await call(a)).content).not.toBe((await call(b)).content);
+
+      at Object.<anonymous> (src/mcp/__tests__/scopedOAuth.test.ts:84:33)
+
+PASS src/tools/__tests__/argumentValidation.test.ts
+PASS src/auth/openai/__tests__/auth.test.ts (5.989 s)
+PASS src/trace/__tests__/measurements.test.ts
+PASS src/config/__tests__/sandboxConfiguration.test.ts (9.647 s)
+Killed
