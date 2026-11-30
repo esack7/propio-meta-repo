@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "provider-capabilities",
-  "working_agreement": "Implement all Phase 9 slices using the mixed factory profile, Codex gpt-6.1-sol builder and Claude claude-opus-5-5 reviewer, with the configured 12 build rounds. Apply in-scope fixes, push reviewed slice branches and open ready PRs after CI passes. The owner decides merges. Reconcile merges before advancing dependent slices. Live probes use explicitly selected accounts and models. Package publication requires separate authorization. The owner explicitly authorized publishing providers 0.7.0 from e56c51d5e661ecb93482305d560e03754ae20497 to unblock agent adoption. The owner approved live calls on the nine configured default access paths and Anthropic claude-sonnet-5 before/after outcomes, two trials per task per version. Bedrock is selected as AWS profile propio-bedrock, region us-west-2 and model us.amazon.nova-2-lite-v1:0; AWS quota approval is pending. The owner authorized retrying the Cloudflare and Gemini live probes after updating payment accounts and configured default models to DeepSeek V4.1 Flash 1017 and Gemini 3.8 Flash. The owner authorized another Cloudflare/Gemini retry and debugging and referenced Claude session bff1c7d6-8b7e-4d31-bddf-a38216c303d5 for the Bedrock setup/support case. The owner created prepaid Cloudflare gateway propio and explicitly authorized resetting the exhausted factory round counter for another12 rounds to implement gateway routing, checks and review. Browser verified Unified billing, response caching disabled and10USD prepaid credits. On 2026-11-29 the owner explicitly postponed Bedrock live validation and requested documentation to validate later. Resume Bedrock probes when the owner asks; keep its acceptance pending. Follow-up: follow-ups/bedrock-live-validation.md. This deferral does not remove Bedrock from the strict evidence gate or certify the spec.",
+  "working_agreement": "Implement all Phase 9 slices using the mixed factory profile, Codex gpt-6.1-sol builder and Claude claude-opus-5-5 reviewer, with the configured 12 build rounds. Apply in-scope fixes, push reviewed slice branches and open ready PRs after CI passes. The owner decides merges. Reconcile merges before advancing dependent slices. Live probes use explicitly selected accounts and models. Package publication requires separate authorization. The owner explicitly authorized publishing providers 0.7.0 from e56c51d5e661ecb93482305d560e03754ae20497 to unblock agent adoption. The owner approved live calls on the nine configured default access paths and Anthropic claude-sonnet-5 before/after outcomes, two trials per task per version. Bedrock is selected as AWS profile propio-bedrock, region us-west-2 and model us.amazon.nova-2-lite-v1:0; AWS quota approval is pending. The owner authorized retrying the Cloudflare and Gemini live probes after updating payment accounts and configured default models to DeepSeek V4.1 Flash 1017 and Gemini 3.8 Flash. The owner authorized another Cloudflare/Gemini retry and debugging and referenced Claude session bff1c7d6-8b7e-4d31-bddf-a38216c303d5 for the Bedrock setup/support case. The owner created prepaid Cloudflare gateway propio and explicitly authorized resetting the exhausted factory round counter for another12 rounds to implement gateway routing, checks and review. Browser verified Unified billing, response caching disabled and10USD prepaid credits. On 2026-11-29 the owner explicitly postponed Bedrock live validation and requested documentation to validate later. Resume Bedrock probes when the owner asks; keep its acceptance pending. Follow-up: follow-ups/bedrock-live-validation.md. This deferral does not remove Bedrock from the strict evidence gate or certify the spec. The owner subsequently authorized moving deferred Bedrock live validation into the additional blocked bedrock-validation slice so coverage-evidence can continue through the mixed factory and ready-PR handoff now. Current live-cache acceptance covers exactly nine non-Bedrock modes; bedrock-live belongs to the future slice. Keep the default full ten-mode check strict, use explicit scoped checks, retain whole-spec incompleteness and do not automatically resume AWS probes. Existing selected-account live-test authorization applies to collecting coherent current-candidate evidence and paired outcomes.",
   "criteria": {
     "contract": "Every built-in adapter describes tool calling, parallel tool calls, exposed reasoning, prompt caching, structured output and usage for the selected model and transport. Existing provider implementations, request callers and configurations remain usable. Unknown capability has an explicit consumer fallback.",
     "options": "A caller can request tool choice, a positive output-token limit and typed provider-specific options. Supported controls reach the selected wire API. Invalid values, mismatched options and unsupported explicit requests have actionable errors before submission. Omitted options preserve existing defaults.",
@@ -12,8 +12,9 @@
     "matrix": "A factory-driven coverage test and the providers README account for every adapter and OpenAI access mode. Each row identifies model/transport conditions, request controls, usage visibility and verified or experimental status with the scope of the evidence.",
     "prefix": "Two production agent iterations separated by a tool result emit byte-identical stable instructions and unchanged tool definitions, even as runtime context changes. Changed instructions or tool schemas take effect on the next request. All routes retain instruction roles, current runtime context and prompt-budget behavior.",
     "usage": "Per-attempt observed cache reads and writes survive streaming, retries, tracing and session /usage. A reported zero, a missing field and a positive count render distinctly, including when reading a legacy journal. Cache categories never inflate total tokens.",
-    "live-cache": "For each supported adapter path with observable cache reads, a representative eligible model shows a positive second-iteration read in a real tool turn and in the same session's /usage. For paths with unavailable counters, record the endpoint limitation and demonstrate unknown usage. Document skipped or unsuccessful live cases as pending.",
-    "outcomes": "Against a recorded pre-change baseline, Phase 6 reports on identical fixtures, schedules and selected model configuration show no reduction in per-task or overall pass rate. Credential-free scripted trials also pass."
+    "live-cache": "For the nine non-Bedrock access modes, a representative eligible model with observable cache reads shows a positive second-iteration read in a real tool turn and in the same session's /usage. For paths with unavailable counters, record the endpoint limitation and demonstrate unknown usage. Document skipped or unsuccessful live cases as pending. Bedrock live acceptance belongs to the separate bedrock-live criterion.",
+    "outcomes": "Against a recorded pre-change baseline, Phase 6 reports on identical fixtures, schedules and selected model configuration show no reduction in per-task or overall pass rate. Credential-free scripted trials also pass.",
+    "bedrock-live": "For the explicitly selected Bedrock model, AWS profile and region, demonstrate a real tool turn with a positive, complete second-request cache read retained in the same session's /usage. Pin the tested provider/agent commits and packed artifact; preserve missing, zero and positive metrics distinctly. Bedrock remains experimental until this deferred validation passes."
   },
   "slices": [
     {
@@ -541,7 +542,7 @@
         "live-cache",
         "outcomes"
       ],
-      "status": "blocked",
+      "status": "implementing",
       "branch": "codex/provider-capabilities-coverage-evidence",
       "pr": null,
       "evidence": {},
@@ -550,19 +551,46 @@
           [
             "node",
             "scripts/verify-phase9-evidence.mjs",
-            "live"
+            "live-non-bedrock",
+            "../../evidence/coverage-evidence/manifest.json"
           ]
         ],
         "outcomes": [
           [
             "node",
             "scripts/verify-phase9-evidence.mjs",
-            "eval"
+            "eval",
+            "../../evidence/coverage-evidence/manifest.json"
           ]
         ]
       },
-      "note": "Cloudflare prepaid gateway test now passes on signed providers34446ac2f74d8d829f1b6f38ccee68ef88e7fb64 against agent1504351337c453fb55ef4dd3735e5dd21a37ae5f: one tool/two requests, HTTP200, gateway propio header on both,10304 second-request and session cache reads complete, gateway response-cache MISS on both. Browser verified Unified billing,10USD credits and response caching off. Private config backed up and gatewayId=propio added. All669 provider tests, build/format/Fallow passed; exact packed package passed consumer build/test, artifactSHA256 0a5720454537c672dff88d8f5e0e8401ee817c13baf1a1e834274face7f31f57 matches live artifact. Gemini previously passed9074 second-request reads at5be35e2; prior provider receipts and8/8 real/scripted outcomes retain original pins. Owner approved reset for another12 mixed rounds; prior history archived, current run stopped at round2 on empty global live manifest. Two interleaved-attempt validator hardening edits remain uncommitted for continuation. Evidence: evidence/live-2026-11-29/cloudflare-gateway-production.json and cloudflare-gateway-package.json. Bedrock live validation is explicitly deferred by the owner; follow-ups/bedrock-live-validation.md records AWS case179599373400756, selected propio-bedrock/us-west-2/us.amazon.nova-2-lite-v1:0, the resume procedure and acceptance evidence. Resume when requested, then collect coherent final commit-pinned evidence and complete checks and Claude review/PR. Bedrock acceptance and the strict global live gate remain pending. No final approval, publication, PR or spec completion yet. Published0.7.0 does not consume gatewayId; repair remains local/unpublished.",
+      "note": "Continue current slice with nine non-Bedrock access modes and paired outcomes; deferred Bedrock is a separate blocked slice. Preserve repairs at34446ac and the pending interleaved-attempt check. Freeze next signed candidate, collect exact-commit evidence in evidence/coverage-evidence, then complete mixed checks/review and authorized ready PR.",
       "start_order": 8
+    },
+    {
+      "id": "bedrock-validation",
+      "repo": "propio-providers",
+      "depends_on": [
+        "coverage-evidence"
+      ],
+      "criteria": [
+        "bedrock-live"
+      ],
+      "status": "blocked",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "bedrock-live": [
+          [
+            "node",
+            "scripts/verify-phase9-evidence.mjs",
+            "live-bedrock",
+            "../../evidence/bedrock-validation/manifest.json"
+          ]
+        ]
+      },
+      "note": "Owner-deferred additional slice. AWS support case179599373400756 concerns zero quotas/Operation not allowed; selected AWS_PROFILE=propio-bedrock, regionus-west-2, modelus.amazon.nova-2-lite-v1:0. See follow-ups/bedrock-live-validation.md. When owner resumes after coverage-evidence merges, mark planned and use start-slice; collect exact-commit tool-turn/cache/session evidence, checks and review. Do not automatically call AWS while deferred."
     }
   ]
 }

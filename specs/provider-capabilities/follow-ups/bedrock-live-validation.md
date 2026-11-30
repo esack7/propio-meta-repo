@@ -1,6 +1,6 @@
 # Deferred Bedrock live validation
 
-On 2026-11-29, the owner explicitly postponed Bedrock validation and requested a durable follow-up. Resume live calls when the owner asks to validate Bedrock later. Do not automatically retry probes or poll AWS while this work is deferred. The authoritative slice status is in [delivery.json](../delivery.json).
+On 2026-11-29, the owner explicitly postponed Bedrock validation and then moved it into the additional `bedrock-validation` delivery slice so `coverage-evidence` can proceed. Resume live calls when the owner asks to validate Bedrock later. Do not automatically retry probes or poll AWS while this work is deferred. The authoritative slice status is in [delivery.json](../delivery.json).
 
 ## Known setup and blocker
 
@@ -41,8 +41,8 @@ The implementation has credential-free Bedrock request, checkpoint, usage and se
    The caller should use a synthetic stable prefix above the selected model's minimum, unchanged tool definitions and a harmless lookup followed by a second model request within the checkpoint TTL. Use the supported default five-minute checkpoint. If a prompt variant is needed for reliable tool execution, name and preserve the variant with the receipt, as for the existing Gemini and Cloudflare observations.
 5. Record sanitized evidence: `authMode: "aws"`, region, model, exact commits and versions, packed artifact digest, configuration identity, UTC observation, request/attempt identities, checkpoint behavior, one tool execution and two logical requests. Keep credentials, raw private config and account identifiers outside tracked artifacts.
 6. Require a positive, complete cache-read count on the second request and retain it in the same session's `/usage`. Session totals must agree with the observed attempt totals. Preserve missing, zero and positive read/write counts distinctly. A missing counter is an endpoint limitation only when supported by the observed transport; an error, a skipped run or a zero read is not passing cache evidence.
-7. Retain failed observations and the conditions of any bounded rerun. Reconcile the final commit-pinned evidence manifest, run both live and evaluation gates, update the README and delivery record, and finish the factory's checks and Claude review before a final PR handoff.
+7. Retain failed observations and the conditions of any bounded rerun. After `coverage-evidence` has merged and the owner resumes Bedrock, use `start-slice` for `bedrock-validation`. Reconcile its exact-commit manifest, run its explicit Bedrock live check and repository checks, update the README and delivery record, and finish Claude review before its PR handoff. The earlier slice retains ownership of the nine-mode live evidence and paired outcome comparisons.
 
 ## Acceptance impact
 
-This is a scheduling deferral. It does not supply passing evidence, remove Bedrock from the required adapter set or waive the `live-cache` criterion. The strict live gate still requires Bedrock evidence, and Phase 9 cannot be described as fully verified while this requirement is pending. Existing successful provider observations keep their original commit and model pins.
+Bedrock has its own `bedrock-live` criterion and blocked `bedrock-validation` slice. The current `coverage-evidence` slice can pass its explicitly scoped nine-mode live gate and outcome comparison checks. The default full live gate still requires Bedrock, and Phase 9 cannot be described as fully verified until this additional slice is verified. Existing successful provider observations keep their original commit and model pins.
