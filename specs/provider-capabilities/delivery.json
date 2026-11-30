@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "provider-capabilities",
-  "working_agreement": "Implement all Phase 9 slices using the mixed factory profile, Codex gpt-6.1-sol builder and Claude claude-opus-5-5 reviewer, with the configured 12 build rounds. Apply in-scope fixes, push reviewed slice branches and open ready PRs after CI passes. The owner decides merges. Reconcile merges before advancing dependent slices. Live probes use explicitly selected accounts and models. Package publication requires separate authorization. The owner explicitly authorized publishing providers 0.7.0 from e56c51d5e661ecb93482305d560e03754ae20497 to unblock agent adoption. The owner approved live calls on the nine configured default access paths and Anthropic claude-sonnet-5 before/after outcomes, two trials per task per version. Bedrock is selected as AWS profile propio-bedrock, region us-west-2 and model us.amazon.nova-2-lite-v1:0; AWS quota approval is pending. The owner authorized retrying the Cloudflare and Gemini live probes after updating payment accounts and configured default models to DeepSeek V4.1 Flash 1017 and Gemini 3.8 Flash. The owner authorized another Cloudflare/Gemini retry and debugging and referenced Claude session bff1c7d6-8b7e-4d31-bddf-a38216c303d5 for the Bedrock setup/support case. The owner created prepaid Cloudflare gateway propio and explicitly authorized resetting the exhausted factory round counter for another12 rounds to implement gateway routing, checks and review. Browser verified Unified billing, response caching disabled and10USD prepaid credits. On 2026-11-29 the owner explicitly postponed Bedrock live validation and requested documentation to validate later. Resume Bedrock probes when the owner asks; keep its acceptance pending. Follow-up: follow-ups/bedrock-live-validation.md. This deferral does not remove Bedrock from the strict evidence gate or certify the spec. The owner subsequently authorized moving deferred Bedrock live validation into the additional blocked bedrock-validation slice so coverage-evidence can continue through the mixed factory and ready-PR handoff now. Current live-cache acceptance covers exactly nine non-Bedrock modes; bedrock-live belongs to the future slice. Keep the default full ten-mode check strict, use explicit scoped checks, retain whole-spec incompleteness and do not automatically resume AWS probes. Existing selected-account live-test authorization applies to collecting coherent current-candidate evidence and paired outcomes. The owner explicitly authorized releasing the new providers package after PR23 merge and continuing with agent adoption. Release the verified current providers main4c0ac74e76a1fd07c3bae0db40434f910968aa98 through the guarded release workflow, verify registry provenance, then use the mixed factory for an agent dependency/shrinkwrap adoption PR. Bedrock remains deferred; the owner still decides PR merges.",
+  "working_agreement": "Implement all Phase 9 slices using the mixed factory profile, Codex gpt-6.1-sol builder and Claude claude-opus-5-5 reviewer, with the configured 12 build rounds. Apply in-scope fixes, push reviewed slice branches and open ready PRs after CI passes. The owner decides merges. Reconcile merges before advancing dependent slices. Live probes use explicitly selected accounts and models. Package publication requires separate authorization. The owner explicitly authorized publishing providers 0.7.0 from e56c51d5e661ecb93482305d560e03754ae20497 to unblock agent adoption. The owner approved live calls on the nine configured default access paths and Anthropic claude-sonnet-5 before/after outcomes, two trials per task per version. Bedrock is selected as AWS profile propio-bedrock, region us-west-2 and model us.amazon.nova-2-lite-v1:0; AWS quota approval is pending. The owner authorized retrying the Cloudflare and Gemini live probes after updating payment accounts and configured default models to DeepSeek V4.1 Flash 1017 and Gemini 3.8 Flash. The owner authorized another Cloudflare/Gemini retry and debugging and referenced Claude session bff1c7d6-8b7e-4d31-bddf-a38216c303d5 for the Bedrock setup/support case. The owner created prepaid Cloudflare gateway propio and explicitly authorized resetting the exhausted factory round counter for another12 rounds to implement gateway routing, checks and review. Browser verified Unified billing, response caching disabled and10USD prepaid credits. On 2026-11-29 the owner explicitly postponed Bedrock live validation and requested documentation to validate later. Resume Bedrock probes when the owner asks; keep its acceptance pending. Follow-up: follow-ups/bedrock-live-validation.md. This deferral does not remove Bedrock from the strict evidence gate or certify the spec. The owner subsequently authorized moving deferred Bedrock live validation into the additional blocked bedrock-validation slice so coverage-evidence can continue through the mixed factory and ready-PR handoff now. Current live-cache acceptance covers exactly nine non-Bedrock modes; bedrock-live belongs to the future slice. Keep the default full ten-mode check strict, use explicit scoped checks, retain whole-spec incompleteness and do not automatically resume AWS probes. Existing selected-account live-test authorization applies to collecting coherent current-candidate evidence and paired outcomes. The owner explicitly authorized releasing the new providers package after PR23 merge and continuing with agent adoption. Release the verified current providers main4c0ac74e76a1fd07c3bae0db40434f910968aa98 through the guarded release workflow, verify registry provenance, then use the mixed factory for an agent dependency/shrinkwrap adoption PR. Bedrock remains deferred; the owner still decides PR merges. Current scope decision (2026-11-29): the owner explicitly requested removal of unused Bedrock provider support, replacing deferral and the unstarted bedrock-validation slice. Claude session bff1c7d6-8b7e-4d31-bddf-a38216c303d5 records AWS declining model access; no live Bedrock validation passed. Implement bedrock-removal with mixed factory and ready PR, then bedrock-removal-adoption in the agent after the producer merge and separately authorized release. Remove active Bedrock code/config/docs/dependency and its AWS-only runtime handling, preserve other providers and historical evidence, and reject legacy Bedrock configuration actionably without fallback or network. The supported live gate requires exactly the nine remaining access modes. Historical criteria/receipts retain their original text and pins; follow-ups/bedrock-validation-retired.json archives the unstarted validation plan. Do not contact AWS, retry probes, alter AWS resources/SSO profiles or publish a new package without separate authorization. Normal source PR pushes and opening ready PRs remain authorized; owner decides merges.",
   "criteria": {
     "contract": "Every built-in adapter describes tool calling, parallel tool calls, exposed reasoning, prompt caching, structured output and usage for the selected model and transport. Existing provider implementations, request callers and configurations remain usable. Unknown capability has an explicit consumer fallback.",
     "options": "A caller can request tool choice, a positive output-token limit and typed provider-specific options. Supported controls reach the selected wire API. Invalid values, mismatched options and unsupported explicit requests have actionable errors before submission. Omitted options preserve existing defaults.",
@@ -14,8 +14,9 @@
     "usage": "Per-attempt observed cache reads and writes survive streaming, retries, tracing and session /usage. A reported zero, a missing field and a positive count render distinctly, including when reading a legacy journal. Cache categories never inflate total tokens.",
     "live-cache": "For the nine non-Bedrock access modes, a representative eligible model with observable cache reads shows a positive second-iteration read in a real tool turn and in the same session's /usage. For paths with unavailable counters, record the endpoint limitation and demonstrate unknown usage. Document skipped or unsuccessful live cases as pending. Bedrock live acceptance belongs to the separate bedrock-live criterion.",
     "outcomes": "Against a recorded pre-change baseline, Phase 6 reports on identical fixtures, schedules and selected model configuration show no reduction in per-task or overall pass rate. Credential-free scripted trials also pass.",
-    "bedrock-live": "For the explicitly selected Bedrock model, AWS profile and region, demonstrate a real tool turn with a positive, complete second-request cache read retained in the same session's /usage. Pin the tested provider/agent commits and packed artifact; preserve missing, zero and positive metrics distinctly. Bedrock remains experimental until this deferred validation passes.",
-    "released-adoption": "A normal agent install resolves the exact newly released provider package containing the reviewed cache-usage, ChatGPT-plan affinity and prepaid Cloudflare gateway repairs. package.json and npm-shrinkwrap.json agree; the registry artifact's version, integrity and producer provenance are recorded. Agent checks and packed/published package compatibility pass, and the documented gateway configuration is usable through the agent config path."
+    "released-adoption": "A normal agent install resolves the exact newly released provider package containing the reviewed cache-usage, ChatGPT-plan affinity and prepaid Cloudflare gateway repairs. package.json and npm-shrinkwrap.json agree; the registry artifact's version, integrity and producer provenance are recorded. Agent checks and packed/published package compatibility pass, and the documented gateway configuration is usable through the agent config path.",
+    "bedrock-removal": "Bedrock is removed from the provider public exports, config/options/factory/capability surfaces, adapter, active documentation and direct/transitive AWS SDK dependency. Legacy Bedrock configuration fails with an actionable migration error before I/O or billing fallback. Remaining provider behavior and Anthropic checkpoints retain coverage. The default live-evidence gate requires exactly the nine supported access modes, rejects missing/duplicate/unsupported rows and retains commit, tool-turn, cache/session and digest checks. Historical nine-mode evidence remains readable at its original pins and is not recertified as live validation of the removal commit.",
+    "bedrock-removal-adoption": "The agent adopts the separately released Bedrock-free provider artifact with exact matching manifest/shrinkwrap version and recorded registry provenance. Remove Bedrock-only runtime branches, AWS credential hints and active provider examples/metadata while preserving other provider guidance, image handling, unknown cache counts and legacy session/trace readability. Legacy Bedrock config fails actionably. Full checks and packed/published compatibility pass at the exact producer and consumer commits; the installed package has no Bedrock adapter or AWS SDK runtime dependency."
   },
   "slices": [
     {
@@ -714,29 +715,87 @@
       }
     },
     {
-      "id": "bedrock-validation",
+      "id": "bedrock-removal",
       "repo": "propio-providers",
       "depends_on": [
-        "coverage-evidence"
+        "coverage-evidence",
+        "released-provider-adoption"
       ],
       "criteria": [
-        "bedrock-live"
+        "bedrock-removal"
       ],
-      "status": "blocked",
+      "status": "planned",
       "branch": null,
       "pr": null,
       "evidence": {},
       "factory_checks": {
-        "bedrock-live": [
+        "bedrock-removal": [
           [
-            "node",
-            "scripts/verify-phase9-evidence.mjs",
-            "live-bedrock",
-            "../../evidence/bedrock-validation/manifest.json"
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/bedrockRemoval.test.ts",
+            "src/__tests__/phase9Evidence.test.ts",
+            "src/__tests__/cacheCheckpoints.test.ts",
+            "src/__tests__/adapterCacheMatrix.test.ts",
+            "src/__tests__/configValidation.test.ts",
+            "src/__tests__/requestOptions.test.ts"
           ]
         ]
       },
-      "note": "Owner-deferred additional slice. AWS support case179599373400756 concerns zero quotas/Operation not allowed; selected AWS_PROFILE=propio-bedrock, regionus-west-2, modelus.amazon.nova-2-lite-v1:0. See follow-ups/bedrock-live-validation.md. When owner resumes after coverage-evidence merges, mark planned and use start-slice; collect exact-commit tool-turn/cache/session evidence, checks and review. Do not automatically call AWS while deferred. Coverage-evidence PR #23 is merged and verified at4c0ac74e76a1fd07c3bae0db40434f910968aa98, with non-blocking reviewer carry-forward notes in the linked follow-up; do not auto-start Bedrock after merge."
+      "note": "Owner-authorized removal, not AWS validation. Read current scope section in requirements/design/tasks. Preserve historical receipts. Remove Bedrock SDK, exports, config, factory and provider-only shared code; preserve Anthropic and all other providers. Add behavioral legacy-config rejection coverage before I/O, keep remaining adapter matrix complete, update strict evidence gate to nine supported modes with unchanged evidence integrity checks. Keep legacy nine-mode validator available solely for immutable earlier acceptance records. No AWS calls or private config edits from builder. Add a clear README removal/migration note; future reintroduction is separately scoped. Assess PR23 README layout and telemetry carry-forward when updating affected sections; do not claim new live observations. Use normal signed commits, checks and mixed review."
+    },
+    {
+      "id": "bedrock-removal-adoption",
+      "repo": "propio-agent",
+      "depends_on": [
+        "bedrock-removal",
+        "released-provider-adoption"
+      ],
+      "criteria": [
+        "bedrock-removal-adoption"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "bedrock-removal-adoption": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/config/__tests__/providersConfig.test.ts",
+            "src/__tests__/providerGuidanceShape.test.ts",
+            "src/__tests__/commandImages.test.ts",
+            "src/__tests__/stableAgentPrefix.test.ts",
+            "src/__tests__/sessionCacheUsage.test.ts"
+          ]
+        ]
+      },
+      "note": "Start after Bedrock-removal producer merges and a separately authorized guarded release is verified. Adopt the exact registry version in package.json and npm-shrinkwrap.json together; remove Bedrock-only prompt/image/config branches and AWS provider-auth hints without changing generic AWS tool support or historical session/trace values. Update supported-provider metadata/docs and behavioral fixtures using remaining providers. Test old Bedrock configuration rejection via real config loader, retain non-Bedrock guidance behavior, preserve image/cache accounting coverage. No AWS infrastructure cleanup, no automatic publication. Exact packed and published package checks are required.",
+      "package_checks": [
+        {
+          "producer_slice": "bedrock-removal",
+          "mode": "candidate",
+          "checks": [
+            "build",
+            "test"
+          ]
+        },
+        {
+          "producer_slice": "bedrock-removal",
+          "mode": "published",
+          "checks": [
+            "build",
+            "test"
+          ]
+        }
+      ]
     }
   ]
 }

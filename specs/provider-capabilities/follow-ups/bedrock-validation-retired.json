@@ -1,0 +1,32 @@
+{
+  "decision": "Owner requested removal of unused Bedrock integration instead of deferred validation; replaced by bedrock-removal and bedrock-removal-adoption. Historical validation never passed.",
+  "superseded_criterion": {
+    "id": "bedrock-live",
+    "description": "For the explicitly selected Bedrock model, AWS profile and region, demonstrate a real tool turn with a positive, complete second-request cache read retained in the same session's /usage. Pin the tested provider/agent commits and packed artifact; preserve missing, zero and positive metrics distinctly. Bedrock remains experimental until this deferred validation passes."
+  },
+  "superseded_slice": {
+    "id": "bedrock-validation",
+    "repo": "propio-providers",
+    "depends_on": [
+      "coverage-evidence"
+    ],
+    "criteria": [
+      "bedrock-live"
+    ],
+    "status": "blocked",
+    "branch": null,
+    "pr": null,
+    "evidence": {},
+    "factory_checks": {
+      "bedrock-live": [
+        [
+          "node",
+          "scripts/verify-phase9-evidence.mjs",
+          "live-bedrock",
+          "../../evidence/bedrock-validation/manifest.json"
+        ]
+      ]
+    },
+    "note": "Owner-deferred additional slice. AWS support case179599373400756 concerns zero quotas/Operation not allowed; selected AWS_PROFILE=propio-bedrock, regionus-west-2, modelus.amazon.nova-2-lite-v1:0. See follow-ups/bedrock-live-validation.md. When owner resumes after coverage-evidence merges, mark planned and use start-slice; collect exact-commit tool-turn/cache/session evidence, checks and review. Do not automatically call AWS while deferred. Coverage-evidence PR #23 is merged and verified at4c0ac74e76a1fd07c3bae0db40434f910968aa98, with non-blocking reviewer carry-forward notes in the linked follow-up; do not auto-start Bedrock after merge."
+  }
+}

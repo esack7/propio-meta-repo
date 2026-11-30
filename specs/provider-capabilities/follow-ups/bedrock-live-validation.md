@@ -1,4 +1,8 @@
-# Deferred Bedrock live validation
+# Retired Bedrock live validation
+
+**Superseded:** The owner subsequently requested removal of the unused Bedrock provider instead of deferral. AWS access is not a prerequisite for Phase 9 or later phases. The unstarted validation slice/criterion are archived in [the retired plan](bedrock-validation-retired.json); implement the removal and agent adoption slices in delivery.json. A future Bedrock addition requires a new spec and authorization, not automatic resumption of these instructions. No Bedrock validation passed.
+
+## Historical record (not instructions to execute)
 
 On 2026-11-29, the owner explicitly postponed Bedrock validation and then moved it into the additional `bedrock-validation` delivery slice so `coverage-evidence` can proceed. Resume live calls when the owner asks to validate Bedrock later. Do not automatically retry probes or poll AWS while this work is deferred. The authoritative slice status is in [delivery.json](../delivery.json).
 
@@ -15,7 +19,7 @@ On 2026-11-29, the owner explicitly postponed Bedrock validation and then moved 
 | Case subject | Bedrock inference quotas applied at 0 in us-west-2 (Operation not allowed) - request defaults for Nova |
 | Setup history | Claude session `bff1c7d6-8b7e-4d31-bddf-a38216c303d5` |
 
-The setup session recorded successful SSO authentication, but Nova calls returned `ValidationException: Operation not allowed`. Applied Bedrock inference quotas were zero. The session records that the support case was submitted and was work in progress; its current resolution has not been independently checked. There is no passing Bedrock live receipt.
+The setup session recorded successful SSO authentication, but Nova calls returned `ValidationException: Operation not allowed`. The selected Nova 2 Lite quota was zero; a blanket claim about all model quotas is not established. The later session records AWS declining model access at that time, without a specific account diagnosis or approval date. This is the recorded support response, not a new independent AWS check. There is no passing Bedrock live receipt.
 
 The implementation has credential-free Bedrock request, checkpoint, usage and session-accounting coverage. Those fixtures do not establish live model availability or prompt-cache reuse. Bedrock remains experimental for this selected account/model/region combination.
 
