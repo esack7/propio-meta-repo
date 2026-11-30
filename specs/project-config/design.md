@@ -81,3 +81,19 @@ Support root mappings already available through the workspace and filtered user 
 Six sequential PR slices are recorded in [delivery.json](delivery.json). Each has behavioral criterion checks plus repository checks (tests, build, format and Fallow). New test paths identify suites to create during implementation, not tests claimed to exist today. No package producer changes or publication are required; use the agent's existing exact provider dependency normally.
 
 The last slice activates project discovery and supplies a two-checkout/two-home reproduction fixture with local credential sentinels and no live model calls. Pin final evidence to the reviewed agent commit and dependency lock. Store sanitized results in this meta-repo spec when implementation is authorized. Completion requires every criterion and slice verified; PR readiness, merge verification and worktree cleanup remain separate milestones.
+
+### Builder handoff guidance
+
+Format modified TypeScript/Markdown with the installed repository formatter before returning `built`; this is source preparation, while the runner still owns the recorded full checks and commits. When repairing an exported/inferred type boundary, check declaration emission (`npm run build`, not only `--noEmit`) together with Fallow so fixing one gate does not recreate the other failure. Prefer concrete consumed types or explicit public return annotations; do not add fake type usages or suppressions. This guidance does not change scope or increase the configured build-round budget.
+
+### Integration checks carried forward from resolver review
+
+- The permission integration must sanitize errors on reload and writes as well as startup; the legacy FilePermissionStore currently includes rule/preset text in some errors.
+- Final CLI activation must validate settings before first-run interactive OpenAI setup, not merely before normal provider initialization.
+- Treat a dangling symbolic link at the parent `.propio` directory as an unreadable selected source, not an absent optional settings file.
+- Provenance must account for permission-preset origins and explicitly empty skill-root lists, not only scalar runtime fields and nonempty rule lists.
+- As consumers are integrated, keep snapshot types readonly as well as the existing recursive runtime freeze, without reintroducing unconsumed exported types.
+
+These checks clarify existing validation, provenance and activation criteria; they add no new integration, publication or paid-test scope.
+
+Further resolver-review carry-forward for the integration slices: escape control characters in unknown field names before project auto-discovery; validate internally conflicting environment timeout pairs even when higher layers override them; document strict empty-environment and timeout-ordering migration behavior; and cover startup diagnostics for bad runtime/environment input and unreadable sources. Update the old README claim that only invalid effective capture values fail. These are refinements of the existing strict-validation and reproduction criteria.
