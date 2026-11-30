@@ -11,7 +11,7 @@
 | 5 | `sandbox-config` | sandbox | Filtered user projection, fixed workspace/path mapping and supported-root parity, with existing broker/permission ownership protections. |
 | 6 | `cli-reproduction` | reproduction | Activate one validated startup snapshot/project discovery after all consumers are ready; two-checkout reproduction fixture, offline-command compatibility and user documentation. |
 
-Each slice depends on the previous one. Existing user-only behavior must remain usable between merges; accepting but ignoring project deny rules is not an acceptable intermediate state. Do not start worktrees or implementation from this spec-only request.
+Each slice depends on the previous one. Existing user-only behavior must remain usable between merges; accepting but ignoring project deny rules is not an acceptable intermediate state. The owner has now authorized implementation and worktree preparation through `factory complete project-config`, including eligible merges and normal close.
 
 ## Planned verification
 
@@ -24,4 +24,4 @@ Each slice depends on the previous one. Existing user-only behavior must remain 
 | Sandbox mismatch | Existing filtered-view/broker fixtures plus layered runtime, rule and skill-root parity; excluded credential content, unavailable external roots, read-only saves and no AWS auto-forwarding. |
 | Startup regression or unreproducible collaboration | Invalid config blocks provider/MCP/tool effects; help/version/offline trace remain independent; two fresh checkouts/home directories resolve equivalent project behavior with distinct credential sentinels. |
 
-Run the focused suites while implementing, then configured repository checks at the candidate commit. Keep actual results with their commit; no criterion is complete merely because a test name is planned. Use the mixed profile when implementation is subsequently authorized. Ready PRs use run/resume; use `bin/factory complete project-config` only if the owner explicitly authorizes merging and closing this named spec. Package publication needs separate applicable authorization.
+Run the focused suites while implementing, then configured repository checks at the candidate commit. Keep actual results with their commit; no criterion is complete merely because a test name is planned. Use the authorized mixed profile for implementation. Ready PRs use run/resume; the owner has explicitly authorized `bin/factory complete project-config` to merge and close this named spec. Package publication needs separate applicable authorization.

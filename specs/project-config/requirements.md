@@ -2,7 +2,7 @@
 
 A collaborator should be able to check out a project, supply their own credentials and run the agent with the same intended project settings. Configuration mistakes should identify the file and field before a model request or MCP process starts.
 
-This implements Phase 10 (`project-config`) of the [maturity roadmap](../maturity-audit-roadmap/design.md#project-config), which depends on the completed permission foundation in Phase 1. Repository selection was explicitly confirmed as **`propio-agent` only**; [repos.txt](repos.txt) is authoritative. This request authorizes specification and planning, not implementation or worktree preparation.
+This implements Phase 10 (`project-config`) of the [maturity roadmap](../maturity-audit-roadmap/design.md#project-config), which depends on the completed permission foundation in Phase 1. Repository selection was explicitly confirmed as **`propio-agent` only**; [repos.txt](repos.txt) is authoritative. The owner subsequently authorized implementing, reviewing, merging, verifying and closing the six planned slices with `bin/factory complete project-config`; see the working agreement in delivery.json.
 
 ## Scope
 
@@ -33,7 +33,7 @@ Project settings contain `runtime`, `permissions` and `skills` namespaces. User 
 
 Project MCP server definitions, project-server trust/activation, MCP resources/prompts and deferred tool schemas belong to **Phase 12 (`mcp-maturity`)**. Phase 10 unifies loading/provenance of the existing user MCP source; it does not auto-start repository-supplied commands. A project MCP namespace is rejected with an explicit unsupported-field diagnostic rather than ignored or partially activated.
 
-No new provider integrations, credential migration, paid model calls, package publication, live AWS work, package splitting, GUI config editor or general-purpose hot-reload watcher is included. Existing explicit library injection remains supported. Starting implementation, merging/closing this spec and publishing packages require their applicable user authorization.
+No new provider integrations, credential migration, paid model calls, package publication, live AWS work, package splitting, GUI config editor or general-purpose hot-reload watcher is included. Existing explicit library injection remains supported. Implementation, merging and closing this named spec are authorized through factory complete. Package publication and material scope changes still require their applicable user authorization.
 
 ## Open decisions
 

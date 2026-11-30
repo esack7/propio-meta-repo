@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-11-30T05:13:31.894803+00:00",
+  "source": "Owner: Let's implement phase 10 with factory complete",
+  "spec": "project-config",
+  "authorized": [
+    "prepare",
+    "build",
+    "checks",
+    "mixed-review",
+    "push",
+    "open-pr",
+    "merge-reviewed-head-after-ci",
+    "verify",
+    "normal-close"
+  ],
+  "scope": "Six planned slices in propio-agent only; no publication or paid live calls"
+}
