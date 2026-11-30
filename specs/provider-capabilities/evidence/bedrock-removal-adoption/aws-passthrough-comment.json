@@ -1,0 +1,14 @@
+{
+  "comment": {
+    "url": "https://github.com/esack7/propio-agent/pull/134#discussion_r4734635912",
+    "path": "README.md",
+    "line": 1632,
+    "body": "Should these AWS variables still be included with bedrock being removed?"
+  },
+  "original_reviewed_commit": "e05684bb0516248575741946670e93e76f52ea5b",
+  "resolution": "Remove the six Bedrock-era AWS credential/profile/region variables from automatic sandbox forwarding and remove the README rows. Supported-provider credentials, terminal/trace forwarding, subscription broker and explicit Docker environment options remain unchanged. The earlier generic-AWS automatic-forwarding assumption is superseded.",
+  "validation": "Existing full/focused tests, bash syntax, sandbox-delegation tests, exact candidate/published package checks and renewed Claude review. No new implementation-mirroring test or package publication.",
+  "final_commit": "da81dd620c3320a2bae282e3357e91f4f68dbda2",
+  "migration_wording": "Native AWS tools and resources are unchanged; sandbox variables are explicitly passed with docker compose run -e VAR_NAME. Automatic AWS forwarding is removed.",
+  "factory_publish_recovery": "GitHub briefly reported the previous PR head immediately after the reviewed push. The remote and PR were confirmed at the new signed head, then the saved publish handoff was resumed without a build round or lost edits."
+}

@@ -1,5 +1,5 @@
 {
-  "commit": "e05684bb0516248575741946670e93e76f52ea5b",
+  "commit": "da81dd620c3320a2bae282e3357e91f4f68dbda2",
   "results": {
     "npm test": {
       "exit": 0,
@@ -20,6 +20,14 @@
     "npm test -- --runInBand --runTestsByPath src/config/__tests__/providersConfig.test.ts src/__tests__/providerGuidanceShape.test.ts src/__tests__/commandImages.test.ts src/__tests__/stableAgentPrefix.test.ts src/__tests__/sessionCacheUsage.test.ts": {
       "exit": 0,
       "log": "check-5.log"
+    },
+    "bash -n bin/propio-sandbox": {
+      "exit": 0,
+      "log": "check-6.log"
+    },
+    "npm test -- --runInBand --runTestsByPath src/__tests__/sandboxDelegation.test.ts": {
+      "exit": 0,
+      "log": "check-7.log"
     }
   }
 }

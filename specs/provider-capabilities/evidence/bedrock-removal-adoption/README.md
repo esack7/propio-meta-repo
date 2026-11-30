@@ -1,33 +1,33 @@
-# Bedrock-free agent adoption
+# Bedrock-free agent adoption and AWS passthrough correction
 
-Providers **0.9.0** was published with owner authorization from `ed8304c88311d4b77bd27abae4a586d3de56c7da`. Its registry source, integrity and actual tarball were verified in [the release evidence](../bedrock-removal-release/README.md).
+Current reviewed agent commit: `da81dd620c3320a2bae282e3357e91f4f68dbda2`. [PR #134](https://github.com/esack7/propio-agent/pull/134) remains the same handoff. The mixed profile uses Codex `gpt-6.1-sol` to build and Claude `claude-opus-5-5` to review.
 
-## Reviewed candidate
+## PR feedback addressed
 
-- Agent commit: `e05684bb0516248575741946670e93e76f52ea5b`.
-- [Agent PR #134](https://github.com/esack7/propio-agent/pull/134).
-- Mixed factory: Codex `gpt-6.1-sol` builder, Claude `claude-opus-5-5` reviewer.
-- [Claude approval and rationale](https://github.com/esack7/propio-agent/pull/134#issuecomment-7267586382); the saved [review](review.json) includes the review limits and non-blocking notes. Claude inspected the source and installed package but did not rerun checks or recompute registry integrity. Operator verification and package checks are recorded separately.
-- [Checks](checks.json): 3,070 tests / 176 suites and 65 snapshots; focused config/guidance/image/prefix/session coverage 70 tests / five suites (a subset of the full suite). Build, formatting and Fallow passed. Exact local check logs are retained alongside this report.
+The owner [questioned the AWS environment rows](https://github.com/esack7/propio-agent/pull/134#discussion_r4734635912) after Bedrock removal. The automatic wrapper list is for provider credentials and terminal settings; relabelling the inherited AWS entries as generic tools was not a reason to keep them. The final code removes all six AWS credential/profile/region variables from automatic forwarding and deletes the two README rows. Supported-provider keys, terminal/trace settings and the subscription broker remain. Native AWS tools/resources are unchanged, and direct Docker users can pass their own environment variables explicitly. The migration text distinguishes that manual Docker configuration from automatic wrapper behavior.
 
-## Package compatibility and pruning
+[Feedback receipt](aws-passthrough-comment.json) records the resolution. The [pre-feedback handoff](before-aws-passthrough-comment/README.md) retains the original reviewed commit and evidence. [Intermediate review](aws-passthrough-intermediate-review.json) approved the code removal and identified the migration sentence that was then clarified before renewed final review.
 
-Both the [candidate](candidate-package.json) and [published](published-package.json) package build/test checks passed at exact producer `ed8304c88311d4b77bd27abae4a586d3de56c7da` and consumer `e05684bb0516248575741946670e93e76f52ea5b`. The packed source retains its existing 0.1.4 manifest label; registry mode installed actual 0.9.0. These were fresh temporary installs through the bundled verify-packages helper, without editing the source worktrees or publishing.
+## Final checks and review
 
-[Lock comparison](lock-comparison.json) records 79 removed packages, no new packages, and only the provider version changing from 0.8.0 to 0.9.0. AWS SDK/Smithy/crypto entries are absent; tslib's remaining dev/optional classification is correct. The agent manifest, shrinkwrap and installed package match the verified registry artifact.
+- [Fresh Claude approval](https://github.com/esack7/propio-agent/pull/134#issuecomment-7267970082) covers the whole diff at the current commit. The saved [review](review.json) includes evidence limits and non-blocking notes. The reviewer inspected source and the installed package read-only and did not rerun checks.
+- [Checks](checks.json): all seven commands pass. Full tests: 3,070 tests / 176 suites and 65 snapshots. Focused config/guidance/image/prefix/session tests: 70 / five suites; existing sandbox-delegation tests: nine / one suite. Focused tests are subsets of the full suite. Build, formatting, Fallow and Bash syntax pass. Logs are retained beside the report.
+- [Initial source CI](https://github.com/esack7/propio-agent/actions/runs/46347309784) passed at the current reviewed commit. Final description-edit CI is recorded in handoff.json after completion.
 
-## Repair history
+## Exact package evidence
 
-The first tests caught missing dummy Anthropic credentials in replacement fixtures and the local install still resolving providers 0.8.0. The fixture credentials were corrected. After the builder's offline install could not refresh dependencies, the operator interrupted the runner, waited for the worker to stop and ran locked online `npm ci`. [Dependency repair](operator-dependency-repair.json) confirms providers 0.9.0 installed, the rejection code present, AWS SDK packages absent and tracked source unchanged. The same factory run resumed fresh checks at its saved signed commit, retaining the round counter and earlier failed logs. A formatting issue was then corrected.
+Providers **0.9.0** was published with owner authorization from `ed8304c88311d4b77bd27abae4a586d3de56c7da`; [registry and published artifact verification](../bedrock-removal-release/README.md) is retained separately.
 
-[First review findings](round-4-review-changes.json) required removal of an AWS backend label, a Bedrock benchmark example and the stale tslib production classification. All were repaired; fresh checks and both package reports passed at the final commit before Claude approved. The initial failed test logs are retained for audit; they are not current failures.
+[Candidate](candidate-package.json) and [published](published-package.json) build/test reports pass against the exact producer and current consumer commits. The source candidate retains its existing 0.1.4 manifest label; registry mode installed actual 0.9.0. [Lock comparison](lock-comparison.json) confirms 79 removed packages, no additions and only the provider version changing. AWS SDK/Smithy/crypto entries are absent; tslib's remaining dev/optional flags are correct.
 
-## Scope and remaining decision
+## Retained history and remaining decision
 
-Active Bedrock runtime support, provider-only credential hints and examples are removed. Legacy configuration is rejected by both real agent loaders before fetch, including an unused non-default entry. Other provider behavior and generic AWS tool forwarding remain. Image tests retain MIME/base64 assertions through supported providers. Unchanged Bedrock-labelled historical journal tests still cover missing, zero and positive counters, retries and totals. Historic live evidence stays at its original pins; this source deletion does not claim new live observations.
+The original run repaired dummy fixture credentials, stale local providers0.8.0 (with a clean operator npm install), formatting and the first source review findings. The failed test logs, [dependency repair](operator-dependency-repair.json), [first review findings](round-4-review-changes.json) and original handoff are retained. During this follow-up GitHub briefly returned the previous head immediately after a reviewed push. After confirming the new remote and PR heads, the saved publish stage resumed with the same review and round; no edits or test evidence were lost.
 
-The owner decides merging PR #134. The factory [delivery verification](delivery-verification.json) confirms 10/11 slices verified, no issues, and only this open PR waiting. Whole-spec verification and integrated-commit package checks follow merge. Worktree cleanup and agent package publication are separate milestones.
+Historical Bedrock-labelled journals still cover missing, zero and positive cache counters, retries and totals. Historic live receipts retain their original commits; this deletion does not claim new paid observations. No additional package publication was needed for the wrapper correction.
+
+The owner decides merging PR134. Whole-spec verification and fresh integrated-commit package checks follow merge. Phase9 remains10/11 verified until then. Worktree cleanup and agent package publication remain separate milestones.
 
 ## Final ready-PR confirmation
 
-GitHub head, saved Claude approval and the description pin all match `e05684bb0516248575741946670e93e76f52ea5b`. The PR is open and ready, with the automated rationale posted. Following the final description edit, [CI run 46345039471](https://github.com/esack7/propio-agent/actions/runs/46345039471) passed Node20 and Node24.10.0 tests, Fallow, commit convention and `required`. The [handoff receipt](handoff.json) records the edit timestamp, new run identity and exact head.
+The PR is open and ready. Its GitHub head, description pin and saved Claude approval all match `da81dd620c3320a2bae282e3357e91f4f68dbda2`. [Post-description CI run 46347756806](https://github.com/esack7/propio-agent/actions/runs/46347756806) passed both Node test jobs, Fallow, commit convention and `required`. The [handoff receipt](handoff.json) records the new run identity, edit timestamp and reviewer rationale. This supersedes the original pre-comment handoff and leaves the owner merge decision outstanding.

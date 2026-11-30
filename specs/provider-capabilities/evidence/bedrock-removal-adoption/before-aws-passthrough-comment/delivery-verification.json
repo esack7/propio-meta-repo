@@ -1,0 +1,25 @@
+{
+  "spec": "provider-capabilities",
+  "verified": false,
+  "verified_slices": [
+    "capability-contract",
+    "cache-checkpoints",
+    "responses-caching",
+    "routed-caching",
+    "adapter-matrix",
+    "stable-agent-prefix",
+    "cache-usage",
+    "coverage-evidence",
+    "released-provider-adoption",
+    "bedrock-removal"
+  ],
+  "total_slices": 11,
+  "waiting": {
+    "bedrock-removal-adoption": "bedrock-removal-adoption: PR #134 is open"
+  },
+  "issues": {},
+  "acceptance_gaps": [
+    "bedrock-removal-adoption: review (needs merged work and verified evidence)",
+    "bedrock-removal-adoption: no verified slice"
+  ]
+}

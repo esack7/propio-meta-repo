@@ -2,410 +2,407 @@
   "pr": "https://github.com/esack7/propio-agent/pull/134",
   "state": "OPEN",
   "is_draft": false,
-  "reviewed_commit": "e05684bb0516248575741946670e93e76f52ea5b",
-  "github_head": "e05684bb0516248575741946670e93e76f52ea5b",
-  "description_reviewed_commit": "e05684bb0516248575741946670e93e76f52ea5b",
-  "reviewer_comment": "https://github.com/esack7/propio-agent/pull/134#issuecomment-7267586382",
-  "initial_ci": "https://github.com/esack7/propio-agent/actions/runs/46344580472",
-  "description_edit_started_at": "2026-11-30T03:07:13Z",
+  "reviewed_commit": "da81dd620c3320a2bae282e3357e91f4f68dbda2",
+  "github_head": "da81dd620c3320a2bae282e3357e91f4f68dbda2",
+  "description_reviewed_commit": "da81dd620c3320a2bae282e3357e91f4f68dbda2",
+  "reviewer_comment": "https://github.com/esack7/propio-agent/pull/134#issuecomment-7267970082",
+  "owner_feedback": "https://github.com/esack7/propio-agent/pull/134#discussion_r4734635912",
+  "resolution": "Removed automatic AWS provider-credential/profile/region forwarding and README rows; clarified native-vs-sandbox migration wording.",
+  "initial_ci": "https://github.com/esack7/propio-agent/actions/runs/46347309784",
+  "description_edit_started_at": "2026-11-30T03:32:53Z",
   "post_description_ci": {
-    "id": 46345039471,
+    "id": 46347756806,
     "conclusion": "success",
-    "createdAt": "2026-11-30T03:07:18Z",
+    "createdAt": "2026-11-30T03:32:58Z",
     "event": "pull_request",
-    "headSha": "e05684bb0516248575741946670e93e76f52ea5b",
+    "headSha": "da81dd620c3320a2bae282e3357e91f4f68dbda2",
     "jobs": [
       {
-        "completedAt": "2026-11-30T03:09:03Z",
+        "completedAt": "2026-11-30T03:34:53Z",
         "conclusion": "success",
-        "databaseId": 141605249772,
-        "name": "test (Node.js 24.10.0)",
-        "startedAt": "2026-11-30T03:07:21Z",
-        "status": "completed",
-        "steps": [
-          {
-            "completedAt": "2026-11-30T03:07:23Z",
-            "conclusion": "success",
-            "name": "Set up job",
-            "number": 1,
-            "startedAt": "2026-11-30T03:07:21Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-11-30T03:07:28Z",
-            "conclusion": "success",
-            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
-            "number": 2,
-            "startedAt": "2026-11-30T03:07:23Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-11-30T03:07:33Z",
-            "conclusion": "success",
-            "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
-            "number": 3,
-            "startedAt": "2026-11-30T03:07:28Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-11-30T03:07:42Z",
-            "conclusion": "success",
-            "name": "Run npm ci",
-            "number": 4,
-            "startedAt": "2026-11-30T03:07:33Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-11-30T03:07:47Z",
-            "conclusion": "success",
-            "name": "Run npm run format:check",
-            "number": 5,
-            "startedAt": "2026-11-30T03:07:42Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-11-30T03:07:50Z",
-            "conclusion": "success",
-            "name": "Run npm run build",
-            "number": 6,
-            "startedAt": "2026-11-30T03:07:47Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-11-30T03:08:41Z",
-            "conclusion": "success",
-            "name": "Run npm test",
-            "number": 7,
-            "startedAt": "2026-11-30T03:07:50Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-11-30T03:08:48Z",
-            "conclusion": "success",
-            "name": "Run npm run test:outcomes:runner",
-            "number": 8,
-            "startedAt": "2026-11-30T03:08:41Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-11-30T03:08:51Z",
-            "conclusion": "success",
-            "name": "Run npm run test:outcomes:safety",
-            "number": 9,
-            "startedAt": "2026-11-30T03:08:48Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-11-30T03:09:02Z",
-            "conclusion": "success",
-            "name": "Run npm run test:outcomes:report",
-            "number": 10,
-            "startedAt": "2026-11-30T03:08:51Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-11-30T03:09:02Z",
-            "conclusion": "success",
-            "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
-            "number": 19,
-            "startedAt": "2026-11-30T03:09:02Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-11-30T03:09:02Z",
-            "conclusion": "success",
-            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
-            "number": 20,
-            "startedAt": "2026-11-30T03:09:02Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-11-30T03:09:02Z",
-            "conclusion": "success",
-            "name": "Complete job",
-            "number": 21,
-            "startedAt": "2026-11-30T03:09:02Z",
-            "status": "completed"
-          }
-        ],
-        "url": "https://github.com/esack7/propio-agent/actions/runs/46345039471/job/141605249772"
-      },
-      {
-        "completedAt": "2026-11-30T03:09:28Z",
-        "conclusion": "success",
-        "databaseId": 141605250135,
+        "databaseId": 141613977045,
         "name": "test (Node.js 20)",
-        "startedAt": "2026-11-30T03:07:22Z",
+        "startedAt": "2026-11-30T03:33:02Z",
         "status": "completed",
         "steps": [
           {
-            "completedAt": "2026-11-30T03:07:23Z",
+            "completedAt": "2026-11-30T03:33:04Z",
             "conclusion": "success",
             "name": "Set up job",
             "number": 1,
-            "startedAt": "2026-11-30T03:07:22Z",
+            "startedAt": "2026-11-30T03:33:03Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:27Z",
+            "completedAt": "2026-11-30T03:33:08Z",
             "conclusion": "success",
             "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
             "number": 2,
-            "startedAt": "2026-11-30T03:07:23Z",
+            "startedAt": "2026-11-30T03:33:04Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:34Z",
+            "completedAt": "2026-11-30T03:33:15Z",
             "conclusion": "success",
             "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
             "number": 3,
-            "startedAt": "2026-11-30T03:07:27Z",
+            "startedAt": "2026-11-30T03:33:08Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:42Z",
+            "completedAt": "2026-11-30T03:33:24Z",
             "conclusion": "success",
             "name": "Run npm ci",
             "number": 4,
-            "startedAt": "2026-11-30T03:07:34Z",
+            "startedAt": "2026-11-30T03:33:15Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:49Z",
+            "completedAt": "2026-11-30T03:33:30Z",
             "conclusion": "success",
             "name": "Run npm run format:check",
             "number": 5,
-            "startedAt": "2026-11-30T03:07:42Z",
+            "startedAt": "2026-11-30T03:33:24Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:53Z",
+            "completedAt": "2026-11-30T03:33:33Z",
             "conclusion": "success",
             "name": "Run npm run build",
             "number": 6,
-            "startedAt": "2026-11-30T03:07:49Z",
+            "startedAt": "2026-11-30T03:33:30Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:08:58Z",
+            "completedAt": "2026-11-30T03:34:28Z",
             "conclusion": "success",
             "name": "Run npm test",
             "number": 7,
-            "startedAt": "2026-11-30T03:07:53Z",
+            "startedAt": "2026-11-30T03:33:33Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:09:07Z",
+            "completedAt": "2026-11-30T03:34:35Z",
             "conclusion": "success",
             "name": "Run npm run test:outcomes:runner",
             "number": 8,
-            "startedAt": "2026-11-30T03:08:58Z",
+            "startedAt": "2026-11-30T03:34:28Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:09:11Z",
+            "completedAt": "2026-11-30T03:34:39Z",
             "conclusion": "success",
             "name": "Run npm run test:outcomes:safety",
             "number": 9,
-            "startedAt": "2026-11-30T03:09:07Z",
+            "startedAt": "2026-11-30T03:34:35Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:09:25Z",
+            "completedAt": "2026-11-30T03:34:50Z",
             "conclusion": "success",
             "name": "Run npm run test:outcomes:report",
             "number": 10,
-            "startedAt": "2026-11-30T03:09:11Z",
+            "startedAt": "2026-11-30T03:34:39Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:09:25Z",
+            "completedAt": "2026-11-30T03:34:50Z",
             "conclusion": "success",
             "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
             "number": 19,
-            "startedAt": "2026-11-30T03:09:25Z",
+            "startedAt": "2026-11-30T03:34:50Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:09:25Z",
+            "completedAt": "2026-11-30T03:34:51Z",
             "conclusion": "success",
             "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
             "number": 20,
-            "startedAt": "2026-11-30T03:09:25Z",
+            "startedAt": "2026-11-30T03:34:50Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:09:25Z",
+            "completedAt": "2026-11-30T03:34:51Z",
             "conclusion": "success",
             "name": "Complete job",
             "number": 21,
-            "startedAt": "2026-11-30T03:09:25Z",
+            "startedAt": "2026-11-30T03:34:51Z",
             "status": "completed"
           }
         ],
-        "url": "https://github.com/esack7/propio-agent/actions/runs/46345039471/job/141605250135"
+        "url": "https://github.com/esack7/propio-agent/actions/runs/46347756806/job/141613977045"
       },
       {
-        "completedAt": "2026-11-30T03:07:52Z",
+        "completedAt": "2026-11-30T03:35:26Z",
         "conclusion": "success",
-        "databaseId": 141605250148,
-        "name": "fallow",
-        "startedAt": "2026-11-30T03:07:22Z",
+        "databaseId": 141613977305,
+        "name": "test (Node.js 24.10.0)",
+        "startedAt": "2026-11-30T03:33:01Z",
         "status": "completed",
         "steps": [
           {
-            "completedAt": "2026-11-30T03:07:25Z",
+            "completedAt": "2026-11-30T03:33:03Z",
             "conclusion": "success",
             "name": "Set up job",
             "number": 1,
-            "startedAt": "2026-11-30T03:07:22Z",
+            "startedAt": "2026-11-30T03:33:02Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:29Z",
+            "completedAt": "2026-11-30T03:33:04Z",
             "conclusion": "success",
             "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
             "number": 2,
-            "startedAt": "2026-11-30T03:07:25Z",
+            "startedAt": "2026-11-30T03:33:03Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:37Z",
+            "completedAt": "2026-11-30T03:33:10Z",
             "conclusion": "success",
             "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
             "number": 3,
-            "startedAt": "2026-11-30T03:07:29Z",
+            "startedAt": "2026-11-30T03:33:04Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:47Z",
+            "completedAt": "2026-11-30T03:33:23Z",
             "conclusion": "success",
             "name": "Run npm ci",
             "number": 4,
-            "startedAt": "2026-11-30T03:07:37Z",
+            "startedAt": "2026-11-30T03:33:10Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:47Z",
+            "completedAt": "2026-11-30T03:33:32Z",
+            "conclusion": "success",
+            "name": "Run npm run format:check",
+            "number": 5,
+            "startedAt": "2026-11-30T03:33:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:33:37Z",
+            "conclusion": "success",
+            "name": "Run npm run build",
+            "number": 6,
+            "startedAt": "2026-11-30T03:33:32Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:34:50Z",
+            "conclusion": "success",
+            "name": "Run npm test",
+            "number": 7,
+            "startedAt": "2026-11-30T03:33:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:35:01Z",
+            "conclusion": "success",
+            "name": "Run npm run test:outcomes:runner",
+            "number": 8,
+            "startedAt": "2026-11-30T03:34:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:35:06Z",
+            "conclusion": "success",
+            "name": "Run npm run test:outcomes:safety",
+            "number": 9,
+            "startedAt": "2026-11-30T03:35:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:35:24Z",
+            "conclusion": "success",
+            "name": "Run npm run test:outcomes:report",
+            "number": 10,
+            "startedAt": "2026-11-30T03:35:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:35:24Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "number": 19,
+            "startedAt": "2026-11-30T03:35:24Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:35:24Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 20,
+            "startedAt": "2026-11-30T03:35:24Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:35:24Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "startedAt": "2026-11-30T03:35:24Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/esack7/propio-agent/actions/runs/46347756806/job/141613977305"
+      },
+      {
+        "completedAt": "2026-11-30T03:33:28Z",
+        "conclusion": "success",
+        "databaseId": 141613977369,
+        "name": "fallow",
+        "startedAt": "2026-11-30T03:33:01Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-30T03:33:03Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-30T03:33:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:33:07Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "startedAt": "2026-11-30T03:33:03Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:33:14Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "number": 3,
+            "startedAt": "2026-11-30T03:33:07Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:33:25Z",
+            "conclusion": "success",
+            "name": "Run npm ci",
+            "number": 4,
+            "startedAt": "2026-11-30T03:33:14Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:33:26Z",
             "conclusion": "success",
             "name": "Run npm run fallow:audit",
             "number": 5,
-            "startedAt": "2026-11-30T03:07:47Z",
+            "startedAt": "2026-11-30T03:33:25Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:48Z",
+            "completedAt": "2026-11-30T03:33:26Z",
             "conclusion": "success",
             "name": "Run npm run fallow:check",
             "number": 6,
-            "startedAt": "2026-11-30T03:07:47Z",
+            "startedAt": "2026-11-30T03:33:26Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:48Z",
+            "completedAt": "2026-11-30T03:33:26Z",
             "conclusion": "success",
             "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
             "number": 11,
-            "startedAt": "2026-11-30T03:07:48Z",
+            "startedAt": "2026-11-30T03:33:26Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:48Z",
+            "completedAt": "2026-11-30T03:33:26Z",
             "conclusion": "success",
             "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
             "number": 12,
-            "startedAt": "2026-11-30T03:07:48Z",
+            "startedAt": "2026-11-30T03:33:26Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:48Z",
+            "completedAt": "2026-11-30T03:33:26Z",
             "conclusion": "success",
             "name": "Complete job",
             "number": 13,
-            "startedAt": "2026-11-30T03:07:48Z",
+            "startedAt": "2026-11-30T03:33:26Z",
             "status": "completed"
           }
         ],
-        "url": "https://github.com/esack7/propio-agent/actions/runs/46345039471/job/141605250148"
+        "url": "https://github.com/esack7/propio-agent/actions/runs/46347756806/job/141613977369"
       },
       {
-        "completedAt": "2026-11-30T03:07:24Z",
+        "completedAt": "2026-11-30T03:33:07Z",
         "conclusion": "success",
-        "databaseId": 141605250166,
+        "databaseId": 141613977463,
         "name": "commit convention",
-        "startedAt": "2026-11-30T03:07:21Z",
+        "startedAt": "2026-11-30T03:33:02Z",
         "status": "completed",
         "steps": [
           {
-            "completedAt": "2026-11-30T03:07:22Z",
+            "completedAt": "2026-11-30T03:33:03Z",
             "conclusion": "success",
             "name": "Set up job",
             "number": 1,
-            "startedAt": "2026-11-30T03:07:22Z",
+            "startedAt": "2026-11-30T03:33:03Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:22Z",
+            "completedAt": "2026-11-30T03:33:05Z",
             "conclusion": "success",
             "name": "Validate the squash commit title",
             "number": 2,
-            "startedAt": "2026-11-30T03:07:22Z",
+            "startedAt": "2026-11-30T03:33:03Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:07:22Z",
+            "completedAt": "2026-11-30T03:33:05Z",
             "conclusion": "success",
             "name": "Complete job",
             "number": 3,
-            "startedAt": "2026-11-30T03:07:22Z",
+            "startedAt": "2026-11-30T03:33:05Z",
             "status": "completed"
           }
         ],
-        "url": "https://github.com/esack7/propio-agent/actions/runs/46345039471/job/141605250166"
+        "url": "https://github.com/esack7/propio-agent/actions/runs/46347756806/job/141613977463"
       },
       {
-        "completedAt": "2026-11-30T03:09:34Z",
+        "completedAt": "2026-11-30T03:35:33Z",
         "conclusion": "success",
-        "databaseId": 141605981829,
+        "databaseId": 141614810881,
         "name": "required",
-        "startedAt": "2026-11-30T03:09:32Z",
+        "startedAt": "2026-11-30T03:35:31Z",
         "status": "completed",
         "steps": [
           {
-            "completedAt": "2026-11-30T03:09:33Z",
+            "completedAt": "2026-11-30T03:35:32Z",
             "conclusion": "success",
             "name": "Set up job",
             "number": 1,
-            "startedAt": "2026-11-30T03:09:33Z",
+            "startedAt": "2026-11-30T03:35:32Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:09:33Z",
+            "completedAt": "2026-11-30T03:35:32Z",
             "conclusion": "success",
             "name": "Require every validation job to pass",
             "number": 2,
-            "startedAt": "2026-11-30T03:09:33Z",
+            "startedAt": "2026-11-30T03:35:32Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-11-30T03:09:33Z",
+            "completedAt": "2026-11-30T03:35:32Z",
             "conclusion": "success",
             "name": "Complete job",
             "number": 3,
-            "startedAt": "2026-11-30T03:09:33Z",
+            "startedAt": "2026-11-30T03:35:32Z",
             "status": "completed"
           }
         ],
-        "url": "https://github.com/esack7/propio-agent/actions/runs/46345039471/job/141605981829"
+        "url": "https://github.com/esack7/propio-agent/actions/runs/46347756806/job/141614810881"
       }
     ],
     "status": "completed",
-    "url": "https://github.com/esack7/propio-agent/actions/runs/46345039471"
-  },
-  "provider_release": {
-    "version": "0.9.0",
-    "source_commit": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
-    "workflow": "https://github.com/esack7/propio-providers/actions/runs/46342673942"
+    "url": "https://github.com/esack7/propio-agent/actions/runs/46347756806"
   },
   "remaining": "Owner merge of PR134, then whole-spec verification and package checks at the integrated consumer commit. Phase9 remains10/11 verified until then."
 }

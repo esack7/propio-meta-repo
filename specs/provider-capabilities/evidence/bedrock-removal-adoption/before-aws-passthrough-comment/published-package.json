@@ -1,0 +1,16 @@
+{
+  "mode": "published",
+  "producer": "propio-providers",
+  "producer_commit": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
+  "consumer": "propio-agent",
+  "consumer_commit": "e05684bb0516248575741946670e93e76f52ea5b",
+  "package": "@propio-ai/providers",
+  "node": "v22.23.3",
+  "npm": "10.9.9",
+  "checks": [
+    "build",
+    "test"
+  ],
+  "passed": true,
+  "installed_version": "0.9.0"
+}
