@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "spec": "auth-lock-ci",
+  "working_agreement": "Owner requested: fix the issue in a new PR and use Docker to reproduce Linux; confirmed repository list exactly propio-agent. Authorizes creating/preparing this focused follow-up, Docker image/container testing with locked dependencies, in-scope repair and regression checks, signed commits, push and a ready PR. Preserve unrelated meta-repo work and keep project-config closed. Retain the mixed Codex gpt-6.1-sol builder / Claude claude-opus-5-5 reviewer if factory is used. Do not merge, publish or close this follow-up without authorization; do not reset exhausted build rounds without authorization.",
+  "criteria": {
+    "linux-reproduction": "Recorded Docker evidence identifies runtime/architecture/source/dependency inputs and demonstrates the observed failure or a causally explained reproduction difference, then passes focused and full-suite checks on the corrected source.",
+    "lock-safety": "Independent processes cannot concurrently run the credential operation; cancelled contenders never invoke callbacks, killed owners release ownership, and private-path/permanent-inode behavior remains intact with a meaningful regression.",
+    "quality": "Repository tests, declaration build, format, changed-file and full Fallow checks and required PR CI pass at the reviewed commit; the ready PR explains root cause and before/after evidence."
+  },
+  "slices": [
+    {
+      "id": "lock-serialization",
+      "repo": "propio-agent",
+      "depends_on": [],
+      "criteria": [
+        "linux-reproduction",
+        "lock-safety",
+        "quality"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "linux-reproduction": [
+          [
+            "bash",
+            "../../evidence/docker-check.sh"
+          ]
+        ],
+        "lock-safety": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/auth/openai/__tests__/storage.test.ts"
+          ]
+        ],
+        "quality": [
+          [
+            "npm",
+            "run",
+            "fallow:check"
+          ]
+        ]
+      },
+      "pr_title": "fix(auth): preserve cross-process credential lock exclusion",
+      "note": "Diagnose exact Linux failure before selecting test or production repair. Keep independent-process cancellation/recovery proofs and record Docker before/after evidence."
+    }
+  ]
+}
