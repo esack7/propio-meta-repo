@@ -1,0 +1,51 @@
+{
+  "spec": "auth-lock-ci",
+  "verified": true,
+  "verified_slices": [
+    "lock-serialization"
+  ],
+  "eligible_predecessors": [
+    "lock-serialization"
+  ],
+  "total_slices": 1,
+  "waiting": {},
+  "issues": {},
+  "acceptance_gaps": [],
+  "evidence": {
+    "lock-serialization": {
+      "merge": {
+        "head": "be2d1745ddf21196a517bd5defc59d0d8a23601f",
+        "base": "main",
+        "commit": "59158395ce79725d49fa55e5c3fc9b238c95087f",
+        "method": "pull_request",
+        "pr": 141
+      },
+      "criteria": {
+        "linux-reproduction": {
+          "commit": "be2d1745ddf21196a517bd5defc59d0d8a23601f",
+          "check": "evidence/docker-baseline-9d0630cc.json and docker-candidate-be2d1745.json: original live-owner GC exclusion failure; refined storage tests (11 each) and independent GC probes pass on Linux x64 and ARM64 at this head. Full Linux ARM64 suite: 186 suites / 3,200 tests / 65 snapshots with documented worker recycling. Full Ubuntu x64 PR CI passes on Node 20 and 24.10.0 (evidence/pr-ci-46526597824.json)."
+        },
+        "lock-safety": {
+          "commit": "be2d1745ddf21196a517bd5defc59d0d8a23601f",
+          "check": "evidence/nits-regression-before.log: refined test still fails the original lock implementation. nits-focused.log: fixed storage suite passes, real native attempt settles before cancellation timer begins, contender callback stays uncalled, live-owner/SIGKILL recovery and private/permanent-path cases pass. IPC messages have contextual diagnostics."
+        },
+        "quality": {
+          "commit": "be2d1745ddf21196a517bd5defc59d0d8a23601f",
+          "check": "evidence/nits-native-checks.json: native 3,200 tests / 65 snapshots, build, formatting, Fallow audit pinned to origin/main and full Fallow check pass. All required new-head CI checks pass in run 46526597824, attempt 1 (evidence/pr-141-be2d1745.json and pr-ci-46526597824.json); owner merged PR #141 with this exact head as 59158395ce79725d49fa55e5c3fc9b238c95087f. Reviewed and merged Git trees match (evidence/merged-source.json). Main build 46529193862, attempt 1, passes at integrated commit 59158395ce79725d49fa55e5c3fc9b238c95087f (all 3,200 tests, format/build/Fallow and package-candidate build/upload; evidence/main-build-46529193862.json and main-build-test-summary.log)."
+        }
+      },
+      "packages": []
+    }
+  },
+  "criteria": {
+    "linux-reproduction": [
+      "lock-serialization"
+    ],
+    "lock-safety": [
+      "lock-serialization"
+    ],
+    "quality": [
+      "lock-serialization"
+    ]
+  }
+}

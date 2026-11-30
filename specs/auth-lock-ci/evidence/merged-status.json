@@ -1,0 +1,26 @@
+{
+  "spec": "auth-lock-ci",
+  "completion": "locally verified; merge state needs checking",
+  "acceptance_gaps": [],
+  "repositories": [
+    {
+      "repo": "propio-agent",
+      "worktree": "present",
+      "branch": "codex/auth-lock-ci-lock-serialization",
+      "dirty": false
+    }
+  ],
+  "slices": [
+    {
+      "id": "lock-serialization",
+      "repo": "propio-agent",
+      "status": "verified",
+      "branch": "codex/auth-lock-ci-lock-serialization",
+      "start_order": 1,
+      "pr": 141,
+      "note": "PR #141 verified merged as 59158395ce79725d49fa55e5c3fc9b238c95087f with exact reviewed head be2d1745ddf21196a517bd5defc59d0d8a23601f. All 3 acceptance criteria and the slice are verified. Main build 46529193862 passes at the merge commit, including all 3,200 tests; reference main refreshed and source trees match. Worktree retained pending close authorization. Shared config/fileLock.ts lifetime issue remains separately recorded for follow-up."
+    }
+  ],
+  "next_action": "check current merges, then close worktrees when authorized",
+  "freshness": "local only; remote state unverified"
+}

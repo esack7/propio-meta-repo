@@ -1,0 +1,7 @@
+package candidate	Run npm test	2026-11-30T22:40:24.0806016Z PASS src/auth/openai/__tests__/storage.test.ts
+package candidate	Run npm test	2026-11-30T22:41:12.3201167Z Test Suites: 186 passed, 186 total
+package candidate	Run npm test	2026-11-30T22:41:12.3201773Z Tests:       3200 passed, 3200 total
+package candidate	Run npm test	2026-11-30T22:41:12.3202215Z Snapshots:   65 passed, 65 total
+package candidate	Run npm test	2026-11-30T22:41:12.3202715Z Time:        84.443 s
+package candidate	Run npm run fallow:check	2026-11-30T22:41:13.4161436Z     5.7 ▲  src/auth/openai/__tests__/storage.test.ts [test]
+package candidate	Run npm run fallow:check	2026-11-30T22:41:13.4259704Z          importers: src/auth/openai/__tests__/budgets.test.ts (choosePromptBudget); src/auth/openai/__tests__/storage.test.ts (guidedOpenAiSetup); src/auth/openai/cli.ts (PLAN_NOTICE, guidedOpenAiSetup); src/ui/__tests__/subscriptionBudgets.test.ts (guidedOpenAiSetup); src/ui/accountMenu.ts (guidedOpenAiSetup)

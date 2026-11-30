@@ -1,0 +1,12 @@
+{
+  "baseRefName": "main",
+  "headRefName": "codex/auth-lock-ci-lock-serialization",
+  "headRefOid": "be2d1745ddf21196a517bd5defc59d0d8a23601f",
+  "mergeCommit": {
+    "oid": "59158395ce79725d49fa55e5c3fc9b238c95087f"
+  },
+  "mergedAt": "2026-11-30T22:39:04Z",
+  "number": 141,
+  "state": "MERGED",
+  "url": "https://github.com/esack7/propio-agent/pull/141"
+}
