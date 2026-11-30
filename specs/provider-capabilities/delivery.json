@@ -786,7 +786,7 @@
       "criteria": [
         "bedrock-removal-adoption"
       ],
-      "status": "blocked",
+      "status": "planned",
       "branch": null,
       "pr": null,
       "evidence": {},
@@ -806,7 +806,7 @@
           ]
         ]
       },
-      "note": "Awaiting separate owner authorization to publish the Bedrock-free provider merge ed8304c88311d4b77bd27abae4a586d3de56c7da (expected next version0.9.0; registry latest remains0.8.0). PR24 is merged and verified with exact reviewed-head proof; main-build CI passed. Release inputs are prepared in evidence/bedrock-removal-release/plan.json. Next action: obtain publication authorization, run guarded release, verify registry provenance, then mark planned and run the mixed factory with --ready-pr. This is a release dependency, not AWS access. Original implementation plan: Start after Bedrock-removal producer merges and a separately authorized guarded release is verified. Adopt the exact registry version in package.json and npm-shrinkwrap.json together; remove Bedrock-only prompt/image/config branches and AWS provider-auth hints without changing generic AWS tool support or historical session/trace values. Update supported-provider metadata/docs and behavioral fixtures using remaining providers. Test old Bedrock configuration rejection via real config loader, retain non-Bedrock guidance behavior, preserve image/cache accounting coverage. No AWS infrastructure cleanup, no automatic publication. Exact packed and published package checks are required.",
+      "note": "The owner authorized publication and continuation; providers0.9.0 is published and registry-verified from ed8304c88311d4b77bd27abae4a586d3de56c7da. Registry integrity sha512-2GiNkgh1tZKOtnrsSSooFVU49iu7Mj7Yn8q97MQ4/r1kiy/xrBXipZMunKBKny7dlNEy3yMcZ9EqFueHaV74Ig==. Provenance: evidence/bedrock-removal-release/registry.json, workflow https://github.com/esack7/propio-providers/actions/runs/46342673942. Adopt exact0.9.0 in package.json and npm-shrinkwrap.json together, pruning the now-unused AWS SDK transitive tree without unrelated dependency version churn. Source producer manifests remain0.1.4 by existing release convention; candidate package checks use the exact source while published checks must install0.9.0. Remove active Bedrock provider runtime/prompt/image guidance branches, credential-chain metadata and support claims/examples/keywords. Preserve generic AWS tool support and AWS resources. Replace active typed Bedrock fixtures with relevant supported providers while retaining image/media byte correctness, tool flow, retry and cache-counter assertions. Preserve explicit regression coverage for historical journals/traces labelled bedrock: these are readable historical data, not active adapter use. Add real sync/async agent config-loader legacy Bedrock rejection tests and keep valid provider/gateway config coverage. Use full repo and focused checks, exact candidate/published package checks and mixed review, then open a ready PR after CI. No new live calls, no AWS operations and no agent publication. The registry artifact is being warmed in the npm cache so offline install may work in the builder sandbox; do not silently retain0.8.0 if registry access fails.",
       "package_checks": [
         {
           "producer_slice": "bedrock-removal",
@@ -824,7 +824,8 @@
             "test"
           ]
         }
-      ]
+      ],
+      "pr_title": "feat(agent): adopt Bedrock-free providers"
     }
   ]
 }

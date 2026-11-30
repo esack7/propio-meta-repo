@@ -1,0 +1,10 @@
+{
+  "name": "@propio-ai/providers",
+  "version": "0.9.0",
+  "gitHead": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
+  "integrity": "sha512-2GiNkgh1tZKOtnrsSSooFVU49iu7Mj7Yn8q97MQ4/r1kiy/xrBXipZMunKBKny7dlNEy3yMcZ9EqFueHaV74Ig==",
+  "tarball": "https://registry.npmjs.org/@propio-ai/providers/-/providers-0.9.0.tgz",
+  "verifiedAt": "2026-11-30T02:47:25.170573+00:00",
+  "releaseRun": "https://github.com/esack7/propio-providers/actions/runs/46342673942",
+  "githubRelease": "https://github.com/esack7/propio-providers/releases/tag/v0.9.0"
+}

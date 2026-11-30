@@ -1,7 +1,12 @@
-# Prepared Bedrock-free provider release
+# Bedrock-free providers release
 
-Providers PR #24 merged at `ed8304c88311d4b77bd27abae4a586d3de56c7da`, preserving exact reviewed-head proof for `924d388de8520871b2d05f85139a23633dbacc60`. [Main build](https://github.com/esack7/propio-providers/actions/runs/46342120491) passed. The factory verified this tenth slice; only the agent cleanup/adoption remains.
+The owner explicitly authorized publication and continued agent adoption. Providers **0.9.0** is published from the verified PR #24 merge `ed8304c88311d4b77bd27abae4a586d3de56c7da`.
 
-The npm latest package is still 0.8.0, from the earlier repair. Its release authorization pinned a different source commit. The working agreement requires separate authorization for package publication. [Prepared workflow inputs](plan.json) pin the reviewed removal merge; expected next version is 0.9.0, subject to the configured release analyzer. No publish or duplicate CI workflow was dispatched.
+- [Guarded release workflow](https://github.com/esack7/propio-providers/actions/runs/46342673942): passed locked install, formatting, build, 627 tests, pack and current-main guards, then npm Trusted Publishing.
+- [GitHub release](https://github.com/esack7/propio-providers/releases/tag/v0.9.0).
+- [Registry verification](registry.json): version 0.9.0, exact source gitHead, tarball and SHA-512 integrity recorded.
+- [Authorization](authorization.json), [prepared inputs and final state](plan.json), [workflow results](workflow.json).
 
-After owner authorization, dispatch the guarded release workflow on main at this exact SHA, then verify actual npm version, gitHead and integrity. Only then unblock the agent adoption slice and run it with the mixed factory profile and ready-PR handoff. Recheck current main before dispatch; any additional changes require renewed release assessment. AWS model access is not a prerequisite.
+The first exact-version lookup returned 404 while metadata propagated; the next read-only retry succeeded. The failed lookup is retained in registry-initial-lookup.json. No duplicate publication was dispatched.
+
+The next slice is `bedrock-removal-adoption`: pin the agent manifest and shrinkwrap to 0.9.0, remove active Bedrock-only behavior/docs, preserve historical session/trace readability, and verify exact packed/published package compatibility through the mixed factory. Agent package publication is outside this authorization; owner decides merging the resulting agent PR.

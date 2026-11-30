@@ -1,0 +1,139 @@
+{
+  "conclusion": "success",
+  "headSha": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
+  "jobs": [
+    {
+      "completedAt": "2026-11-30T02:44:46Z",
+      "conclusion": "success",
+      "databaseId": 141597739001,
+      "name": "release",
+      "startedAt": "2026-11-30T02:43:55Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T02:43:58Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T02:43:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:02Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "number": 2,
+          "startedAt": "2026-11-30T02:43:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:02Z",
+          "conclusion": "success",
+          "name": "Validate the selected main commit and publish authorization",
+          "number": 3,
+          "startedAt": "2026-11-30T02:44:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:09Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "number": 4,
+          "startedAt": "2026-11-30T02:44:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:12Z",
+          "conclusion": "success",
+          "name": "Install and verify the npm Trusted Publishing runtime",
+          "number": 5,
+          "startedAt": "2026-11-30T02:44:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:16Z",
+          "conclusion": "success",
+          "name": "Run npm ci",
+          "number": 6,
+          "startedAt": "2026-11-30T02:44:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:17Z",
+          "conclusion": "success",
+          "name": "Run npm run format:check",
+          "number": 7,
+          "startedAt": "2026-11-30T02:44:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:19Z",
+          "conclusion": "success",
+          "name": "Run npm run build",
+          "number": 8,
+          "startedAt": "2026-11-30T02:44:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:27Z",
+          "conclusion": "success",
+          "name": "Run npm test",
+          "number": 9,
+          "startedAt": "2026-11-30T02:44:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:29Z",
+          "conclusion": "success",
+          "name": "Run npm pack --dry-run",
+          "number": 10,
+          "startedAt": "2026-11-30T02:44:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:29Z",
+          "conclusion": "success",
+          "name": "Confirm main has not advanced",
+          "number": 11,
+          "startedAt": "2026-11-30T02:44:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:43Z",
+          "conclusion": "success",
+          "name": "Evaluate the release",
+          "number": 12,
+          "startedAt": "2026-11-30T02:44:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:43Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "number": 23,
+          "startedAt": "2026-11-30T02:44:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:43Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "number": 24,
+          "startedAt": "2026-11-30T02:44:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T02:44:43Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 25,
+          "startedAt": "2026-11-30T02:44:43Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/esack7/propio-providers/actions/runs/46342673942/job/141597739001"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/esack7/propio-providers/actions/runs/46342673942"
+}

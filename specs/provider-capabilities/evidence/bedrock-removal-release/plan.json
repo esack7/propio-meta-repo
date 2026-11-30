@@ -1,5 +1,5 @@
 {
-  "status": "prepared; awaiting separate publication authorization",
+  "status": "published and registry provenance verified",
   "package": "@propio-ai/providers",
   "repository": "esack7/propio-providers",
   "source_commit": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
@@ -23,5 +23,7 @@
   },
   "validation": "Guarded workflow revalidates current main, then performs locked install, format/build/tests/pack and npm Trusted Publishing. No new workflow has been dispatched.",
   "next": "After authorization and a successful guarded release, verify registry version/gitHead/integrity, unblock bedrock-removal-adoption, then run mixed factory with --ready-pr. Owner decides PR merge.",
-  "authorization_basis": "delivery.json working_agreement: Package publication requires separate authorization. Prior authorization pinned the 0.8.0 repair at 4c0ac74; this removal release has not been authorized."
+  "authorization_basis": "delivery.json working_agreement: Package publication requires separate authorization. Prior authorization pinned the 0.8.0 repair at 4c0ac74; this removal release has not been authorized.",
+  "workflow_run": "https://github.com/esack7/propio-providers/actions/runs/46342673942",
+  "published_version": "0.9.0"
 }
