@@ -15,3 +15,9 @@ GitHub CI and owner merge approval remain separate milestones. Bedrock remains d
 ## Ready PR handoff
 
 [Agent PR #133](https://github.com/esack7/propio-agent/pull/133) is ready at4f078560efeeefed7df558a9e338b30e5fc415fa. [Claude approval](https://github.com/esack7/propio-agent/pull/133#issuecomment-7265532229) and [post-description CI](https://github.com/esack7/propio-agent/actions/runs/46330748198) match that reviewed commit. The owner decides merging; no agent package publication or AWS validation was performed.
+
+## Merge verification
+
+PR133 merged on2026-11-30 UTC at `af48046b1540b3fcf715b2225e72c8a2bc683515`, with exact reviewed head `4f078560efeeefed7df558a9e338b30e5fc415fa`. Factory verified the merge and re-ran both packed and published build/test checks at the integrated consumer commit; published mode installed0.8.0. See `merged-candidate-package.json` and `merged-published-package.json`. The [main build](https://github.com/esack7/propio-agent/actions/runs/46333162888) passed. The bundled refresh helper fast-forwarded the clean agent reference clone to that merge.
+
+Nine of ten delivery slices are verified; only the owner-deferred Bedrock validation remains. The agent source now locks providers0.8.0; run `npm ci` after updating an agent checkout to install its locked dependencies. No agent npm publication, AWS probe or spec closeout was performed.

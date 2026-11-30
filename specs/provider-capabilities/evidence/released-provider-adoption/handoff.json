@@ -1,7 +1,7 @@
 {
   "reviewedCommit": "4f078560efeeefed7df558a9e338b30e5fc415fa",
   "pr": "https://github.com/esack7/propio-agent/pull/133",
-  "readyForReview": true,
+  "readyForReview": false,
   "reviewerComment": "https://github.com/esack7/propio-agent/pull/133#issuecomment-7265532229",
   "postDescriptionCI": {
     "databaseId": 46330748198,
@@ -23,5 +23,21 @@
   },
   "remainingDeferredSlice": "bedrock-validation",
   "agentPublicationPerformed": false,
-  "wholeSpecVerified": false
+  "wholeSpecVerified": false,
+  "state": "MERGED",
+  "mergeCommit": "af48046b1540b3fcf715b2225e72c8a2bc683515",
+  "mergedAt": "2026-11-30T01:09:26Z",
+  "sliceVerified": true,
+  "verifiedSlices": 9,
+  "totalSlices": 10,
+  "mainBuild": {
+    "url": "https://github.com/esack7/propio-agent/actions/runs/46333162888",
+    "conclusion": "success",
+    "headSha": "af48046b1540b3fcf715b2225e72c8a2bc683515"
+  },
+  "integratedPackageChecks": [
+    "merged-candidate-package.json",
+    "merged-published-package.json"
+  ],
+  "referenceCloneCommit": "af48046b1540b3fcf715b2225e72c8a2bc683515"
 }
