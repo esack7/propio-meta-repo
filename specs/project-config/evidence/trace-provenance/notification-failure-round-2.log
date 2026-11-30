@@ -1,0 +1,96 @@
+
+> @propio-ai/agent@1.1.4 pretest
+> npm run test:outcomes:coding
+
+
+> @propio-ai/agent@1.1.4 test:outcomes:coding
+> node benchmarks/outcomes/coding.test.mjs
+
+TAP version 13
+# Subtest: the registry fixture starts red, a real fix turns it green, and changing the check fails grading
+ok 1 - the registry fixture starts red, a real fix turns it green, and changing the check fails grading
+  ---
+  duration_ms: 69.08075
+  type: 'test'
+  ...
+# Subtest: fix-media-type restores original inputs after an earlier trial is tampered with
+ok 2 - fix-media-type restores original inputs after an earlier trial is tampered with
+  ---
+  duration_ms: 3.93175
+  type: 'test'
+  ...
+# Subtest: extend-locales restores original inputs after an earlier trial is tampered with
+ok 3 - extend-locales restores original inputs after an earlier trial is tampered with
+  ---
+  duration_ms: 2.693333
+  type: 'test'
+  ...
+# Subtest: locale grading requires both translations, unchanged existing keys, and the exact file set
+ok 4 - locale grading requires both translations, unchanged existing keys, and the exact file set
+  ---
+  duration_ms: 4.604708
+  type: 'test'
+  ...
+# Subtest: damaged candidate files produce failing outcomes
+ok 5 - damaged candidate files produce failing outcomes
+  ---
+  duration_ms: 3.457875
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 87.9665
+
+> @propio-ai/agent@1.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest
+
+FAIL src/ui/__tests__/permissionsCommand.test.ts
+  ● /permissions › saves an allow rule, moving it out of the other lists
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      161 |         ),
+      162 |       ).toHaveLength(1);
+    > 163 |       expect(changes).toBe(1);
+          |                       ^
+      164 |     },
+      165 |   );
+      166 |
+
+      at src/ui/__tests__/permissionsCommand.test.ts:163:23
+
+
+Summary of all failing tests
+FAIL src/ui/__tests__/permissionsCommand.test.ts
+  ● /permissions › saves an allow rule, moving it out of the other lists
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      161 |         ),
+      162 |       ).toHaveLength(1);
+    > 163 |       expect(changes).toBe(1);
+          |                       ^
+      164 |     },
+      165 |   );
+      166 |
+
+      at src/ui/__tests__/permissionsCommand.test.ts:163:23
+
+
+Test Suites: 1 failed, 182 passed, 183 total
+Tests:       1 failed, 3133 passed, 3134 total
+Snapshots:   65 passed, 65 total
+Time:        37.456 s
+Ran all test suites.

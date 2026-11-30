@@ -1,0 +1,86 @@
+{
+  "id": "config-consumers",
+  "repo": "propio-agent",
+  "depends_on": [
+    "project-permissions"
+  ],
+  "criteria": [
+    "runtime",
+    "discovery"
+  ],
+  "status": "verified",
+  "branch": "codex/project-config-config-consumers",
+  "pr": 137,
+  "evidence": {
+    "runtime": {
+      "commit": "ffbf2477e67df2a1486e931d161af9a1b7b3cb61",
+      "criterion": "The agent, tools and context limits consume the shared resolved runtime values. CLI/environment/application precedence and existing explicit constructor options remain compatible. User-only capture/approval controls cannot be enabled by a tracked project file. With no project settings, valid existing user settings and defaults preserve behavior; the old catch-and-ignore settings path is removed.",
+      "commands": [
+        [
+          "npm",
+          "test",
+          "--",
+          "--runInBand",
+          "--runTestsByPath",
+          "src/config/__tests__/configuredRuntime.test.ts",
+          "src/config/__tests__/runtimeConfig.test.ts"
+        ]
+      ],
+      "check": "Passed: npm test -- --runInBand --runTestsByPath src/config/__tests__/configuredRuntime.test.ts src/config/__tests__/runtimeConfig.test.ts"
+    },
+    "discovery": {
+      "commit": "ffbf2477e67df2a1486e931d161af9a1b7b3cb61",
+      "criterion": "Skill roots come from the resolved configuration; declaring-file-relative paths, ordered precedence, duplicates and missing explicit roots have documented deterministic outcomes. Project-configured roots cannot escape the workspace through traversal or symlinks. Without configured roots, the existing project/user defaults and collision behavior remain. Existing user MCP configuration and enable/disable persistence use the shared source context without changing transport/auth behavior or copying credentials into a project file.",
+      "commands": [
+        [
+          "npm",
+          "test",
+          "--",
+          "--runInBand",
+          "--runTestsByPath",
+          "src/config/__tests__/configuredDiscovery.test.ts",
+          "src/skills/__tests__/loader.test.ts",
+          "src/mcp/__tests__/config.test.ts",
+          "src/mcp/__tests__/toolFilters.test.ts"
+        ]
+      ],
+      "check": "Passed: npm test -- --runInBand --runTestsByPath src/config/__tests__/configuredDiscovery.test.ts src/skills/__tests__/loader.test.ts src/mcp/__tests__/config.test.ts src/mcp/__tests__/toolFilters.test.ts"
+    }
+  },
+  "factory_checks": {
+    "runtime": [
+      [
+        "npm",
+        "test",
+        "--",
+        "--runInBand",
+        "--runTestsByPath",
+        "src/config/__tests__/configuredRuntime.test.ts",
+        "src/config/__tests__/runtimeConfig.test.ts"
+      ]
+    ],
+    "discovery": [
+      [
+        "npm",
+        "test",
+        "--",
+        "--runInBand",
+        "--runTestsByPath",
+        "src/config/__tests__/configuredDiscovery.test.ts",
+        "src/skills/__tests__/loader.test.ts",
+        "src/mcp/__tests__/config.test.ts",
+        "src/mcp/__tests__/toolFilters.test.ts"
+      ]
+    ]
+  },
+  "pr_title": "feat(config): use resolved runtime and discovery settings",
+  "note": "Local checks passed. claude approved: Ready to merge. The slice consumes an explicit startup snapshot in Agent. It does not activate project discovery: `src/index.ts` is unchanged and supplies neither `configurationSnapshot` nor `projectSettingsPath`. I reviewed the diff and worktree read-only. I did not rerun checks and could not read the logs; all six recorded checks (test, build, format, fallow and both criterion commands) report exit 0.\n\n**Runtime criterion**\n- Agent takes its runtime object and origins from the snapshot. An explicit `runtimeConfig` still replaces it as a whole, with application origins. Without a snapshot, the strict user-only compatibility adapter is used; it has no catch-and-ignore path.\n- Tools and permission boundaries both use `snapshot.workspace`. Without a snapshot both still use the process directory, even when `cwd` is unusual or missing.\n- `configuredRuntime.test.ts` exercises:\n  - the context limit, the actual bash timeout and working directory, and origins;\n  - the explicit override and project deny enforcement;\n  - rejection of project capture and global-install controls;\n  - legacy cwd behavior;\n  - store reload, including a deny added during a pending approval, and malformed settings failing closed.\n- The existing `runtimeConfig` and `projectConfig` suites cover CLI/environment/application precedence, and they were not modified.\n- An existing `ProjectPermissionStore` is used directly, so reload semantics survive. Other supplied stores get project constraints composed in without dropping constraints they already carry on load.\n\n**Discovery criterion**\n- Roots replace only their own scope's default and resolve from the logical declaring file. They are ordered project then user, and canonical duplicates retain the last entry. Escapes by traversal or symlink, and missing explicit roots, are rejected with a JSON field.\n- `configuredDiscovery.test.ts` covers these rules and wiring through `Agent.listSkills`, including collision precedence and diagnostics. Reusable `loadSkills` is unchanged, and `loadLocalSkills` gains only an optional `roots` argument.\n- MCP reuses the existing validator and persistence function. The frozen snapshot is copied by the connection manager. Tests verify that toggles preserve command, args, env and filters, and that explicit `mcpConfig`/`mcpConfigPath` win without touching the snapshot's file. Transport and auth code is unchanged.\n\n**Scope**\nNo tests were weakened. All ten intended files belong in the change, and the new doc records outcomes and limits, including child skill-directory symlinks. Policy, skills and MCP protocol code gain no ambient configuration IO.\n\n**Non-blocking findings to carry forward**\n1. `canonicalRoot` also canonicalizes default roots. If a default root or home is a symlink, the canonical path can have a different depth. That can change the deepest-root tie-break (`skills/registry.ts`) for same-named path-scoped skills, and the displayed base directory. Before CLI activation, either keep the logical path for defaults (canonicalizing only for dedupe and validation) or test and document the change.\n2. `readMcpSnapshot` reduces every validation failure to `/mcpServers: invalid MCP configuration`. It is safe but less precise than the current loader, which names the server and field. Restore a sanitized per-server pointer before CLI activation.\n3. `resolveInitialConfigurationOrigins` ignores the snapshot, so a snapshot-sourced MCP config is recorded with origin `default` unless overridden. Address this in trace-provenance.\n4. `ProjectPermissionStore.update` strips all constraints before handing the change to the wrapped store. A custom store that persists its own constraints could lose them on save. The shipped file and in-memory stores do not persist constraints. Composing a snapshot with a plain supplied store, and user rules/preset through `snapshotPermissionStore`, lack dedicated tests; add them when that path gains a consumer.\n5. `maxIterations`, retries and other limits are covered by runtime-object identity rather than behavior. The final CLI fixture should exercise at least the iteration limit end to end.\n6. The `\"local\"` literal in `resolvePermissionStore` duplicates `LOCAL_PERMISSION_OWNER`; reuse the constant.\nReady for your review: https://github.com/esack7/propio-agent/pull/137",
+  "start_order": 3,
+  "merge_evidence": {
+    "head": "ffbf2477e67df2a1486e931d161af9a1b7b3cb61",
+    "base": "main",
+    "commit": "b3b017fbbdd02d2b8d384cece5c6586cad20aa49",
+    "method": "pull_request",
+    "pr": 137
+  }
+}

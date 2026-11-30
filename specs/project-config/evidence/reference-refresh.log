@@ -1,0 +1,66 @@
+Updating da6faae..9d0630c
+Fast-forward
+ README.md                                          |  33 +-
+ bin/propio-sandbox                                 |   9 +-
+ docs/configuration-consumers.md                    | 111 ++++
+ docs/limits.md                                     |  41 ++
+ src/__tests__/agent.test.ts                        |  26 +-
+ src/__tests__/permissionsStartup.test.ts           |  11 +-
+ src/__tests__/projectConfigReproduction.test.ts    | 404 +++++++++++++
+ src/__tests__/projectConfigStartup.test.ts         | 185 ++++++
+ src/__tests__/projectConfigTrace.test.ts           | 666 +++++++++++++++++++++
+ src/__tests__/testHelpers.ts                       |   6 -
+ src/agent.ts                                       | 135 ++++-
+ src/auth/openai/__tests__/sandboxLifetime.test.ts  | 116 +++-
+ src/auth/openai/sandboxHost.ts                     | 237 ++++++--
+ src/cli/__tests__/args.test.ts                     |  13 +
+ src/cli/args.ts                                    |   4 +-
+ .../__tests__/configurationValidation.test.ts      | 217 +++++++
+ src/config/__tests__/configuredDiscovery.test.ts   | 210 +++++++
+ src/config/__tests__/configuredRuntime.test.ts     | 176 ++++++
+ src/config/__tests__/permissionStore.test.ts       |  16 +-
+ src/config/__tests__/projectConfig.test.ts         |  88 +++
+ .../__tests__/projectPermissionWrites.test.ts      | 173 ++++++
+ src/config/__tests__/projectPermissions.test.ts    | 323 ++++++++++
+ src/config/__tests__/runtimeConfig.test.ts         |  17 +-
+ src/config/__tests__/sandboxConfiguration.test.ts  | 481 +++++++++++++++
+ src/config/configurationSources.ts                 | 302 ++++++++++
+ src/config/permissionStore.ts                      |  12 +-
+ src/config/projectConfig.ts                        | 390 ++++++++++++
+ src/config/projectPermissions.ts                   | 161 +++++
+ src/config/runtimeConfig.ts                        | 338 ++---------
+ src/config/runtimeValues.ts                        | 132 ++++
+ src/config/sandboxRoots.ts                         |  39 ++
+ src/config/settingsProvenance.ts                   | 221 +++++++
+ src/index.ts                                       |  97 +--
+ src/mcp/__tests__/boundary.test.ts                 |  75 ++-
+ src/permissions/__tests__/toolPermissions.test.ts  |  73 ++-
+ src/permissions/toolPermissions.ts                 |  95 ++-
+ src/policy/__tests__/engine.test.ts                |  18 +-
+ src/policy/engine.ts                               |  69 ++-
+ src/policy/store.ts                                |  14 +
+ src/skills/loader.ts                               |  15 +-
+ src/tools/factory.ts                               |   2 +
+ src/tools/manifest.ts                              |   3 +-
+ src/ui/__tests__/permissionsCommand.test.ts        |  36 +-
+ src/ui/permissionsCommand.ts                       |  36 +-
+ 44 files changed, 5300 insertions(+), 526 deletions(-)
+ create mode 100644 docs/configuration-consumers.md
+ create mode 100644 src/__tests__/projectConfigReproduction.test.ts
+ create mode 100644 src/__tests__/projectConfigStartup.test.ts
+ create mode 100644 src/__tests__/projectConfigTrace.test.ts
+ create mode 100644 src/config/__tests__/configurationValidation.test.ts
+ create mode 100644 src/config/__tests__/configuredDiscovery.test.ts
+ create mode 100644 src/config/__tests__/configuredRuntime.test.ts
+ create mode 100644 src/config/__tests__/projectConfig.test.ts
+ create mode 100644 src/config/__tests__/projectPermissionWrites.test.ts
+ create mode 100644 src/config/__tests__/projectPermissions.test.ts
+ create mode 100644 src/config/__tests__/sandboxConfiguration.test.ts
+ create mode 100644 src/config/configurationSources.ts
+ create mode 100644 src/config/projectConfig.ts
+ create mode 100644 src/config/projectPermissions.ts
+ create mode 100644 src/config/runtimeValues.ts
+ create mode 100644 src/config/sandboxRoots.ts
+ create mode 100644 src/config/settingsProvenance.ts
+ok refreshed propio-agent (fast-forward)
+refresh-repositories complete

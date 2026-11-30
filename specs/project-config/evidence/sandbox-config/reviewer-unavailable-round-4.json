@@ -1,0 +1,7 @@
+{
+  "head": "c097be5f2557b058b952f226d6bd9c756d150278",
+  "round": 4,
+  "phase": "review",
+  "result": "You've hit your 5-hour limit \u00b7 resets 11am (America/Los_Angeles) \u00b7 out of usage credits",
+  "status": "Reviewer did not return an approval or requested-changes verdict; Claude CLI usage limit. All recorded checks passed."
+}

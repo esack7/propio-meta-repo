@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-11-30T20:56:14.945224+00:00",
+  "spec": "project-config",
+  "status": "verified and closed",
+  "verified_slices": [
+    "config-resolver",
+    "project-permissions",
+    "config-consumers",
+    "trace-provenance",
+    "sandbox-config",
+    "cli-reproduction"
+  ],
+  "total_slices": 6,
+  "active_slice": null,
+  "worktree_removed": true,
+  "final_head": "6e1ec386c5b537e9519b1b3c677ff5049173fac5",
+  "final_main": "9d0630ccb77d1e15682443c7b17b62e293e26cb0",
+  "completion": "completion.json",
+  "post_merge_ci": {
+    "status": "failure",
+    "attempts": 2,
+    "issue": "Existing cross-process auth-lock test fails on main build; see main-build-followup.json",
+    "url": "https://github.com/esack7/propio-agent/actions/runs/46509657078"
+  }
+}

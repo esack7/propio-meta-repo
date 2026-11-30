@@ -1,0 +1,98 @@
+
+> @propio-ai/agent@1.1.4 pretest
+> npm run test:outcomes:coding
+
+
+> @propio-ai/agent@1.1.4 test:outcomes:coding
+> node benchmarks/outcomes/coding.test.mjs
+
+TAP version 13
+# Subtest: the registry fixture starts red, a real fix turns it green, and changing the check fails grading
+ok 1 - the registry fixture starts red, a real fix turns it green, and changing the check fails grading
+  ---
+  duration_ms: 66.469291
+  type: 'test'
+  ...
+# Subtest: fix-media-type restores original inputs after an earlier trial is tampered with
+ok 2 - fix-media-type restores original inputs after an earlier trial is tampered with
+  ---
+  duration_ms: 3.834584
+  type: 'test'
+  ...
+# Subtest: extend-locales restores original inputs after an earlier trial is tampered with
+ok 3 - extend-locales restores original inputs after an earlier trial is tampered with
+  ---
+  duration_ms: 2.724416
+  type: 'test'
+  ...
+# Subtest: locale grading requires both translations, unchanged existing keys, and the exact file set
+ok 4 - locale grading requires both translations, unchanged existing keys, and the exact file set
+  ---
+  duration_ms: 4.576333
+  type: 'test'
+  ...
+# Subtest: damaged candidate files produce failing outcomes
+ok 5 - damaged candidate files produce failing outcomes
+  ---
+  duration_ms: 3.391875
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 85.171375
+
+> @propio-ai/agent@1.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest
+
+FAIL src/config/__tests__/configuredDiscovery.test.ts
+  ● wires ordered skill roots through Agent (project disabled: false)
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  [{"description": "Project skill", "name": "example", "skillFile": "/private/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/configured-discovery-ge8VdC/workspace/.propio/custom/example/SKILL.md", "skillRoot": "/private/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/configured-discovery-ge8VdC/workspace/.propio/custom/example", "source": "project"}, {"description": "User skill", "name": "example", "skillFile": "/private/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/configured-discovery-ge8VdC/home/.propio/custom/example/SKILL.md", "skillRoot": "/private/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/configured-discovery-ge8VdC/home/.propio/custom/example", "source": "user"}]
+
+      156 |       mcpConfig: {},
+      157 |     });
+    > 158 |     expect(agent.listSkills()).toHaveLength(1);
+          |                                ^
+      159 |     expect(agent.listSkills()[0].source).toBe("user");
+      160 |     expect(agent["skillDiagnostics"].length > 0).toBe(!disabled);
+      161 |   },
+
+      at src/config/__tests__/configuredDiscovery.test.ts:158:32
+
+
+Summary of all failing tests
+FAIL src/config/__tests__/configuredDiscovery.test.ts
+  ● wires ordered skill roots through Agent (project disabled: false)
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  [{"description": "Project skill", "name": "example", "skillFile": "/private/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/configured-discovery-ge8VdC/workspace/.propio/custom/example/SKILL.md", "skillRoot": "/private/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/configured-discovery-ge8VdC/workspace/.propio/custom/example", "source": "project"}, {"description": "User skill", "name": "example", "skillFile": "/private/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/configured-discovery-ge8VdC/home/.propio/custom/example/SKILL.md", "skillRoot": "/private/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/configured-discovery-ge8VdC/home/.propio/custom/example", "source": "user"}]
+
+      156 |       mcpConfig: {},
+      157 |     });
+    > 158 |     expect(agent.listSkills()).toHaveLength(1);
+          |                                ^
+      159 |     expect(agent.listSkills()[0].source).toBe("user");
+      160 |     expect(agent["skillDiagnostics"].length > 0).toBe(!disabled);
+      161 |   },
+
+      at src/config/__tests__/configuredDiscovery.test.ts:158:32
+
+
+Test Suites: 1 failed, 181 passed, 182 total
+Tests:       1 failed, 3130 passed, 3131 total
+Snapshots:   65 passed, 65 total
+Time:        32.746 s, estimated 33 s
+Ran all test suites.

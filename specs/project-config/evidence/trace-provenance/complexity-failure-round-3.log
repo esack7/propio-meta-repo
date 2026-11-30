@@ -1,0 +1,40 @@
+
+Audit scope: 5 changed files vs b3b017fbbdd0 (merge-base with origin/main) (d1bb85d..HEAD)
+
+── Complexity ─────────────────────────────────────
+
+■ Metrics: 5,742 LOC · dead files 0.0% · dead exports 0.0% · avg cyclomatic 2.3 · p90 cyclomatic 5 · maintainability 86.7 (good)
+
+  Function size: 72% low · 16% medium · 8% high · 4% very high  (1-15 / 16-30 / 31-60 / >60 LOC)
+
+● Large functions (10 shown, 17 total)
+  src/permissions/__tests__/toolPermissions.test.ts
+    :1086 <arrow>  234 lines
+    :592 <arrow>  131 lines
+  src/agent.ts
+    :560 constructor  122 lines
+  src/permissions/__tests__/toolPermissions.test.ts
+    :909 <arrow>  109 lines
+  src/config/settingsProvenance.ts
+    :19 settingsProvenance  101 lines
+  src/agent.ts
+    :1650 buildRedactedConfigurationSnapshot   96 lines
+  src/permissions/__tests__/toolPermissions.test.ts
+    :368 <arrow>   96 lines
+  src/agent.ts
+    :2274 runSummaryRefresh   93 lines
+    :2702 createRuntime   90 lines
+  src/permissions/__tests__/toolPermissions.test.ts
+    :465 <arrow>   80 lines
+  Functions exceeding 60 lines of code (very high risk): https://docs.fallow.tools/explanations/health#unit-size
+  use --top 17 to see all
+
+● High complexity functions (1)
+  src/config/settingsProvenance.ts
+    :19 settingsProvenance
+          17 cyclomatic   20 cognitive  101 lines
+  Functions exceeding cyclomatic, cognitive, or CRAP thresholds (https://docs.fallow.tools/explanations/health#complexity-metrics)
+
+✗ 1 above threshold · 431 analyzed (0.00s)
+note: skipped 208 files matching default duplicates ignores (use --explain-skipped for the list)
+✗ complexity: 1 finding · 5 changed files (0.87s)

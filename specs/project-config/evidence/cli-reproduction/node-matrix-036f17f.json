@@ -1,0 +1,45 @@
+{
+  "at": "2026-11-30T20:40:10.833942+00:00",
+  "head": "036f17fe9a54531a680486cdc4ca6fdbcfc6f07f",
+  "clean_before_recording": true,
+  "results": [
+    {
+      "runtime": "v20.19.6",
+      "command": [
+        "/Users/isaacheist/.nvm/versions/node/v20.19.6/bin/node",
+        "--experimental-vm-modules",
+        "--disable-warning=ExperimentalWarning",
+        "node_modules/jest/bin/jest.js",
+        "--runInBand",
+        "--runTestsByPath",
+        "src/__tests__/projectConfigStartup.test.ts",
+        "src/__tests__/projectConfigReproduction.test.ts",
+        "src/cli/__tests__/traceCommand.test.ts"
+      ],
+      "exit": 0,
+      "tests": 76,
+      "suites": 3,
+      "snapshots": 4,
+      "log": "node20-reproduction.log"
+    },
+    {
+      "runtime": "v24.10.0",
+      "command": [
+        "/Users/isaacheist/.nvm/versions/node/v24.10.0/bin/node",
+        "--experimental-vm-modules",
+        "--disable-warning=ExperimentalWarning",
+        "node_modules/jest/bin/jest.js",
+        "--runInBand",
+        "--runTestsByPath",
+        "src/__tests__/projectConfigStartup.test.ts",
+        "src/__tests__/projectConfigReproduction.test.ts",
+        "src/cli/__tests__/traceCommand.test.ts"
+      ],
+      "exit": 0,
+      "tests": 76,
+      "suites": 3,
+      "snapshots": 4,
+      "log": "node24-reproduction.log"
+    }
+  ]
+}

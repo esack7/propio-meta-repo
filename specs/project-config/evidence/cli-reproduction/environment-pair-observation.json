@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-30T19:37:22.034613+00:00",
+  "candidate": "5fcc1c5969c0b9bdfbf0c7b404e3d75dac244e9c",
+  "environment": {
+    "PROPIO_BASH_DEFAULT_TIMEOUT_MS": "900000",
+    "PROPIO_BASH_MAX_TIMEOUT_MS": "60000"
+  },
+  "application": {
+    "bashDefaultTimeoutMs": 1000,
+    "bashMaxTimeoutMs": 2000
+  },
+  "observed": "resolveProjectConfig accepted and returned the overriding values; should reject the internal environment conflict per design. Claude independently requested this same correction."
+}

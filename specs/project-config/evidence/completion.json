@@ -1,0 +1,241 @@
+{
+  "completedAt": "2026-11-30T20:49:21.611775+00:00",
+  "spec": "project-config",
+  "status": "verified and normally closed by factory complete",
+  "profile": "mixed",
+  "roles": {
+    "builder": {
+      "agent": "codex",
+      "model": "gpt-6.1-sol"
+    },
+    "reviewer": {
+      "agent": "claude",
+      "model": "claude-opus-5-5"
+    }
+  },
+  "verified_slices": 6,
+  "total_slices": 6,
+  "criteria": [
+    "resolution",
+    "validation",
+    "runtime",
+    "permissions",
+    "user-writes",
+    "discovery",
+    "provenance",
+    "sandbox",
+    "reproduction"
+  ],
+  "slices": [
+    {
+      "id": "config-resolver",
+      "pr": 135,
+      "branch": "codex/project-config-config-resolver",
+      "reviewed_head": "86ed5dd74ea032cbdc43afcfbf2fa986fca02531",
+      "merge_commit": "6d240263cbbdf737868a32d69371ee46c600ea4a",
+      "evidence": "config-resolver/delivery.json"
+    },
+    {
+      "id": "project-permissions",
+      "pr": 136,
+      "branch": "codex/project-config-project-permissions",
+      "reviewed_head": "ad6729545ef72b8fc622bcfac5443ffa74106243",
+      "merge_commit": "3cc84d7f161e91cbc86acf2d0aa2124970c5667c",
+      "evidence": "project-permissions/delivery.json"
+    },
+    {
+      "id": "config-consumers",
+      "pr": 137,
+      "branch": "codex/project-config-config-consumers",
+      "reviewed_head": "ffbf2477e67df2a1486e931d161af9a1b7b3cb61",
+      "merge_commit": "b3b017fbbdd02d2b8d384cece5c6586cad20aa49",
+      "evidence": "config-consumers/delivery.json"
+    },
+    {
+      "id": "trace-provenance",
+      "pr": 138,
+      "branch": "codex/project-config-trace-provenance",
+      "reviewed_head": "53b932c1273b62ab2d986c9234e36187eb249a7d",
+      "merge_commit": "08e6d469099d7eeea274691cb4652725b37bae38",
+      "evidence": "trace-provenance/delivery.json"
+    },
+    {
+      "id": "sandbox-config",
+      "pr": 139,
+      "branch": "codex/project-config-sandbox-config",
+      "reviewed_head": "c097be5f2557b058b952f226d6bd9c756d150278",
+      "merge_commit": "f6fb020b713eecc65c5bde3a12d1e24d7c35e274",
+      "evidence": "sandbox-config/delivery.json"
+    },
+    {
+      "id": "cli-reproduction",
+      "pr": 140,
+      "branch": "codex/project-config-cli-reproduction",
+      "reviewed_head": "6e1ec386c5b537e9519b1b3c677ff5049173fac5",
+      "merge_commit": "9d0630ccb77d1e15682443c7b17b62e293e26cb0",
+      "evidence": "cli-reproduction/delivery.json"
+    }
+  ],
+  "final_repository_checks": {
+    "head": "6e1ec386c5b537e9519b1b3c677ff5049173fac5",
+    "tests": 3199,
+    "suites": 186,
+    "snapshots": 65,
+    "checks_file": "cli-reproduction/checks.json",
+    "extra_checks": "cli-reproduction/extra-checks.json",
+    "node_matrix": "cli-reproduction/node-matrix.json"
+  },
+  "cleanup": {
+    "worktree_removed": true,
+    "retained_branches": {
+      "codex/project-config-cli-reproduction": "6e1ec386c5b537e9519b1b3c677ff5049173fac5",
+      "codex/project-config-config-consumers": "ffbf2477e67df2a1486e931d161af9a1b7b3cb61",
+      "codex/project-config-config-resolver": "86ed5dd74ea032cbdc43afcfbf2fa986fca02531",
+      "codex/project-config-project-permissions": "ad6729545ef72b8fc622bcfac5443ffa74106243",
+      "codex/project-config-sandbox-config": "c097be5f2557b058b952f226d6bd9c756d150278",
+      "codex/project-config-trace-provenance": "53b932c1273b62ab2d986c9234e36187eb249a7d",
+      "feature/project-config": "da6faae6d10f4fae71fb8e9b29836bdd3a5b2ba7"
+    },
+    "spec_documents_retained": true
+  },
+  "reference": {
+    "head": "9d0630ccb77d1e15682443c7b17b62e293e26cb0",
+    "clean": true,
+    "dependency_lock": "npm-shrinkwrap.json",
+    "dependency_lock_versions": {
+      "node_modules/@propio-ai/providers": "0.9.0"
+    }
+  },
+  "main_ci": {
+    "attempt": 2,
+    "conclusion": "failure",
+    "headSha": "9d0630ccb77d1e15682443c7b17b62e293e26cb0",
+    "jobs": [
+      {
+        "completedAt": "2026-11-30T20:53:18Z",
+        "conclusion": "failure",
+        "databaseId": 142172480815,
+        "name": "package candidate",
+        "startedAt": "2026-11-30T20:51:47Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-30T20:51:50Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-30T20:51:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T20:51:53Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "startedAt": "2026-11-30T20:51:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T20:52:00Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "number": 3,
+            "startedAt": "2026-11-30T20:51:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T20:52:10Z",
+            "conclusion": "success",
+            "name": "Run npm ci",
+            "number": 4,
+            "startedAt": "2026-11-30T20:52:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T20:52:16Z",
+            "conclusion": "success",
+            "name": "Run npm run format:check",
+            "number": 5,
+            "startedAt": "2026-11-30T20:52:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T20:52:19Z",
+            "conclusion": "success",
+            "name": "Run npm run build",
+            "number": 6,
+            "startedAt": "2026-11-30T20:52:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T20:53:15Z",
+            "conclusion": "failure",
+            "name": "Run npm test",
+            "number": 7,
+            "startedAt": "2026-11-30T20:52:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T20:53:15Z",
+            "conclusion": "skipped",
+            "name": "Run npm run fallow:check",
+            "number": 8,
+            "startedAt": "2026-11-30T20:53:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T20:53:15Z",
+            "conclusion": "skipped",
+            "name": "Build inspectable package candidate",
+            "number": 9,
+            "startedAt": "2026-11-30T20:53:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T20:53:15Z",
+            "conclusion": "skipped",
+            "name": "Upload package candidate",
+            "number": 10,
+            "startedAt": "2026-11-30T20:53:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T20:53:15Z",
+            "conclusion": "skipped",
+            "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "number": 19,
+            "startedAt": "2026-11-30T20:53:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T20:53:15Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 20,
+            "startedAt": "2026-11-30T20:53:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T20:53:15Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "startedAt": "2026-11-30T20:53:15Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/esack7/propio-agent/actions/runs/46509657078/job/142172480815"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/esack7/propio-agent/actions/runs/46509657078"
+  },
+  "scope": "No package publication or paid model probes; sandbox coverage uses controlled fixtures.",
+  "post_merge_issue": {
+    "status": "unresolved",
+    "attempts": 2,
+    "test": "src/auth/openai/__tests__/storage.test.ts: serializes independent OS processes and releases a killed owner without age or PID inference",
+    "evidence": "main-build-followup.json",
+    "root_cause": "Not established; do not attribute it to timing or call it fixed."
+  }
+}

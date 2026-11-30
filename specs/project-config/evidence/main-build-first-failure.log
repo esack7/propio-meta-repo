@@ -1,0 +1,264 @@
+package candidate	Run npm test	﻿2026-11-30T20:47:02.4042790Z ##[group]Run npm test
+package candidate	Run npm test	2026-11-30T20:47:02.4043155Z ^[[36;1mnpm test^[[0m
+package candidate	Run npm test	2026-11-30T20:47:02.4073956Z shell: /usr/bin/bash -e {0}
+package candidate	Run npm test	2026-11-30T20:47:02.4074367Z ##[endgroup]
+package candidate	Run npm test	2026-11-30T20:47:02.4770336Z 
+package candidate	Run npm test	2026-11-30T20:47:02.4771475Z > @propio-ai/agent@1.1.4 pretest
+package candidate	Run npm test	2026-11-30T20:47:02.4772033Z > npm run test:outcomes:coding
+package candidate	Run npm test	2026-11-30T20:47:02.4772228Z 
+package candidate	Run npm test	2026-11-30T20:47:02.5455227Z 
+package candidate	Run npm test	2026-11-30T20:47:02.5456006Z > @propio-ai/agent@1.1.4 test:outcomes:coding
+package candidate	Run npm test	2026-11-30T20:47:02.5456650Z > node benchmarks/outcomes/coding.test.mjs
+package candidate	Run npm test	2026-11-30T20:47:02.5456829Z 
+package candidate	Run npm test	2026-11-30T20:47:02.6290865Z ✔ the registry fixture starts red, a real fix turns it green, and changing the check fails grading (53.354799ms)
+package candidate	Run npm test	2026-11-30T20:47:02.6321927Z ✔ fix-media-type restores original inputs after an earlier trial is tampered with (3.223912ms)
+package candidate	Run npm test	2026-11-30T20:47:02.6349076Z ✔ extend-locales restores original inputs after an earlier trial is tampered with (2.605659ms)
+package candidate	Run npm test	2026-11-30T20:47:02.6408350Z ✔ locale grading requires both translations, unchanged existing keys, and the exact file set (5.917123ms)
+package candidate	Run npm test	2026-11-30T20:47:02.6434651Z ✔ damaged candidate files produce failing outcomes (2.688301ms)
+package candidate	Run npm test	2026-11-30T20:47:02.6439963Z ℹ tests 5
+package candidate	Run npm test	2026-11-30T20:47:02.6440351Z ℹ suites 0
+package candidate	Run npm test	2026-11-30T20:47:02.6440708Z ℹ pass 5
+package candidate	Run npm test	2026-11-30T20:47:02.6441052Z ℹ fail 0
+package candidate	Run npm test	2026-11-30T20:47:02.6441422Z ℹ cancelled 0
+package candidate	Run npm test	2026-11-30T20:47:02.6441709Z ℹ skipped 0
+package candidate	Run npm test	2026-11-30T20:47:02.6442080Z ℹ todo 0
+package candidate	Run npm test	2026-11-30T20:47:02.6442413Z ℹ duration_ms 71.800078
+package candidate	Run npm test	2026-11-30T20:47:02.6541925Z 
+package candidate	Run npm test	2026-11-30T20:47:02.6542458Z > @propio-ai/agent@1.1.4 test
+package candidate	Run npm test	2026-11-30T20:47:02.6543021Z > NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest
+package candidate	Run npm test	2026-11-30T20:47:02.6543399Z 
+package candidate	Run npm test	2026-11-30T20:47:04.2256389Z PASS src/policy/__tests__/engine.test.ts
+package candidate	Run npm test	2026-11-30T20:47:04.6089310Z PASS src/context/__tests__/contextManager.test.ts
+package candidate	Run npm test	2026-11-30T20:47:05.1439847Z PASS src/ui/__tests__/promptComposer.test.ts
+package candidate	Run npm test	2026-11-30T20:47:05.6175410Z PASS src/permissions/__tests__/toolPermissions.test.ts
+package candidate	Run npm test	2026-11-30T20:47:05.9261651Z PASS src/context/__tests__/persistence.test.ts
+package candidate	Run npm test	2026-11-30T20:47:06.1381177Z PASS src/agent-core/__tests__/runtime.test.ts
+package candidate	Run npm test	2026-11-30T20:47:06.3899353Z PASS src/context/__tests__/promptBuilder.test.ts
+package candidate	Run npm test	2026-11-30T20:47:06.6668013Z PASS src/ui/__tests__/chatPromptSession.test.ts
+package candidate	Run npm test	2026-11-30T20:47:06.6739617Z PASS src/ui/__tests__/assistantTurnRenderer.test.ts
+package candidate	Run npm test	2026-11-30T20:47:06.9802737Z PASS src/__tests__/agent.test.ts
+package candidate	Run npm test	2026-11-30T20:47:06.9943228Z PASS src/sessions/__tests__/sessionHistory.test.ts
+package candidate	Run npm test	2026-11-30T20:47:07.4051872Z PASS src/__tests__/fullCapture.test.ts
+package candidate	Run npm test	2026-11-30T20:47:07.5546362Z PASS src/agent-core/__tests__/session.test.ts
+package candidate	Run npm test	2026-11-30T20:47:07.7314181Z PASS src/sessions/__tests__/sessionCommands.test.ts
+package candidate	Run npm test	2026-11-30T20:47:08.2022501Z PASS src/__tests__/agentPermissions.test.ts
+package candidate	Run npm test	2026-11-30T20:47:08.5129521Z PASS src/cli/__tests__/traceCommand.test.ts
+package candidate	Run npm test	2026-11-30T20:47:09.0937930Z PASS src/tools/__tests__/display.test.ts
+package candidate	Run npm test	2026-11-30T20:47:09.4929350Z PASS src/__tests__/agentModes.test.ts
+package candidate	Run npm test	2026-11-30T20:47:09.7639564Z PASS src/cli/__tests__/turnSession.test.ts
+package candidate	Run npm test	2026-11-30T20:47:10.1782158Z PASS src/__tests__/projectConfigTrace.test.ts
+package candidate	Run npm test	2026-11-30T20:47:10.2948867Z PASS src/ui/__tests__/contextInspector.test.ts
+package candidate	Run npm test	2026-11-30T20:47:10.4229181Z PASS src/context/__tests__/summaryManager.test.ts
+package candidate	Run npm test	2026-11-30T20:47:10.5714747Z PASS src/tools/__tests__/implementations.test.ts
+package candidate	Run npm test	2026-11-30T20:47:10.8445031Z PASS src/agent-core/__tests__/steering.test.ts
+package candidate	Run npm test	2026-11-30T20:47:10.9086507Z PASS src/__tests__/markdownRenderer.test.ts
+package candidate	Run npm test	2026-11-30T20:47:11.0072268Z PASS src/trace/__tests__/journal.test.ts
+package candidate	Run npm test	2026-11-30T20:47:11.1879132Z PASS src/ui/__tests__/approvalPrompt.test.ts
+package candidate	Run npm test	2026-11-30T20:47:11.4727621Z PASS src/__tests__/integration.test.ts
+package candidate	Run npm test	2026-11-30T20:47:11.6980837Z PASS src/tools/__tests__/argumentValidation.test.ts
+package candidate	Run npm test	2026-11-30T20:47:11.8498832Z PASS src/mcp/__tests__/scopedOAuth.test.ts
+package candidate	Run npm test	2026-11-30T20:47:11.9548979Z PASS src/trace/__tests__/measurements.test.ts
+package candidate	Run npm test	2026-11-30T20:47:12.3133189Z PASS src/mcp/__tests__/boundary.test.ts
+package candidate	Run npm test	2026-11-30T20:47:13.1636779Z PASS src/config/__tests__/sandboxConfiguration.test.ts
+package candidate	Run npm test	2026-11-30T20:47:13.3702573Z PASS src/auth/openai/__tests__/auth.test.ts
+package candidate	Run npm test	2026-11-30T20:47:13.3994226Z PASS src/config/__tests__/permissionStore.test.ts
+package candidate	Run npm test	2026-11-30T20:47:13.8147817Z PASS src/tools/__tests__/boundary.test.ts
+package candidate	Run npm test	2026-11-30T20:47:13.9637151Z PASS src/ui/__tests__/turnInput.test.ts
+package candidate	Run npm test	2026-11-30T20:47:14.1769631Z PASS src/ui/__tests__/operatorShellTrace.test.ts
+package candidate	Run npm test	2026-11-30T20:47:14.2609142Z PASS src/auth/openai/__tests__/workflow.test.ts
+package candidate	Run npm test	2026-11-30T20:47:16.4109323Z PASS src/agent-core/__tests__/toolDisplay.test.ts
+package candidate	Run npm test	2026-11-30T20:47:16.6371935Z PASS src/ui/__tests__/subscriptionBudgets.test.ts
+package candidate	Run npm test	2026-11-30T20:47:16.9429354Z PASS src/ui/__tests__/formatting.test.ts
+package candidate	Run npm test	2026-11-30T20:47:19.6715706Z PASS src/auth/openai/__tests__/sandboxLifetime.test.ts (6.494 s)
+package candidate	Run npm test	2026-11-30T20:47:19.8702319Z PASS src/context/__tests__/memoryManager.test.ts
+package candidate	Run npm test	2026-11-30T20:47:20.8405365Z PASS src/__tests__/interactiveSteering.test.ts
+package candidate	Run npm test	2026-11-30T20:47:21.0756913Z PASS src/ui/__tests__/terminal.test.ts
+package candidate	Run npm test	2026-11-30T20:47:21.2694228Z PASS src/skills/__tests__/loader.test.ts
+package candidate	Run npm test	2026-11-30T20:47:21.7402828Z PASS src/__tests__/stableAgentPrefix.test.ts
+package candidate	Run npm test	2026-11-30T20:47:22.0226547Z PASS src/ui/__tests__/colors.test.ts
+package candidate	Run npm test	2026-11-30T20:47:23.0498751Z PASS src/__tests__/mcpLogin.test.ts
+package candidate	Run npm test	2026-11-30T20:47:23.1869946Z PASS src/sessions/__tests__/sessionStoragePrune.test.ts
+package candidate	Run npm test	2026-11-30T20:47:23.3241042Z PASS src/ui/input/__tests__/pasteHandler.test.ts
+package candidate	Run npm test	2026-11-30T20:47:23.8301014Z PASS src/cli/__tests__/sessionInspection.test.ts
+package candidate	Run npm test	2026-11-30T20:47:24.1112195Z PASS src/config/__tests__/projectPermissions.test.ts
+package candidate	Run npm test	2026-11-30T20:47:25.6396826Z PASS src/__tests__/projectConfigReproduction.test.ts (8.686 s)
+package candidate	Run npm test	2026-11-30T20:47:27.5929159Z PASS src/cli/__tests__/resumeCli.test.ts (13.393 s)
+package candidate	Run npm test	2026-11-30T20:47:27.7738676Z PASS src/ui/toolDisplay/__tests__/render.test.ts
+package candidate	Run npm test	2026-11-30T20:47:28.0027597Z PASS src/agent-core/__tests__/protocol.test.ts
+package candidate	Run npm test	2026-11-30T20:47:28.2325105Z PASS src/ui/__tests__/toolDisplayIntegration.test.ts
+package candidate	Run npm test	2026-11-30T20:47:28.3922466Z PASS src/ui/__tests__/permissionsCommand.test.ts
+package candidate	Run npm test	2026-11-30T20:47:28.7322841Z PASS src/ui/__tests__/replaySession.test.ts
+package candidate	Run npm test	2026-11-30T20:47:28.8627672Z PASS src/policy/__tests__/rules.test.ts
+package candidate	Run npm test	2026-11-30T20:47:28.9863459Z PASS src/ui/__tests__/replUi.test.ts
+package candidate	Run npm test	2026-11-30T20:47:29.5579339Z PASS src/__tests__/recoveryBehavior.test.ts
+package candidate	Run npm test	2026-11-30T20:47:30.0427553Z PASS src/__tests__/interactiveBashSession.test.ts
+package candidate	Run npm test	2026-11-30T20:47:31.2442074Z PASS src/mcp/__tests__/manager.test.ts (5.599 s)
+package candidate	Run npm test	2026-11-30T20:47:31.9856676Z PASS src/sessions/__tests__/agentDurableHistory.test.ts
+package candidate	Run npm test	2026-11-30T20:47:32.1590434Z PASS src/skills/__tests__/boundary.test.ts
+package candidate	Run npm test	2026-11-30T20:47:32.8554274Z PASS src/__tests__/agentToolDisplay.test.ts
+package candidate	Run npm test	2026-11-30T20:47:33.2119256Z PASS src/cli/__tests__/traceStartup.test.ts (9.093 s)
+package candidate	Run npm test	2026-11-30T20:47:33.2439296Z PASS src/ui/__tests__/typeahead.test.ts
+package candidate	Run npm test	2026-11-30T20:47:34.2749188Z (node:4209) Warning: Closing file descriptor 22 on garbage collection
+package candidate	Run npm test	2026-11-30T20:47:34.2764142Z (Use `node --trace-warnings ...` to show where the warning was created)
+package candidate	Run npm test	2026-11-30T20:47:34.2805147Z (node:4209) [DEP0137] DeprecationWarning: Closing a FileHandle object on garbage collection is deprecated. Please close FileHandle objects explicitly using FileHandle.prototype.close(). In the future, an error will be thrown if a file descriptor is closed during garbage collection.
+package candidate	Run npm test	2026-11-30T20:47:34.3594040Z FAIL src/auth/openai/__tests__/storage.test.ts
+package candidate	Run npm test	2026-11-30T20:47:34.3625716Z   ● serializes independent OS processes and releases a killed owner without age or PID inference
+package candidate	Run npm test	2026-11-30T20:47:34.3626327Z 
+package candidate	Run npm test	2026-11-30T20:47:34.3638776Z     expect(received).rejects.toMatchObject()
+package candidate	Run npm test	2026-11-30T20:47:34.3697854Z 
+package candidate	Run npm test	2026-11-30T20:47:34.3714083Z     Received promise resolved instead of rejected
+package candidate	Run npm test	2026-11-30T20:47:34.3724662Z     Resolved to value: "unexpected"
+package candidate	Run npm test	2026-11-30T20:47:34.3725222Z 
+package candidate	Run npm test	2026-11-30T20:47:34.3726102Z     ^[[0m ^[[90m  98 |^[[39m     ^[[36mconst^[[39m blocked ^[[33m=^[[39m withCredentialLock(path^[[33m,^[[39m operation^[[33m,^[[39m controller^[[33m.^[[39msignal)^[[33m;^[[39m
+package candidate	Run npm test	2026-11-30T20:47:34.3732027Z      ^[[90m  99 |^[[39m     timer ^[[33m=^[[39m setTimeout(() ^[[33m=>^[[39m controller^[[33m.^[[39mabort()^[[33m,^[[39m ^[[35m150^[[39m)^[[33m;^[[39m
+package candidate	Run npm test	2026-11-30T20:47:34.3738558Z     ^[[31m^[[1m>^[[22m^[[39m^[[90m 100 |^[[39m     ^[[36mawait^[[39m expect(blocked)^[[33m.^[[39mrejects^[[33m.^[[39mtoMatchObject({ name^[[33m:^[[39m ^[[32m"AbortError"^[[39m })^[[33m;^[[39m
+package candidate	Run npm test	2026-11-30T20:47:34.3739356Z      ^[[90m     |^[[39m           ^[[31m^[[1m^^[[22m^[[39m
+package candidate	Run npm test	2026-11-30T20:47:34.3740022Z      ^[[90m 101 |^[[39m     expect(operation)^[[33m.^[[39mnot^[[33m.^[[39mtoHaveBeenCalled()^[[33m;^[[39m
+package candidate	Run npm test	2026-11-30T20:47:34.3740603Z      ^[[90m 102 |^[[39m     ^[[36mawait^[[39m stopOwner(child)^[[33m;^[[39m
+package candidate	Run npm test	2026-11-30T20:47:34.3741230Z      ^[[90m 103 |^[[39m     ^[[36mconst^[[39m recovery ^[[33m=^[[39m ^[[36mnew^[[39m ^[[33mAbortController^[[39m()^[[33m;^[[39m^[[0m
+package candidate	Run npm test	2026-11-30T20:47:34.3741605Z 
+package candidate	Run npm test	2026-11-30T20:47:34.3741827Z       at expect (node_modules/expect/build/index.js:2116:15)
+package candidate	Run npm test	2026-11-30T20:47:34.3742385Z       at Object.<anonymous> (src/auth/openai/__tests__/storage.test.ts:100:11)
+package candidate	Run npm test	2026-11-30T20:47:34.3742722Z 
+package candidate	Run npm test	2026-11-30T20:47:34.6690005Z PASS src/mcp/__tests__/remoteTransport.test.ts
+package candidate	Run npm test	2026-11-30T20:47:34.8346705Z PASS src/cli/__tests__/args.test.ts
+package candidate	Run npm test	2026-11-30T20:47:35.0942754Z PASS src/ui/input/__tests__/clipboardImage.test.ts
+package candidate	Run npm test	2026-11-30T20:47:35.4083258Z PASS src/tools/__tests__/runShellCommand.test.ts
+package candidate	Run npm test	2026-11-30T20:47:35.5319550Z PASS src/__tests__/agentsMd.test.ts
+package candidate	Run npm test	2026-11-30T20:47:35.6799662Z PASS src/context/__tests__/boundary.test.ts
+package candidate	Run npm test	2026-11-30T20:47:36.1755753Z PASS src/tools/__tests__/lineDiff.test.ts
+package candidate	Run npm test	2026-11-30T20:47:36.3100512Z PASS src/ui/__tests__/symbols.test.ts
+package candidate	Run npm test	2026-11-30T20:47:36.3223687Z PASS src/sessions/__tests__/sessionStoreContract.test.ts (6.273 s)
+package candidate	Run npm test	2026-11-30T20:47:36.4481425Z PASS src/tools/__tests__/registry.test.ts
+package candidate	Run npm test	2026-11-30T20:47:36.6937971Z PASS src/ui/__tests__/interactiveInput.test.ts
+package candidate	Run npm test	2026-11-30T20:47:36.7669349Z PASS src/__tests__/openrouter.integration.test.ts
+package candidate	Run npm test	2026-11-30T20:47:36.8616861Z PASS src/sessions/__tests__/recoveryJournalState.test.ts
+package candidate	Run npm test	2026-11-30T20:47:36.9263116Z PASS src/config/__tests__/configurationValidation.test.ts
+package candidate	Run npm test	2026-11-30T20:47:37.4269504Z PASS src/config/__tests__/configuredDiscovery.test.ts
+package candidate	Run npm test	2026-11-30T20:47:37.5213176Z PASS src/sessions/__tests__/sessionRestore.test.ts
+package candidate	Run npm test	2026-11-30T20:47:37.6767056Z PASS src/config/__tests__/runtimeConfig.test.ts
+package candidate	Run npm test	2026-11-30T20:47:38.2301590Z PASS src/mcp/__tests__/toolFilters.test.ts
+package candidate	Run npm test	2026-11-30T20:47:38.3515476Z PASS src/config/__tests__/providersConfig.test.ts
+package candidate	Run npm test	2026-11-30T20:47:38.4678136Z PASS src/__tests__/recovery.integration.test.ts
+package candidate	Run npm test	2026-11-30T20:47:38.5550878Z PASS src/tools/__tests__/globalInstallGuard.test.ts
+package candidate	Run npm test	2026-11-30T20:47:38.8029400Z PASS src/__tests__/scratchpadAgent.test.ts
+package candidate	Run npm test	2026-11-30T20:47:38.8396577Z PASS src/ui/__tests__/spinner.test.ts
+package candidate	Run npm test	2026-11-30T20:47:38.8829339Z PASS src/ui/__tests__/toolMenu.test.ts
+package candidate	Run npm test	2026-11-30T20:47:38.9765312Z PASS src/__tests__/sessionCacheUsage.test.ts
+package candidate	Run npm test	2026-11-30T20:47:38.9976730Z PASS src/tools/__tests__/searchContainment.test.ts
+package candidate	Run npm test	2026-11-30T20:47:39.0619689Z PASS src/__tests__/sandboxDelegation.test.ts
+package candidate	Run npm test	2026-11-30T20:47:39.4219068Z PASS src/__tests__/chatSubmission.test.ts
+package candidate	Run npm test	2026-11-30T20:47:39.8009761Z PASS src/config/__tests__/configuredRuntime.test.ts
+package candidate	Run npm test	2026-11-30T20:47:39.9514518Z PASS src/config/__tests__/projectPermissionWrites.test.ts
+package candidate	Run npm test	2026-11-30T20:47:40.4059484Z PASS src/__tests__/agentSteering.test.ts
+package candidate	Run npm test	2026-11-30T20:47:40.8719888Z PASS src/cli/__tests__/traceFailure.test.ts
+package candidate	Run npm test	2026-11-30T20:47:40.9444490Z PASS src/ui/__tests__/pasteCache.test.ts
+package candidate	Run npm test	2026-11-30T20:47:41.0423555Z PASS src/ui/input/__tests__/parseKeypress.test.ts
+package candidate	Run npm test	2026-11-30T20:47:41.5660836Z PASS src/__tests__/commandImages.test.ts
+package candidate	Run npm test	2026-11-30T20:47:41.7153628Z PASS src/ui/__tests__/mcpMenu.test.ts
+package candidate	Run npm test	2026-11-30T20:47:41.9669184Z PASS src/agent-core/__tests__/protocolFixtures.test.ts
+package candidate	Run npm test	2026-11-30T20:47:42.1231740Z PASS src/ui/__tests__/modelMenu.test.ts
+package candidate	Run npm test	2026-11-30T20:47:42.1740845Z PASS src/tools/__tests__/processGroup.test.ts
+package candidate	Run npm test	2026-11-30T20:47:42.2121912Z PASS src/ui/__tests__/keyLineReader.test.ts
+package candidate	Run npm test	2026-11-30T20:47:42.3819164Z PASS src/permissions/__tests__/sandboxPaths.test.ts
+package candidate	Run npm test	2026-11-30T20:47:42.5770230Z PASS src/__tests__/providerGuidanceShape.test.ts
+package candidate	Run npm test	2026-11-30T20:47:42.8046376Z PASS src/__tests__/interactiveEscape.test.ts
+package candidate	Run npm test	2026-11-30T20:47:42.9142072Z PASS src/permissions/__tests__/targets.test.ts
+package candidate	Run npm test	2026-11-30T20:47:42.9972198Z PASS src/ui/__tests__/promptHistory.test.ts
+package candidate	Run npm test	2026-11-30T20:47:43.9122675Z PASS src/sessions/__tests__/durableEventLog.test.ts
+package candidate	Run npm test	2026-11-30T20:47:44.0395220Z PASS src/context/__tests__/tokenEstimatorRegression.test.ts
+package candidate	Run npm test	2026-11-30T20:47:44.3679741Z PASS src/fileSearch/__tests__/fileSearchIndex.test.ts
+package candidate	Run npm test	2026-11-30T20:47:44.5119447Z PASS src/ui/input/__tests__/parseDroppedPaths.test.ts
+package candidate	Run npm test	2026-11-30T20:47:44.6988922Z PASS src/skills/__tests__/registry.test.ts
+package candidate	Run npm test	2026-11-30T20:47:44.7998931Z PASS src/ui/__tests__/slashCommands.test.ts
+package candidate	Run npm test	2026-11-30T20:47:44.9179261Z PASS src/scratchpad/__tests__/scratchpad.test.ts
+package candidate	Run npm test	2026-11-30T20:47:45.0409410Z PASS src/fileSearch/__tests__/syntheticMention.test.ts
+package candidate	Run npm test	2026-11-30T20:47:45.9179405Z PASS src/config/__tests__/mcpCredentialStore.test.ts
+package candidate	Run npm test	2026-11-30T20:47:46.2349266Z PASS src/auth/openai/__tests__/budgets.test.ts
+package candidate	Run npm test	2026-11-30T20:47:50.7777637Z PASS src/__tests__/projectConfigStartup.test.ts (11.712 s)
+package candidate	Run npm test	2026-11-30T20:47:51.8089020Z PASS src/__tests__/permissionsStartup.test.ts (5.567 s)
+package candidate	Run npm test	2026-11-30T20:47:52.9307087Z PASS src/__tests__/approvalRendering.test.ts
+package candidate	Run npm test	2026-11-30T20:47:53.3588813Z PASS src/sessions/__tests__/sessionWriter.test.ts (10.358 s)
+package candidate	Run npm test	2026-11-30T20:47:53.5328780Z PASS src/modes/__tests__/policies.test.ts
+package candidate	Run npm test	2026-11-30T20:47:53.6384795Z PASS src/prompt/__tests__/compileSystemPrompt.test.ts
+package candidate	Run npm test	2026-11-30T20:47:54.1118206Z PASS src/tools/__tests__/metadata.test.ts
+package candidate	Run npm test	2026-11-30T20:47:54.3007098Z PASS src/sessions/__tests__/sessionCrashRecovery.test.ts
+package candidate	Run npm test	2026-11-30T20:47:54.6769266Z PASS src/__tests__/agentSyntheticMention.test.ts
+package candidate	Run npm test	2026-11-30T20:47:54.7543718Z PASS src/ui/input/__tests__/expandSubmit.test.ts
+package candidate	Run npm test	2026-11-30T20:47:54.8190790Z PASS src/ui/input/__tests__/promptSubmission.test.ts
+package candidate	Run npm test	2026-11-30T20:47:54.9031464Z PASS src/ui/input/__tests__/imagePaste.test.ts
+package candidate	Run npm test	2026-11-30T20:47:55.1091054Z PASS src/__tests__/cacheUsageProbe.test.ts
+package candidate	Run npm test	2026-11-30T20:47:55.1844882Z PASS src/config/__tests__/projectConfig.test.ts
+package candidate	Run npm test	2026-11-30T20:47:55.1868716Z PASS src/__tests__/agentLiveOutput.test.ts
+package candidate	Run npm test	2026-11-30T20:47:55.2538262Z PASS src/modes/__tests__/prompts.test.ts
+package candidate	Run npm test	2026-11-30T20:47:55.2569592Z PASS src/ui/__tests__/promptState.test.ts
+package candidate	Run npm test	2026-11-30T20:47:55.3236241Z PASS src/ui/__tests__/historySearch.test.ts
+package candidate	Run npm test	2026-11-30T20:47:55.3247165Z PASS src/modes/__tests__/bashPolicy.test.ts
+package candidate	Run npm test	2026-11-30T20:47:55.6449151Z PASS src/agent-core/__tests__/toolOutput.test.ts
+package candidate	Run npm test	2026-11-30T20:47:55.8968682Z PASS src/__tests__/cliDefaultSystemPrompt.test.ts
+package candidate	Run npm test	2026-11-30T20:47:55.9662008Z PASS src/fileSearch/__tests__/attachmentResolver.test.ts
+package candidate	Run npm test	2026-11-30T20:47:56.0556915Z PASS src/mcp/__tests__/config.test.ts
+package candidate	Run npm test	2026-11-30T20:47:56.1399818Z PASS src/ui/__tests__/statusRenderer.test.ts
+package candidate	Run npm test	2026-11-30T20:47:56.2354043Z PASS src/ui/__tests__/processBashCommand.test.ts
+package candidate	Run npm test	2026-11-30T20:47:56.3399343Z PASS src/__tests__/packageVersion.test.ts
+package candidate	Run npm test	2026-11-30T20:47:56.4821583Z PASS src/config/__tests__/fileLockUnavailable.test.ts
+package candidate	Run npm test	2026-11-30T20:47:56.5791985Z PASS src/auth/openai/__tests__/runtimeReview.test.ts
+package candidate	Run npm test	2026-11-30T20:47:56.6442495Z PASS src/mcp/__tests__/cleanup.test.ts
+package candidate	Run npm test	2026-11-30T20:47:56.7093760Z PASS src/prompt/__tests__/systemPromptSectionRegistry.test.ts
+package candidate	Run npm test	2026-11-30T20:47:56.7263217Z PASS src/ui/__tests__/abortState.test.ts
+package candidate	Run npm test	2026-11-30T20:47:56.7750626Z PASS src/prompt/__tests__/gitOverflow.test.ts
+package candidate	Run npm test	2026-11-30T20:47:56.8040181Z PASS src/ui/__tests__/promptEditor.test.ts
+package candidate	Run npm test	2026-11-30T20:47:56.9307097Z PASS src/auth/openai/__tests__/catalog.test.ts
+package candidate	Run npm test	2026-11-30T20:47:56.9635087Z PASS src/mcp/__tests__/tool.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.0277894Z PASS src/policy/__tests__/boundary.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.1459240Z PASS src/modes/__tests__/planFile.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.2412428Z PASS src/ui/__tests__/turnCancelListener.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.4168725Z PASS src/tools/__tests__/shellParity.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.4984206Z PASS src/fileSearch/__tests__/mentionParser.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.5916532Z PASS src/prompt/__tests__/systemPromptContext.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.6412417Z PASS src/__tests__/index.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.6849687Z PASS src/skills/__tests__/discovery.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.7242563Z PASS src/ui/__tests__/liveOutput.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.8008033Z PASS src/ui/__tests__/transcriptRenderer.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.8090145Z PASS src/ui/__tests__/sessionVisibility.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.9000758Z PASS src/__tests__/indexHelpers.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.9536304Z PASS src/modes/__tests__/types.test.ts
+package candidate	Run npm test	2026-11-30T20:47:57.9979965Z PASS src/ui/__tests__/typeahead.skill.test.ts
+package candidate	Run npm test	2026-11-30T20:47:58.0668796Z PASS src/ui/__tests__/terminalWriter.test.ts
+package candidate	Run npm test	2026-11-30T20:47:58.1621757Z PASS src/ui/input/__tests__/collapsePaste.test.ts
+package candidate	Run npm test	2026-11-30T20:47:58.2363054Z PASS src/ui/__tests__/inputModes.test.ts
+package candidate	Run npm test	2026-11-30T20:47:58.2566657Z PASS src/cli/__tests__/exit.test.ts (5.319 s)
+package candidate	Run npm test	2026-11-30T20:47:58.3332963Z PASS src/ui/__tests__/banner.test.ts
+package candidate	Run npm test	2026-11-30T20:47:58.3748786Z PASS src/mcp/__tests__/toolName.test.ts
+package candidate	Run npm test	2026-11-30T20:47:58.3874228Z PASS src/__tests__/diagnostics.test.ts
+package candidate	Run npm test	2026-11-30T20:47:58.4298625Z PASS src/ui/input/__tests__/bracketedPaste.test.ts
+package candidate	Run npm test	2026-11-30T20:47:58.4618805Z PASS src/sessions/__tests__/sessionId.test.ts
+package candidate	Run npm test	2026-11-30T20:47:58.4712342Z PASS src/sessions/__tests__/sessionWriterUnavailable.test.ts
+package candidate	Run npm test	2026-11-30T20:47:58.9442336Z 
+package candidate	Run npm test	2026-11-30T20:47:58.9444158Z Summary of all failing tests
+package candidate	Run npm test	2026-11-30T20:47:58.9444768Z FAIL src/auth/openai/__tests__/storage.test.ts
+package candidate	Run npm test	2026-11-30T20:47:58.9447251Z   ● serializes independent OS processes and releases a killed owner without age or PID inference
+package candidate	Run npm test	2026-11-30T20:47:58.9448159Z 
+package candidate	Run npm test	2026-11-30T20:47:58.9448627Z     expect(received).rejects.toMatchObject()
+package candidate	Run npm test	2026-11-30T20:47:58.9457304Z 
+package candidate	Run npm test	2026-11-30T20:47:58.9458335Z     Received promise resolved instead of rejected
+package candidate	Run npm test	2026-11-30T20:47:58.9458862Z     Resolved to value: "unexpected"
+package candidate	Run npm test	2026-11-30T20:47:58.9459073Z 
+package candidate	Run npm test	2026-11-30T20:47:58.9460031Z     ^[[0m ^[[90m  98 |^[[39m     ^[[36mconst^[[39m blocked ^[[33m=^[[39m withCredentialLock(path^[[33m,^[[39m operation^[[33m,^[[39m controller^[[33m.^[[39msignal)^[[33m;^[[39m
+package candidate	Run npm test	2026-11-30T20:47:58.9461237Z      ^[[90m  99 |^[[39m     timer ^[[33m=^[[39m setTimeout(() ^[[33m=>^[[39m controller^[[33m.^[[39mabort()^[[33m,^[[39m ^[[35m150^[[39m)^[[33m;^[[39m
+package candidate	Run npm test	2026-11-30T20:47:58.9462453Z     ^[[31m^[[1m>^[[22m^[[39m^[[90m 100 |^[[39m     ^[[36mawait^[[39m expect(blocked)^[[33m.^[[39mrejects^[[33m.^[[39mtoMatchObject({ name^[[33m:^[[39m ^[[32m"AbortError"^[[39m })^[[33m;^[[39m
+package candidate	Run npm test	2026-11-30T20:47:58.9463308Z      ^[[90m     |^[[39m           ^[[31m^[[1m^^[[22m^[[39m
+package candidate	Run npm test	2026-11-30T20:47:58.9464177Z      ^[[90m 101 |^[[39m     expect(operation)^[[33m.^[[39mnot^[[33m.^[[39mtoHaveBeenCalled()^[[33m;^[[39m
+package candidate	Run npm test	2026-11-30T20:47:58.9465002Z      ^[[90m 102 |^[[39m     ^[[36mawait^[[39m stopOwner(child)^[[33m;^[[39m
+package candidate	Run npm test	2026-11-30T20:47:58.9465911Z      ^[[90m 103 |^[[39m     ^[[36mconst^[[39m recovery ^[[33m=^[[39m ^[[36mnew^[[39m ^[[33mAbortController^[[39m()^[[33m;^[[39m^[[0m
+package candidate	Run npm test	2026-11-30T20:47:58.9466442Z 
+package candidate	Run npm test	2026-11-30T20:47:58.9466706Z       at expect (node_modules/expect/build/index.js:2116:15)
+package candidate	Run npm test	2026-11-30T20:47:58.9467641Z       at Object.<anonymous> (src/auth/openai/__tests__/storage.test.ts:100:11)
+package candidate	Run npm test	2026-11-30T20:47:58.9468062Z 
+package candidate	Run npm test	2026-11-30T20:47:58.9468292Z 
+package candidate	Run npm test	2026-11-30T20:47:58.9468596Z Test Suites: 1 failed, 185 passed, 186 total
+package candidate	Run npm test	2026-11-30T20:47:58.9469081Z Tests:       1 failed, 3198 passed, 3199 total
+package candidate	Run npm test	2026-11-30T20:47:58.9469497Z Snapshots:   65 passed, 65 total
+package candidate	Run npm test	2026-11-30T20:47:58.9469888Z Time:        56.013 s
+package candidate	Run npm test	2026-11-30T20:47:58.9470229Z Ran all test suites.
+package candidate	Run npm test	2026-11-30T20:47:58.9642727Z ##[error]Process completed with exit code 1.

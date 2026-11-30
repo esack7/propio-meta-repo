@@ -1,0 +1,29 @@
+{
+  "commit": "ad6729545ef72b8fc622bcfac5443ffa74106243",
+  "results": {
+    "npm test": {
+      "exit": 0,
+      "log": "check-1.log"
+    },
+    "npm run build": {
+      "exit": 0,
+      "log": "check-2.log"
+    },
+    "npm run format:check": {
+      "exit": 0,
+      "log": "check-3.log"
+    },
+    "npx fallow audit": {
+      "exit": 0,
+      "log": "check-4.log"
+    },
+    "npm test -- --runInBand --runTestsByPath src/config/__tests__/projectPermissions.test.ts src/policy/__tests__/engine.test.ts src/__tests__/permissionsStartup.test.ts": {
+      "exit": 0,
+      "log": "check-5.log"
+    },
+    "npm test -- --runInBand --runTestsByPath src/config/__tests__/projectPermissionWrites.test.ts src/config/__tests__/permissionStore.test.ts": {
+      "exit": 0,
+      "log": "check-6.log"
+    }
+  }
+}

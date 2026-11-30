@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-30T20:51:51.116728+00:00",
+  "run": 46509657078,
+  "head": "9d0630ccb77d1e15682443c7b17b62e293e26cb0",
+  "first_attempt": "Failed existing auth/openai storage cross-process lock test; operation resolved unexpected while owner held lock. 3198 other tests passed.",
+  "local_probe": "Could not fully run targeted check: reference-clone node_modules lacks os-lock; recorded as an environment failure, not corroboration of the CI failure. Dependencies and local package links were left intact.",
+  "action": "Reran only the failed main-build job once; attempt 2 failed the same test. No further reruns dispatched.",
+  "root_cause": "Not established. Do not call it fixed or attribute it to timing without more evidence.",
+  "updatedAt": "2026-11-30T20:56:14.944332+00:00",
+  "status": "unresolved post-merge CI issue",
+  "second_attempt": "Same storage.test.ts cross-process credential-lock failure: expected AbortError rejection but operation resolved unexpected. 3198 other tests passed.",
+  "next_action": "Diagnose the existing cross-process credential-lock failure in a follow-up. No auth-lock source or reference dependencies were changed."
+}

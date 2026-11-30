@@ -1,0 +1,6 @@
+
+Test Suites: 4 passed, 4 total
+Tests:       175 passed, 175 total
+Snapshots:   4 passed, 4 total
+Time:        14.409 s, estimated 15 s
+Ran all test suites within paths "src/__tests__/projectConfigStartup.test.ts", "src/__tests__/projectConfigReproduction.test.ts", "src/cli/__tests__/traceCommand.test.ts", "src/permissions/__tests__/toolPermissions.test.ts".

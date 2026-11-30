@@ -1,0 +1,4 @@
+
+Audit scope: 12 changed files vs 6d240263cbbd (merge-base with origin/main) (ad67295..HEAD)
+note: skipped 205 files matching default duplicates ignores (use --explain-skipped for the list)
+✓ No issues in 12 changed files (0.60s)

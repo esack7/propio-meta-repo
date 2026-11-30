@@ -1,0 +1,56 @@
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'os-lock' imported from /Users/isaacheist/Code/propio-meta-repo/repos/propio-agent/src/auth/openai/lock.ts
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:316:9)
+    at packageResolve (node:internal/modules/esm/resolve:768:81)
+    at moduleResolve (node:internal/modules/esm/resolve:858:18)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at resolveBase (file:///Users/isaacheist/Code/propio-meta-repo/repos/propio-agent/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:8511)
+    at resolveDirectory (file:///Users/isaacheist/Code/propio-meta-repo/repos/propio-agent/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9597)
+    at resolveTsPaths (file:///Users/isaacheist/Code/propio-meta-repo/repos/propio-agent/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11127)
+    at resolve (file:///Users/isaacheist/Code/propio-meta-repo/repos/propio-agent/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:12307)
+    at nextResolve (node:internal/modules/esm/hooks:748:28) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.10.0
+FAIL src/auth/openai/__tests__/storage.test.ts
+  ● serializes independent OS processes and releases a killed owner without age or PID inference
+
+    Lock owner exited before readiness: 1/null
+
+      30 |     const onExit = (code: number | null, signal: string | null) =>
+      31 |       finish(
+    > 32 |         new Error(`Lock owner exited before readiness: ${code}/${signal}`),
+         |         ^
+      33 |       );
+      34 |     function finish(error?: Error) {
+      35 |       clearTimeout(timer);
+
+      at ChildProcess.onExit (src/auth/openai/__tests__/storage.test.ts:32:9)
+
+  ● migrates under both protocols, retains registration/host and retires only the selected source
+
+    Cannot find module 'os-lock' from 'src/auth/openai/lock.ts'
+
+      27 |   let file;
+      28 |   try {
+    > 29 |     const { lock, unlock } = await import("os-lock");
+         |                              ^
+      30 |     file = await open(
+      31 |       path,
+      32 |       constants.O_RDWR | constants.O_CREAT | constants.O_NOFOLLOW,
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at withCredentialLock (src/auth/openai/lock.ts:29:30)
+      at importPocAccount (src/auth/openai/migration.ts:92:12)
+      at Object.<anonymous> (src/auth/openai/__tests__/storage.test.ts:145:18)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 8 passed, 10 total
+Snapshots:   0 total
+Time:        1.192 s
+Ran all test suites within paths "src/auth/openai/__tests__/storage.test.ts".

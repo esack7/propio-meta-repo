@@ -1,0 +1,12 @@
+{
+  "head": "53b932c1273b62ab2d986c9234e36187eb249a7d",
+  "review_comment_url": "https://github.com/esack7/propio-agent/pull/138#issuecomment-7282329669",
+  "completion_edit": {
+    "previous": {
+      "CI": 46445054085
+    },
+    "started": "2026-11-30T15:02:23Z"
+  },
+  "final_ci_run": 46445680466,
+  "final_ci_url": "https://github.com/esack7/propio-agent/actions/runs/46445680466"
+}

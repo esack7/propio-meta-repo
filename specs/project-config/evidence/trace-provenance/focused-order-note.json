@@ -1,0 +1,5 @@
+{
+  "observation": "Builder round 2 reported a reordered combined focused invocation failed with Agent provider Unknown error results; the original command order passed again (228 tests). Official full repository and provenance criterion checks at round 4 both passed.",
+  "status": "No root cause established for the ad hoc reordered focused invocation. Preserve this observation separately from the recorded full-check result.",
+  "source": "Ignored factory run trace-provenance/run-o2ibmg27/round-2/builder.log"
+}

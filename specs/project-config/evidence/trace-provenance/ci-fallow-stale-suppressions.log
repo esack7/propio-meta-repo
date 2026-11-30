@@ -1,0 +1,667 @@
+﻿2026-11-30T14:43:15.2148642Z Current runner version: '2.338.2'
+2026-11-30T14:43:15.2174372Z ##[group]Runner Image Provisioner
+2026-11-30T14:43:15.2175300Z Hosted Compute Agent
+2026-11-30T14:43:15.2175910Z Version: 20261111.635
+2026-11-30T14:43:15.2176615Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T14:43:15.2177402Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T14:43:15.2178153Z Worker ID: {af94edf0-40d5-4387-b41c-a8b69b3b8361}
+2026-11-30T14:43:15.2178891Z Region: westus2
+2026-11-30T14:43:15.2179458Z Cloud: Azure
+2026-11-30T14:43:15.2180026Z ##[endgroup]
+2026-11-30T14:43:15.2182085Z ##[group]Operating System
+2026-11-30T14:43:15.2182739Z Ubuntu
+2026-11-30T14:43:15.2183248Z 24.04.5
+2026-11-30T14:43:15.2183831Z LTS
+2026-11-30T14:43:15.2184386Z ##[endgroup]
+2026-11-30T14:43:15.2184974Z ##[group]Runner Image
+2026-11-30T14:43:15.2185635Z Image: ubuntu-24.04
+2026-11-30T14:43:15.2186180Z Version: 20261122.23.1
+2026-11-30T14:43:15.2187590Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T14:43:15.2189139Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T14:43:15.2190160Z ##[endgroup]
+2026-11-30T14:43:15.2191513Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T14:43:15.2193738Z Contents: read
+2026-11-30T14:43:15.2194338Z Metadata: read
+2026-11-30T14:43:15.2195002Z ##[endgroup]
+2026-11-30T14:43:15.2197249Z Secret source: Actions
+2026-11-30T14:43:15.2198307Z Cache mode: write
+2026-11-30T14:43:15.2199405Z Prepare workflow directory
+2026-11-30T14:43:15.2562382Z Prepare all required actions
+2026-11-30T14:43:15.2635836Z Getting action download info
+2026-11-30T14:43:15.6253224Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-11-30T14:43:15.8139299Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-11-30T14:43:16.0546564Z Complete job name: fallow
+2026-11-30T14:43:16.1510951Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-11-30T14:43:16.1512057Z with:
+2026-11-30T14:43:16.1512489Z   fetch-depth: 0
+2026-11-30T14:43:16.1512954Z   repository: esack7/propio-agent
+2026-11-30T14:43:16.1516971Z   token: ***
+2026-11-30T14:43:16.1517395Z   ssh-strict: true
+2026-11-30T14:43:16.1517821Z   ssh-user: git
+2026-11-30T14:43:16.1518258Z   persist-credentials: true
+2026-11-30T14:43:16.1518732Z   clean: true
+2026-11-30T14:43:16.1519174Z   sparse-checkout-cone-mode: true
+2026-11-30T14:43:16.1519696Z   fetch-tags: false
+2026-11-30T14:43:16.1520139Z   show-progress: true
+2026-11-30T14:43:16.1520569Z   lfs: false
+2026-11-30T14:43:16.1521116Z   submodules: false
+2026-11-30T14:43:16.1521557Z   set-safe-directory: true
+2026-11-30T14:43:16.1522281Z ##[endgroup]
+2026-11-30T14:43:16.5046084Z Syncing repository: esack7/propio-agent
+2026-11-30T14:43:16.5048896Z ##[group]Getting Git version info
+2026-11-30T14:43:16.5050329Z Working directory is '/home/runner/work/propio-agent/propio-agent'
+2026-11-30T14:43:16.5052684Z [command]/usr/bin/git version
+2026-11-30T14:43:16.5155708Z git version 2.56.1
+2026-11-30T14:43:16.5178135Z ##[endgroup]
+2026-11-30T14:43:16.5195721Z Temporarily overriding HOME='/home/runner/work/_temp/be243ec6-f4b5-477e-a640-88ad858fd9a7' before making global git config changes
+2026-11-30T14:43:16.5198333Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T14:43:16.5202237Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/propio-agent/propio-agent
+2026-11-30T14:43:16.5261882Z Deleting the contents of '/home/runner/work/propio-agent/propio-agent'
+2026-11-30T14:43:16.5265957Z ##[group]Initializing the repository
+2026-11-30T14:43:16.5272472Z [command]/usr/bin/git init /home/runner/work/propio-agent/propio-agent
+2026-11-30T14:43:16.5449140Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T14:43:16.5451841Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T14:43:16.5455856Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T14:43:16.5458288Z hint: call:
+2026-11-30T14:43:16.5459681Z hint:
+2026-11-30T14:43:16.5461603Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T14:43:16.5463133Z hint:
+2026-11-30T14:43:16.5464880Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T14:43:16.5467623Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T14:43:16.5469611Z hint:
+2026-11-30T14:43:16.5470350Z hint: 	git branch -m <name>
+2026-11-30T14:43:16.5471357Z hint:
+2026-11-30T14:43:16.5472386Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T14:43:16.5473473Z Initialized empty Git repository in /home/runner/work/propio-agent/propio-agent/.git/
+2026-11-30T14:43:16.5475335Z [command]/usr/bin/git remote add origin https://github.com/esack7/propio-agent
+2026-11-30T14:43:16.5552318Z ##[endgroup]
+2026-11-30T14:43:16.5553834Z ##[group]Disabling automatic garbage collection
+2026-11-30T14:43:16.5554990Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T14:43:16.5589342Z ##[endgroup]
+2026-11-30T14:43:16.5590485Z ##[group]Setting up auth
+2026-11-30T14:43:16.5597611Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T14:43:16.5647958Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T14:43:16.6117446Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T14:43:16.6162222Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T14:43:16.6433286Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T14:43:16.6483731Z ##[endgroup]
+2026-11-30T14:43:16.6484695Z ##[group]Fetching the repository
+2026-11-30T14:43:16.6498931Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +12eb92f1db637e50c125be7b7c1d7160192cd28a:refs/remotes/pull/138/merge
+2026-11-30T14:43:17.7311482Z From https://github.com/esack7/propio-agent
+2026-11-30T14:43:17.7313442Z  * [new branch]      codex/project-config-trace-provenance    -> origin/codex/project-config-trace-provenance
+2026-11-30T14:43:17.7315171Z  * [new branch]      main                                     -> origin/main
+2026-11-30T14:43:17.7316465Z  * [new tag]         v1.0.6                                   -> v1.0.6
+2026-11-30T14:43:17.7317651Z  * [new tag]         v1.0.7                                   -> v1.0.7
+2026-11-30T14:43:17.7318896Z  * [new tag]         v1.0.8                                   -> v1.0.8
+2026-11-30T14:43:17.7320189Z  * [new tag]         v1.1.0                                   -> v1.1.0
+2026-11-30T14:43:17.7321816Z  * [new tag]         v1.1.4                                   -> v1.1.4
+2026-11-30T14:43:17.7323154Z  * [new tag]         v1.2.0                                   -> v1.2.0
+2026-11-30T14:43:17.7324746Z  * [new tag]         v1.3.0                                   -> v1.3.0
+2026-11-30T14:43:17.7326322Z  * [new tag]         v1.4.0                                   -> v1.4.0
+2026-11-30T14:43:17.7327859Z  * [new ref]         12eb92f1db637e50c125be7b7c1d7160192cd28a -> pull/138/merge
+2026-11-30T14:43:17.7332638Z ##[endgroup]
+2026-11-30T14:43:17.7334071Z ##[group]Determining the checkout info
+2026-11-30T14:43:17.7335581Z ##[endgroup]
+2026-11-30T14:43:17.7336463Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T14:43:17.7407767Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T14:43:17.7451243Z ##[group]Checking out the ref
+2026-11-30T14:43:17.7455534Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/138/merge
+2026-11-30T14:43:17.7875250Z Note: switching to 'refs/remotes/pull/138/merge'.
+2026-11-30T14:43:17.7876451Z 
+2026-11-30T14:43:17.7877411Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T14:43:17.7879693Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T14:43:17.7882302Z state without impacting any branches by switching back to a branch.
+2026-11-30T14:43:17.7883749Z 
+2026-11-30T14:43:17.7884673Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T14:43:17.7886989Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T14:43:17.7888323Z 
+2026-11-30T14:43:17.7888936Z   git switch -c <new-branch-name>
+2026-11-30T14:43:17.7890386Z 
+2026-11-30T14:43:17.7891396Z Or undo this operation with:
+2026-11-30T14:43:17.7892364Z 
+2026-11-30T14:43:17.7892969Z   git switch -
+2026-11-30T14:43:17.7893715Z 
+2026-11-30T14:43:17.7894857Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T14:43:17.7896635Z 
+2026-11-30T14:43:17.7898812Z HEAD is now at 12eb92f Merge 036eb898957fef676c1ac38e92f292ea3e2c5797 into b3b017fbbdd02d2b8d384cece5c6586cad20aa49
+2026-11-30T14:43:17.7906600Z ##[endgroup]
+2026-11-30T14:43:17.7977759Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T14:43:17.8015504Z 12eb92f1db637e50c125be7b7c1d7160192cd28a
+2026-11-30T14:43:17.8497287Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-11-30T14:43:17.8499250Z with:
+2026-11-30T14:43:17.8500250Z   node-version: 24.10.0
+2026-11-30T14:43:17.8501374Z   cache: npm
+2026-11-30T14:43:17.8502274Z   always-auth: false
+2026-11-30T14:43:17.8503268Z   check-latest: false
+2026-11-30T14:43:17.8514568Z   token: ***
+2026-11-30T14:43:17.8515471Z ##[endgroup]
+2026-11-30T14:43:18.0142273Z Attempting to download 24.10.0...
+2026-11-30T14:43:18.0358479Z (node:2695) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T14:43:18.0362128Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T14:43:18.6778543Z Acquiring 24.10.0 - x64 from https://github.com/actions/node-versions/releases/download/24.10.0-18453495281/node-24.10.0-linux-x64.tar.gz
+2026-11-30T14:43:19.1305410Z Extracting ...
+2026-11-30T14:43:19.1455498Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/7a150642-ef5f-4aa2-8ffd-3fe97b346cad -f /home/runner/work/_temp/338032d9-43cb-4f17-a8e5-c6d5f7b2de26
+2026-11-30T14:43:20.4091684Z Adding to the cache ...
+2026-11-30T14:43:22.1747434Z ##[group]Environment details
+2026-11-30T14:43:22.5185194Z node: v24.10.0
+2026-11-30T14:43:22.5185816Z npm: 11.6.1
+2026-11-30T14:43:22.5186291Z yarn: 1.22.22
+2026-11-30T14:43:22.5187425Z ##[endgroup]
+2026-11-30T14:43:22.5209801Z [command]/opt/hostedtoolcache/node/24.10.0/x64/bin/npm config get cache
+2026-11-30T14:43:22.6160248Z /home/runner/.npm
+2026-11-30T14:43:22.8833423Z Cache hit for: node-cache-Linux-x64-npm-5a0283d1756f0929d05fe11bb8de8a6e0dc80d116b8d5a4104815a52840348f5
+2026-11-30T14:43:22.8942765Z (node:2695) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T14:43:24.1811662Z Received 4194304 of 103247954 (4.1%), 4.0 MBs/sec
+2026-11-30T14:43:25.0023313Z Received 103247954 of 103247954 (100.0%), 54.0 MBs/sec
+2026-11-30T14:43:25.0024731Z Cache Size: ~98 MB (103247954 B)
+2026-11-30T14:43:25.0060200Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ce402e73-2e92-4dfe-8d1f-0b3f3838325e/cache.tzst -P -C /home/runner/work/propio-agent/propio-agent --use-compress-program unzstd
+2026-11-30T14:43:25.3412748Z Cache restored successfully
+2026-11-30T14:43:25.3468711Z Cache restored from key: node-cache-Linux-x64-npm-5a0283d1756f0929d05fe11bb8de8a6e0dc80d116b8d5a4104815a52840348f5
+2026-11-30T14:43:25.3817459Z ##[group]Run npm ci
+2026-11-30T14:43:25.3817811Z npm ci
+2026-11-30T14:43:25.3867609Z shell: /usr/bin/bash -e {0}
+2026-11-30T14:43:25.3867921Z ##[endgroup]
+2026-11-30T14:43:29.1725347Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+2026-11-30T14:43:29.3497004Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-11-30T14:43:30.7497957Z npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-11-30T14:43:39.0924365Z 
+2026-11-30T14:43:39.0925600Z added 791 packages, and audited 935 packages in 14s
+2026-11-30T14:43:39.0926310Z 
+2026-11-30T14:43:39.0935787Z 164 packages are looking for funding
+2026-11-30T14:43:39.0936296Z   run `npm fund` for details
+2026-11-30T14:43:39.2099579Z 
+2026-11-30T14:43:39.2100559Z 61 vulnerabilities (1 low, 47 moderate, 11 high, 2 critical)
+2026-11-30T14:43:39.2101312Z 
+2026-11-30T14:43:39.2101608Z To address issues that do not require attention, run:
+2026-11-30T14:43:39.2102026Z   npm audit fix
+2026-11-30T14:43:39.2102177Z 
+2026-11-30T14:43:39.2102448Z To address all issues (including breaking changes), run:
+2026-11-30T14:43:39.2102874Z   npm audit fix --force
+2026-11-30T14:43:39.2103049Z 
+2026-11-30T14:43:39.2103195Z Run `npm audit` for details.
+2026-11-30T14:43:39.3292866Z ##[group]Run npm run fallow:audit
+2026-11-30T14:43:39.3293477Z npm run fallow:audit
+2026-11-30T14:43:39.3351945Z shell: /usr/bin/bash -e {0}
+2026-11-30T14:43:39.3352336Z ##[endgroup]
+2026-11-30T14:43:39.4391343Z 
+2026-11-30T14:43:39.4391960Z > @propio-ai/agent@1.1.4 fallow:audit
+2026-11-30T14:43:39.4392566Z > fallow audit --gate all
+2026-11-30T14:43:39.4392841Z 
+2026-11-30T14:43:40.3128034Z 
+2026-11-30T14:43:40.3129639Z Audit scope: 10 changed files vs b3b017fbbdd0 (merge-base with origin/main) (12eb92f..HEAD)
+2026-11-30T14:43:40.3131232Z note: skipped 208 files matching default duplicates ignores (use --explain-skipped for the list)
+2026-11-30T14:43:40.3132736Z ✓ No issues in 10 changed files (0.46s)
+2026-11-30T14:43:40.3410230Z ##[group]Run npm run fallow:check
+2026-11-30T14:43:40.3410566Z npm run fallow:check
+2026-11-30T14:43:40.3453783Z shell: /usr/bin/bash -e {0}
+2026-11-30T14:43:40.3454077Z ##[endgroup]
+2026-11-30T14:43:40.4446025Z 
+2026-11-30T14:43:40.4446783Z > @propio-ai/agent@1.1.4 fallow:check
+2026-11-30T14:43:40.4447332Z > fallow --fail-on-issues
+2026-11-30T14:43:40.4447610Z 
+2026-11-30T14:43:41.0400509Z 
+2026-11-30T14:43:41.0401858Z ── Maintenance ─────────────────────────────────────
+2026-11-30T14:43:41.0403265Z ■ Metrics: dead files 0.0% (0 of 467) · dead exports 0.0% (0 of 1289) · MI 91.0 (good) · 1 churn hotspot
+2026-11-30T14:43:41.0404104Z   467 files analyzed
+2026-11-30T14:43:41.0404635Z   215 entry points detected (187 plugin, 28 package.json)
+2026-11-30T14:43:41.0405649Z   11 refactoring targets — start with src/ui/toolDisplay/render.ts (high impact)
+2026-11-30T14:43:41.0406272Z 
+2026-11-30T14:43:41.0406718Z ── Dead Code ──────────────────────────────────────
+2026-11-30T14:43:41.0407191Z 
+2026-11-30T14:43:41.0407511Z ✗ 3 stale suppressions (0.14s)
+2026-11-30T14:43:41.0408219Z   3 issues · 27 suppressed · 3 stale suppressions
+2026-11-30T14:43:41.0408596Z 
+2026-11-30T14:43:41.0409044Z ── Duplication ────────────────────────────────────
+2026-11-30T14:43:41.0410068Z note: skipped 208 files matching default duplicates ignores (use --explain-skipped for the list)
+2026-11-30T14:43:41.0411361Z 
+2026-11-30T14:43:41.0411767Z ✓ No code duplication found (0.05s)
+2026-11-30T14:43:41.0412083Z 
+2026-11-30T14:43:41.0412501Z ── Complexity ─────────────────────────────────────
+2026-11-30T14:43:41.0412869Z 
+2026-11-30T14:43:41.0413580Z ✗ 0 above threshold · 9753 analyzed · maintainability 91.0 (good) (0.24s)
+2026-11-30T14:43:41.0413895Z 
+2026-11-30T14:43:41.0414189Z Failed: dead-code (3 issues): start with src/ui/toolDisplay/render.ts
+2026-11-30T14:43:41.0414762Z 
+2026-11-30T14:43:41.0415352Z ● Stale suppressions (3)
+2026-11-30T14:43:41.0416326Z   src/__tests__/testHelpers.ts:124:0 // fallow-ignore-next-line unused-class-member (no unused-class-member issue found on the next line)
+2026-11-30T14:43:41.0417549Z   src/__tests__/testHelpers.ts:134:0 // fallow-ignore-next-line unused-class-member (no unused-class-member issue found on the next line)
+2026-11-30T14:43:41.0418716Z   src/__tests__/testHelpers.ts:140:0 // fallow-ignore-next-line unused-class-member (no unused-class-member issue found on the next line)
+2026-11-30T14:43:41.0420093Z   Suppression comments or JSDoc tags that no longer match any issue — https://docs.fallow.tools/explanations/dead-code#stale-suppressions
+2026-11-30T14:43:41.0421092Z 
+2026-11-30T14:43:41.0422209Z ■ Metrics: 118,155 LOC · dead files 0.0% · dead exports 0.0% · avg cyclomatic 1.9 · p90 cyclomatic 4 · maintainability 91.0 (good) · 1 churn hotspot (since 6 months)
+2026-11-30T14:43:41.0422786Z 
+2026-11-30T14:43:41.0423544Z   Function size: 72% low · 17% medium · 7% high · 4% very high  (1-15 / 16-30 / 31-60 / >60 LOC)
+2026-11-30T14:43:41.0424281Z   Parameters:    94% low · 5% medium · 1% high · 0% very high  (0-2 / 3-4 / 5-6 / >=7 params)
+2026-11-30T14:43:41.0424725Z 
+2026-11-30T14:43:41.0425291Z ● Large functions (10 shown, 385 total)
+2026-11-30T14:43:41.0425616Z   src/__tests__/agent.test.ts
+2026-11-30T14:43:41.0425878Z     :142 <arrow>  3757 lines
+2026-11-30T14:43:41.0426196Z   src/context/__tests__/contextManager.test.ts
+2026-11-30T14:43:41.0426525Z     :21 <arrow>  2142 lines
+2026-11-30T14:43:41.0426781Z   src/ui/chatPromptSession.ts
+2026-11-30T14:43:41.0427103Z     :651 createChatPromptSession  1321 lines
+2026-11-30T14:43:41.0427449Z   src/context/__tests__/persistence.test.ts
+2026-11-30T14:43:41.0427743Z     :37 <arrow>  1309 lines
+2026-11-30T14:43:41.0428041Z   src/ui/__tests__/chatPromptSession.test.ts
+2026-11-30T14:43:41.0428332Z     :246 <arrow>  945 lines
+2026-11-30T14:43:41.0428642Z   src/context/__tests__/promptBuilder.test.ts
+2026-11-30T14:43:41.0429001Z     :156 <arrow>  911 lines
+2026-11-30T14:43:41.0429266Z   src/__tests__/fullCapture.test.ts
+2026-11-30T14:43:41.0429843Z     :150 <arrow>  773 lines
+2026-11-30T14:43:41.0430175Z   src/ui/__tests__/assistantTurnRenderer.test.ts
+2026-11-30T14:43:41.0430519Z     :378 <arrow>  748 lines
+2026-11-30T14:43:41.0431065Z   src/agent-core/__tests__/runtime.test.ts
+2026-11-30T14:43:41.0431460Z     :86 <arrow>  728 lines
+2026-11-30T14:43:41.0431993Z   src/sessions/__tests__/sessionHistory.test.ts
+2026-11-30T14:43:41.0432539Z     :118 <arrow>  718 lines
+2026-11-30T14:43:41.0433303Z   Functions exceeding 60 lines of code (very high risk): https://docs.fallow.tools/explanations/health#unit-size
+2026-11-30T14:43:41.0433891Z   use --top 385 to see all
+2026-11-30T14:43:41.0434060Z 
+2026-11-30T14:43:41.0434388Z ● File health scores (426 files) · sorted by triage concern
+2026-11-30T14:43:41.0434643Z 
+2026-11-30T14:43:41.0434836Z    85.2    src/agent-core/runtime.ts                       risk
+2026-11-30T14:43:41.0435517Z            2532 LOC    7 fan-in   12 fan-out    0% dead  0.15 density  137.3 risk
+2026-11-30T14:43:41.0435943Z 
+2026-11-30T14:43:41.0436234Z    79.3    src/agent.ts                                    risk
+2026-11-30T14:43:41.0436953Z            3712 LOC   41 fan-in   52 fan-out    0% dead  0.19 density  79.4 risk
+2026-11-30T14:43:41.0437422Z 
+2026-11-30T14:43:41.0437834Z    90.3    src/modes/bashPolicy.ts                         risk
+2026-11-30T14:43:41.0438612Z             592 LOC    3 fan-in    1 fan-out    0% dead  0.23 density  71.3 risk
+2026-11-30T14:43:41.0439306Z 
+2026-11-30T14:43:41.0439633Z    88.0    src/context/conversationManager.ts              risk
+2026-11-30T14:43:41.0440420Z            1109 LOC    5 fan-in    6 fan-out    0% dead  0.14 density  63.6 risk
+2026-11-30T14:43:41.0441075Z 
+2026-11-30T14:43:41.0441393Z    90.9    src/context/promptBuilder.ts                    risk
+2026-11-30T14:43:41.0442167Z             758 LOC    4 fan-in    3 fan-out    0% dead  0.12 density  43.1 risk
+2026-11-30T14:43:41.0442632Z 
+2026-11-30T14:43:41.0442925Z    90.5    src/cli/args.ts                                 risk
+2026-11-30T14:43:41.0443733Z             420 LOC    5 fan-in    2 fan-out    0% dead  0.17 density  40.4 risk
+2026-11-30T14:43:41.0444154Z 
+2026-11-30T14:43:41.0444475Z    89.1    src/context/summaryManager.ts                   risk
+2026-11-30T14:43:41.0445196Z             415 LOC    5 fan-in    3 fan-out    0% dead  0.18 density  37.1 risk
+2026-11-30T14:43:41.0445613Z 
+2026-11-30T14:43:41.0445909Z    83.9    src/tools/bash.ts                               risk
+2026-11-30T14:43:41.0446650Z             255 LOC    4 fan-in    9 fan-out    0% dead  0.23 density  31.6 risk
+2026-11-30T14:43:41.0447119Z 
+2026-11-30T14:43:41.0447465Z    93.7    src/fileSearch/fileSearchIndex.ts               risk
+2026-11-30T14:43:41.0448259Z             526 LOC    3 fan-in    0 fan-out    0% dead  0.21 density  31.6 risk
+2026-11-30T14:43:41.0448720Z 
+2026-11-30T14:43:41.0449029Z    81.9    src/ui/chatPromptSession.ts                     risk
+2026-11-30T14:43:41.0449819Z            1972 LOC    2 fan-in   18 fan-out    0% dead  0.21 density  26.5 risk
+2026-11-30T14:43:41.0450276Z 
+2026-11-30T14:43:41.0450591Z   ... and 416 more files (--format json for full list)
+2026-11-30T14:43:41.0451169Z 
+2026-11-30T14:43:41.0453203Z   Sorted by triage concern: the larger of low-MI concern and CRAP risk. The risk / structure tag marks which one placed each file. MI reflects complexity, coupling, and dead code; risk reflects untested complexity (CRAP) and can diverge from MI. Risk: low <15, moderate 15-30, high >=30. CRAP estimated from export references (85% direct, 40% indirect, 0% untested). Run `fallow health --coverage <coverage-final.json>` for exact scores. https://docs.fallow.tools/explanations/health#file-health-scores
+2026-11-30T14:43:41.0454933Z 
+2026-11-30T14:43:41.0455190Z ● Hotspots (101 files, since 6 months)
+2026-11-30T14:43:41.0455377Z 
+2026-11-30T14:43:41.0455512Z    57.6 ▲  src/agent.ts
+2026-11-30T14:43:41.0455929Z           37 commits   5025 churn  0.19 density  41 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0456204Z 
+2026-11-30T14:43:41.0456541Z    36.0 ▲  src/index.ts
+2026-11-30T14:43:41.0456990Z           25 commits   1038 churn  0.17 density   9 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0457270Z 
+2026-11-30T14:43:41.0457432Z    20.6 ─  src/agent-core/runtime.ts
+2026-11-30T14:43:41.0457876Z           17 commits   2821 churn  0.15 density   7 fan-in  ─ stable
+2026-11-30T14:43:41.0458120Z 
+2026-11-30T14:43:41.0458325Z    18.6 ▲  src/__tests__/agent.test.ts [test]
+2026-11-30T14:43:41.0458798Z           20 commits   1337 churn  0.14 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0459066Z 
+2026-11-30T14:43:41.0459260Z    16.1 ─  src/permissions/toolPermissions.ts
+2026-11-30T14:43:41.0459716Z            9 commits    647 churn  0.17 density   7 fan-in  ─ stable
+2026-11-30T14:43:41.0459960Z 
+2026-11-30T14:43:41.0460133Z    14.2 ▲  src/mcp/connectionManager.ts
+2026-11-30T14:43:41.0460591Z            7 commits   1054 churn  0.22 density   3 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0461116Z 
+2026-11-30T14:43:41.0461354Z    13.7 ▲  src/mcp/__tests__/boundary.test.ts [test]
+2026-11-30T14:43:41.0461863Z           12 commits    764 churn  0.12 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0462118Z 
+2026-11-30T14:43:41.0462261Z    13.1 ▲  src/tools/bash.ts
+2026-11-30T14:43:41.0462682Z            8 commits    324 churn  0.23 density   4 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0462938Z 
+2026-11-30T14:43:41.0463311Z    12.8 ▼  src/cli/turnSession.ts
+2026-11-30T14:43:41.0463727Z            6 commits    332 churn  0.21 density   6 fan-in  ▼ cooling
+2026-11-30T14:43:41.0463976Z 
+2026-11-30T14:43:41.0464155Z    12.5 ▲  src/ui/assistantTurnRenderer.ts
+2026-11-30T14:43:41.0464609Z           10 commits    518 churn  0.15 density   8 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0464868Z 
+2026-11-30T14:43:41.0465026Z    12.2 ▼  src/trace/inspection.ts
+2026-11-30T14:43:41.0465441Z            7 commits   1396 churn  0.23 density   2 fan-in  ▼ cooling
+2026-11-30T14:43:41.0465747Z 
+2026-11-30T14:43:41.0465937Z    12.1 ▲  src/context/persistence.ts
+2026-11-30T14:43:41.0466390Z           11 commits    916 churn  0.15 density   7 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0466649Z 
+2026-11-30T14:43:41.0466805Z    12.0 ▲  src/mcp/validation.ts
+2026-11-30T14:43:41.0467230Z            4 commits    236 churn  0.32 density   5 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0467488Z 
+2026-11-30T14:43:41.0467616Z    11.7 ▲  src/ui/terminal.ts
+2026-11-30T14:43:41.0468049Z            5 commits    204 churn  0.24 density  32 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0468312Z 
+2026-11-30T14:43:41.0468461Z    11.1 ▼  src/trace/redaction.ts
+2026-11-30T14:43:41.0468873Z            5 commits    201 churn  0.33 density   6 fan-in  ▼ cooling
+2026-11-30T14:43:41.0469110Z 
+2026-11-30T14:43:41.0469342Z    11.0 ▼  src/agent-core/__tests__/runtime.test.ts [test]
+2026-11-30T14:43:41.0469814Z            9 commits   1236 churn  0.17 density   0 fan-in  ▼ cooling
+2026-11-30T14:43:41.0470059Z 
+2026-11-30T14:43:41.0470240Z    10.6 ▼  src/config/settingsProvenance.ts
+2026-11-30T14:43:41.0470978Z            3 commits    275 churn  0.32 density   2 fan-in  ▼ cooling
+2026-11-30T14:43:41.0471290Z 
+2026-11-30T14:43:41.0471465Z     9.7 ▼  src/policy/engine.ts
+2026-11-30T14:43:41.0471875Z            5 commits    810 churn  0.19 density   2 fan-in  ▼ cooling
+2026-11-30T14:43:41.0472111Z 
+2026-11-30T14:43:41.0472285Z     9.4 ▼  src/ui/toolDisplay/render.ts
+2026-11-30T14:43:41.0472717Z            3 commits    311 churn  0.32 density   7 fan-in  ▼ cooling
+2026-11-30T14:43:41.0472956Z 
+2026-11-30T14:43:41.0473125Z     8.9 ▲  src/cli/tracePresentation.ts
+2026-11-30T14:43:41.0473575Z            3 commits    254 churn  0.29 density   2 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0473841Z 
+2026-11-30T14:43:41.0473971Z     8.2 ▲  src/cli/args.ts
+2026-11-30T14:43:41.0474376Z            6 commits    147 churn  0.17 density   5 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0474638Z 
+2026-11-30T14:43:41.0474805Z     8.1 ▲  src/auth/openai/sandboxHost.ts
+2026-11-30T14:43:41.0475415Z            4 commits    288 churn  0.21 density   2 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0475684Z 
+2026-11-30T14:43:41.0475872Z     7.7 ─  src/sessions/sessionCommands.ts
+2026-11-30T14:43:41.0476301Z            4 commits    238 churn  0.24 density   4 fan-in  ─ stable
+2026-11-30T14:43:41.0476548Z 
+2026-11-30T14:43:41.0476702Z     7.7 ─  src/trace/journal.ts
+2026-11-30T14:43:41.0477101Z            4 commits    287 churn  0.23 density   3 fan-in  ─ stable
+2026-11-30T14:43:41.0477350Z 
+2026-11-30T14:43:41.0477482Z     7.7 ▲  src/mcp/manager.ts
+2026-11-30T14:43:41.0477904Z            6 commits   1002 churn  0.18 density   6 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0478159Z 
+2026-11-30T14:43:41.0478331Z     7.6 ▲  src/context/summaryManager.ts
+2026-11-30T14:43:41.0478777Z            7 commits    260 churn  0.18 density   5 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0479041Z 
+2026-11-30T14:43:41.0479218Z     7.6 ▲  benchmarks/outcomes/runner.mjs
+2026-11-30T14:43:41.0479672Z            3 commits    332 churn  0.24 density   3 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0479931Z 
+2026-11-30T14:43:41.0480115Z     7.6 ▲  benchmarks/outcomes/scripted.mjs
+2026-11-30T14:43:41.0480566Z            3 commits    118 churn  0.24 density   3 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0481031Z 
+2026-11-30T14:43:41.0481203Z     7.4 ▲  src/ui/slashCommands.ts
+2026-11-30T14:43:41.0481643Z            8 commits    178 churn  0.11 density   7 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0482055Z 
+2026-11-30T14:43:41.0482254Z     7.4 ▲  src/__tests__/testHelpers.ts [test]
+2026-11-30T14:43:41.0482719Z            7 commits     82 churn  0.15 density  36 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0482974Z 
+2026-11-30T14:43:41.0483168Z     7.2 ▼  src/sessions/sessionStoragePrune.ts
+2026-11-30T14:43:41.0483611Z            4 commits    186 churn  0.24 density   2 fan-in  ▼ cooling
+2026-11-30T14:43:41.0483858Z 
+2026-11-30T14:43:41.0484017Z     7.2 ▼  src/agent-core/session.ts
+2026-11-30T14:43:41.0484436Z            4 commits    449 churn  0.18 density   4 fan-in  ▼ cooling
+2026-11-30T14:43:41.0484689Z 
+2026-11-30T14:43:41.0484934Z     7.1 ▲  src/__tests__/interactiveBashSession.test.ts [test]
+2026-11-30T14:43:41.0485451Z            5 commits     89 churn  0.16 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0485707Z 
+2026-11-30T14:43:41.0485880Z     7.0 ▲  src/ui/permissionsCommand.ts
+2026-11-30T14:43:41.0486322Z            3 commits    218 churn  0.22 density   2 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0486592Z 
+2026-11-30T14:43:41.0486741Z     6.8 ─  src/tools/shared.ts
+2026-11-30T14:43:41.0487171Z            4 commits     68 churn  0.23 density  15 fan-in  ─ stable
+2026-11-30T14:43:41.0487412Z 
+2026-11-30T14:43:41.0487581Z     6.7 ─  src/ui/chatPromptSession.ts
+2026-11-30T14:43:41.0488010Z            5 commits    139 churn  0.21 density   2 fan-in  ─ stable
+2026-11-30T14:43:41.0488245Z 
+2026-11-30T14:43:41.0488412Z     6.7 ─  src/tools/runShellCommand.ts
+2026-11-30T14:43:41.0488825Z            4 commits    224 churn  0.21 density   9 fan-in  ─ stable
+2026-11-30T14:43:41.0489071Z 
+2026-11-30T14:43:41.0489276Z     6.4 ─  src/__tests__/integration.test.ts [test]
+2026-11-30T14:43:41.0489731Z            5 commits     91 churn  0.17 density   0 fan-in  ─ stable
+2026-11-30T14:43:41.0489965Z 
+2026-11-30T14:43:41.0490097Z     6.3 ▲  src/tools/find.ts
+2026-11-30T14:43:41.0490515Z            6 commits    119 churn  0.15 density   3 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0490981Z 
+2026-11-30T14:43:41.0491129Z     6.2 ▲  src/mcp/cleanup.ts
+2026-11-30T14:43:41.0491560Z            3 commits     79 churn  0.23 density   2 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0491818Z 
+2026-11-30T14:43:41.0491948Z     6.0 ▲  src/tools/read.ts
+2026-11-30T14:43:41.0492354Z            4 commits     78 churn  0.21 density   2 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0492616Z 
+2026-11-30T14:43:41.0492808Z     6.0 ▼  src/config/configurationSources.ts
+2026-11-30T14:43:41.0493260Z            3 commits    224 churn  0.18 density   8 fan-in  ▼ cooling
+2026-11-30T14:43:41.0493502Z 
+2026-11-30T14:43:41.0493813Z     5.9 ▲  src/ui/promptComposer.ts
+2026-11-30T14:43:41.0494288Z            4 commits     45 churn  0.21 density  15 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0494541Z 
+2026-11-30T14:43:41.0494704Z     5.9 ▼  src/ui/approvalPrompt.ts
+2026-11-30T14:43:41.0495118Z            3 commits    377 churn  0.20 density   7 fan-in  ▼ cooling
+2026-11-30T14:43:41.0495361Z 
+2026-11-30T14:43:41.0495502Z     5.9 ─  src/tools/grep.ts
+2026-11-30T14:43:41.0495889Z            5 commits    172 churn  0.18 density   3 fan-in  ─ stable
+2026-11-30T14:43:41.0496132Z 
+2026-11-30T14:43:41.0496322Z     5.6 ▼  src/context/conversationManager.ts
+2026-11-30T14:43:41.0496771Z            5 commits   1122 churn  0.14 density   5 fan-in  ▼ cooling
+2026-11-30T14:43:41.0497016Z 
+2026-11-30T14:43:41.0497163Z     5.4 ▲  src/tools/factory.ts
+2026-11-30T14:43:41.0497585Z            3 commits      8 churn  0.23 density   2 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0497835Z 
+2026-11-30T14:43:41.0498082Z     5.1 ▼  src/mcp/__tests__/remoteTransport.test.ts [test]
+2026-11-30T14:43:41.0498592Z            3 commits    252 churn  0.16 density   0 fan-in  ▼ cooling
+2026-11-30T14:43:41.0498842Z 
+2026-11-30T14:43:41.0498997Z     5.0 ▲  src/tools/display.ts
+2026-11-30T14:43:41.0499426Z            3 commits    495 churn  0.17 density  33 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0499692Z 
+2026-11-30T14:43:41.0499838Z     4.9 ▼  src/context/codec.ts
+2026-11-30T14:43:41.0500389Z            4 commits    855 churn  0.17 density   3 fan-in  ▼ cooling
+2026-11-30T14:43:41.0500632Z 
+2026-11-30T14:43:41.0501016Z     4.9 ▲  src/config/runtimeConfig.ts
+2026-11-30T14:43:41.0501466Z            4 commits    841 churn  0.16 density   7 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0501729Z 
+2026-11-30T14:43:41.0501892Z     4.8 ▲  src/tools/adaptTool.ts
+2026-11-30T14:43:41.0502335Z            3 commits     41 churn  0.19 density   2 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0502597Z 
+2026-11-30T14:43:41.0502774Z     4.7 ▲  src/config/permissionStore.ts
+2026-11-30T14:43:41.0503233Z            3 commits    279 churn  0.15 density   8 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0503495Z 
+2026-11-30T14:43:41.0503644Z     4.7 ▲  src/tools/manifest.ts
+2026-11-30T14:43:41.0504075Z            4 commits     49 churn  0.16 density   1 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0504328Z 
+2026-11-30T14:43:41.0504598Z     4.6 ─  src/permissions/__tests__/toolPermissions.test.ts [test]
+2026-11-30T14:43:41.0505115Z            4 commits   1343 churn  0.11 density   0 fan-in  ─ stable
+2026-11-30T14:43:41.0505362Z 
+2026-11-30T14:43:41.0505531Z     4.5 ▲  src/ui/contextInspector.ts
+2026-11-30T14:43:41.0505978Z            3 commits     30 churn  0.20 density   4 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0506239Z 
+2026-11-30T14:43:41.0506365Z     4.5 ▲  src/tools/edit.ts
+2026-11-30T14:43:41.0506788Z            5 commits    169 churn  0.13 density   2 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0507040Z 
+2026-11-30T14:43:41.0507257Z     4.4 ▲  src/cli/__tests__/turnSession.test.ts [test]
+2026-11-30T14:43:41.0507753Z            3 commits    693 churn  0.15 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0508012Z 
+2026-11-30T14:43:41.0508154Z     4.2 ▲  src/tools/write.ts
+2026-11-30T14:43:41.0508571Z            5 commits    136 churn  0.12 density   2 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0508830Z 
+2026-11-30T14:43:41.0508956Z     4.2 ─  src/tools/ls.ts
+2026-11-30T14:43:41.0509348Z            5 commits     98 churn  0.13 density   2 fan-in  ─ stable
+2026-11-30T14:43:41.0509686Z 
+2026-11-30T14:43:41.0530953Z     4.1 ▼  src/__tests__/agentPermissions.test.ts [test]
+2026-11-30T14:43:41.0531775Z            3 commits    762 churn  0.14 density   0 fan-in  ▼ cooling
+2026-11-30T14:43:41.0532056Z 
+2026-11-30T14:43:41.0532319Z     4.0 ▲  src/__tests__/projectConfigTrace.test.ts [test]
+2026-11-30T14:43:41.0532853Z            3 commits    559 churn  0.12 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0533139Z 
+2026-11-30T14:43:41.0533364Z     4.0 ▼  src/policy/__tests__/engine.test.ts [test]
+2026-11-30T14:43:41.0534046Z            4 commits   1491 churn  0.10 density   0 fan-in  ▼ cooling
+2026-11-30T14:43:41.0534314Z 
+2026-11-30T14:43:41.0534554Z     4.0 ▲  src/config/__tests__/runtimeConfig.test.ts [test]
+2026-11-30T14:43:41.0535063Z            4 commits    158 churn  0.13 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0535325Z 
+2026-11-30T14:43:41.0535505Z     3.8 ▲  src/sessions/sessionHistory.ts
+2026-11-30T14:43:41.0535969Z            3 commits    217 churn  0.19 density  14 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0536232Z 
+2026-11-30T14:43:41.0536408Z     3.8 ▲  src/tools/executionRegistry.ts
+2026-11-30T14:43:41.0536850Z            3 commits    381 churn  0.15 density   2 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0537106Z 
+2026-11-30T14:43:41.0537333Z     3.8 ▲  src/agent-core/__tests__/session.test.ts [test]
+2026-11-30T14:43:41.0537818Z            3 commits    866 churn  0.13 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0538077Z 
+2026-11-30T14:43:41.0538358Z     3.8 ▲  src/auth/openai/__tests__/sandboxLifetime.test.ts [test]
+2026-11-30T14:43:41.0538915Z            4 commits    379 churn  0.10 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0539172Z 
+2026-11-30T14:43:41.0539310Z     3.8 ▲  src/mcp/tool.ts
+2026-11-30T14:43:41.0539724Z            5 commits     85 churn  0.11 density   4 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0539993Z 
+2026-11-30T14:43:41.0540275Z     3.7 ▲  src/tools/skill.ts
+2026-11-30T14:43:41.0540933Z            4 commits     47 churn  0.13 density   4 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0541259Z 
+2026-11-30T14:43:41.0541441Z     3.5 ▲  src/tools/localTools.ts
+2026-11-30T14:43:41.0541883Z            3 commits     99 churn  0.14 density   3 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0542133Z 
+2026-11-30T14:43:41.0542367Z     3.5 ▼  src/ui/__tests__/approvalPrompt.test.ts [test]
+2026-11-30T14:43:41.0542839Z            3 commits    676 churn  0.12 density   0 fan-in  ▼ cooling
+2026-11-30T14:43:41.0543121Z 
+2026-11-30T14:43:41.0543394Z     3.5 ▲  src/ui/__tests__/permissionsCommand.test.ts [test]
+2026-11-30T14:43:41.0543899Z            3 commits    329 churn  0.11 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0544160Z 
+2026-11-30T14:43:41.0544381Z     3.4 ▼  src/__tests__/fixtures/recoveryChild.mjs [test]
+2026-11-30T14:43:41.0544850Z            3 commits    137 churn  0.15 density   1 fan-in  ▼ cooling
+2026-11-30T14:43:41.0545144Z 
+2026-11-30T14:43:41.0545337Z     3.4 ─  src/__tests__/agentModes.test.ts [test]
+2026-11-30T14:43:41.0545796Z            4 commits    681 churn  0.13 density   0 fan-in  ─ stable
+2026-11-30T14:43:41.0546035Z 
+2026-11-30T14:43:41.0546189Z     3.3 ▼  src/skills/loader.ts
+2026-11-30T14:43:41.0546590Z            3 commits   1017 churn  0.16 density   4 fan-in  ▼ cooling
+2026-11-30T14:43:41.0546834Z 
+2026-11-30T14:43:41.0547008Z     3.2 ▲  src/context/contextManager.ts
+2026-11-30T14:43:41.0547454Z            3 commits    981 churn  0.21 density   7 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0547714Z 
+2026-11-30T14:43:41.0547983Z     3.2 ▼  src/ui/__tests__/toolDisplayIntegration.test.ts [test]
+2026-11-30T14:43:41.0548476Z            3 commits    295 churn  0.11 density   0 fan-in  ▼ cooling
+2026-11-30T14:43:41.0548734Z 
+2026-11-30T14:43:41.0548927Z     3.1 ▲  src/cli/__tests__/args.test.ts [test]
+2026-11-30T14:43:41.0549752Z            3 commits     80 churn  0.10 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0550277Z 
+2026-11-30T14:43:41.0550922Z     3.0 ▲  src/config/__tests__/providersConfig.test.ts [test]
+2026-11-30T14:43:41.0551953Z            3 commits    205 churn  0.12 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0552473Z 
+2026-11-30T14:43:41.0552825Z     3.0 ▲  src/tools/registry.ts
+2026-11-30T14:43:41.0553765Z            3 commits    311 churn  0.16 density   6 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0554276Z 
+2026-11-30T14:43:41.0554724Z     2.8 ▲  src/sessions/__tests__/sessionHistory.test.ts [test]
+2026-11-30T14:43:41.0555769Z            4 commits    306 churn  0.09 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0556209Z 
+2026-11-30T14:43:41.0556617Z     2.8 ─  src/tools/__tests__/implementations.test.ts [test]
+2026-11-30T14:43:41.0557401Z            4 commits    368 churn  0.12 density   0 fan-in  ─ stable
+2026-11-30T14:43:41.0557793Z 
+2026-11-30T14:43:41.0558177Z     2.7 ▼  src/ui/toolDisplay/__tests__/render.test.ts [test]
+2026-11-30T14:43:41.0559025Z            3 commits    397 churn  0.09 density   0 fan-in  ▼ cooling
+2026-11-30T14:43:41.0559364Z 
+2026-11-30T14:43:41.0559698Z     2.7 ▼  src/tools/__tests__/boundary.test.ts [test]
+2026-11-30T14:43:41.0560479Z            3 commits    552 churn  0.12 density   0 fan-in  ▼ cooling
+2026-11-30T14:43:41.0561074Z 
+2026-11-30T14:43:41.0561468Z     2.6 ▲  src/ui/__tests__/chatPromptSession.test.ts [test]
+2026-11-30T14:43:41.0562260Z            3 commits     39 churn  0.10 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0562679Z 
+2026-11-30T14:43:41.0563060Z     2.6 ─  src/tools/__tests__/runShellCommand.test.ts [test]
+2026-11-30T14:43:41.0563868Z            4 commits    131 churn  0.08 density   0 fan-in  ─ stable
+2026-11-30T14:43:41.0564287Z 
+2026-11-30T14:43:41.0564642Z     2.6 ─  src/mcp/__tests__/manager.test.ts [test]
+2026-11-30T14:43:41.0565448Z            5 commits     95 churn  0.06 density   0 fan-in  ─ stable
+2026-11-30T14:43:41.0565865Z 
+2026-11-30T14:43:41.0566279Z     2.5 ▲  src/auth/openai/__tests__/workflow.test.ts [test]
+2026-11-30T14:43:41.0567339Z            3 commits    464 churn  0.09 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0567775Z 
+2026-11-30T14:43:41.0568127Z     2.5 ▲  src/cli/__tests__/traceStartup.test.ts [test]
+2026-11-30T14:43:41.0568907Z            4 commits    265 churn  0.06 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0569328Z 
+2026-11-30T14:43:41.0569602Z     2.4 ▲  src/context/promptBuilder.ts
+2026-11-30T14:43:41.0570328Z            3 commits    118 churn  0.12 density   4 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0570933Z 
+2026-11-30T14:43:41.0571289Z     2.4 ▲  src/tools/__tests__/registry.test.ts [test]
+2026-11-30T14:43:41.0572083Z            3 commits     24 churn  0.13 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0572504Z 
+2026-11-30T14:43:41.0572759Z     2.4 ▼  src/policy/store.ts
+2026-11-30T14:43:41.0573447Z            3 commits     94 churn  0.08 density   2 fan-in  ▼ cooling
+2026-11-30T14:43:41.0573875Z 
+2026-11-30T14:43:41.0574256Z     2.3 ▲  src/__tests__/chatSubmission.test.ts [test]
+2026-11-30T14:43:41.0575093Z            3 commits     37 churn  0.09 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0575547Z 
+2026-11-30T14:43:41.0575892Z     2.2 ▼  src/__tests__/fullCapture.test.ts [test]
+2026-11-30T14:43:41.0576707Z            3 commits    976 churn  0.11 density   0 fan-in  ▼ cooling
+2026-11-30T14:43:41.0577138Z 
+2026-11-30T14:43:41.0577542Z     2.1 ─  src/ui/__tests__/assistantTurnRenderer.test.ts [test]
+2026-11-30T14:43:41.0578377Z            4 commits    141 churn  0.08 density   0 fan-in  ─ stable
+2026-11-30T14:43:41.0578793Z 
+2026-11-30T14:43:41.0579199Z     2.0 ▼  src/__tests__/approvalRendering.test.ts [test]
+2026-11-30T14:43:41.0580007Z            3 commits    109 churn  0.07 density   0 fan-in  ▼ cooling
+2026-11-30T14:43:41.0580430Z 
+2026-11-30T14:43:41.0580934Z     1.9 ▲  src/ui/__tests__/slashCommands.test.ts [test]
+2026-11-30T14:43:41.0581765Z            3 commits     38 churn  0.10 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0582220Z 
+2026-11-30T14:43:41.0582616Z     1.7 ▲  src/context/__tests__/persistence.test.ts [test]
+2026-11-30T14:43:41.0583551Z            3 commits     70 churn  0.09 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0584002Z 
+2026-11-30T14:43:41.0584492Z     1.2 ▲  src/sessions/__tests__/sessionStoragePrune.test.ts [test]
+2026-11-30T14:43:41.0585433Z            3 commits    203 churn  0.06 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0585884Z 
+2026-11-30T14:43:41.0586243Z     1.0 ▲  src/trace/__tests__/journal.test.ts [test]
+2026-11-30T14:43:41.0587261Z            3 commits    593 churn  0.05 density   0 fan-in  ▲ accelerating
+2026-11-30T14:43:41.0587727Z 
+2026-11-30T14:43:41.0587941Z   244 files excluded (< 3 commits)
+2026-11-30T14:43:41.0588233Z 
+2026-11-30T14:43:41.0588913Z   Files with high churn and high complexity: https://docs.fallow.tools/explanations/health#hotspot-metrics
+2026-11-30T14:43:41.0589650Z 
+2026-11-30T14:43:41.0589918Z ● Refactoring targets (11)
+2026-11-30T14:43:41.0590421Z   7 medium · 4 high
+2026-11-30T14:43:41.0591302Z     score = quick-win ROI (higher = better) · pri = absolute priority
+2026-11-30T14:43:41.0591785Z 
+2026-11-30T14:43:41.0592045Z    14.4  pri:28.8    src/ui/toolDisplay/render.ts
+2026-11-30T14:43:41.0593365Z          high impact · effort:medium · confidence:medium  Split high-impact file (288 LOC), 7 dependents amplify every change
+2026-11-30T14:43:41.0595849Z          importers: src/ui/__tests__/approvalPrompt.test.ts (renderToolDisplay); src/ui/approvalPrompt.ts (renderToolDisplay); src/ui/liveOutput.ts (DisplayState); src/ui/replRenderer.ts (renderToolDisplay); src/ui/terminal.ts (renderToolDisplay)
+2026-11-30T14:43:41.0597471Z 
+2026-11-30T14:43:41.0597711Z    12.8  pri:25.6    src/auth/openai/setup.ts
+2026-11-30T14:43:41.0598990Z          high impact · effort:medium · confidence:medium  Split high-impact file (282 LOC), 6 dependents amplify every change
+2026-11-30T14:43:41.0602074Z          importers: src/auth/openai/__tests__/budgets.test.ts (choosePromptBudget); src/auth/openai/__tests__/storage.test.ts (guidedOpenAiSetup); src/auth/openai/cli.ts (PLAN_NOTICE, guidedOpenAiSetup); src/ui/__tests__/subscriptionBudgets.test.ts (guidedOpenAiSetup); src/ui/accountMenu.ts (guidedOpenAiSetup)
+2026-11-30T14:43:41.0604134Z 
+2026-11-30T14:43:41.0604354Z    12.3  pri:24.5    src/mcp/validation.ts
+2026-11-30T14:43:41.0605493Z          high impact · effort:medium · confidence:medium  Split high-impact file (223 LOC), 5 dependents amplify every change
+2026-11-30T14:43:41.0608093Z          importers: src/mcp/__tests__/remoteTransport.test.ts (validateMcpConfig); src/mcp/__tests__/toolFilters.test.ts (validateMcpConfig); src/mcp/config.ts (side effect, validateMcpConfig); src/mcp/connectionManager.ts (isMcpServerEnabled, validateMcpConfig); src/mcp/index.ts (side effect)
+2026-11-30T14:43:41.0609917Z 
+2026-11-30T14:43:41.0610142Z    12.0  pri:23.9    src/trace/redaction.ts
+2026-11-30T14:43:41.0611446Z          high impact · effort:medium · confidence:medium  Split high-impact file (164 LOC), 6 dependents amplify every change
+2026-11-30T14:43:41.0613738Z          importers: src/auth/openai/__tests__/workflow.test.ts (redactTraceValue); src/sessions/storeAdapters.ts (redactTraceValue); src/trace/index.ts (side effect); src/trace/inspection.ts (redactTraceValue); src/trace/journal.ts (redactTraceValue)
+2026-11-30T14:43:41.0615211Z 
+2026-11-30T14:43:41.0615454Z     9.6  pri:28.7    src/auth/openai/runtime.ts
+2026-11-30T14:43:41.0616707Z          high impact · effort:high · confidence:medium  Split high-impact file (136 LOC), 8 dependents amplify every change
+2026-11-30T14:43:41.0619455Z          importers: src/agent.ts (subscriptionAccountId); src/auth/index.ts (side effect); src/auth/openai/__tests__/runtimeReview.test.ts (prepareProviderStartup); src/auth/openai/sandboxHost.ts (authForAccount, subscriptionAccountId); src/index.ts (prepareProviderStartup)
+2026-11-30T14:43:41.0621425Z 
+2026-11-30T14:43:41.0621644Z     9.5  pri:19.0    src/cli/args.ts
+2026-11-30T14:43:41.0622943Z          complexity · effort:medium · confidence:high  Extract parseCliArgs (cognitive: 72) in 420-LOC file into smaller functions
+2026-11-30T14:43:41.0625299Z          importers: src/cli/__tests__/args.test.ts (parseCliArgs, parseSandboxArgs); src/cli/__tests__/resumeCli.test.ts (parseCliArgs); src/cli/resume.ts (ParsedCliArgs); src/index.ts (parseCliArgs); src/sandboxDelegation.ts (parseCliArgs)
+2026-11-30T14:43:41.0626788Z 
+2026-11-30T14:43:41.0627008Z     9.0  pri:18.0    src/ui/textColors.ts
+2026-11-30T14:43:41.0628423Z          high impact · effort:medium · confidence:medium  Split high-impact file (37 LOC), 4 dependents amplify every change
+2026-11-30T14:43:41.0630496Z          importers: src/index.ts (setColorEnabled); src/ui/__tests__/colors.test.ts (* as freshModule, side effect); src/ui/__tests__/formatting.test.ts (side effect); src/ui/formatting.ts (* as textColors)
+2026-11-30T14:43:41.0631918Z 
+2026-11-30T14:43:41.0632170Z     8.9  pri:17.7    src/cli/traceDiscovery.ts
+2026-11-30T14:43:41.0633458Z          high impact · effort:medium · confidence:medium  Split high-impact file (192 LOC), 3 dependents amplify every change
+2026-11-30T14:43:41.0636150Z          importers: src/cli/__tests__/traceCommand.test.ts (readDiscoveredTrace, selectTraceRun); src/cli/sessionInspection.ts (discoverTraceRuns, readDiscoveredTrace, selectTraceRun); src/cli/traceCommand.ts (discoverTraceRuns, readDiscoveredTrace, selectTraceRun, traceRunObservedAt)
+2026-11-30T14:43:41.0638054Z 
+2026-11-30T14:43:41.0638302Z     8.5  pri:25.5    src/sessions/sessionId.ts
+2026-11-30T14:43:41.0639563Z          high impact · effort:high · confidence:medium  Split high-impact file (26 LOC), 11 dependents amplify every change
+2026-11-30T14:43:41.0641974Z          importers: src/agent.ts (isSafeSessionId); src/cli/args.ts (isSafeSessionId); src/cli/traceDiscovery.ts (isSafeSessionId); src/scratchpad/scratchpad.ts (isSafeSessionId); src/sessions/__tests__/sessionId.test.ts (isSafeSessionId)
+2026-11-30T14:43:41.0643496Z 
+2026-11-30T14:43:41.0643891Z     8.2  pri:24.6    src/mcp/oauth.ts
+2026-11-30T14:43:41.0645115Z          high impact · effort:high · confidence:medium  Split high-impact file (336 LOC), 10 dependents amplify every change
+2026-11-30T14:43:41.0649019Z          importers: src/__tests__/mcpLogin.test.ts (McpCredentialStore); src/config/mcpCredentialStore.ts (McpAuthorizationError, McpCredentialKey, McpCredentialRecord, McpCredentialStore); src/mcp/__tests__/remoteTransport.test.ts (InMemoryMcpCredentialStore); src/mcp/__tests__/scopedOAuth.test.ts (ScopedMcpOAuth); src/mcp/connectionManager.ts (McpAuthorizationError, McpLoginRequiredError, McpOAuthInteraction, ScopedMcpOAuth)
+2026-11-30T14:43:41.0651758Z 
+2026-11-30T14:43:41.0652065Z   ... and 1 more targets (--format json for full list)
+2026-11-30T14:43:41.0652476Z 
+2026-11-30T14:43:41.0653553Z   Prioritized refactoring recommendations based on complexity, churn, and coupling signals: https://docs.fallow.tools/explanations/health#refactoring-targets
+2026-11-30T14:43:41.0654628Z 
+2026-11-30T14:43:41.0745879Z ##[error]Process completed with exit code 1.
+2026-11-30T14:43:41.0898361Z Post job cleanup.
+2026-11-30T14:43:41.1820516Z [command]/usr/bin/git version
+2026-11-30T14:43:41.1873577Z git version 2.56.1
+2026-11-30T14:43:41.1915987Z Temporarily overriding HOME='/home/runner/work/_temp/6808a107-df14-4325-83eb-a7001ba9c19c' before making global git config changes
+2026-11-30T14:43:41.1917544Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T14:43:41.1923198Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/propio-agent/propio-agent
+2026-11-30T14:43:41.1970151Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T14:43:41.2012816Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T14:43:41.2346982Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T14:43:41.2379536Z http.https://github.com/.extraheader
+2026-11-30T14:43:41.2393689Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T14:43:41.2472911Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T14:43:41.2947134Z Cleaning up orphan processes
+2026-11-30T14:43:41.3595002Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,248 @@
+
+> @propio-ai/agent@1.1.4 pretest
+> npm run test:outcomes:coding
+
+
+> @propio-ai/agent@1.1.4 test:outcomes:coding
+> node benchmarks/outcomes/coding.test.mjs
+
+TAP version 13
+# Subtest: the registry fixture starts red, a real fix turns it green, and changing the check fails grading
+ok 1 - the registry fixture starts red, a real fix turns it green, and changing the check fails grading
+  ---
+  duration_ms: 75.271292
+  type: 'test'
+  ...
+# Subtest: fix-media-type restores original inputs after an earlier trial is tampered with
+ok 2 - fix-media-type restores original inputs after an earlier trial is tampered with
+  ---
+  duration_ms: 4.119042
+  type: 'test'
+  ...
+# Subtest: extend-locales restores original inputs after an earlier trial is tampered with
+ok 3 - extend-locales restores original inputs after an earlier trial is tampered with
+  ---
+  duration_ms: 2.892375
+  type: 'test'
+  ...
+# Subtest: locale grading requires both translations, unchanged existing keys, and the exact file set
+ok 4 - locale grading requires both translations, unchanged existing keys, and the exact file set
+  ---
+  duration_ms: 4.76225
+  type: 'test'
+  ...
+# Subtest: damaged candidate files produce failing outcomes
+ok 5 - damaged candidate files produce failing outcomes
+  ---
+  duration_ms: 3.523709
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95.150208
+
+> @propio-ai/agent@1.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest
+
+FAIL src/__tests__/agent.test.ts
+  ● Agent with Multi-Provider Configuration › skills bridge › links distinct skill invocations to request scope and records expiration
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+        "skill_invoked",
+        "skill_invoked",
+    +   "permissions_changed",
+      ]
+
+      781 |             .filter((event) => event.type === "configuration_revision_changed")
+      782 |             .map((event) => (event.payload as { cause: string }).cause),
+    > 783 |         ).toEqual(["skill_invoked", "skill_invoked"]);
+          |           ^
+      784 |         expect(JSON.stringify(traceEvents)).not.toContain(
+      785 |           "Private skill instructions for the request.",
+      786 |         );
+
+      at src/__tests__/agent.test.ts:783:11
+      at withSpiedDirs (src/__tests__/agent.test.ts:117:12)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:712:7)
+
+  ● Agent with Multi-Provider Configuration › Chat Integration with New Config › records between-turn configuration changes in the next trace run
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "e919d83f-2066-4ad5-ae00-d606965d02e2"
+    Received: "ef55275b-818a-4843-9f1b-1475c77a53dc"
+
+      1243 |       expect(
+      1244 |         mockProvider.streamChatCalls[0].trace?.configurationRevisionId,
+    > 1245 |       ).toBe(change?.identity.configurationRevisionId);
+           |         ^
+      1246 |     });
+      1247 |
+      1248 |     it("captures complete configuration lineage without credential values", async () => {
+
+      at Object.<anonymous> (src/__tests__/agent.test.ts:1245:9)
+
+  ● Agent with Multi-Provider Configuration › Chat Integration with New Config › revises configuration when the system prompt changes
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "a1cf8832-6669-4492-ba68-f4767f8ed2c6"
+    Received: "4686fa4e-6d36-4917-841d-9f0448a64379"
+
+      1371 |       expect(
+      1372 |         mockProvider.streamChatCalls[0].trace?.configurationRevisionId,
+    > 1373 |       ).toBe(change?.identity.configurationRevisionId);
+           |         ^
+      1374 |     });
+      1375 |
+      1376 |     it("does not build configuration snapshots when tracing is disabled", () => {
+
+      at Object.<anonymous> (src/__tests__/agent.test.ts:1373:9)
+
+  ● Agent with Multi-Provider Configuration › Chat Integration with New Config › records configuration lineage for an imported session mode
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "3e6be19c-b35c-4252-867e-4b774f8da005"
+    Received: "51760f4f-d737-4a66-b9e5-acb5e0dfa20a"
+
+      1472 |       expect(
+      1473 |         mockProvider.streamChatCalls[0].trace?.configurationRevisionId,
+    > 1474 |       ).toBe(change?.identity.configurationRevisionId);
+           |         ^
+      1475 |     });
+      1476 |
+      1477 |     it("links CLI tool policy decisions to the selected request scope", async () => {
+
+      at Object.<anonymous> (src/__tests__/agent.test.ts:1474:9)
+
+  ● Agent with Multi-Provider Configuration › Chat Integration with New Config › propagates an in-run configuration revision to later requests
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "cea6d583-56e3-4757-a17c-3546833bd376"
+    Received: "1e7b1bad-33ac-428b-9d22-b7f4323e4bbc"
+
+      1583 |       );
+      1584 |       expect(requests).toHaveLength(2);
+    > 1585 |       expect(requests[1].trace?.configurationRevisionId).toBe(
+           |                                                          ^
+      1586 |         change?.identity.configurationRevisionId,
+      1587 |       );
+      1588 |     });
+
+      at Object.<anonymous> (src/__tests__/agent.test.ts:1585:58)
+
+
+Summary of all failing tests
+FAIL src/__tests__/agent.test.ts
+  ● Agent with Multi-Provider Configuration › skills bridge › links distinct skill invocations to request scope and records expiration
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+        "skill_invoked",
+        "skill_invoked",
+    +   "permissions_changed",
+      ]
+
+      781 |             .filter((event) => event.type === "configuration_revision_changed")
+      782 |             .map((event) => (event.payload as { cause: string }).cause),
+    > 783 |         ).toEqual(["skill_invoked", "skill_invoked"]);
+          |           ^
+      784 |         expect(JSON.stringify(traceEvents)).not.toContain(
+      785 |           "Private skill instructions for the request.",
+      786 |         );
+
+      at src/__tests__/agent.test.ts:783:11
+      at withSpiedDirs (src/__tests__/agent.test.ts:117:12)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:712:7)
+
+  ● Agent with Multi-Provider Configuration › Chat Integration with New Config › records between-turn configuration changes in the next trace run
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "e919d83f-2066-4ad5-ae00-d606965d02e2"
+    Received: "ef55275b-818a-4843-9f1b-1475c77a53dc"
+
+      1243 |       expect(
+      1244 |         mockProvider.streamChatCalls[0].trace?.configurationRevisionId,
+    > 1245 |       ).toBe(change?.identity.configurationRevisionId);
+           |         ^
+      1246 |     });
+      1247 |
+      1248 |     it("captures complete configuration lineage without credential values", async () => {
+
+      at Object.<anonymous> (src/__tests__/agent.test.ts:1245:9)
+
+  ● Agent with Multi-Provider Configuration › Chat Integration with New Config › revises configuration when the system prompt changes
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "a1cf8832-6669-4492-ba68-f4767f8ed2c6"
+    Received: "4686fa4e-6d36-4917-841d-9f0448a64379"
+
+      1371 |       expect(
+      1372 |         mockProvider.streamChatCalls[0].trace?.configurationRevisionId,
+    > 1373 |       ).toBe(change?.identity.configurationRevisionId);
+           |         ^
+      1374 |     });
+      1375 |
+      1376 |     it("does not build configuration snapshots when tracing is disabled", () => {
+
+      at Object.<anonymous> (src/__tests__/agent.test.ts:1373:9)
+
+  ● Agent with Multi-Provider Configuration › Chat Integration with New Config › records configuration lineage for an imported session mode
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "3e6be19c-b35c-4252-867e-4b774f8da005"
+    Received: "51760f4f-d737-4a66-b9e5-acb5e0dfa20a"
+
+      1472 |       expect(
+      1473 |         mockProvider.streamChatCalls[0].trace?.configurationRevisionId,
+    > 1474 |       ).toBe(change?.identity.configurationRevisionId);
+           |         ^
+      1475 |     });
+      1476 |
+      1477 |     it("links CLI tool policy decisions to the selected request scope", async () => {
+
+      at Object.<anonymous> (src/__tests__/agent.test.ts:1474:9)
+
+  ● Agent with Multi-Provider Configuration › Chat Integration with New Config › propagates an in-run configuration revision to later requests
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "cea6d583-56e3-4757-a17c-3546833bd376"
+    Received: "1e7b1bad-33ac-428b-9d22-b7f4323e4bbc"
+
+      1583 |       );
+      1584 |       expect(requests).toHaveLength(2);
+    > 1585 |       expect(requests[1].trace?.configurationRevisionId).toBe(
+           |                                                          ^
+      1586 |         change?.identity.configurationRevisionId,
+      1587 |       );
+      1588 |     });
+
+      at Object.<anonymous> (src/__tests__/agent.test.ts:1585:58)
+
+
+Test Suites: 1 failed, 182 passed, 183 total
+Tests:       5 failed, 3129 passed, 3134 total
+Snapshots:   65 passed, 65 total
+Time:        32.565 s
+Ran all test suites.

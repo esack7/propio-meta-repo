@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-30T19:44:59.210545+00:00",
+  "head": "75c647aeacad714c7b309c66d87e99f728b5771c",
+  "round": 3,
+  "observed": {
+    "beforeProjectConstraints": 0,
+    "afterProjectConstraints": 0,
+    "newProjectDenyApplied": false
+  },
+  "expected": "Reload adopts the new deny after the logical project path stops aliasing the user file.",
+  "feedback": "Operator reproduced a permission-reload regression in signed candidate 75c647a, independently of the passing checks. In a temporary distinct home and workspace, create user settings with permissions.allow=[read], symlink workspace/.propio/settings.json to that user file, and construct createProjectPermissionStore with both logical paths. Initial load correctly skips the duplicate project source. Then unlink the project symlink and write project settings with permissions.deny=[write]. store.load still returns constraints=[] and ignores the newly distinct project deny. Root cause: createProjectPermissionStore sets selected.projectSettingsPath=sources.project?.source, permanently losing the configured logical path when loadConfigurationSources skips an initially duplicate source. Preserve and anchor the originally configured project filename, while reevaluating sameSettings on each reload. Keep workspace/home and logical source paths fixed at construction rather than re-resolving against a later process cwd. Add real-file regression coverage for a duplicate user/project alias becoming a distinct project file at turn reload and while approval is pending, and retain the home-equals-workspace compatibility case. Do not disable ancestor-workspace/credential guards, copy constraints into user settings, or weaken existing tests. The previous Claude round-2 feedback has been addressed by this candidate; keep those fixes. Full checks passed at this head before the operator edge-case probe. Format modified files and check declaration build plus both Fallow gates; runner owns full checks, Git and fresh Claude review. Budget is not reset; continue in round 4 of 12.",
+  "review": "Interrupted the in-progress review before any verdict; no PR had been published.",
+  "next_round": 4
+}

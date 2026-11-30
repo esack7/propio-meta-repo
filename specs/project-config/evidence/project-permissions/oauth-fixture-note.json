@@ -1,0 +1,7 @@
+{
+  "observed_failure": "Full-suite scopedOAuth.test.ts expected two sessions and observed three at candidate76c4ca8e9bdd8466707f8aa3ec6184fdf23051f7.",
+  "change": "Fixture connectTimeoutMs changed from100 to5000 milliseconds; the separate10ms login-timeout case and all identity/refresh assertions remain. Production MCP authentication is unchanged.",
+  "evidence": "oauth-fixture-failure-round-3.log",
+  "limit": "Observed timing-sensitive full-suite failure; the report does not claim a separately proven network or CPU root cause.",
+  "disposition": "The fixture timeout change was reverted in round 5 after Claude requested keeping unrelated OAuth timing out of this slice. Subsequent complete repository suites passed with the original timeout."
+}

@@ -1,0 +1,84 @@
+{
+  "id": "project-permissions",
+  "repo": "propio-agent",
+  "depends_on": [
+    "config-resolver"
+  ],
+  "criteria": [
+    "permissions",
+    "user-writes"
+  ],
+  "status": "verified",
+  "branch": "codex/project-config-project-permissions",
+  "pr": 136,
+  "evidence": {
+    "permissions": {
+      "commit": "ad6729545ef72b8fc622bcfac5443ffa74106243",
+      "criterion": "Project settings may add ask/deny constraints but may not add allow rules, select an approval mode/preset, clear user rules or bypass the user permission ceiling. Deny > ask > allow remains source-independent, including under bypass and pending approval. User/project permissions are reread at turn/approval boundaries; a newly added deny is honored and malformed settings fail closed. Rule sources are visible to the user.",
+      "commands": [
+        [
+          "npm",
+          "test",
+          "--",
+          "--runInBand",
+          "--runTestsByPath",
+          "src/config/__tests__/projectPermissions.test.ts",
+          "src/policy/__tests__/engine.test.ts",
+          "src/__tests__/permissionsStartup.test.ts"
+        ]
+      ],
+      "check": "Passed: npm test -- --runInBand --runTestsByPath src/config/__tests__/projectPermissions.test.ts src/policy/__tests__/engine.test.ts src/__tests__/permissionsStartup.test.ts"
+    },
+    "user-writes": {
+      "commit": "ad6729545ef72b8fc622bcfac5443ffa74106243",
+      "criterion": "Always-allow and permission edit commands update only the user-owned store, atomically and with existing lock, cancellation, symlink and private-mode guarantees. Project constraints are read-only and never copied into user settings or silently removed by a user edit command. Unrelated user fields survive writes. Sandbox saves remain unavailable with an actionable host instruction.",
+      "commands": [
+        [
+          "npm",
+          "test",
+          "--",
+          "--runInBand",
+          "--runTestsByPath",
+          "src/config/__tests__/projectPermissionWrites.test.ts",
+          "src/config/__tests__/permissionStore.test.ts"
+        ]
+      ],
+      "check": "Passed: npm test -- --runInBand --runTestsByPath src/config/__tests__/projectPermissionWrites.test.ts src/config/__tests__/permissionStore.test.ts"
+    }
+  },
+  "factory_checks": {
+    "permissions": [
+      [
+        "npm",
+        "test",
+        "--",
+        "--runInBand",
+        "--runTestsByPath",
+        "src/config/__tests__/projectPermissions.test.ts",
+        "src/policy/__tests__/engine.test.ts",
+        "src/__tests__/permissionsStartup.test.ts"
+      ]
+    ],
+    "user-writes": [
+      [
+        "npm",
+        "test",
+        "--",
+        "--runInBand",
+        "--runTestsByPath",
+        "src/config/__tests__/projectPermissionWrites.test.ts",
+        "src/config/__tests__/permissionStore.test.ts"
+      ]
+    ]
+  },
+  "pr_title": "feat(config): apply project permission constraints",
+  "note": "Local checks passed. claude approved: Ready to merge. I reviewed the full diff by reading the source. I did not rerun the checks; I relied on the recorded results, where all six (npm test, build, format, Fallow and both criterion suites) exit 0.\n\n**permissions**\n- `ProjectPermissionStore` adds only project-scoped ask/deny origins to the user settings, as a separate `constraints` list. The strict resolver rejects project `allow` (even an empty list) and `preset`. An empty project list does not clear user rules.\n- `PolicyEngine.evaluate` still searches every source in deny > ask > allow order. `projectPermissions.test.ts` checks project ask and deny against bypass, a user allow and a session grant.\n- `load` re-reads and validates both files, and `ToolPermissions.refresh` calls it each turn. Answering an approval reloads first, then refuses if a deny now matches, before any grant or write. The check runs again inside the locked update and once more after it. Tests cover a project deny written to disk before all three allow answers, with user bytes unchanged.\n- Malformed user or project settings reject the approval with no grant and no leaked rule text.\n- The runtime values already applied are passed as a fixed application layer, so a CLI or environment timeout override cannot make a valid reload fail. Each file's runtime fields are still validated, and tests cover this.\n- `/permissions` shows the source file and JSON pointer, with control characters escaped. A dangling `.propio` parent link is now an error.\n\n**user-writes**\n- `FilePermissionStore` still owns locking, abort-at-commit, symlink handling, private modes and unrelated keys. The adapter strips `constraints` before writing.\n- Project validation runs inside the lock, so malformed project settings prevent the write. If the reload fails after a commit, the error says the save happened.\n- Removing a rule that only the project owns reports its read-only origin. Removing a user duplicate removes only that copy and reports the remaining constraint.\n- New tests cover linked user files, mode 0600, unrelated fields, unchanged project bytes, concurrent composed updates, abort and the sandbox refusal.\n\n**Rollout and tests**\n- `src/index.ts` passes no `projectSettingsPath`, so project discovery stays inactive, as the slice requires.\n- The existing `permissionStore` assertions changed only to match sanitized errors. They still check the file and field, and now also check that values are absent. They are not weakened.\n- The `src/mcp/__tests__/boundary.test.ts` change publishes the PID file atomically. It is unrelated to the criteria, but it is a small test-only race fix that keeps every assertion, so it is acceptable in the source change. All other intended files belong to the slice.\n\n**Non-blocking findings**\n1. `nonInteractiveGuidance` in `src/permissions/toolPermissions.ts` always points ask rules to `permissions.ask in ~/.propio/settings.json`. For a project ask, the message does say \"Matched project ask rule\", but the edit location is wrong. Pass the decision source or origin through before `cli-reproduction` activates discovery.\n2. The composed abort test aborts and releases its lock straight away, so it may not actually wait on the lock. The existing `permissionStore` tests cover an abort during a lock wait.\n3. The engine's missing-home error for a `~` rule includes the rule text. The CLI always supplies a home directory, so this affects only embedders.\n4. The error for a failed reload after a save drops the file and field. The next reload reports them.\n5. Permission files are first validated after provider startup and agent initialization, though runtime startup already validates the same user file earlier. The design assigns final ordering to `cli-reproduction`.\nReady for your review: https://github.com/esack7/propio-agent/pull/136",
+  "start_order": 2,
+  "merge_evidence": {
+    "head": "ad6729545ef72b8fc622bcfac5443ffa74106243",
+    "base": "main",
+    "commit": "3cc84d7f161e91cbc86acf2d0aa2124970c5667c",
+    "method": "pull_request",
+    "pr": 136
+  }
+}

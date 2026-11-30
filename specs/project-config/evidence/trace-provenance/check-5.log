@@ -1,0 +1,447 @@
+
+> @propio-ai/agent@1.1.4 fallow:check
+> fallow --fail-on-issues
+
+
+■ Metrics: dead files 0.0% (0 of 467) · dead exports 0.0% (0 of 1289) · MI 91.0 (good) · 1 churn hotspot
+  467 files analyzed
+  215 entry points detected (187 plugin, 28 package.json)
+  11 refactoring targets
+
+── Dead Code ──────────────────────────────────────
+
+✓ No issues found (0.08s)
+
+── Duplication ────────────────────────────────────
+note: skipped 208 files matching default duplicates ignores (use --explain-skipped for the list)
+
+✓ No code duplication found (0.03s)
+
+── Complexity ─────────────────────────────────────
+
+■ Metrics: 118,319 LOC · dead files 0.0% · dead exports 0.0% · avg cyclomatic 1.9 · p90 cyclomatic 4 · maintainability 91.0 (good) · 1 churn hotspot (since 6 months)
+
+  Function size: 72% low · 17% medium · 7% high · 4% very high  (1-15 / 16-30 / 31-60 / >60 LOC)
+  Parameters:    95% low · 5% medium · 1% high · 0% very high  (0-2 / 3-4 / 5-6 / >=7 params)
+
+● Large functions (10 shown, 387 total)
+  src/__tests__/agent.test.ts
+    :142 <arrow>  3757 lines
+  src/context/__tests__/contextManager.test.ts
+    :21 <arrow>  2142 lines
+  src/ui/chatPromptSession.ts
+    :651 createChatPromptSession  1321 lines
+  src/context/__tests__/persistence.test.ts
+    :37 <arrow>  1309 lines
+  src/ui/__tests__/chatPromptSession.test.ts
+    :246 <arrow>  945 lines
+  src/context/__tests__/promptBuilder.test.ts
+    :156 <arrow>  911 lines
+  src/__tests__/fullCapture.test.ts
+    :150 <arrow>  773 lines
+  src/ui/__tests__/assistantTurnRenderer.test.ts
+    :378 <arrow>  748 lines
+  src/agent-core/__tests__/runtime.test.ts
+    :86 <arrow>  728 lines
+  src/sessions/__tests__/sessionHistory.test.ts
+    :118 <arrow>  718 lines
+  Functions exceeding 60 lines of code (very high risk): https://docs.fallow.tools/explanations/health#unit-size
+  use --top 387 to see all
+
+● File health scores (426 files) · sorted by triage concern
+
+   85.2    src/agent-core/runtime.ts                       risk
+           2532 LOC    7 fan-in   12 fan-out    0% dead  0.15 density  137.3 risk
+
+   79.3    src/agent.ts                                    risk
+           3723 LOC   41 fan-in   52 fan-out    0% dead  0.19 density  79.4 risk
+
+   90.3    src/modes/bashPolicy.ts                         risk
+            592 LOC    3 fan-in    1 fan-out    0% dead  0.23 density  71.3 risk
+
+   88.0    src/context/conversationManager.ts              risk
+           1109 LOC    5 fan-in    6 fan-out    0% dead  0.14 density  63.6 risk
+
+   90.9    src/context/promptBuilder.ts                    risk
+            758 LOC    4 fan-in    3 fan-out    0% dead  0.12 density  43.1 risk
+
+   90.5    src/cli/args.ts                                 risk
+            420 LOC    5 fan-in    2 fan-out    0% dead  0.17 density  40.4 risk
+
+   89.1    src/context/summaryManager.ts                   risk
+            415 LOC    5 fan-in    3 fan-out    0% dead  0.18 density  37.1 risk
+
+   83.9    src/tools/bash.ts                               risk
+            255 LOC    4 fan-in    9 fan-out    0% dead  0.23 density  31.6 risk
+
+   93.7    src/fileSearch/fileSearchIndex.ts               risk
+            526 LOC    3 fan-in    0 fan-out    0% dead  0.21 density  31.6 risk
+
+   81.9    src/ui/chatPromptSession.ts                     risk
+           1972 LOC    2 fan-in   18 fan-out    0% dead  0.21 density  26.5 risk
+
+  ... and 416 more files (--format json for full list)
+
+  Sorted by triage concern: the larger of low-MI concern and CRAP risk. The risk / structure tag marks which one placed each file. MI reflects complexity, coupling, and dead code; risk reflects untested complexity (CRAP) and can diverge from MI. Risk: low <15, moderate 15-30, high >=30. CRAP estimated from export references (85% direct, 40% indirect, 0% untested). Run `fallow health --coverage <coverage-final.json>` for exact scores. https://docs.fallow.tools/explanations/health#file-health-scores
+
+● Hotspots (102 files, since 6 months)
+
+   57.6 ▲  src/agent.ts
+          39 commits   5050 churn  0.19 density  41 fan-in  ▲ accelerating
+
+   33.6 ▲  src/index.ts
+          25 commits   1038 churn  0.17 density   9 fan-in  ▲ accelerating
+
+   19.2 ─  src/agent-core/runtime.ts
+          17 commits   2821 churn  0.15 density   7 fan-in  ─ stable
+
+   17.7 ─  src/permissions/toolPermissions.ts
+          10 commits    665 churn  0.18 density   7 fan-in  ─ stable
+
+   17.3 ▲  src/__tests__/agent.test.ts [test]
+          20 commits   1337 churn  0.14 density   0 fan-in  ▲ accelerating
+
+   16.0 ▼  src/config/settingsProvenance.ts
+           5 commits    364 churn  0.31 density   2 fan-in  ▼ cooling
+
+   13.2 ▲  src/mcp/connectionManager.ts
+           7 commits   1054 churn  0.22 density   3 fan-in  ▲ accelerating
+
+   12.8 ▲  src/mcp/__tests__/boundary.test.ts [test]
+          12 commits    764 churn  0.12 density   0 fan-in  ▲ accelerating
+
+   12.2 ▲  src/tools/bash.ts
+           8 commits    324 churn  0.23 density   4 fan-in  ▲ accelerating
+
+   11.9 ▼  src/cli/turnSession.ts
+           6 commits    332 churn  0.21 density   6 fan-in  ▼ cooling
+
+   11.6 ▲  src/ui/assistantTurnRenderer.ts
+          10 commits    518 churn  0.15 density   8 fan-in  ▲ accelerating
+
+   11.4 ▼  src/trace/inspection.ts
+           7 commits   1396 churn  0.23 density   2 fan-in  ▼ cooling
+
+   11.3 ▲  src/context/persistence.ts
+          11 commits    916 churn  0.15 density   7 fan-in  ▲ accelerating
+
+   11.2 ▲  src/mcp/validation.ts
+           4 commits    236 churn  0.32 density   5 fan-in  ▲ accelerating
+
+   11.0 ─  src/policy/engine.ts
+           6 commits    812 churn  0.19 density   2 fan-in  ─ stable
+
+   10.9 ▲  src/ui/terminal.ts
+           5 commits    204 churn  0.24 density  32 fan-in  ▲ accelerating
+
+   10.4 ▼  src/trace/redaction.ts
+           5 commits    201 churn  0.33 density   6 fan-in  ▼ cooling
+
+   10.2 ▼  src/agent-core/__tests__/runtime.test.ts [test]
+           9 commits   1236 churn  0.17 density   0 fan-in  ▼ cooling
+
+    8.8 ▼  src/ui/toolDisplay/render.ts
+           3 commits    311 churn  0.32 density   7 fan-in  ▼ cooling
+
+    8.5 ▲  src/__tests__/testHelpers.ts [test]
+           8 commits     88 churn  0.15 density  36 fan-in  ▲ accelerating
+
+    8.3 ▲  src/cli/tracePresentation.ts
+           3 commits    254 churn  0.29 density   2 fan-in  ▲ accelerating
+
+    7.6 ▲  src/cli/args.ts
+           6 commits    147 churn  0.17 density   5 fan-in  ▲ accelerating
+
+    7.5 ▲  src/auth/openai/sandboxHost.ts
+           4 commits    288 churn  0.21 density   2 fan-in  ▲ accelerating
+
+    7.2 ─  src/sessions/sessionCommands.ts
+           4 commits    238 churn  0.24 density   4 fan-in  ─ stable
+
+    7.2 ─  src/trace/journal.ts
+           4 commits    287 churn  0.23 density   3 fan-in  ─ stable
+
+    7.2 ▲  src/mcp/manager.ts
+           6 commits   1002 churn  0.18 density   6 fan-in  ▲ accelerating
+
+    7.1 ▲  src/context/summaryManager.ts
+           7 commits    260 churn  0.18 density   5 fan-in  ▲ accelerating
+
+    7.1 ▲  benchmarks/outcomes/runner.mjs
+           3 commits    332 churn  0.24 density   3 fan-in  ▲ accelerating
+
+    7.1 ▲  benchmarks/outcomes/scripted.mjs
+           3 commits    118 churn  0.24 density   3 fan-in  ▲ accelerating
+
+    6.9 ▲  src/ui/slashCommands.ts
+           8 commits    178 churn  0.11 density   7 fan-in  ▲ accelerating
+
+    6.7 ▼  src/sessions/sessionStoragePrune.ts
+           4 commits    186 churn  0.24 density   2 fan-in  ▼ cooling
+
+    6.7 ▼  src/agent-core/session.ts
+           4 commits    449 churn  0.18 density   4 fan-in  ▼ cooling
+
+    6.6 ▲  src/__tests__/interactiveBashSession.test.ts [test]
+           5 commits     89 churn  0.16 density   0 fan-in  ▲ accelerating
+
+    6.5 ▲  src/ui/permissionsCommand.ts
+           3 commits    218 churn  0.22 density   2 fan-in  ▲ accelerating
+
+    6.3 ─  src/tools/runShellCommand.ts
+           4 commits    224 churn  0.21 density   9 fan-in  ─ stable
+
+    6.3 ─  src/tools/shared.ts
+           4 commits     68 churn  0.23 density  15 fan-in  ─ stable
+
+    6.2 ─  src/ui/chatPromptSession.ts
+           5 commits    139 churn  0.21 density   2 fan-in  ─ stable
+
+    6.0 ─  src/__tests__/integration.test.ts [test]
+           5 commits     91 churn  0.17 density   0 fan-in  ─ stable
+
+    5.9 ▲  src/tools/find.ts
+           6 commits    119 churn  0.15 density   3 fan-in  ▲ accelerating
+
+    5.9 ▲  src/config/projectPermissions.ts
+           3 commits    146 churn  0.19 density   7 fan-in  ▲ accelerating
+
+    5.8 ▲  src/mcp/cleanup.ts
+           3 commits     79 churn  0.23 density   2 fan-in  ▲ accelerating
+
+    5.7 ─  src/__tests__/projectConfigTrace.test.ts [test]
+           5 commits    772 churn  0.11 density   0 fan-in  ─ stable
+
+    5.6 ▲  src/tools/read.ts
+           4 commits     78 churn  0.21 density   2 fan-in  ▲ accelerating
+
+    5.6 ▼  src/config/configurationSources.ts
+           3 commits    224 churn  0.18 density   8 fan-in  ▼ cooling
+
+    5.5 ▲  src/ui/promptComposer.ts
+           4 commits     45 churn  0.21 density  15 fan-in  ▲ accelerating
+
+    5.5 ▼  src/ui/approvalPrompt.ts
+           3 commits    377 churn  0.20 density   7 fan-in  ▼ cooling
+
+    5.5 ─  src/tools/grep.ts
+           5 commits    172 churn  0.18 density   3 fan-in  ─ stable
+
+    5.2 ▼  src/context/conversationManager.ts
+           5 commits   1122 churn  0.14 density   5 fan-in  ▼ cooling
+
+    5.0 ▲  src/tools/factory.ts
+           3 commits      8 churn  0.23 density   2 fan-in  ▲ accelerating
+
+    4.7 ▼  src/mcp/__tests__/remoteTransport.test.ts [test]
+           3 commits    252 churn  0.16 density   0 fan-in  ▼ cooling
+
+    4.7 ▲  src/tools/display.ts
+           3 commits    495 churn  0.17 density  33 fan-in  ▲ accelerating
+
+    4.6 ▲  src/config/runtimeConfig.ts
+           4 commits    841 churn  0.16 density   7 fan-in  ▲ accelerating
+
+    4.5 ▼  src/context/codec.ts
+           4 commits    855 churn  0.17 density   3 fan-in  ▼ cooling
+
+    4.5 ▲  src/tools/adaptTool.ts
+           3 commits     41 churn  0.19 density   2 fan-in  ▲ accelerating
+
+    4.4 ▲  src/config/permissionStore.ts
+           3 commits    279 churn  0.15 density   8 fan-in  ▲ accelerating
+
+    4.4 ▲  src/tools/manifest.ts
+           4 commits     49 churn  0.16 density   1 fan-in  ▲ accelerating
+
+    4.3 ─  src/permissions/__tests__/toolPermissions.test.ts [test]
+           4 commits   1343 churn  0.11 density   0 fan-in  ─ stable
+
+    4.2 ▲  src/ui/contextInspector.ts
+           3 commits     30 churn  0.20 density   4 fan-in  ▲ accelerating
+
+    4.2 ▲  src/tools/edit.ts
+           5 commits    169 churn  0.13 density   2 fan-in  ▲ accelerating
+
+    4.1 ▲  src/cli/__tests__/turnSession.test.ts [test]
+           3 commits    693 churn  0.15 density   0 fan-in  ▲ accelerating
+
+    4.0 ─  src/tools/ls.ts
+           5 commits     98 churn  0.13 density   2 fan-in  ─ stable
+
+    3.9 ▲  src/tools/write.ts
+           5 commits    136 churn  0.12 density   2 fan-in  ▲ accelerating
+
+    3.8 ▼  src/__tests__/agentPermissions.test.ts [test]
+           3 commits    762 churn  0.14 density   0 fan-in  ▼ cooling
+
+    3.8 ▼  src/policy/__tests__/engine.test.ts [test]
+           4 commits   1491 churn  0.10 density   0 fan-in  ▼ cooling
+
+    3.7 ▲  src/config/__tests__/runtimeConfig.test.ts [test]
+           4 commits    158 churn  0.13 density   0 fan-in  ▲ accelerating
+
+    3.6 ▲  src/agent-core/__tests__/session.test.ts [test]
+           3 commits    866 churn  0.13 density   0 fan-in  ▲ accelerating
+
+    3.6 ▲  src/auth/openai/__tests__/sandboxLifetime.test.ts [test]
+           4 commits    379 churn  0.10 density   0 fan-in  ▲ accelerating
+
+    3.5 ▲  src/sessions/sessionHistory.ts
+           3 commits    217 churn  0.19 density  14 fan-in  ▲ accelerating
+
+    3.5 ▲  src/tools/executionRegistry.ts
+           3 commits    381 churn  0.15 density   2 fan-in  ▲ accelerating
+
+    3.5 ▲  src/mcp/tool.ts
+           5 commits     85 churn  0.11 density   4 fan-in  ▲ accelerating
+
+    3.5 ─  src/policy/store.ts
+           4 commits    101 churn  0.09 density   2 fan-in  ─ stable
+
+    3.4 ▲  src/tools/skill.ts
+           4 commits     47 churn  0.13 density   4 fan-in  ▲ accelerating
+
+    3.3 ▲  src/tools/localTools.ts
+           3 commits     99 churn  0.14 density   3 fan-in  ▲ accelerating
+
+    3.3 ▼  src/ui/__tests__/approvalPrompt.test.ts [test]
+           3 commits    676 churn  0.12 density   0 fan-in  ▼ cooling
+
+    3.3 ▲  src/ui/__tests__/permissionsCommand.test.ts [test]
+           3 commits    329 churn  0.11 density   0 fan-in  ▲ accelerating
+
+    3.2 ▼  src/__tests__/fixtures/recoveryChild.mjs [test]
+           3 commits    137 churn  0.15 density   1 fan-in  ▼ cooling
+
+    3.2 ─  src/__tests__/agentModes.test.ts [test]
+           4 commits    681 churn  0.13 density   0 fan-in  ─ stable
+
+    3.1 ▼  src/skills/loader.ts
+           3 commits   1017 churn  0.16 density   4 fan-in  ▼ cooling
+
+    3.0 ▲  src/context/contextManager.ts
+           3 commits    981 churn  0.21 density   7 fan-in  ▲ accelerating
+
+    3.0 ▼  src/ui/__tests__/toolDisplayIntegration.test.ts [test]
+           3 commits    295 churn  0.11 density   0 fan-in  ▼ cooling
+
+    2.9 ▲  src/cli/__tests__/args.test.ts [test]
+           3 commits     80 churn  0.10 density   0 fan-in  ▲ accelerating
+
+    2.8 ▲  src/config/__tests__/providersConfig.test.ts [test]
+           3 commits    205 churn  0.12 density   0 fan-in  ▲ accelerating
+
+    2.8 ▲  src/tools/registry.ts
+           3 commits    311 churn  0.16 density   6 fan-in  ▲ accelerating
+
+    2.6 ▲  src/sessions/__tests__/sessionHistory.test.ts [test]
+           4 commits    306 churn  0.09 density   0 fan-in  ▲ accelerating
+
+    2.6 ─  src/tools/__tests__/implementations.test.ts [test]
+           4 commits    368 churn  0.12 density   0 fan-in  ─ stable
+
+    2.5 ▼  src/ui/toolDisplay/__tests__/render.test.ts [test]
+           3 commits    397 churn  0.09 density   0 fan-in  ▼ cooling
+
+    2.5 ▼  src/tools/__tests__/boundary.test.ts [test]
+           3 commits    552 churn  0.12 density   0 fan-in  ▼ cooling
+
+    2.4 ▲  src/ui/__tests__/chatPromptSession.test.ts [test]
+           3 commits     39 churn  0.10 density   0 fan-in  ▲ accelerating
+
+    2.4 ─  src/tools/__tests__/runShellCommand.test.ts [test]
+           4 commits    131 churn  0.08 density   0 fan-in  ─ stable
+
+    2.4 ─  src/mcp/__tests__/manager.test.ts [test]
+           5 commits     95 churn  0.06 density   0 fan-in  ─ stable
+
+    2.3 ▲  src/auth/openai/__tests__/workflow.test.ts [test]
+           3 commits    464 churn  0.09 density   0 fan-in  ▲ accelerating
+
+    2.3 ▲  src/cli/__tests__/traceStartup.test.ts [test]
+           4 commits    265 churn  0.06 density   0 fan-in  ▲ accelerating
+
+    2.3 ▲  src/tools/__tests__/registry.test.ts [test]
+           3 commits     24 churn  0.13 density   0 fan-in  ▲ accelerating
+
+    2.2 ▲  src/context/promptBuilder.ts
+           3 commits    118 churn  0.12 density   4 fan-in  ▲ accelerating
+
+    2.1 ▲  src/__tests__/chatSubmission.test.ts [test]
+           3 commits     37 churn  0.09 density   0 fan-in  ▲ accelerating
+
+    2.0 ▼  src/__tests__/fullCapture.test.ts [test]
+           3 commits    976 churn  0.11 density   0 fan-in  ▼ cooling
+
+    2.0 ─  src/ui/__tests__/assistantTurnRenderer.test.ts [test]
+           4 commits    141 churn  0.08 density   0 fan-in  ─ stable
+
+    1.9 ▼  src/__tests__/approvalRendering.test.ts [test]
+           3 commits    109 churn  0.07 density   0 fan-in  ▼ cooling
+
+    1.8 ▲  src/ui/__tests__/slashCommands.test.ts [test]
+           3 commits     38 churn  0.10 density   0 fan-in  ▲ accelerating
+
+    1.6 ▲  src/context/__tests__/persistence.test.ts [test]
+           3 commits     70 churn  0.09 density   0 fan-in  ▲ accelerating
+
+    1.1 ▲  src/sessions/__tests__/sessionStoragePrune.test.ts [test]
+           3 commits    203 churn  0.06 density   0 fan-in  ▲ accelerating
+
+    0.9 ▲  src/trace/__tests__/journal.test.ts [test]
+           3 commits    593 churn  0.05 density   0 fan-in  ▲ accelerating
+
+  243 files excluded (< 3 commits)
+
+  Files with high churn and high complexity: https://docs.fallow.tools/explanations/health#hotspot-metrics
+
+● Refactoring targets (11)
+  7 medium · 4 high
+    score = quick-win ROI (higher = better) · pri = absolute priority
+
+   14.4  pri:28.7    src/ui/toolDisplay/render.ts
+         high impact · effort:medium · confidence:medium  Split high-impact file (288 LOC), 7 dependents amplify every change
+         importers: src/ui/__tests__/approvalPrompt.test.ts (renderToolDisplay); src/ui/approvalPrompt.ts (renderToolDisplay); src/ui/liveOutput.ts (DisplayState); src/ui/replRenderer.ts (renderToolDisplay); src/ui/terminal.ts (renderToolDisplay)
+
+   12.8  pri:25.6    src/auth/openai/setup.ts
+         high impact · effort:medium · confidence:medium  Split high-impact file (282 LOC), 6 dependents amplify every change
+         importers: src/auth/openai/__tests__/budgets.test.ts (choosePromptBudget); src/auth/openai/__tests__/storage.test.ts (guidedOpenAiSetup); src/auth/openai/cli.ts (PLAN_NOTICE, guidedOpenAiSetup); src/ui/__tests__/subscriptionBudgets.test.ts (guidedOpenAiSetup); src/ui/accountMenu.ts (guidedOpenAiSetup)
+
+   12.2  pri:24.3    src/mcp/validation.ts
+         high impact · effort:medium · confidence:medium  Split high-impact file (223 LOC), 5 dependents amplify every change
+         importers: src/mcp/__tests__/remoteTransport.test.ts (validateMcpConfig); src/mcp/__tests__/toolFilters.test.ts (validateMcpConfig); src/mcp/config.ts (side effect, validateMcpConfig); src/mcp/connectionManager.ts (isMcpServerEnabled, validateMcpConfig); src/mcp/index.ts (side effect)
+
+   11.9  pri:23.8    src/trace/redaction.ts
+         high impact · effort:medium · confidence:medium  Split high-impact file (164 LOC), 6 dependents amplify every change
+         importers: src/auth/openai/__tests__/workflow.test.ts (redactTraceValue); src/sessions/storeAdapters.ts (redactTraceValue); src/trace/index.ts (side effect); src/trace/inspection.ts (redactTraceValue); src/trace/journal.ts (redactTraceValue)
+
+    9.6  pri:28.7    src/auth/openai/runtime.ts
+         high impact · effort:high · confidence:medium  Split high-impact file (136 LOC), 8 dependents amplify every change
+         importers: src/agent.ts (subscriptionAccountId); src/auth/index.ts (side effect); src/auth/openai/__tests__/runtimeReview.test.ts (prepareProviderStartup); src/auth/openai/sandboxHost.ts (authForAccount, subscriptionAccountId); src/index.ts (prepareProviderStartup)
+
+    9.5  pri:18.9    src/cli/args.ts
+         complexity · effort:medium · confidence:high  Extract parseCliArgs (cognitive: 72) in 420-LOC file into smaller functions
+         importers: src/cli/__tests__/args.test.ts (parseCliArgs, parseSandboxArgs); src/cli/__tests__/resumeCli.test.ts (parseCliArgs); src/cli/resume.ts (ParsedCliArgs); src/index.ts (parseCliArgs); src/sandboxDelegation.ts (parseCliArgs)
+
+    9.0  pri:18.0    src/ui/textColors.ts
+         high impact · effort:medium · confidence:medium  Split high-impact file (37 LOC), 4 dependents amplify every change
+         importers: src/index.ts (setColorEnabled); src/ui/__tests__/colors.test.ts (* as freshModule, side effect); src/ui/__tests__/formatting.test.ts (side effect); src/ui/formatting.ts (* as textColors)
+
+    8.9  pri:17.7    src/cli/traceDiscovery.ts
+         high impact · effort:medium · confidence:medium  Split high-impact file (192 LOC), 3 dependents amplify every change
+         importers: src/cli/__tests__/traceCommand.test.ts (readDiscoveredTrace, selectTraceRun); src/cli/sessionInspection.ts (discoverTraceRuns, readDiscoveredTrace, selectTraceRun); src/cli/traceCommand.ts (discoverTraceRuns, readDiscoveredTrace, selectTraceRun, traceRunObservedAt)
+
+    8.5  pri:25.5    src/sessions/sessionId.ts
+         high impact · effort:high · confidence:medium  Split high-impact file (26 LOC), 11 dependents amplify every change
+         importers: src/agent.ts (isSafeSessionId); src/cli/args.ts (isSafeSessionId); src/cli/traceDiscovery.ts (isSafeSessionId); src/scratchpad/scratchpad.ts (isSafeSessionId); src/sessions/__tests__/sessionId.test.ts (isSafeSessionId)
+
+    8.2  pri:24.6    src/mcp/oauth.ts
+         high impact · effort:high · confidence:medium  Split high-impact file (336 LOC), 10 dependents amplify every change
+         importers: src/__tests__/mcpLogin.test.ts (McpCredentialStore); src/config/mcpCredentialStore.ts (McpAuthorizationError, McpCredentialKey, McpCredentialRecord, McpCredentialStore); src/mcp/__tests__/remoteTransport.test.ts (InMemoryMcpCredentialStore); src/mcp/__tests__/scopedOAuth.test.ts (ScopedMcpOAuth); src/mcp/connectionManager.ts (McpAuthorizationError, McpLoginRequiredError, McpOAuthInteraction, ScopedMcpOAuth)
+
+  ... and 1 more targets (--format json for full list)
+
+  Prioritized refactoring recommendations based on complexity, churn, and coupling signals: https://docs.fallow.tools/explanations/health#refactoring-targets
+
+✗ 0 above threshold · 9765 analyzed · maintainability 91.0 (good) (0.14s)

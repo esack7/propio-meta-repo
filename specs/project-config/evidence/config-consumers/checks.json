@@ -1,0 +1,29 @@
+{
+  "commit": "ffbf2477e67df2a1486e931d161af9a1b7b3cb61",
+  "results": {
+    "npm test": {
+      "exit": 0,
+      "log": "check-1.log"
+    },
+    "npm run build": {
+      "exit": 0,
+      "log": "check-2.log"
+    },
+    "npm run format:check": {
+      "exit": 0,
+      "log": "check-3.log"
+    },
+    "npx fallow audit": {
+      "exit": 0,
+      "log": "check-4.log"
+    },
+    "npm test -- --runInBand --runTestsByPath src/config/__tests__/configuredRuntime.test.ts src/config/__tests__/runtimeConfig.test.ts": {
+      "exit": 0,
+      "log": "check-5.log"
+    },
+    "npm test -- --runInBand --runTestsByPath src/config/__tests__/configuredDiscovery.test.ts src/skills/__tests__/loader.test.ts src/mcp/__tests__/config.test.ts src/mcp/__tests__/toolFilters.test.ts": {
+      "exit": 0,
+      "log": "check-6.log"
+    }
+  }
+}

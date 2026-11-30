@@ -1,0 +1,25 @@
+{
+  "commit": "68d066bef95c58f1a86300f5ede17a575f7cfff0",
+  "results": {
+    "npm test": {
+      "exit": 0,
+      "log": "check-1.log"
+    },
+    "npm run build": {
+      "exit": 0,
+      "log": "check-2.log"
+    },
+    "npm run format:check": {
+      "exit": 0,
+      "log": "check-3.log"
+    },
+    "npx fallow audit": {
+      "exit": 0,
+      "log": "check-4.log"
+    },
+    "npm test -- --runInBand --runTestsByPath src/__tests__/projectConfigStartup.test.ts src/__tests__/projectConfigReproduction.test.ts src/cli/__tests__/traceCommand.test.ts": {
+      "exit": 0,
+      "log": "check-5.log"
+    }
+  }
+}
