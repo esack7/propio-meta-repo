@@ -55,3 +55,9 @@ node scripts/verify-phase9-evidence.mjs eval ../../evidence/coverage-evidence/ma
 ## Review handoff
 
 [Providers PR #23](https://github.com/esack7/propio-providers/pull/23) is ready at the frozen commit. [Claude source/test approval](https://github.com/esack7/propio-providers/pull/23#issuecomment-7265150363) records that external evidence was outside its file-access boundary. Operator handoff assertions checked the exact manifest pins, all eight positive rows and Ollama as the sole unavailable row. [Post-description CI](https://github.com/esack7/propio-providers/actions/runs/46328176832) passed at the reviewed SHA. The owner decides merging; source repairs remain unpublished and Bedrock remains deferred. See `handoff.json` for the final observed state.
+
+## Merge verification
+
+PR #23 merged on2026-11-30 UTC at `4c0ac74e76a1fd07c3bae0db40434f910968aa98`, with reviewed head `b266f4056017880271d8213cb2947e686f8cf477`. Factory verified the exact PR-head merge proof and recorded `coverage-evidence` as verified. Eight of nine delivery slices are verified. The separate `bedrock-validation` slice remains owner-deferred; the spec is still incomplete and no AWS validation was started.
+
+The [automatic main build](https://github.com/esack7/propio-providers/actions/runs/46328644216) passed. The registry still reports providers0.7.0 from e56c51d at this handoff. These source repairs need a separately authorized package release and agent dependency adoption for normal installation.
