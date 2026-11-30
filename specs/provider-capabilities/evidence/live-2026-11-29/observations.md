@@ -13,7 +13,7 @@ The before/after real-model comparison used Anthropic claude-sonnet-5, two trial
 | Ollama | qwen3.5:4b-mlx | Unknown | Completed turn with a stable tool reminder after the reference prefix |
 | Gemini | gemini-3.8-flash | 9074 | Positive read on packed repair5be35e2 with structured reference and stable tool reminder |
 | Cloudflare | @cf/deepseek-ai/deepseek-v4.1-flash-1017 | 10304 | Positive read through prepaid propio gateway on packed signed candidate34446ac |
-| Bedrock | us.amazon.nova-2-lite-v1:0 | Unavailable | Selected propio-bedrock profile / us-west-2; AWS support case179599373400756 pending for zero quotas |
+| Bedrock | us.amazon.nova-2-lite-v1:0 | Unavailable | Owner deferred live validation; selected propio-bedrock / us-west-2 and AWS support case179599373400756 retained for later |
 
 The local repair is signed commit 2a1c0e2ee52c09ddbfd3da24b309a2f55cf4e71b. xAI Chat Completions now requests streaming usage. ChatGPT-plan requests carry stable opaque session affinity. Live retests used the packed repair inside a disposable agent snapshot. The package verifier passed build and test against agent1504351. This candidate is unpublished and has no final factory review yet.
 
@@ -59,3 +59,7 @@ The signed candidate was archived and built in a disposable directory, packed, t
 The packed artifact SHA-256 is `0a5720454537c672dff88d8f5e0e8401ee817c13baf1a1e834274face7f31f57`. The bundled package verifier independently passed consumer build and test at the exact providers/agent commits and produced the same artifact hash; see `cloudflare-gateway-package.json`. Version0.1.4 is the source pack label; this candidate remains unpublished. Earlier direct-route403 failures are retained as historical diagnostics. Gemini's prior production success remains pinned to5be35e2. Bedrock AWS quota approval, a final coherent commit-pinned live manifest and final factory review/PR are still outstanding.
 
 The preserved round2 validator hardening passed all20 focused phase9Evidence tests after the factory stopped; those source edits remain uncommitted for the next factory continuation.
+
+## Owner-deferred Bedrock validation
+
+The owner explicitly postponed Bedrock validation on 2026-11-29. No new AWS call or case-status check was made for this documentation update. The selected profile/model/region and reported quota blocker remain recorded in the [Bedrock follow-up](../../follow-ups/bedrock-live-validation.md), together with the procedure and evidence needed to validate later. Resume live validation when the owner asks. This scheduling decision leaves Bedrock acceptance pending and does not change the strict gate or the existing successful receipts.

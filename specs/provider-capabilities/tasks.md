@@ -12,3 +12,7 @@
 | `coverage-evidence` | propio-providers | Reconcile the README with sanitized live receipts and paired outcome reports from the integrated implementation. Gate the final handoff on actual evidence for the supported paths. |
 
 Each row is one PR. The [delivery record](delivery.json) maps dependencies and criteria to focused commands. New test paths there name suites to deliver with their slices. Normal checks are local and credential-free. The evidence gate consumes sanitized results from explicitly selected live runs. Collect those results before reviewing the final slice. Record remaining access gaps as blocked with a next action. [Verification procedure](design.md#evidence-and-rollout)
+
+## Deferred validation
+
+On 2026-11-29, the owner postponed Bedrock live validation. The [Bedrock follow-up](follow-ups/bedrock-live-validation.md) records the selected AWS profile/model/region, support case, resume procedure and required acceptance evidence. Keep it pending in `delivery.json`; resume probes when the owner asks. This deferral does not certify the whole spec or remove Bedrock from the strict evidence gate.
