@@ -119,7 +119,9 @@ Invoke this command when the working agreement authorizes PR creation, merging,
 and normal worktree cleanup for the named spec. The factory processes the planned
 slices in dependency order. A newly opened PR carries the review summary, criterion
 checks, and reviewed SHA before CI runs. For an existing PR, the factory preserves
-maintainer prose, updates the reviewed SHA, and adds the review link when needed.
+maintainer prose and replaces its marked review section with the current summary,
+checks, reviewed SHA, and review link. Long rationales are shortened to fit the
+description limit, with the full rationale available in the review comment.
 
 For each configured Actions gate (`Workflow / job`), completion checks the latest
 `pull_request` run for that workflow, PR number, and head SHA. After a description

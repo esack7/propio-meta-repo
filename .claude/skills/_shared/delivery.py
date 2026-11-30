@@ -436,7 +436,7 @@ def execute(args):
         if git(wt, "symbolic-ref", "--short", "HEAD") != s["branch"] or head != result["head"]:
             raise ValueError("slice branch or commit changed before handoff")
         if args.command == "renew-review":
-            if not s["pr"] or git(wt, "status", "--porcelain", "--untracked-files=all"):
+            if not s.get("pr") or git(wt, "status", "--porcelain", "--untracked-files=all"):
                 raise ValueError("fresh review requires a clean registered PR branch")
             s.update(status="implementing", note="Rechecking updated PR head", evidence={})
             s.pop("package_evidence", None)

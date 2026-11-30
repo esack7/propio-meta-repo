@@ -3,7 +3,6 @@
 import json
 import re
 import time
-from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
 from agents import FactoryError
@@ -25,6 +24,10 @@ MERGE = """mutation($id: ID!, $head: GitObjectID!, $method: PullRequestMergeMeth
 ENQUEUE = """mutation($id: ID!, $head: GitObjectID!) {
   enqueuePullRequest(input: {pullRequestId: $id, expectedHeadOid: $head}) { mergeQueueEntry { id } }
 }"""
+SECTION_START = "<!-- factory-description -->"
+SECTION_END = "<!-- /factory-description -->"
+BODY_LIMIT = 65_536
+
 REVIEW_LINE = re.compile(r"^Reviewed commit:[^\n]*$", re.MULTILINE)
 
 
@@ -38,29 +41,41 @@ def graphql(host, query, **variables):
     return result["data"]
 
 
-def reviewed_description(s, criteria, head, rationale):
+def reviewed_description(s, criteria, head, rationale, limit=BODY_LIMIT, links=""):
     evidence = "\n".join(f"- {criteria[c]}\n  {s['evidence'][c]['check']}" for c in s["criteria"])
-    return (f"## Summary\n\n{neutralize_markdown(rationale)}\n\n## Verification\n\n{evidence}\n\n"
-            f"Reviewed commit: `{head}`")
+    rationale = neutralize_markdown(rationale)
+    rationale = REVIEW_LINE.sub(lambda m: m[0].replace("Reviewed commit:", "Reviewed commit\u200b:"), rationale)
+    prefix = SECTION_START + "\n## Summary\n\n"
+    suffix = f"\n\n## Verification\n\n{evidence}\n\nReviewed commit: `{head}`{links}\n{SECTION_END}"
+    available = limit - len((prefix + suffix).encode())
+    if available < 200:
+        raise FactoryError("PR description evidence exceeds GitHub's limit; shorten the evidence or maintainer text")
+    if len(rationale.encode()) > available:
+        notice = "\n\nSee the automated review comment for the full rationale."
+        rationale = rationale.encode()[:available-len(notice.encode())].decode(errors="ignore") + notice
+    return prefix + rationale + suffix
 
 
 def final_body(pr, spec, s, criteria, head, rationale, comment, previous):
-    line = f"Reviewed commit: `{head}`"
     body = pr["body"].rstrip()
-    reviewed = reviewed_description(s, criteria, head, rationale)
-    if body == reviewed:
-        return body
-    if previous and body == previous:
-        body = reviewed
-    lines = REVIEW_LINE.findall(body)
-    if len(lines) > 1:
-        raise FactoryError(f"{pr['url']}: consolidate the duplicate Reviewed commit lines")
-    body = REVIEW_LINE.sub(line, body) if lines else body + "\n\n" + line
-    if body == draft_description(spec, s, head, criteria):
-        body = reviewed
-    if comment not in body:
-        body += f"\n\n[Automated review]({comment}) · [CI checks]({pr['url']}/checks)"
-    return body.strip()
+    links = f"\n\n[Automated review]({comment}) · [CI checks]({pr['url']}/checks)"
+    legacy_previous = (previous or "").replace(SECTION_START + "\n", "").removesuffix("\n" + SECTION_END)
+    start = body.find(SECTION_START)
+    end = body.find(SECTION_END, start)
+    if start >= 0 and end >= 0:
+        before, after = body[:start], body[end + len(SECTION_END):]
+    elif legacy_previous and body.startswith(legacy_previous):
+        # Migrate descriptions created before factory sections were marked.
+        before, after = "", body[len(legacy_previous):]
+        after = re.sub(r"^\s*\[Automated review\]\([^\n]+\) · \[CI checks\]\([^\n]+\)", "", after)
+    elif body == draft_description(spec, s, head, criteria):
+        before, after = "", ""
+    else:
+        # Preserve maintainer prose while removing its obsolete factory SHA line.
+        before, after = REVIEW_LINE.sub("", body).rstrip() + "\n\n", ""
+    limit = BODY_LIMIT - len((before + after).encode())
+    section = reviewed_description(s, criteria, head, rationale, limit=limit, links=links)
+    return (before + section + after).strip()
 
 
 def workflow_runs(host, pr, head, workflows):
@@ -87,8 +102,7 @@ def check_workflows(target, pr, gates, runs, edit):
         workflow, job = gate.split(" / ", 1)
         row = runs.get(workflow)
         if (not row or row["created_at"] < (pr["lastEditedAt"] or "")
-                or (edit and (row["id"] <= edit["previous"].get(workflow, 0)
-                              or row["created_at"] < edit["started"]))):
+                or (edit and row["id"] <= edit["previous"].get(workflow, 0))):
             pending.append(gate)
             continue
         if row["status"] != "completed":
@@ -171,6 +185,7 @@ def merge_reviewed(d, j, s, reference, rationale, validate):
     deadline = time.monotonic() + st["ci_timeout"]
     submitted = False
     saw_queue = False
+    missing_queue_polls = 0
     while True:
         pr = graphql(host, PR_STATE, id=node)["node"]
         if pr["state"] == "MERGED":
@@ -182,9 +197,14 @@ def merge_reviewed(d, j, s, reference, rationale, validate):
             raise FactoryError(f"{pr['url']}: {pr['reviewDecision']}; resolve the required review and rerun complete")
         if pr["isInMergeQueue"]:
             saw_queue = True
+            missing_queue_polls = 0
             wait_for(deadline, pr["url"], "the merge queue")
             continue
         if saw_queue:
+            missing_queue_polls += 1
+            if missing_queue_polls < 3:
+                wait_for(deadline, pr["url"], "GitHub to confirm the queue result")
+                continue
             raise FactoryError(f"{pr['url']}: merge request is no longer queued and the PR is open; inspect GitHub")
         if submitted:
             wait_for(deadline, pr["url"], "GitHub to confirm the merge request")
@@ -198,15 +218,14 @@ def merge_reviewed(d, j, s, reference, rationale, validate):
             if graphql(host, PR_STATE, id=node)["node"] != pr:
                 wait_for(deadline, pr["url"], "a stable PR description")
                 continue
-            edit = {"previous": {name: row["id"] for name, row in runs.items()},
-                    "started": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+            edit = {"previous": {name: row["id"] for name, row in runs.items()}}
             j.save("ready", completion_edit=edit)
             run("gh", "pr", "edit", s["pr"], "--repo", target, "--body-file", "-", input_text=body)
             continue
         pending = check_workflows(target, pr, workflow_gates, runs, edit)
+        checks = lookup(target, s, checks=True)
+        verify_pr(checks, s, base, head, draft=False)
         if standalone:
-            checks = lookup(target, s, checks=True)
-            verify_pr(checks, s, base, head, draft=False)
             # At this boundary contradictory reports cannot authorize a merge.
             for check in checks["statusCheckRollup"]:
                 name = check.get("context") or check.get("name")
@@ -215,6 +234,12 @@ def merge_reviewed(d, j, s, reference, rationale, validate):
             pending.extend(pending_checks(checks, standalone))
         if pending or pr["mergeStateStatus"] == "UNKNOWN":
             wait_for(deadline, pr["url"], ", ".join(pending) or "GitHub mergeability")
+            continue
+        if pr["mergeStateStatus"] in {"UNSTABLE", "BLOCKED"} and any(
+                (c.get("status") != "COMPLETED" if c.get("__typename") != "StatusContext"
+                 else c.get("state") in {"PENDING", "EXPECTED"})
+                for c in checks["statusCheckRollup"]):
+            wait_for(deadline, pr["url"], "remaining PR checks")
             continue
         queue = pr["isMergeQueueEnabled"]
         if pr["mergeStateStatus"] not in ({"CLEAN", "HAS_HOOKS", "BLOCKED"} if queue else {"CLEAN", "HAS_HOOKS"}):

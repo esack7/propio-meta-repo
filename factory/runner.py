@@ -16,8 +16,8 @@ from delivery import Delivery, atomic_json, eligible_predecessor, exclusive, git
 from drafts import ChecksIncomplete, lookup, post_review_comment, promote, publish, verify_pr
 from journal import Journal, run_root
 from package_evidence import require_reports
-from spec_delivery import package_reports, package_sources, reconcile, show_verification
-from planning import context_files, helper, plan, print_plan
+from spec_delivery import fetch_base, package_reports, package_sources, reconcile, show_verification
+from planning import config_for, context_files, helper, plan, print_plan
 
 BUILD = """Implement only this slice in the current worktree. You own source edits.
 The runner commits, runs the listed checks, and invokes the reviewer. Leave git,
@@ -146,7 +146,12 @@ def refresh_snapshot(d, j, mode):
     # record() will accept either its exact before or exact after state.
     expected = dict(actual, slices=[s if row["id"] == sid else row for row in actual["slices"]])
     if live != s and st["phase"] not in {"handoff", "block", "attach", "attach-ready", "recover-legacy"}:
-        raise FactoryError("delivery record changed during this run; reconcile the handoff")
+        if st["phase"] != "renew-review":
+            raise FactoryError("delivery record changed during this run; reconcile the handoff")
+        renewed = dict(s, status="implementing", note="Rechecking updated PR head", evidence={})
+        renewed.pop("package_evidence", None)
+        if live != renewed:
+            raise FactoryError("delivery record changed during fresh review setup")
     if expected != prior:
         j.save(st["phase"], expected=expected)
 
@@ -667,13 +672,14 @@ def renew_changed_review(d, s, j):
     """Adopt only a clean fast-forward of the registered, already-reviewed PR."""
     st = j.state
     if st["phase"] != "renew-review":
-        if s["status"] != "review" or not s["pr"] or st["phase"] not in {"drafted", "ci", "ready"}:
+        if s["status"] != "review" or not s.get("pr") or st["phase"] not in {"drafted", "ci", "ready"}:
             return
         pr = lookup(d.repos[s["repo"]]["url"], s)
         if pr["state"] != "OPEN" or pr["headRefOid"] == st["head"]:
             return
         verify_pr(pr, s, d.repos[s["repo"]]["default"], draft=None)
         refresh_snapshot(d, j, "ready")
+        st = j.state
         if not st.get("base") or not st.get("packet"):
             raise FactoryError(f"{s['id']}: changed head needs a fresh review; the original build plan is unavailable")
         _, wt = d.registered_worktree(s["repo"])
@@ -689,8 +695,12 @@ def renew_changed_review(d, s, j):
             raise FactoryError(f"{s['id']}: changed PR head diverged from the reviewed commit; inspect the branch") from exc
         _, rationale = approved_review(st, s)
         previous_description = reviewed_description(s, st["expected"]["criteria"], st["head"], rationale)
-        j.save("renew-review", previous_head=st["head"], head=new, review_comment_url=None,
+        fetch_base(d, s["repo"])
+        ref, _ = d.paths(s["repo"])
+        base = git(ref, "merge-base", new, "refs/remotes/origin/" + d.repos[s["repo"]]["default"])
+        j.save("renew-review", base=base, previous_head=st["head"], head=new, review_comment_url=None,
                completion_edit=None, approval=None, previous_description=previous_description)
+    refresh_snapshot(d, j, "ready")
     st = j.state
     _, wt = d.registered_worktree(s["repo"])
     current = git(wt, "rev-parse", "HEAD")
@@ -724,6 +734,7 @@ def complete_spec(d, profile):
     saved = json.loads(settings.read_text()) if settings.exists() else {}
     if profile is None:
         profile = saved.get("profile", "mixed")
+    config_for(d, profile)
     atomic_json(settings, dict(saved, profile=profile))
     if not original["slices"] or not original["working_agreement"].strip():
         raise FactoryError("populate the slice plan and working agreement before completing the spec")
@@ -736,7 +747,7 @@ def complete_spec(d, profile):
         if completion_scope(data) != scope:
             raise FactoryError("the scope or working agreement changed; inspect the revised plan before continuing")
         for s in data["slices"]:
-            if s["status"] in {"review", "implementing"} and s["pr"]:
+            if s["status"] in {"review", "implementing"} and s.get("pr"):
                 j = Journal.for_slice(d, s["id"])
                 if j:
                     renew_changed_review(d, s, j)
@@ -748,7 +759,7 @@ def complete_spec(d, profile):
             show_verification(report)
             for s in data["slices"]:
                 proof = report["evidence"][s["id"]]["merge"]
-                print(f"{s['repo']} {s['id']}: integrated {proof['commit']} (PR {s['pr'] or 'unrecorded'})")
+                print(f"{s['repo']} {s['id']}: integrated {proof['commit']} (PR {s.get('pr') or 'unrecorded'})")
             builds = verify_main_builds(d, workflows, config["timeout_seconds"])
             tested_heads = {repo: row["headSha"] for repo, row in builds.items()}
             with exclusive(d.directory):
@@ -763,7 +774,7 @@ def complete_spec(d, profile):
             show_verification(report)
             return 1
         verified = set(report["verified_slices"])
-        busy = {s["repo"] for s in data["slices"] if s["branch"] and s["id"] not in verified}
+        busy = {s["repo"] for s in data["slices"] if s.get("branch") and s["id"] not in verified}
         eligible = [s for s in data["slices"] if verified.issuperset(s["depends_on"]) and
                     (s["status"] in {"review", "implementing"} or
                      (s["status"] == "planned" and s["repo"] not in busy))]

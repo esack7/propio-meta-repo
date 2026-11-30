@@ -71,7 +71,7 @@ elif args[:2] == ["api", "graphql"] and any("mergeStateStatus" in arg for arg in
         state.write_text(json.dumps(pr))
     pr.update(headRefOid=remote_head(pr["headRefName"]), lastEditedAt=None,
               isMergeQueueEnabled=bool(os.environ.get("QUEUE")), isInMergeQueue=pr.get("queued", False),
-              reviewDecision=os.environ.get("DECISION"), mergeStateStatus="CLEAN",
+              reviewDecision=os.environ.get("DECISION"), mergeStateStatus=os.environ.get("MERGE_STATE", "CLEAN"),
               repository=dict(nameWithOwner="owner/"+origin.stem, squashMergeAllowed=True, mergeCommitAllowed=True, rebaseMergeAllowed=True))
     print(json.dumps(dict(data=dict(node=pr))))
 elif args[:1] == ["api"] and "graphql" not in args:
@@ -148,6 +148,9 @@ elif args[:2] == ["pr", "view"]:
         outcome = os.environ.get("CI_RESULT", "SUCCESS") if origin.name == "a.git" else "SUCCESS"
         pr["statusCheckRollup"] = [dict(__typename="CheckRun", name="required", workflowName="CI",
             status="COMPLETED", conclusion=outcome)] if outcome != "missing" else []
+        if os.environ.get("OPTIONAL_PENDING"):
+            pr["statusCheckRollup"].append(dict(__typename="CheckRun", name="scan",
+                workflowName="scan", status="IN_PROGRESS"))
         if os.environ.get("DUPLICATE_CHECK"):
             pr["statusCheckRollup"].insert(0, dict(pr["statusCheckRollup"][0], conclusion="FAILURE"))
             pr["statusCheckRollup"].append(dict(__typename="CheckRun", name="external", workflowName=None,
@@ -260,7 +263,6 @@ class RecoveryTests(FactoryFixture):
         self.assertIn("Closed spec example", self.factory("complete"))
         calls = self.pr.with_suffix(".calls").read_text()
         self.assertEqual(calls.count("mergePullRequest(input:"), 1)
-        self.assertNotIn('["pr", "edit"', calls)
         for row in self.data["slices"]:
             self.assertNotEqual(row["merge_evidence"]["head"], row["merge_evidence"]["commit"])
 
@@ -279,6 +281,10 @@ class RecoveryTests(FactoryFixture):
         self.assertIn("REVIEW_REQUIRED", self.factory("complete", ok=False))
         self.assertNotIn("mergePullRequest(input:", self.pr.with_suffix(".calls").read_text())
         del self.env["DECISION"]
+        self.env.update(MERGE_STATE="UNSTABLE", OPTIONAL_PENDING="1")
+        self.assertIn("remaining PR checks", self.factory("complete", ok=False))
+        del self.env["MERGE_STATE"]
+        del self.env["OPTIONAL_PENDING"]
         self.env["QUEUE"] = "1"
         self.assertIn("still waiting for the merge queue", self.factory("complete", ok=False))
         self.assertTrue(self.wt().is_dir())
@@ -307,15 +313,34 @@ class RecoveryTests(FactoryFixture):
 
     def test_complete_reviews_clean_advanced_head(self):
         self.start_run("--ready-pr")
-        pr = json.loads(self.pr.read_text())
+        # Advance main independently, then update the PR with that integration.
         seed = self.seeds["a"]
+        (seed / "unrelated.txt").write_text("other work")
+        self.git(seed, "add", "unrelated.txt")
+        self.git(seed, "commit", "-m", "Unrelated main change")
+        self.git(seed, "push", "origin", "main")
+        integrated_base = self.git(seed, "rev-parse", "HEAD")
+        pr = json.loads(self.pr.read_text())
         branch = pr["headRefName"]
         self.git(seed, "fetch", "origin", branch)
         self.git(seed, "checkout", "-b", branch, "FETCH_HEAD")
         (seed / "README.md").write_text("Explain greeting format.")
         self.git(seed, "commit", "-am", "Document greeting")
+        self.git(seed, "merge", "--no-edit", "main")
         self.git(seed, "push", "origin", branch)
         head = self.git(seed, "rev-parse", "HEAD")
+        self.crash_git("merge")
+        self.factory("complete", ok=False)
+        self.assertEqual(self.journal()["phase"], "renew-review")
+        self.reload()
+        # Simulate an independent delivery edit between the crash and recovery.
+        self.data["slices"].append(self.slice("other", "b"))
+        self.save()
+        self.factory("resume", "--slice", "first", "--ready-pr")
+        self.assertEqual(self.journal()["base"], integrated_base)
+        self.reload()
+        self.data["slices"].pop()
+        self.save()
         self.assertIn("Closed spec example", self.factory("complete"))
         self.assertEqual(self.journal()["approval"]["head"], head)
         self.assertEqual(len(json.loads(self.pr.with_suffix(".comments").read_text())), 2)
@@ -334,6 +359,14 @@ class RecoveryTests(FactoryFixture):
         user_file.unlink()
         self.assertIn("Closed spec example", self.factory("complete"))
         self.assertEqual(self.pr.with_suffix(".calls").read_text().count("mergePullRequest(input:"), 1)
+
+    def test_complete_accepts_omitted_optional_keys_and_rejects_bad_profile(self):
+        del self.data["slices"][0]["branch"]
+        del self.data["slices"][0]["pr"]
+        self.save()
+        self.assertIn("unknown profile", self.factory("complete", "--profile", "mixd", ok=False))
+        self.assertFalse((self.directory / ".factory-runs/.complete.json").exists())
+        self.assertIn("Closed spec example", self.factory("complete"))
 
     def test_interrupted_unregistered_checkout(self):
         self.crash_git("checkout")
@@ -806,6 +839,53 @@ if os.environ.get("BAD_RESULT"):'''))
         self.assertIn("--adopt-edits", self.factory("resume", ok=False))
         self.factory("resume", "--adopt-edits")
         self.assertEqual(self.git(self.wt(), "show", "HEAD:partial.txt"), "legacy edit")
+
+
+class CompletionDescriptionTests(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "factory"))
+        import completion
+        self.module = completion
+
+    def test_description_replaces_owned_section_preserving_prose_and_size(self):
+        c = self.module
+        s = {"id": "first", "criteria": ["a1"], "evidence": {"a1": {"check": "passed"}}}
+        criteria = {"a1": "behavior"}
+        a = c.reviewed_description(s, criteria, "a" * 40, "Old rationale")
+        pr = {"body": "Maintainer intro\n\n" + a + "\n\nMaintainer footer", "url": "https://example/pr/1"}
+        b = c.final_body(pr, "spec", s, criteria, "b" * 40,
+                         "Reviewed commit: quoted\n" + "é" * 70000, "https://example/review/B", a)
+        self.assertLessEqual(len(b.encode()), 65536)
+        self.assertIn("Maintainer intro", b)
+        self.assertIn("Maintainer footer", b)
+        self.assertNotIn("Old rationale", b)
+        self.assertEqual(len(c.REVIEW_LINE.findall(b)), 1)
+        pr["body"] = b
+        self.assertEqual(b, c.final_body(pr, "spec", s, criteria, "b" * 40,
+                                        "Reviewed commit: quoted\n" + "é" * 70000, "https://example/review/B", a))
+
+    def test_clock_skew_does_not_reject_new_github_run(self):
+        from unittest.mock import patch
+        c = self.module
+        row = dict(id=2, created_at="2026-01-01T00:00:01Z", status="completed", conclusion="success")
+        edit = dict(previous={"CI": 1}, started="2099-01-01T00:00:00Z")
+        with patch.object(c, "run", return_value='{"jobs":[{"name":"required","conclusion":"success"}]}'):
+            self.assertEqual(c.check_workflows("repo", {"lastEditedAt": "2026-01-01T00:00:00Z"},
+                                             ["CI / required"], {"CI": row}, edit), [])
+
+    def test_queue_field_lag_is_confirmed_before_reporting_removal(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        c = self.module
+        pr = dict(state="OPEN", isDraft=False, isCrossRepository=False, number=1,
+                  headRefName="slice", headRefOid="a"*40, baseRefName="main",
+                  reviewDecision=None, isInMergeQueue=True, url="https://example/pr/1")
+        states = [pr, dict(pr, isInMergeQueue=False), dict(pr, state="MERGED")]
+        d = SimpleNamespace(repos={"repo": {"url": "target", "default": "main"}})
+        j = SimpleNamespace(state={"head": "a"*40, "ready_checks": ["CI / required"], "ci_timeout": 10})
+        with patch.object(c, "graphql", side_effect=[{"node": p} for p in states]), patch.object(c, "wait_for") as wait:
+            c.merge_reviewed(d, j, {"repo": "repo", "branch": "slice", "pr": 1}, {"url": pr["url"], "id": "id"}, "", lambda: None)
+            self.assertEqual(wait.call_count, 2)
 
 
 class WorkerLeaseTests(unittest.TestCase):
