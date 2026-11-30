@@ -1,0 +1,11 @@
+{
+  "observedAt": "2026-11-30T02:53:27.132259+00:00",
+  "head": "834d8552977594899cb077bf95c448746fc65435",
+  "command": "npm ci --no-audit --no-fund",
+  "exit": 0,
+  "installed_provider_version": "0.9.0",
+  "legacy_rejection_present_in_installed_dist": true,
+  "aws_sdk_node_modules_absent": true,
+  "tracked_files_unchanged": true,
+  "handling": "Factory paused with SIGINT and worker stopped before install; current clean signed candidate unchanged. Resume from checks, preserving current round3 and all prior failures."
+}

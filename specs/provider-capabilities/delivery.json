@@ -786,10 +786,30 @@
       "criteria": [
         "bedrock-removal-adoption"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
+      "status": "review",
+      "branch": "codex/provider-capabilities-bedrock-removal-adoption",
+      "pr": 134,
+      "evidence": {
+        "bedrock-removal-adoption": {
+          "commit": "e05684bb0516248575741946670e93e76f52ea5b",
+          "criterion": "The agent adopts the separately released Bedrock-free provider artifact with exact matching manifest/shrinkwrap version and recorded registry provenance. Remove Bedrock-only runtime branches, AWS credential hints and active provider examples/metadata while preserving other provider guidance, image handling, unknown cache counts and legacy session/trace readability. Legacy Bedrock config fails actionably. Full checks and packed/published compatibility pass at the exact producer and consumer commits; the installed package has no Bedrock adapter or AWS SDK runtime dependency.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/config/__tests__/providersConfig.test.ts",
+              "src/__tests__/providerGuidanceShape.test.ts",
+              "src/__tests__/commandImages.test.ts",
+              "src/__tests__/stableAgentPrefix.test.ts",
+              "src/__tests__/sessionCacheUsage.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/config/__tests__/providersConfig.test.ts src/__tests__/providerGuidanceShape.test.ts src/__tests__/commandImages.test.ts src/__tests__/stableAgentPrefix.test.ts src/__tests__/sessionCacheUsage.test.ts"
+        }
+      },
       "factory_checks": {
         "bedrock-removal-adoption": [
           [
@@ -806,7 +826,7 @@
           ]
         ]
       },
-      "note": "The owner authorized publication and continuation; providers0.9.0 is published and registry-verified from ed8304c88311d4b77bd27abae4a586d3de56c7da. Registry integrity sha512-2GiNkgh1tZKOtnrsSSooFVU49iu7Mj7Yn8q97MQ4/r1kiy/xrBXipZMunKBKny7dlNEy3yMcZ9EqFueHaV74Ig==. Provenance: evidence/bedrock-removal-release/registry.json, workflow https://github.com/esack7/propio-providers/actions/runs/46342673942. Adopt exact0.9.0 in package.json and npm-shrinkwrap.json together, pruning the now-unused AWS SDK transitive tree without unrelated dependency version churn. Source producer manifests remain0.1.4 by existing release convention; candidate package checks use the exact source while published checks must install0.9.0. Remove active Bedrock provider runtime/prompt/image guidance branches, credential-chain metadata and support claims/examples/keywords. Preserve generic AWS tool support and AWS resources. Replace active typed Bedrock fixtures with relevant supported providers while retaining image/media byte correctness, tool flow, retry and cache-counter assertions. Preserve explicit regression coverage for historical journals/traces labelled bedrock: these are readable historical data, not active adapter use. Add real sync/async agent config-loader legacy Bedrock rejection tests and keep valid provider/gateway config coverage. Use full repo and focused checks, exact candidate/published package checks and mixed review, then open a ready PR after CI. No new live calls, no AWS operations and no agent publication. The registry artifact is being warmed in the npm cache so offline install may work in the builder sandbox; do not silently retain0.8.0 if registry access fails.",
+      "note": "Local checks passed. claude approved: Ready to merge. The candidate meets bedrock-removal-adoption. I ran nothing: I inspected the worktree and installed dependency with read-only tools, and the check and package results below are as supplied.\n\n**Dependency adoption**\n- package.json and npm-shrinkwrap.json both pin @propio-ai/providers 0.9.0. The lock's resolved URL and sha512 integrity match the integrity in the slice note, and docs/providers-release-provenance.md records the producer commit, workflow and receipt path.\n- My search found no remaining @aws-sdk or @smithy entries in the shrinkwrap, and the diff removes the rest of that tree. The only other entry change is that tslib becomes dev/optional. Its four remaining dependents (@emnapi core, runtime and wasi-threads, plus @tybys/wasm-util) are all dev entries, so that is correct pruning. Other @semantic-release/@sinonjs lines appear as diff realignment, not version changes.\n- The installed provider is 0.9.0. It has no Bedrock adapter files; the only Bedrock code in its JS is the rejection message. I found no @aws-sdk, @smithy, @aws-crypto or bowser package in top-level node_modules.\n\n**Runtime and docs**\n- src/agent.ts loses the Bedrock redaction case, the AWS credential hints and the `provider_chain_or_absent` result. Other providers' branches are unchanged.\n- Schema, examples, keyword, description, diagram, limits and image guidance no longer claim support. Remaining Bedrock mentions are the migration and provenance notes, and tests. AWS environment passthrough in bin/propio-sandbox is kept and relabelled \"AWS tools\".\n\n**Legacy rejection**\n- The new tests write real files and call both the sync and async agent loaders. They cover Bedrock as the default and as a non-default entry, assert the actionable message, and assert fetch was not called. The installed factory also calls rejectRemovedProvider before its other validation.\n- Valid Cloudflare gateway loader and factory coverage is intact.\n\n**Test strength**\n- Image tests replace Bedrock with the real Gemini adapter. They still assert exact MIME type and base64 bytes on both the terminal and external-command paths.\n- The guidance-shape tests drop only the Bedrock row and its AWS client stub; all nine supported modes keep their assertions.\n- sessionCacheUsage.test.ts is unchanged and still reads Bedrock-labelled journals, covering missing, zero and positive counters, retries and totals.\n- agent, integration, modelMenu and contextInspector tests swap fixtures without dropping assertions.\n\n**Checks**: full tests, build, format, Fallow and the focused suite are reported as exit 0. Candidate (ed8304c, labelled 0.1.4 by convention) and published (0.9.0) package reports both passed at consumer e05684b. All 16 intended files belong in this change.\n\n**Non-blocking**\n1. Bedrock rows in sessionCacheUsage.test.ts are not labelled as historical data; a comment would prevent accidental removal.\n2. No snapshot-restore test uses a Bedrock label. Inspected code reads providerName as an arbitrary string in persistence and session history, so I see no defect.\n3. The architecture diagram lists only four provider backends; the omission of the others predates this change.\n4. The registry receipt and check logs sit outside my permitted directory, so I relied on the supplied reports and slice note for them. I also did not recompute the registry integrity.\nReady for your review: https://github.com/esack7/propio-agent/pull/134",
       "package_checks": [
         {
           "producer_slice": "bedrock-removal",
@@ -825,7 +845,43 @@
           ]
         }
       ],
-      "pr_title": "feat(agent): adopt Bedrock-free providers"
+      "pr_title": "feat(agent): adopt Bedrock-free providers",
+      "start_order": 11,
+      "package_evidence": [
+        {
+          "mode": "candidate",
+          "producer": "propio-providers",
+          "producer_commit": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
+          "consumer": "propio-agent",
+          "consumer_commit": "e05684bb0516248575741946670e93e76f52ea5b",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "artifact_sha256": "bafc15261b3d08fe58758ecca8d4a7f83e462d461967f0413c5073f71af7899d",
+          "installed_version": "0.1.4"
+        },
+        {
+          "mode": "published",
+          "producer": "propio-providers",
+          "producer_commit": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
+          "consumer": "propio-agent",
+          "consumer_commit": "e05684bb0516248575741946670e93e76f52ea5b",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "installed_version": "0.9.0"
+        }
+      ]
     }
   ]
 }

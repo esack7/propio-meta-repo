@@ -1,0 +1,17 @@
+{
+  "commit": "e05684bb0516248575741946670e93e76f52ea5b",
+  "removed_packages": 79,
+  "added_packages": [],
+  "version_changes": [
+    {
+      "path": "node_modules/@propio-ai/providers",
+      "before": "0.8.0",
+      "after": "0.9.0"
+    }
+  ],
+  "aws_sdk_smithy_crypto_lock_entries_absent": true,
+  "tslib_flags": {
+    "dev": true,
+    "optional": true
+  }
+}

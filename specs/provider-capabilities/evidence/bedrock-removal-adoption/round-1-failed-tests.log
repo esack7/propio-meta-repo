@@ -1,0 +1,398 @@
+
+> @propio-ai/agent@1.1.4 pretest
+> npm run test:outcomes:coding
+
+
+> @propio-ai/agent@1.1.4 test:outcomes:coding
+> node benchmarks/outcomes/coding.test.mjs
+
+TAP version 13
+# Subtest: the registry fixture starts red, a real fix turns it green, and changing the check fails grading
+ok 1 - the registry fixture starts red, a real fix turns it green, and changing the check fails grading
+  ---
+  duration_ms: 71.328292
+  type: 'test'
+  ...
+# Subtest: fix-media-type restores original inputs after an earlier trial is tampered with
+ok 2 - fix-media-type restores original inputs after an earlier trial is tampered with
+  ---
+  duration_ms: 3.807209
+  type: 'test'
+  ...
+# Subtest: extend-locales restores original inputs after an earlier trial is tampered with
+ok 3 - extend-locales restores original inputs after an earlier trial is tampered with
+  ---
+  duration_ms: 2.705708
+  type: 'test'
+  ...
+# Subtest: locale grading requires both translations, unchanged existing keys, and the exact file set
+ok 4 - locale grading requires both translations, unchanged existing keys, and the exact file set
+  ---
+  duration_ms: 4.736
+  type: 'test'
+  ...
+# Subtest: damaged candidate files produce failing outcomes
+ok 5 - damaged candidate files produce failing outcomes
+  ---
+  duration_ms: 3.261
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.725208
+
+> @propio-ai/agent@1.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest
+
+FAIL src/__tests__/agent.test.ts
+  ● Agent with Multi-Provider Configuration › Constructor with ProvidersConfig object › should accept optional providerName to override default
+
+    ProviderAuthenticationError: Anthropic API key not found. Set ANTHROPIC_API_KEY environment variable or provide apiKey in config.
+
+      702 |   ): LLMProvider {
+      703 |     return withProviderTracing(
+    > 704 |       createProvider(
+          |       ^
+      705 |         resolveAgentProviderConfig(resolvedProvider),
+      706 |         resolvedModelKey,
+      707 |         this.diagnosticsEnabled ? this.forwardProviderDiagnostic : undefined,
+
+      at new AnthropicProvider (node_modules/@propio-ai/providers/src/providers/anthropic.ts:81:13)
+      at instantiateChatProvider (node_modules/@propio-ai/providers/src/factory.ts:355:14)
+      at instantiateProvider (node_modules/@propio-ai/providers/src/factory.ts:168:14)
+      at createProvider (node_modules/@propio-ai/providers/src/factory.ts:205:20)
+      at Agent.createTracedProvider (src/agent.ts:704:7)
+      at Agent.initializeProvider (src/agent.ts:692:26)
+      at new Agent (src/agent.ts:638:10)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:231:21)
+
+  ● Agent with Multi-Provider Configuration › Provider Resolution › should use specified provider when providerName provided
+
+    ProviderAuthenticationError: Anthropic API key not found. Set ANTHROPIC_API_KEY environment variable or provide apiKey in config.
+
+      702 |   ): LLMProvider {
+      703 |     return withProviderTracing(
+    > 704 |       createProvider(
+          |       ^
+      705 |         resolveAgentProviderConfig(resolvedProvider),
+      706 |         resolvedModelKey,
+      707 |         this.diagnosticsEnabled ? this.forwardProviderDiagnostic : undefined,
+
+      at new AnthropicProvider (node_modules/@propio-ai/providers/src/providers/anthropic.ts:81:13)
+      at instantiateChatProvider (node_modules/@propio-ai/providers/src/factory.ts:355:14)
+      at instantiateProvider (node_modules/@propio-ai/providers/src/factory.ts:168:14)
+      at createProvider (node_modules/@propio-ai/providers/src/factory.ts:205:20)
+      at Agent.createTracedProvider (src/agent.ts:704:7)
+      at Agent.initializeProvider (src/agent.ts:692:26)
+      at new Agent (src/agent.ts:638:10)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:478:21)
+
+  ● Agent with Multi-Provider Configuration › switchProvider() method › should accept providerName to switch providers
+
+    expect(received).not.toThrow()
+
+    Error name:    "ProviderAuthenticationError"
+    Error message: "Anthropic API key not found. Set ANTHROPIC_API_KEY environment variable or provide apiKey in config."
+
+          702 |   ): LLMProvider {
+          703 |     return withProviderTracing(
+        > 704 |       createProvider(
+              |       ^
+          705 |         resolveAgentProviderConfig(resolvedProvider),
+          706 |         resolvedModelKey,
+          707 |         this.diagnosticsEnabled ? this.forwardProviderDiagnostic : undefined,
+
+      at new AnthropicProvider (node_modules/@propio-ai/providers/src/providers/anthropic.ts:81:13)
+      at instantiateChatProvider (node_modules/@propio-ai/providers/src/factory.ts:355:14)
+      at instantiateProvider (node_modules/@propio-ai/providers/src/factory.ts:168:14)
+      at createProvider (node_modules/@propio-ai/providers/src/factory.ts:205:20)
+      at Agent.createTracedProvider (src/agent.ts:704:7)
+      at Agent.switchProvider (src/agent.ts:1120:30)
+      at src/__tests__/agent.test.ts:547:15
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:548:14)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:548:14)
+
+  ● Agent with Multi-Provider Configuration › switchProvider() method › should use provider defaultModel when modelKey not provided
+
+    ProviderAuthenticationError: Anthropic API key not found. Set ANTHROPIC_API_KEY environment variable or provide apiKey in config.
+
+      702 |   ): LLMProvider {
+      703 |     return withProviderTracing(
+    > 704 |       createProvider(
+          |       ^
+      705 |         resolveAgentProviderConfig(resolvedProvider),
+      706 |         resolvedModelKey,
+      707 |         this.diagnosticsEnabled ? this.forwardProviderDiagnostic : undefined,
+
+      at new AnthropicProvider (node_modules/@propio-ai/providers/src/providers/anthropic.ts:81:13)
+      at instantiateChatProvider (node_modules/@propio-ai/providers/src/factory.ts:355:14)
+      at instantiateProvider (node_modules/@propio-ai/providers/src/factory.ts:168:14)
+      at createProvider (node_modules/@propio-ai/providers/src/factory.ts:205:20)
+      at Agent.createTracedProvider (src/agent.ts:704:7)
+      at Agent.switchProvider (src/agent.ts:1120:30)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:574:13)
+
+  ● Agent with Multi-Provider Configuration › switchProvider() method › should preserve session context when switching provider
+
+    ProviderAuthenticationError: Anthropic API key not found. Set ANTHROPIC_API_KEY environment variable or provide apiKey in config.
+
+      702 |   ): LLMProvider {
+      703 |     return withProviderTracing(
+    > 704 |       createProvider(
+          |       ^
+      705 |         resolveAgentProviderConfig(resolvedProvider),
+      706 |         resolvedModelKey,
+      707 |         this.diagnosticsEnabled ? this.forwardProviderDiagnostic : undefined,
+
+      at new AnthropicProvider (node_modules/@propio-ai/providers/src/providers/anthropic.ts:81:13)
+      at instantiateChatProvider (node_modules/@propio-ai/providers/src/factory.ts:355:14)
+      at instantiateProvider (node_modules/@propio-ai/providers/src/factory.ts:168:14)
+      at createProvider (node_modules/@propio-ai/providers/src/factory.ts:205:20)
+      at Agent.createTracedProvider (src/agent.ts:704:7)
+      at Agent.switchProvider (src/agent.ts:1120:30)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:586:13)
+
+FAIL src/__tests__/integration.test.ts
+  ● Agent Integration Tests › Provider initialization › should support Anthropic configuration
+
+    ProviderAuthenticationError: Anthropic API key not found. Set ANTHROPIC_API_KEY environment variable or provide apiKey in config.
+
+      702 |   ): LLMProvider {
+      703 |     return withProviderTracing(
+    > 704 |       createProvider(
+          |       ^
+      705 |         resolveAgentProviderConfig(resolvedProvider),
+      706 |         resolvedModelKey,
+      707 |         this.diagnosticsEnabled ? this.forwardProviderDiagnostic : undefined,
+
+      at new AnthropicProvider (node_modules/@propio-ai/providers/src/providers/anthropic.ts:81:13)
+      at instantiateChatProvider (node_modules/@propio-ai/providers/src/factory.ts:355:14)
+      at instantiateProvider (node_modules/@propio-ai/providers/src/factory.ts:168:14)
+      at createProvider (node_modules/@propio-ai/providers/src/factory.ts:205:20)
+      at Agent.createTracedProvider (src/agent.ts:704:7)
+      at Agent.initializeProvider (src/agent.ts:692:26)
+      at new Agent (src/agent.ts:638:10)
+      at Object.<anonymous> (src/__tests__/integration.test.ts:147:21)
+
+FAIL src/config/__tests__/providersConfig.test.ts
+  ● legacy Bedrock configuration migration › rejects legacy entries when the default is legacy without network I/O
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /Bedrock provider support has been removed.*Remove.*supported provider/
+
+    Received function did not throw
+
+      194 |         const migration =
+      195 |           /Bedrock provider support has been removed.*Remove.*supported provider/;
+    > 196 |         expect(() => loadProvidersConfig(file)).toThrow(migration);
+          |                                                 ^
+      197 |         await expect(loadProvidersConfigAsync(file)).rejects.toThrow(migration);
+      198 |         expect(fetch).not.toHaveBeenCalled();
+      199 |       } finally {
+
+      at src/config/__tests__/providersConfig.test.ts:196:49
+
+  ● legacy Bedrock configuration migration › rejects legacy entries when the default is supported without network I/O
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /Bedrock provider support has been removed.*Remove.*supported provider/
+
+    Received function did not throw
+
+      194 |         const migration =
+      195 |           /Bedrock provider support has been removed.*Remove.*supported provider/;
+    > 196 |         expect(() => loadProvidersConfig(file)).toThrow(migration);
+          |                                                 ^
+      197 |         await expect(loadProvidersConfigAsync(file)).rejects.toThrow(migration);
+      198 |         expect(fetch).not.toHaveBeenCalled();
+      199 |       } finally {
+
+      at src/config/__tests__/providersConfig.test.ts:196:49
+
+
+Summary of all failing tests
+FAIL src/__tests__/agent.test.ts
+  ● Agent with Multi-Provider Configuration › Constructor with ProvidersConfig object › should accept optional providerName to override default
+
+    ProviderAuthenticationError: Anthropic API key not found. Set ANTHROPIC_API_KEY environment variable or provide apiKey in config.
+
+      702 |   ): LLMProvider {
+      703 |     return withProviderTracing(
+    > 704 |       createProvider(
+          |       ^
+      705 |         resolveAgentProviderConfig(resolvedProvider),
+      706 |         resolvedModelKey,
+      707 |         this.diagnosticsEnabled ? this.forwardProviderDiagnostic : undefined,
+
+      at new AnthropicProvider (node_modules/@propio-ai/providers/src/providers/anthropic.ts:81:13)
+      at instantiateChatProvider (node_modules/@propio-ai/providers/src/factory.ts:355:14)
+      at instantiateProvider (node_modules/@propio-ai/providers/src/factory.ts:168:14)
+      at createProvider (node_modules/@propio-ai/providers/src/factory.ts:205:20)
+      at Agent.createTracedProvider (src/agent.ts:704:7)
+      at Agent.initializeProvider (src/agent.ts:692:26)
+      at new Agent (src/agent.ts:638:10)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:231:21)
+
+  ● Agent with Multi-Provider Configuration › Provider Resolution › should use specified provider when providerName provided
+
+    ProviderAuthenticationError: Anthropic API key not found. Set ANTHROPIC_API_KEY environment variable or provide apiKey in config.
+
+      702 |   ): LLMProvider {
+      703 |     return withProviderTracing(
+    > 704 |       createProvider(
+          |       ^
+      705 |         resolveAgentProviderConfig(resolvedProvider),
+      706 |         resolvedModelKey,
+      707 |         this.diagnosticsEnabled ? this.forwardProviderDiagnostic : undefined,
+
+      at new AnthropicProvider (node_modules/@propio-ai/providers/src/providers/anthropic.ts:81:13)
+      at instantiateChatProvider (node_modules/@propio-ai/providers/src/factory.ts:355:14)
+      at instantiateProvider (node_modules/@propio-ai/providers/src/factory.ts:168:14)
+      at createProvider (node_modules/@propio-ai/providers/src/factory.ts:205:20)
+      at Agent.createTracedProvider (src/agent.ts:704:7)
+      at Agent.initializeProvider (src/agent.ts:692:26)
+      at new Agent (src/agent.ts:638:10)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:478:21)
+
+  ● Agent with Multi-Provider Configuration › switchProvider() method › should accept providerName to switch providers
+
+    expect(received).not.toThrow()
+
+    Error name:    "ProviderAuthenticationError"
+    Error message: "Anthropic API key not found. Set ANTHROPIC_API_KEY environment variable or provide apiKey in config."
+
+          702 |   ): LLMProvider {
+          703 |     return withProviderTracing(
+        > 704 |       createProvider(
+              |       ^
+          705 |         resolveAgentProviderConfig(resolvedProvider),
+          706 |         resolvedModelKey,
+          707 |         this.diagnosticsEnabled ? this.forwardProviderDiagnostic : undefined,
+
+      at new AnthropicProvider (node_modules/@propio-ai/providers/src/providers/anthropic.ts:81:13)
+      at instantiateChatProvider (node_modules/@propio-ai/providers/src/factory.ts:355:14)
+      at instantiateProvider (node_modules/@propio-ai/providers/src/factory.ts:168:14)
+      at createProvider (node_modules/@propio-ai/providers/src/factory.ts:205:20)
+      at Agent.createTracedProvider (src/agent.ts:704:7)
+      at Agent.switchProvider (src/agent.ts:1120:30)
+      at src/__tests__/agent.test.ts:547:15
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:548:14)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:548:14)
+
+  ● Agent with Multi-Provider Configuration › switchProvider() method › should use provider defaultModel when modelKey not provided
+
+    ProviderAuthenticationError: Anthropic API key not found. Set ANTHROPIC_API_KEY environment variable or provide apiKey in config.
+
+      702 |   ): LLMProvider {
+      703 |     return withProviderTracing(
+    > 704 |       createProvider(
+          |       ^
+      705 |         resolveAgentProviderConfig(resolvedProvider),
+      706 |         resolvedModelKey,
+      707 |         this.diagnosticsEnabled ? this.forwardProviderDiagnostic : undefined,
+
+      at new AnthropicProvider (node_modules/@propio-ai/providers/src/providers/anthropic.ts:81:13)
+      at instantiateChatProvider (node_modules/@propio-ai/providers/src/factory.ts:355:14)
+      at instantiateProvider (node_modules/@propio-ai/providers/src/factory.ts:168:14)
+      at createProvider (node_modules/@propio-ai/providers/src/factory.ts:205:20)
+      at Agent.createTracedProvider (src/agent.ts:704:7)
+      at Agent.switchProvider (src/agent.ts:1120:30)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:574:13)
+
+  ● Agent with Multi-Provider Configuration › switchProvider() method › should preserve session context when switching provider
+
+    ProviderAuthenticationError: Anthropic API key not found. Set ANTHROPIC_API_KEY environment variable or provide apiKey in config.
+
+      702 |   ): LLMProvider {
+      703 |     return withProviderTracing(
+    > 704 |       createProvider(
+          |       ^
+      705 |         resolveAgentProviderConfig(resolvedProvider),
+      706 |         resolvedModelKey,
+      707 |         this.diagnosticsEnabled ? this.forwardProviderDiagnostic : undefined,
+
+      at new AnthropicProvider (node_modules/@propio-ai/providers/src/providers/anthropic.ts:81:13)
+      at instantiateChatProvider (node_modules/@propio-ai/providers/src/factory.ts:355:14)
+      at instantiateProvider (node_modules/@propio-ai/providers/src/factory.ts:168:14)
+      at createProvider (node_modules/@propio-ai/providers/src/factory.ts:205:20)
+      at Agent.createTracedProvider (src/agent.ts:704:7)
+      at Agent.switchProvider (src/agent.ts:1120:30)
+      at Object.<anonymous> (src/__tests__/agent.test.ts:586:13)
+
+FAIL src/__tests__/integration.test.ts
+  ● Agent Integration Tests › Provider initialization › should support Anthropic configuration
+
+    ProviderAuthenticationError: Anthropic API key not found. Set ANTHROPIC_API_KEY environment variable or provide apiKey in config.
+
+      702 |   ): LLMProvider {
+      703 |     return withProviderTracing(
+    > 704 |       createProvider(
+          |       ^
+      705 |         resolveAgentProviderConfig(resolvedProvider),
+      706 |         resolvedModelKey,
+      707 |         this.diagnosticsEnabled ? this.forwardProviderDiagnostic : undefined,
+
+      at new AnthropicProvider (node_modules/@propio-ai/providers/src/providers/anthropic.ts:81:13)
+      at instantiateChatProvider (node_modules/@propio-ai/providers/src/factory.ts:355:14)
+      at instantiateProvider (node_modules/@propio-ai/providers/src/factory.ts:168:14)
+      at createProvider (node_modules/@propio-ai/providers/src/factory.ts:205:20)
+      at Agent.createTracedProvider (src/agent.ts:704:7)
+      at Agent.initializeProvider (src/agent.ts:692:26)
+      at new Agent (src/agent.ts:638:10)
+      at Object.<anonymous> (src/__tests__/integration.test.ts:147:21)
+
+FAIL src/config/__tests__/providersConfig.test.ts
+  ● legacy Bedrock configuration migration › rejects legacy entries when the default is legacy without network I/O
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /Bedrock provider support has been removed.*Remove.*supported provider/
+
+    Received function did not throw
+
+      194 |         const migration =
+      195 |           /Bedrock provider support has been removed.*Remove.*supported provider/;
+    > 196 |         expect(() => loadProvidersConfig(file)).toThrow(migration);
+          |                                                 ^
+      197 |         await expect(loadProvidersConfigAsync(file)).rejects.toThrow(migration);
+      198 |         expect(fetch).not.toHaveBeenCalled();
+      199 |       } finally {
+
+      at src/config/__tests__/providersConfig.test.ts:196:49
+
+  ● legacy Bedrock configuration migration › rejects legacy entries when the default is supported without network I/O
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /Bedrock provider support has been removed.*Remove.*supported provider/
+
+    Received function did not throw
+
+      194 |         const migration =
+      195 |           /Bedrock provider support has been removed.*Remove.*supported provider/;
+    > 196 |         expect(() => loadProvidersConfig(file)).toThrow(migration);
+          |                                                 ^
+      197 |         await expect(loadProvidersConfigAsync(file)).rejects.toThrow(migration);
+      198 |         expect(fetch).not.toHaveBeenCalled();
+      199 |       } finally {
+
+      at src/config/__tests__/providersConfig.test.ts:196:49
+
+
+Test Suites: 3 failed, 173 passed, 176 total
+Tests:       8 failed, 3062 passed, 3070 total
+Snapshots:   65 passed, 65 total
+Time:        37.236 s
+Ran all test suites.

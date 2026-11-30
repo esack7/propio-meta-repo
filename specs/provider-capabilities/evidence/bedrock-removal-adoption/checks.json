@@ -1,0 +1,25 @@
+{
+  "commit": "e05684bb0516248575741946670e93e76f52ea5b",
+  "results": {
+    "npm test": {
+      "exit": 0,
+      "log": "check-1.log"
+    },
+    "npm run build": {
+      "exit": 0,
+      "log": "check-2.log"
+    },
+    "npm run format:check": {
+      "exit": 0,
+      "log": "check-3.log"
+    },
+    "npx fallow audit": {
+      "exit": 0,
+      "log": "check-4.log"
+    },
+    "npm test -- --runInBand --runTestsByPath src/config/__tests__/providersConfig.test.ts src/__tests__/providerGuidanceShape.test.ts src/__tests__/commandImages.test.ts src/__tests__/stableAgentPrefix.test.ts src/__tests__/sessionCacheUsage.test.ts": {
+      "exit": 0,
+      "log": "check-5.log"
+    }
+  }
+}

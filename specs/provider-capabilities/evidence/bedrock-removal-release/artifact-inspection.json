@@ -1,0 +1,14 @@
+{
+  "version": "0.9.0",
+  "registry_source_commit": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
+  "integrity": "sha512-2GiNkgh1tZKOtnrsSSooFVU49iu7Mj7Yn8q97MQ4/r1kiy/xrBXipZMunKBKny7dlNEy3yMcZ9EqFueHaV74Ig==",
+  "sha256": "16e1a502af05fd9efaef474babd7a63166a134e3203ae826a8bf3cebab3e6046",
+  "assertions": {
+    "integrity_matches_registry": true,
+    "manifest_version_matches_registry": true,
+    "no_bedrock_dist_files": true,
+    "no_bedrock_public_adapter_export": true,
+    "no_aws_smithy_runtime_dependencies": true
+  },
+  "limits": "Published artifact inspection. Exact consumer build/test checks are owned by the factory adoption slice."
+}

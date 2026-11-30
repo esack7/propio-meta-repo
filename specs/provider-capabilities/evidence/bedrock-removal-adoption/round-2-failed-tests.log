@@ -1,0 +1,134 @@
+
+> @propio-ai/agent@1.1.4 pretest
+> npm run test:outcomes:coding
+
+
+> @propio-ai/agent@1.1.4 test:outcomes:coding
+> node benchmarks/outcomes/coding.test.mjs
+
+TAP version 13
+# Subtest: the registry fixture starts red, a real fix turns it green, and changing the check fails grading
+ok 1 - the registry fixture starts red, a real fix turns it green, and changing the check fails grading
+  ---
+  duration_ms: 71.620833
+  type: 'test'
+  ...
+# Subtest: fix-media-type restores original inputs after an earlier trial is tampered with
+ok 2 - fix-media-type restores original inputs after an earlier trial is tampered with
+  ---
+  duration_ms: 4.028708
+  type: 'test'
+  ...
+# Subtest: extend-locales restores original inputs after an earlier trial is tampered with
+ok 3 - extend-locales restores original inputs after an earlier trial is tampered with
+  ---
+  duration_ms: 2.535834
+  type: 'test'
+  ...
+# Subtest: locale grading requires both translations, unchanged existing keys, and the exact file set
+ok 4 - locale grading requires both translations, unchanged existing keys, and the exact file set
+  ---
+  duration_ms: 5.142333
+  type: 'test'
+  ...
+# Subtest: damaged candidate files produce failing outcomes
+ok 5 - damaged candidate files produce failing outcomes
+  ---
+  duration_ms: 3.381917
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.944791
+
+> @propio-ai/agent@1.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest
+
+FAIL src/config/__tests__/providersConfig.test.ts
+  ● legacy Bedrock configuration migration › rejects legacy entries when the default is legacy without network I/O
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /Bedrock provider support has been removed.*Remove.*supported provider/
+
+    Received function did not throw
+
+      192 |         const migration =
+      193 |           /Bedrock provider support has been removed.*Remove.*supported provider/;
+    > 194 |         expect(() => loadProvidersConfig(file)).toThrow(migration);
+          |                                                 ^
+      195 |         await expect(loadProvidersConfigAsync(file)).rejects.toThrow(migration);
+      196 |         expect(fetch).not.toHaveBeenCalled();
+      197 |       } finally {
+
+      at src/config/__tests__/providersConfig.test.ts:194:49
+
+  ● legacy Bedrock configuration migration › rejects legacy entries when the default is supported without network I/O
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /Bedrock provider support has been removed.*Remove.*supported provider/
+
+    Received function did not throw
+
+      192 |         const migration =
+      193 |           /Bedrock provider support has been removed.*Remove.*supported provider/;
+    > 194 |         expect(() => loadProvidersConfig(file)).toThrow(migration);
+          |                                                 ^
+      195 |         await expect(loadProvidersConfigAsync(file)).rejects.toThrow(migration);
+      196 |         expect(fetch).not.toHaveBeenCalled();
+      197 |       } finally {
+
+      at src/config/__tests__/providersConfig.test.ts:194:49
+
+
+Summary of all failing tests
+FAIL src/config/__tests__/providersConfig.test.ts
+  ● legacy Bedrock configuration migration › rejects legacy entries when the default is legacy without network I/O
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /Bedrock provider support has been removed.*Remove.*supported provider/
+
+    Received function did not throw
+
+      192 |         const migration =
+      193 |           /Bedrock provider support has been removed.*Remove.*supported provider/;
+    > 194 |         expect(() => loadProvidersConfig(file)).toThrow(migration);
+          |                                                 ^
+      195 |         await expect(loadProvidersConfigAsync(file)).rejects.toThrow(migration);
+      196 |         expect(fetch).not.toHaveBeenCalled();
+      197 |       } finally {
+
+      at src/config/__tests__/providersConfig.test.ts:194:49
+
+  ● legacy Bedrock configuration migration › rejects legacy entries when the default is supported without network I/O
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /Bedrock provider support has been removed.*Remove.*supported provider/
+
+    Received function did not throw
+
+      192 |         const migration =
+      193 |           /Bedrock provider support has been removed.*Remove.*supported provider/;
+    > 194 |         expect(() => loadProvidersConfig(file)).toThrow(migration);
+          |                                                 ^
+      195 |         await expect(loadProvidersConfigAsync(file)).rejects.toThrow(migration);
+      196 |         expect(fetch).not.toHaveBeenCalled();
+      197 |       } finally {
+
+      at src/config/__tests__/providersConfig.test.ts:194:49
+
+
+Test Suites: 1 failed, 175 passed, 176 total
+Tests:       2 failed, 3068 passed, 3070 total
+Snapshots:   65 passed, 65 total
+Time:        35.627 s, estimated 37 s
+Ran all test suites.
