@@ -1,0 +1,6 @@
+{
+  "authorizedAction": "Publish the new providers package and continue agent adoption",
+  "expectedCommit": "4c0ac74e76a1fd07c3bae0db40434f910968aa98",
+  "recordedAt": "2026-11-30T00:28:20.207391+00:00",
+  "source": "Owner: Release new providers package and continue"
+}

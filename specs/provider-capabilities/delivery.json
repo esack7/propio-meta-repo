@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "provider-capabilities",
-  "working_agreement": "Implement all Phase 9 slices using the mixed factory profile, Codex gpt-6.1-sol builder and Claude claude-opus-5-5 reviewer, with the configured 12 build rounds. Apply in-scope fixes, push reviewed slice branches and open ready PRs after CI passes. The owner decides merges. Reconcile merges before advancing dependent slices. Live probes use explicitly selected accounts and models. Package publication requires separate authorization. The owner explicitly authorized publishing providers 0.7.0 from e56c51d5e661ecb93482305d560e03754ae20497 to unblock agent adoption. The owner approved live calls on the nine configured default access paths and Anthropic claude-sonnet-5 before/after outcomes, two trials per task per version. Bedrock is selected as AWS profile propio-bedrock, region us-west-2 and model us.amazon.nova-2-lite-v1:0; AWS quota approval is pending. The owner authorized retrying the Cloudflare and Gemini live probes after updating payment accounts and configured default models to DeepSeek V4.1 Flash 1017 and Gemini 3.8 Flash. The owner authorized another Cloudflare/Gemini retry and debugging and referenced Claude session bff1c7d6-8b7e-4d31-bddf-a38216c303d5 for the Bedrock setup/support case. The owner created prepaid Cloudflare gateway propio and explicitly authorized resetting the exhausted factory round counter for another12 rounds to implement gateway routing, checks and review. Browser verified Unified billing, response caching disabled and10USD prepaid credits. On 2026-11-29 the owner explicitly postponed Bedrock live validation and requested documentation to validate later. Resume Bedrock probes when the owner asks; keep its acceptance pending. Follow-up: follow-ups/bedrock-live-validation.md. This deferral does not remove Bedrock from the strict evidence gate or certify the spec. The owner subsequently authorized moving deferred Bedrock live validation into the additional blocked bedrock-validation slice so coverage-evidence can continue through the mixed factory and ready-PR handoff now. Current live-cache acceptance covers exactly nine non-Bedrock modes; bedrock-live belongs to the future slice. Keep the default full ten-mode check strict, use explicit scoped checks, retain whole-spec incompleteness and do not automatically resume AWS probes. Existing selected-account live-test authorization applies to collecting coherent current-candidate evidence and paired outcomes.",
+  "working_agreement": "Implement all Phase 9 slices using the mixed factory profile, Codex gpt-6.1-sol builder and Claude claude-opus-5-5 reviewer, with the configured 12 build rounds. Apply in-scope fixes, push reviewed slice branches and open ready PRs after CI passes. The owner decides merges. Reconcile merges before advancing dependent slices. Live probes use explicitly selected accounts and models. Package publication requires separate authorization. The owner explicitly authorized publishing providers 0.7.0 from e56c51d5e661ecb93482305d560e03754ae20497 to unblock agent adoption. The owner approved live calls on the nine configured default access paths and Anthropic claude-sonnet-5 before/after outcomes, two trials per task per version. Bedrock is selected as AWS profile propio-bedrock, region us-west-2 and model us.amazon.nova-2-lite-v1:0; AWS quota approval is pending. The owner authorized retrying the Cloudflare and Gemini live probes after updating payment accounts and configured default models to DeepSeek V4.1 Flash 1017 and Gemini 3.8 Flash. The owner authorized another Cloudflare/Gemini retry and debugging and referenced Claude session bff1c7d6-8b7e-4d31-bddf-a38216c303d5 for the Bedrock setup/support case. The owner created prepaid Cloudflare gateway propio and explicitly authorized resetting the exhausted factory round counter for another12 rounds to implement gateway routing, checks and review. Browser verified Unified billing, response caching disabled and10USD prepaid credits. On 2026-11-29 the owner explicitly postponed Bedrock live validation and requested documentation to validate later. Resume Bedrock probes when the owner asks; keep its acceptance pending. Follow-up: follow-ups/bedrock-live-validation.md. This deferral does not remove Bedrock from the strict evidence gate or certify the spec. The owner subsequently authorized moving deferred Bedrock live validation into the additional blocked bedrock-validation slice so coverage-evidence can continue through the mixed factory and ready-PR handoff now. Current live-cache acceptance covers exactly nine non-Bedrock modes; bedrock-live belongs to the future slice. Keep the default full ten-mode check strict, use explicit scoped checks, retain whole-spec incompleteness and do not automatically resume AWS probes. Existing selected-account live-test authorization applies to collecting coherent current-candidate evidence and paired outcomes. The owner explicitly authorized releasing the new providers package after PR23 merge and continuing with agent adoption. Release the verified current providers main4c0ac74e76a1fd07c3bae0db40434f910968aa98 through the guarded release workflow, verify registry provenance, then use the mixed factory for an agent dependency/shrinkwrap adoption PR. Bedrock remains deferred; the owner still decides PR merges.",
   "criteria": {
     "contract": "Every built-in adapter describes tool calling, parallel tool calls, exposed reasoning, prompt caching, structured output and usage for the selected model and transport. Existing provider implementations, request callers and configurations remain usable. Unknown capability has an explicit consumer fallback.",
     "options": "A caller can request tool choice, a positive output-token limit and typed provider-specific options. Supported controls reach the selected wire API. Invalid values, mismatched options and unsupported explicit requests have actionable errors before submission. Omitted options preserve existing defaults.",
@@ -14,7 +14,8 @@
     "usage": "Per-attempt observed cache reads and writes survive streaming, retries, tracing and session /usage. A reported zero, a missing field and a positive count render distinctly, including when reading a legacy journal. Cache categories never inflate total tokens.",
     "live-cache": "For the nine non-Bedrock access modes, a representative eligible model with observable cache reads shows a positive second-iteration read in a real tool turn and in the same session's /usage. For paths with unavailable counters, record the endpoint limitation and demonstrate unknown usage. Document skipped or unsuccessful live cases as pending. Bedrock live acceptance belongs to the separate bedrock-live criterion.",
     "outcomes": "Against a recorded pre-change baseline, Phase 6 reports on identical fixtures, schedules and selected model configuration show no reduction in per-task or overall pass rate. Credential-free scripted trials also pass.",
-    "bedrock-live": "For the explicitly selected Bedrock model, AWS profile and region, demonstrate a real tool turn with a positive, complete second-request cache read retained in the same session's /usage. Pin the tested provider/agent commits and packed artifact; preserve missing, zero and positive metrics distinctly. Bedrock remains experimental until this deferred validation passes."
+    "bedrock-live": "For the explicitly selected Bedrock model, AWS profile and region, demonstrate a real tool turn with a positive, complete second-request cache read retained in the same session's /usage. Pin the tested provider/agent commits and packed artifact; preserve missing, zero and positive metrics distinctly. Bedrock remains experimental until this deferred validation passes.",
+    "released-adoption": "A normal agent install resolves the exact newly released provider package containing the reviewed cache-usage, ChatGPT-plan affinity and prepaid Cloudflare gateway repairs. package.json and npm-shrinkwrap.json agree; the registry artifact's version, integrity and producer provenance are recorded. Agent checks and packed/published package compatibility pass, and the documented gateway configuration is usable through the agent config path."
   },
   "slices": [
     {
@@ -601,6 +602,55 @@
         "method": "pull_request",
         "pr": 23
       }
+    },
+    {
+      "id": "released-provider-adoption",
+      "repo": "propio-agent",
+      "depends_on": [
+        "coverage-evidence",
+        "cache-usage"
+      ],
+      "criteria": [
+        "released-adoption"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "pr_title": "fix: adopt released provider cache and gateway repairs",
+      "factory_checks": {
+        "released-adoption": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/config/__tests__/providersConfig.test.ts",
+            "src/__tests__/stableAgentPrefix.test.ts",
+            "src/__tests__/sessionCacheUsage.test.ts"
+          ]
+        ]
+      },
+      "package_checks": [
+        {
+          "producer_slice": "coverage-evidence",
+          "mode": "candidate",
+          "checks": [
+            "build",
+            "test"
+          ]
+        },
+        {
+          "producer_slice": "coverage-evidence",
+          "mode": "published",
+          "checks": [
+            "build",
+            "test"
+          ]
+        }
+      ],
+      "note": "Owner authorized new providers release and continuation. Release workflow https://github.com/esack7/propio-providers/actions/runs/46329092081 targets verified providers main4c0ac74e76a1fd07c3bae0db40434f910968aa98. Wait for registry version/gitHead/integrity proof before adopting the exact version. Update package.json and npm-shrinkwrap together; document configured gatewayId and Gemini/xAI/plan repairs. Keep source focused, no source-version literal tests, no Bedrock calls. Use existing config/prefix/usage coverage and add a meaningful config-to-wire assertion only if needed. Verify packed and actual registry artifacts against exact consumer candidate; mixed review then ready PR. Owner decides merge; no agent publication authorized by this slice."
     },
     {
       "id": "bedrock-validation",
