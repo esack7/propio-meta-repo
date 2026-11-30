@@ -47,7 +47,13 @@ def verify_pr(pr, s, base, head=None, *, draft=True):
         raise FactoryError("PR has not been confirmed at the reviewed commit; inspect GitHub")
 
 
-def publish(d, s, wt, head, criteria, validate, *, ready=False):
+def draft_description(spec, s, head, criteria):
+    body = [f"Implements slice `{s['id']}` of spec `{spec}`.", "", f"Reviewed commit: `{head}`", ""]
+    body.extend(f"- {criteria[c]}\n  {s['evidence'][c]['check']}" for c in s["criteria"])
+    return "\n".join(body)
+
+
+def publish(d, s, wt, head, criteria, validate, *, ready=False, description_text=None):
     """Re-query before every retry, including after an ambiguous create result."""
     # gh accepts the canonical GitHub clone URL as an explicit --repo target.
     target = d.repos[s["repo"]]["url"]
@@ -81,12 +87,10 @@ def publish(d, s, wt, head, criteria, validate, *, ready=False):
                 raise FactoryError("draft PR disappeared after branch update; inspect GitHub")
     if pr is None:
         validate()
-        body = [f"Implements slice `{s['id']}` of spec `{d.spec}`.", "", f"Reviewed commit: `{head}`", ""]
-        body.extend(f"- {criteria[c]}\n  {s['evidence'][c]['check']}" for c in s["criteria"])
         title = s.get("pr_title", f"feat({d.spec}): implement {s['id'].replace('-', ' ')}")
         try:
             with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8") as description:
-                description.write("\n".join(body) + "\n")
+                description.write((description_text or draft_description(d.spec, s, head, criteria)) + "\n")
                 description.flush()
                 run("gh", "pr", "create", "--repo", target, "--draft", "--head", branch,
                     "--base", base, "--title", title, "--body-file", description.name)

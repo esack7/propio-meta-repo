@@ -109,6 +109,50 @@ A manually recorded merge can unlock a dependent build once the factory confirms
 
 The report names waiting slices, missing criteria, and failed checks. It exits successfully once every slice and criterion is verified. The JSON report includes reviewed heads, integrated commits, and package results. New factory reviews also bind evidence to the criterion wording and configured criterion checks. Earlier records are checked against their retained branch heads. `status` reads the last recorded state. `run` can successfully hand off slices for review while verification is still pending. Merges, releases, and worktree cleanup each have their own authorization.
 
+### Complete one prepared spec
+
+```sh
+bin/factory complete <spec> --profile mixed
+```
+
+Invoke this command when the working agreement authorizes PR creation, merging,
+and normal worktree cleanup for the named spec. The factory processes the planned
+slices in dependency order. A newly opened PR carries the review summary, criterion
+checks, and reviewed SHA before CI runs. For an existing PR, the factory preserves
+maintainer prose, updates the reviewed SHA, and adds the review link when needed.
+
+For each configured Actions gate (`Workflow / job`), completion checks the latest
+`pull_request` run for that workflow, PR number, and head SHA. After a description
+edit it waits for a new run and checks the named job. Repositories where the factory
+edits an existing description need the workflow to run on PR edits. Standalone
+gates use the PR's check rollup. A required human review or failed gate produces
+a blocker with the PR URL.
+
+The merge request includes the reviewed SHA. The factory uses the repository's
+merge queue when enabled and otherwise prefers squash, then merge commit, then
+rebase among the enabled methods. After GitHub confirms integration, the factory
+fetches the mapped base and verifies acceptance and package evidence. A clean
+fast-forward to a changed PR head goes back through checks and independent review.
+
+Rerun `bin/factory complete <spec>` after an interruption or after resolving a
+blocker. Existing journals retain their profile and repair budget. The selected
+completion profile applies to new slices and is remembered for retries. A merge
+already accepted by GitHub is reconciled before work advances. Once every slice
+and criterion verifies, completion checks the default-branch test workflow in
+`post_merge_workflows` for every repository with slices. Each entry names the
+workflow filename and its event (`push` or `workflow_dispatch`). The agent and
+providers run `main-build.yml` on push.
+The newest matching run must succeed at the freshly fetched default-branch tip
+containing the spec changes. Missing or pending push runs wait up to
+`timeout_seconds`. A missing manual run reports what to dispatch.
+A failed run leaves the worktrees open. After a successful retry or a merged fix,
+rerun `complete`. The factory records each run URL and SHA under
+`.factory-runs/.complete.json`. Normal `close-spec` confirms the fetched tips
+still match before removing any worktrees. It reports
+merged commits and worktree cleanup separately and retains the spec documents
+and local branches. Package publication and starting another spec require their
+own instructions.
+
 ### Check a producer package against a consumer
 
 Declare the producer as a direct dependency on the consumer slice in `delivery.json`. Use actual slice IDs and npm scripts from the consumer. For example, these fields belong on a consumer slice that uses the `providers` slice:

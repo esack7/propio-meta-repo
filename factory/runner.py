@@ -11,7 +11,8 @@ import sys
 import tempfile
 
 from agents import AgentUnavailable, BuilderFeedback, FactoryError, invoke, process, tail
-from delivery import Delivery, eligible_predecessor, exclusive, git, run
+from completion import merge_reviewed, post_merge_workflows, reviewed_description, verify_main_builds
+from delivery import Delivery, atomic_json, eligible_predecessor, exclusive, git, run
 from drafts import ChecksIncomplete, lookup, post_review_comment, promote, publish, verify_pr
 from journal import Journal, run_root
 from package_evidence import require_reports
@@ -431,7 +432,12 @@ def finish_review(d, j, wt):
         validate()
         package_checks()
         j.save("publish")
-        pr = publish(d, s, wt, head, st["expected"]["criteria"], validate, ready=mode == "ready")
+        criteria = st["expected"]["criteria"]
+        description = None
+        if st.get("complete_description") and mode == "ready":
+            _, rationale = approved_review(st, s)
+            description = reviewed_description(s, criteria, head, rationale)
+        pr = publish(d, s, wt, head, criteria, validate, ready=mode == "ready", description_text=description)
         label = "Draft PR" if pr["isDraft"] else "PR"
         fields = dict(pr=pr["number"], note=remote_pr_note(s["note"], pr, label))
         j.save("attach", fields=fields)
@@ -599,6 +605,7 @@ def start_planned(d, data, packet, preview, mode, options):
             raise FactoryError(f"install {role['agent']} or select another profile")
     journal = Journal.create(d, data, packet, preview, mode or "local", **options)
     continue_slice(d, journal)
+    return journal
 
 
 def run_spec(d, profile, mode):
@@ -643,16 +650,175 @@ def run_spec(d, profile, mode):
             return 1 if report["issues"] or (not pending and not report["verified"]) else 0
 
 
+def resume_slice(d, journal, mode):
+    if journal.state["phase"] == "renew-review":
+        row = slice_in(d.load(), journal.state["plan"]["slice"])
+        renew_changed_review(d, row, journal)
+    if mode == "local":
+        journal.save(journal.state["phase"], pr_mode="local")
+    refresh_snapshot(d, journal, mode)
+    if mode in {"draft", "ready"}:
+        options = handoff_options(d, dict(journal.state["plan"]), mode)
+        journal.save(journal.state["phase"], pr_mode=mode, **options)
+    continue_slice(d, journal)
+
+
+def renew_changed_review(d, s, j):
+    """Adopt only a clean fast-forward of the registered, already-reviewed PR."""
+    st = j.state
+    if st["phase"] != "renew-review":
+        if s["status"] != "review" or not s["pr"] or st["phase"] not in {"drafted", "ci", "ready"}:
+            return
+        pr = lookup(d.repos[s["repo"]]["url"], s)
+        if pr["state"] != "OPEN" or pr["headRefOid"] == st["head"]:
+            return
+        verify_pr(pr, s, d.repos[s["repo"]]["default"], draft=None)
+        refresh_snapshot(d, j, "ready")
+        if not st.get("base") or not st.get("packet"):
+            raise FactoryError(f"{s['id']}: changed head needs a fresh review; the original build plan is unavailable")
+        _, wt = d.registered_worktree(s["repo"])
+        current = git(wt, "rev-parse", "HEAD")
+        ensure_head(wt, s["branch"], current, clean=True)
+        git(wt, "fetch", "--no-tags", "origin", "refs/heads/" + s["branch"])
+        new = git(wt, "rev-parse", "FETCH_HEAD")
+        if new != pr["headRefOid"] or current not in {st["head"], new}:
+            raise FactoryError(f"{s['id']}: PR and local branch moved unexpectedly; inspect the worktree")
+        try:
+            git(wt, "merge-base", "--is-ancestor", st["head"], new)
+        except ValueError as exc:
+            raise FactoryError(f"{s['id']}: changed PR head diverged from the reviewed commit; inspect the branch") from exc
+        _, rationale = approved_review(st, s)
+        previous_description = reviewed_description(s, st["expected"]["criteria"], st["head"], rationale)
+        j.save("renew-review", previous_head=st["head"], head=new, review_comment_url=None,
+               completion_edit=None, approval=None, previous_description=previous_description)
+    st = j.state
+    _, wt = d.registered_worktree(s["repo"])
+    current = git(wt, "rev-parse", "HEAD")
+    if current not in {st["previous_head"], st["head"]}:
+        raise FactoryError(f"{s['id']}: worktree changed during fresh review setup")
+    ensure_head(wt, s["branch"], current, clean=True)
+    git(wt, "merge", "--ff-only", st["head"])
+    updated = deepcopy(st["expected"])
+    row = slice_in(updated, s["id"])
+    row.update(status="implementing", note="Rechecking updated PR head", evidence={})
+    row.pop("package_evidence", None)
+    if d.load() != updated:
+        run("sh", helper("spec-status"), d.project_map, d.spec, "renew-review", s["id"],
+            input_text=json.dumps(dict(expected=st["expected"], head=st["head"])))
+    j.save("checks", expected=updated)
+    print(f"{s['id']}: running checks and a fresh review at {st['head']}", flush=True)
+
+
+def completion_scope(data):
+    fields = ("id", "repo", "depends_on", "criteria", "factory_checks", "package_checks", "pr_title")
+    return (data["working_agreement"], data["criteria"],
+            [{key: s.get(key) for key in fields} for s in data["slices"]])
+
+
+def complete_spec(d, profile):
+    original = d.load()
+    scope = completion_scope(original)
+    settings = run_root(d) / ".complete.json"
+    if settings.is_symlink():
+        raise FactoryError("unsafe completion settings path")
+    saved = json.loads(settings.read_text()) if settings.exists() else {}
+    if profile is None:
+        profile = saved.get("profile", "mixed")
+    atomic_json(settings, dict(saved, profile=profile))
+    if not original["slices"] or not original["working_agreement"].strip():
+        raise FactoryError("populate the slice plan and working agreement before completing the spec")
+    config = json.loads((d.root / "factory/config.json").read_text())
+    workflows = post_merge_workflows(config, original["slices"])
+    for repo in {s["repo"] for s in original["slices"] if s["status"] not in {"verified", "merged"}}:
+        handoff_options(d, {"repository": repo}, "ready")
+    while True:
+        data = d.load()
+        if completion_scope(data) != scope:
+            raise FactoryError("the scope or working agreement changed; inspect the revised plan before continuing")
+        for s in data["slices"]:
+            if s["status"] in {"review", "implementing"} and s["pr"]:
+                j = Journal.for_slice(d, s["id"])
+                if j:
+                    renew_changed_review(d, s, j)
+        report = reconcile(d)
+        data = d.load()
+        if completion_scope(data) != scope:
+            raise FactoryError("the spec plan changed during verification")
+        if report["verified"]:
+            show_verification(report)
+            for s in data["slices"]:
+                proof = report["evidence"][s["id"]]["merge"]
+                print(f"{s['repo']} {s['id']}: integrated {proof['commit']} (PR {s['pr'] or 'unrecorded'})")
+            builds = verify_main_builds(d, workflows, config["timeout_seconds"])
+            tested_heads = {repo: row["headSha"] for repo, row in builds.items()}
+            with exclusive(d.directory):
+                if d.load() != data or Delivery(d.project_map, d.spec).repos != d.repos:
+                    raise FactoryError("the delivery record or repository selection changed before close")
+                atomic_json(settings, {"profile": profile, "post_merge_builds": builds})
+                print(run("sh", helper("close-spec"), d.project_map, d.spec,
+                          "--tested-base-heads=" + json.dumps(tested_heads)))
+            print(f"Closed spec {d.spec}.")
+            return 0
+        if report["issues"]:
+            show_verification(report)
+            return 1
+        verified = set(report["verified_slices"])
+        busy = {s["repo"] for s in data["slices"] if s["branch"] and s["id"] not in verified}
+        eligible = [s for s in data["slices"] if verified.issuperset(s["depends_on"]) and
+                    (s["status"] in {"review", "implementing"} or
+                     (s["status"] == "planned" and s["repo"] not in busy))]
+        if not eligible:
+            show_verification(report)
+            return 1
+        s = eligible[0]
+        j = Journal.for_slice(d, s["id"])
+        if j is None and s["status"] == "planned":
+            planned, packet, preview = plan(d, s["id"], profile)
+            if planned != data or preview["blockers"]:
+                raise FactoryError(f"{s['id']}: " + ("; ".join(preview["blockers"]) or "plan changed"))
+            options = handoff_options(d, preview, "ready")
+            preview["handoff"] = "Merge the approved PR after final CI and verify integration before advancing."
+            print_plan(preview)
+            j = start_planned(d, data, packet, preview, "ready", dict(options, complete_description=True))
+        else:
+            if j is None:
+                j = adopt_legacy(d, s["id"], False, profile)
+            j.save(j.state["phase"], complete_description=True)
+            resume_slice(d, j, "ready")
+        st = j.state
+        s = slice_in(st["expected"], s["id"])
+
+        def validate():
+            if (d.load() != st["expected"] or completion_scope(st["expected"]) != scope
+                    or Delivery(d.project_map, d.spec).repos != d.repos):
+                raise FactoryError("the delivery record changed before merge")
+            _, wt = d.registered_worktree(s["repo"])
+            ensure_head(wt, s["branch"], st["head"], clean=True)
+            d.check_acceptance(s, st["expected"]["criteria"], st["head"])
+            if s.get("package_checks"):
+                require_reports(s, package_sources(d, s, st["expected"], refresh=True), st["head"])
+
+        validate()
+        _, rationale = approved_review(st, s)
+        reference = lookup(d.repos[s["repo"]]["url"], s)
+        if reference["state"] == "MERGED" or reference["headRefOid"] != st["head"]:
+            continue
+        verify_pr(reference, s, d.repos[s["repo"]]["default"], st["head"], draft=False)
+        merge_reviewed(d, j, s, reference, rationale, validate)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("plan", "run", "resume", "status", "verify"):
-        cmd = sub.add_parser(name)
+    for name in ("plan", "run", "resume", "status", "verify", "complete"):
+        cmd = sub.add_parser(name, description=(
+            "Authorize building, reviewing, merging and closing this one prepared spec."
+            if name == "complete" else None))
         cmd.add_argument("spec")
-        if name != "verify":
+        if name not in {"verify", "complete"}:
             cmd.add_argument("--slice")
-        if name in {"plan", "run"}:
-            cmd.add_argument("--profile", default="mixed")
+        if name in {"plan", "run", "complete"}:
+            cmd.add_argument("--profile", default=None if name == "complete" else "mixed")
         if name in {"plan", "run", "resume"}:
             mode = cmd.add_mutually_exclusive_group()
             mode.add_argument("--draft-pr", action="store_const", const="draft", dest="mode",
@@ -676,10 +842,12 @@ def main():
         if args.command == "status":
             status(d, args.slice, args.remote, args.json)
             return 0
-        if args.command == "verify" or (args.command == "run" and not args.slice):
+        if args.command in {"verify", "complete"} or (args.command == "run" and not args.slice):
             root = run_root(d)
             root.mkdir(exist_ok=True)
             with exclusive(root):
+                if args.command == "complete":
+                    return complete_spec(d, args.profile)
                 if args.command == "run":
                     return run_spec(d, args.profile, args.mode)
                 report = reconcile(d)
@@ -708,17 +876,14 @@ def main():
                     journal = adopt_legacy(d, args.slice, args.adopt_edits, args.profile)
                 elif args.profile and args.profile != journal.state["plan"].get("profile"):
                     raise FactoryError("a journalled run uses its saved profile")
-                if args.mode == "local":
-                    journal.save(journal.state["phase"], pr_mode="local")
-                refresh_snapshot(d, journal, args.mode)
-                if args.mode in {"draft", "ready"}:
-                    options = handoff_options(d, dict(journal.state["plan"]), args.mode)
-                    journal.save(journal.state["phase"], pr_mode=args.mode, **options)
-                continue_slice(d, journal)
+                resume_slice(d, journal, args.mode)
             else:
                 start_planned(d, data, packet, preview, args.mode, options)
         return 0
     except KeyboardInterrupt:
+        if args.command == "complete":
+            print(f"Factory interrupted. Rerun factory complete {args.spec} to continue.", file=sys.stderr)
+            return 130
         print("Factory interrupted. Use factory resume to continue from the saved stage.", file=sys.stderr)
         return 130
     except (ValueError, TypeError, KeyError, AttributeError, OSError) as exc:

@@ -388,7 +388,9 @@ def parser():
     attach.add_argument("slice")
     recover = sub.add_parser("recover-interrupt", help="reopen an interrupted legacy factory slice")
     recover.add_argument("slice")
+    sub.add_parser("renew-review", help="recheck an advanced PR head").add_argument("slice")
     close = sub.add_parser("check-close")
+    close.add_argument("--tested-base-heads", type=json.loads)
     close.add_argument("--offline", action="store_true")
     close.add_argument("--worktrees-only", action="store_true")
     active = sub.add_parser("active-branch")
@@ -420,19 +422,27 @@ def execute(args):
         print(f"initialized {d.path}; plan criteria and slices before implementation")
         return
     data = d.load()
-    if args.command in {"local-handoff", "record-pr", "record-draft", "recover-interrupt"}:
+    if args.command in {"local-handoff", "record-pr", "record-draft", "recover-interrupt", "renew-review"}:
         result = json.load(sys.stdin)
         if data != result["expected"]:
             raise ValueError("delivery record changed during this run; reconcile the handoff")
         s = next((s for s in data["slices"] if s["id"] == args.slice), None)
         expected_status = {"record-pr": "review", "record-draft": "review", "recover-interrupt": "blocked",
-                           "local-handoff": "implementing"}[args.command]
+                           "renew-review": "review", "local-handoff": "implementing"}[args.command]
         if not s or s["status"] != expected_status:
             raise ValueError(f"handoff requires a slice in {expected_status}")
         _, wt = d.registered_worktree(s["repo"])
         head = git(wt, "rev-parse", "HEAD")
         if git(wt, "symbolic-ref", "--short", "HEAD") != s["branch"] or head != result["head"]:
             raise ValueError("slice branch or commit changed before handoff")
+        if args.command == "renew-review":
+            if not s["pr"] or git(wt, "status", "--porcelain", "--untracked-files=all"):
+                raise ValueError("fresh review requires a clean registered PR branch")
+            s.update(status="implementing", note="Rechecking updated PR head", evidence={})
+            s.pop("package_evidence", None)
+            d.validate(data)
+            atomic_json(d.path, data)
+            return
         if args.command == "recover-interrupt":
             if not s["note"].startswith("interrupted\n") or s.get("evidence"):
                 raise ValueError("only an interrupted pre-journal factory run can be reopened")
@@ -504,6 +514,15 @@ def execute(args):
             d.merged(s)
         return
     if args.command == "check-close":
+        if args.tested_base_heads is not None:
+            heads = args.tested_base_heads
+            if not isinstance(heads, dict) or set(heads) != {s["repo"] for s in data["slices"]}:
+                raise ValueError("post-merge CI evidence must cover every repository with slices")
+            for repo, tested in heads.items():
+                ref, _ = d.paths(repo)
+                base = d.repos[repo]["default"]
+                if git(ref, "rev-parse", "refs/remotes/origin/" + base) != tested:
+                    raise ValueError(f"{repo}/{base} changed after post-merge CI; rerun factory complete")
         errors = [] if args.worktrees_only else d.completion_errors(data)
         if not args.worktrees_only:
             for s in data["slices"]:
@@ -708,7 +727,7 @@ def main():
     # Serializes helper mutations; direct edits should be made while helpers are idle.
     try:
         lock = nullcontext()
-        if args.command in {"init", "start", "local-handoff", "record-pr", "record-draft", "recover-interrupt"}:
+        if args.command in {"init", "start", "local-handoff", "record-pr", "record-draft", "recover-interrupt", "renew-review"}:
             directory = Delivery(args.project_map, args.spec).directory
             if (directory / ".delivery.lock").exists():
                 raise ValueError("legacy delivery lock present; inspect the existing operation")
