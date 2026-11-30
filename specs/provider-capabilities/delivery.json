@@ -724,7 +724,7 @@
       "criteria": [
         "bedrock-removal"
       ],
-      "status": "review",
+      "status": "verified",
       "branch": "codex/provider-capabilities-bedrock-removal",
       "pr": 24,
       "evidence": {
@@ -767,7 +767,14 @@
         ]
       },
       "note": "Local checks passed. claude approved: Ready to merge: Bedrock is removed, legacy Bedrock configs fail actionably before I/O, and the nine-mode evidence gate keeps its integrity checks. I reviewed the diff and worktree read-only. I relied on the supplied exit-0 results for npm test, build, format:check, fallow audit and the focused criterion suites. I did not rerun them or read their logs.\n\n**Removal**\n- The adapter, `BedrockProviderConfig` export, config union, request-options discriminator, factory case, `providerTypes` entry, Converse transport and Nova/Bedrock checkpoint logic are gone.\n- Searching the worktree finds only migration/rejection text, the historical validator, removal tests, and OpenRouter upstream names in `routedCaching.test.ts`, which are correctly kept.\n- `package.json` drops the AWS SDK. `package-lock.json` has no `@aws-sdk`, `@smithy`, `@aws-crypto` or `@aws/` entries. `tslib` is correctly dev/optional, with only the emnapi/wasm dependents remaining.\n- `dist` contains no Bedrock file, and `build`/`prepack` clean it first, so a stale adapter cannot be packed.\n\n**Legacy rejection**\n- `rejectRemovedProvider` is the first statement in `createProvider`.\n- `validateProvidersConfig` checks every entry, including non-default ones, before model resolution.\n- `bedrockRemoval.test.ts` covers real sync and async file loaders with the Bedrock entry as default and non-default. It also covers untyped factory input with a throwing `models` getter, a credential spy and a fetch spy. Moving the rejection after model resolution would fail the test.\n- The error names the remedy and states that credentials and billing are not migrated.\n\n**Remaining providers**\n- Anthropic checkpoint coverage keeps placement, changing runtime content, TTL, unsupported models, empty blocks, and missing/zero/positive counters.\n- The factory matrix still requires `rows == providerTypes + openai-chatgpt` and checks the README rows. Only Bedrock-specific cases were deleted from the tests; shared assertions remain.\n\n**Evidence gate**\n- `live` requires exactly nine modes and rejects missing, duplicate, Bedrock and unknown rows. Commit, date, tool-turn, cache/session, upstream and digest checks are unchanged and tested. Digest tampering is now also tested through `live`.\n- `live-non-bedrock` keeps its scope and deferral contract and its own frozen mode list.\n- `live-bedrock` fails actionably before reading a manifest.\n- Eval evidence that selects Bedrock is rejected.\n\n**Docs**\n- The README has a clear migration note, makes no new live claims, and moves License to the end so the evidence and gateway sections no longer follow it. Telemetry wording and the remaining trace rows carry forward.\n- All `intended_files` belong to this change. The deleted `bedrock.ts` and `bedrock.test.ts` are not in that list, but they are required deletions and must be included in the source change.\n\n**Non-blocking**\n1. `live` also accepts a manifest still carrying `scope: \"non-bedrock\"` and `deferred`, where the former ten-mode gate rejected it for its missing row. This follows from the nine-mode requirement. Acceptance applies only to the manifest's own `providersCommit`; the script has never bound to HEAD. Do not cite such a run as validation of the removal commit. Printing the pinned commit in the success output would make this clearer.\n2. The README `eval` example points at the historical coverage-evidence manifest, while the adjacent `live` example uses a current-candidate placeholder. Label the former as historical.\n3. In `phase9Evidence.test.ts`, the Bedrock filter in the scoped test is a no-op, and several one-element `test.each` / `for` wrappers can be simplified.\n4. The worktree's `node_modules` still contains AWS packages, so local results alone do not prove a clean install. The lock and source inspection show no dependency on them, and CI runs `npm ci`. Confirm that CI run, and verify the packed artifact, before handoff.\nReady for your review: https://github.com/esack7/propio-providers/pull/24",
-      "start_order": 10
+      "start_order": 10,
+      "merge_evidence": {
+        "head": "924d388de8520871b2d05f85139a23633dbacc60",
+        "base": "main",
+        "commit": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
+        "method": "pull_request",
+        "pr": 24
+      }
     },
     {
       "id": "bedrock-removal-adoption",
@@ -779,7 +786,7 @@
       "criteria": [
         "bedrock-removal-adoption"
       ],
-      "status": "planned",
+      "status": "blocked",
       "branch": null,
       "pr": null,
       "evidence": {},
@@ -799,7 +806,7 @@
           ]
         ]
       },
-      "note": "Start after Bedrock-removal producer merges and a separately authorized guarded release is verified. Adopt the exact registry version in package.json and npm-shrinkwrap.json together; remove Bedrock-only prompt/image/config branches and AWS provider-auth hints without changing generic AWS tool support or historical session/trace values. Update supported-provider metadata/docs and behavioral fixtures using remaining providers. Test old Bedrock configuration rejection via real config loader, retain non-Bedrock guidance behavior, preserve image/cache accounting coverage. No AWS infrastructure cleanup, no automatic publication. Exact packed and published package checks are required.",
+      "note": "Awaiting separate owner authorization to publish the Bedrock-free provider merge ed8304c88311d4b77bd27abae4a586d3de56c7da (expected next version0.9.0; registry latest remains0.8.0). PR24 is merged and verified with exact reviewed-head proof; main-build CI passed. Release inputs are prepared in evidence/bedrock-removal-release/plan.json. Next action: obtain publication authorization, run guarded release, verify registry provenance, then mark planned and run the mixed factory with --ready-pr. This is a release dependency, not AWS access. Original implementation plan: Start after Bedrock-removal producer merges and a separately authorized guarded release is verified. Adopt the exact registry version in package.json and npm-shrinkwrap.json together; remove Bedrock-only prompt/image/config branches and AWS provider-auth hints without changing generic AWS tool support or historical session/trace values. Update supported-provider metadata/docs and behavioral fixtures using remaining providers. Test old Bedrock configuration rejection via real config loader, retain non-Bedrock guidance behavior, preserve image/cache accounting coverage. No AWS infrastructure cleanup, no automatic publication. Exact packed and published package checks are required.",
       "package_checks": [
         {
           "producer_slice": "bedrock-removal",

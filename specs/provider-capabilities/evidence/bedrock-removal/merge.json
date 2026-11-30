@@ -1,0 +1,41 @@
+{
+  "pr": {
+    "baseRefName": "main",
+    "headRefOid": "924d388de8520871b2d05f85139a23633dbacc60",
+    "mergeCommit": {
+      "oid": "ed8304c88311d4b77bd27abae4a586d3de56c7da"
+    },
+    "mergedAt": "2026-11-30T02:38:20Z",
+    "state": "MERGED",
+    "url": "https://github.com/esack7/propio-providers/pull/24"
+  },
+  "merge_evidence": {
+    "head": "924d388de8520871b2d05f85139a23633dbacc60",
+    "base": "main",
+    "commit": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
+    "method": "pull_request",
+    "pr": 24
+  },
+  "main_build": {
+    "conclusion": "success",
+    "databaseId": 46342120491,
+    "event": "push",
+    "headSha": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
+    "name": "Main build",
+    "status": "completed",
+    "url": "https://github.com/esack7/propio-providers/actions/runs/46342120491"
+  },
+  "verified_slices": [
+    "capability-contract",
+    "cache-checkpoints",
+    "responses-caching",
+    "routed-caching",
+    "adapter-matrix",
+    "stable-agent-prefix",
+    "cache-usage",
+    "coverage-evidence",
+    "released-provider-adoption",
+    "bedrock-removal"
+  ],
+  "total_slices": 11
+}

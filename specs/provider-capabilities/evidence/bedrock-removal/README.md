@@ -25,3 +25,7 @@ The owner decides merging PR #24. A separately authorized Bedrock-free provider 
 ## Final PR confirmation
 
 PR #24 is ready at the reviewed commit, with matching GitHub head and description pin. The automated rationale is posted. After the final description edit, [CI run 46339758278](https://github.com/esack7/propio-providers/actions/runs/46339758278) passed clean-install Node 20 and Node 24 tests, Fallow, commit convention and `required`. [Handoff receipt](handoff.json) records the edit timestamp, new run identity and exact head. The PR is open; this is a review handoff, not merge verification.
+
+## Merge verified
+
+PR #24 merged at `ed8304c88311d4b77bd27abae4a586d3de56c7da` with exact reviewed-head proof; [main CI](https://github.com/esack7/propio-providers/actions/runs/46342120491) passed. The factory verified this slice (10/11 total). [Merge receipt](merge.json) preserves the proof. The agent slice is awaiting separately authorized publication of this Bedrock-free provider merge; the [release plan](../bedrock-removal-release/README.md) is ready. Historical ready-PR records above describe the earlier handoff.
