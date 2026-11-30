@@ -1,0 +1,8 @@
+{
+  "workflow": "https://github.com/esack7/propio-providers/actions/runs/46329092081",
+  "headSha": "4c0ac74e76a1fd07c3bae0db40434f910968aa98",
+  "conclusion": "success",
+  "githubRelease": "https://github.com/esack7/propio-providers/releases/tag/v0.8.0",
+  "version": "0.8.0",
+  "registryVerification": "verified0.8.0 and exact gitHead/integrity; see registry.json"
+}

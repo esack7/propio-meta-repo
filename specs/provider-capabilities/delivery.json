@@ -613,8 +613,8 @@
       "criteria": [
         "released-adoption"
       ],
-      "status": "planned",
-      "branch": null,
+      "status": "implementing",
+      "branch": "codex/provider-capabilities-released-provider-adoption",
       "pr": null,
       "evidence": {},
       "pr_title": "fix: adopt released provider cache and gateway repairs",
@@ -650,7 +650,8 @@
           ]
         }
       ],
-      "note": "Owner authorized new providers release and continuation. Release workflow https://github.com/esack7/propio-providers/actions/runs/46329092081 targets verified providers main4c0ac74e76a1fd07c3bae0db40434f910968aa98. Wait for registry version/gitHead/integrity proof before adopting the exact version. Update package.json and npm-shrinkwrap together; document configured gatewayId and Gemini/xAI/plan repairs. Keep source focused, no source-version literal tests, no Bedrock calls. Use existing config/prefix/usage coverage and add a meaningful config-to-wire assertion only if needed. Verify packed and actual registry artifacts against exact consumer candidate; mixed review then ready PR. Owner decides merge; no agent publication authorized by this slice."
+      "note": "Adopt published @propio-ai/providers EXACT0.8.0. Registry verified gitHead4c0ac74e76a1fd07c3bae0db40434f910968aa98, integrity sha512-yIWr83pWCrIqp0kjT2BNmoJR1ruz3ix4Pgxoy9yGlVyZXBjSOe0l+z8mBEJFX3269M8WVzOZQqFjkqpQQ8S6ZQ==. Release run https://github.com/esack7/propio-providers/actions/runs/46329092081 passed; registry proof in evidence/provider-release/registry.json. Update package.json and npm-shrinkwrap together through normal npm install, preserve pinned transitive versions where possible and avoid unrelated dependency updates. Document optional config-sourced gatewayId and prepaid Unified billing; update the deprecated Cloudflare Kimi example to the already live-tested DeepSeek V4.1 Flash1017/model context1048576. Inspect the real agent config loader/resolver path and add a meaningful public-factory wire integration assertion for gateway preservation/invalid gateway input if existing tests lack it; never add a test that merely repeats a version string. No auth changes, user config edits, new live API calls or Bedrock probes. Runner owns signing/checks, including full agent tests/build/format/Fallow plus focused config/prefix/session suites and exact packed and locked registry package checks. Existing intermittent MCP child-startup/recovery tests must not be weakened or timeouts relaxed; report concrete failures for unchanged retry if appropriate. Mixed Claude review and ready-PR handoff are authorized; owner decides merge, agent package publication is outside this slice.",
+      "start_order": 9
     },
     {
       "id": "bedrock-validation",
