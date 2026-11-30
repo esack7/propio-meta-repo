@@ -1,0 +1,10 @@
+
+> @propio-ai/providers@0.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest --runInBand --runTestsByPath src/__tests__/bedrockRemoval.test.ts src/__tests__/phase9Evidence.test.ts src/__tests__/cacheCheckpoints.test.ts src/__tests__/adapterCacheMatrix.test.ts src/__tests__/configValidation.test.ts src/__tests__/requestOptions.test.ts
+
+
+Test Suites: 6 passed, 6 total
+Tests:       90 passed, 90 total
+Snapshots:   0 total
+Time:        4.204 s, estimated 5 s
+Ran all test suites within paths "src/__tests__/bedrockRemoval.test.ts", "src/__tests__/phase9Evidence.test.ts", "src/__tests__/cacheCheckpoints.test.ts", "src/__tests__/adapterCacheMatrix.test.ts", "src/__tests__/configValidation.test.ts", "src/__tests__/requestOptions.test.ts".

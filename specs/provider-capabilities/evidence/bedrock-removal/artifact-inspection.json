@@ -1,0 +1,15 @@
+{
+  "commit": "924d388de8520871b2d05f85139a23633dbacc60",
+  "command": "npm pack --ignore-scripts --json",
+  "artifact": "/private/tmp/phase9-bedrock-removal-pack-6ifmx0l1/propio-ai-providers-0.1.4.tgz",
+  "sha256": "bafc15261b3d08fe58758ecca8d4a7f83e462d461967f0413c5073f71af7899d",
+  "source_manifest_version": "0.1.4",
+  "assertions": {
+    "no_bedrock_dist_files": true,
+    "no_public_bedrock_adapter_or_config_type": true,
+    "no_bedrock_factory_type": true,
+    "no_aws_or_smithy_runtime_dependencies": true,
+    "no_aws_or_smithy_lock_entries": true
+  },
+  "limits": "Artifact inspection, not publication or a new consumer/live test. Agent cleanup and exact packed/published consumer checks belong to bedrock-removal-adoption."
+}

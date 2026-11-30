@@ -1,0 +1,41 @@
+{
+  "validator_commit": "924d388de8520871b2d05f85139a23633dbacc60",
+  "receipt_providers_commit": "b266f4056017880271d8213cb2947e686f8cf477",
+  "receipt_agent_commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+  "scope": "Offline validation of immutable historical records only. No new live calls or claims of live validation of the removal commit. Bedrock deferral metadata belongs to the historical manifest and is superseded by the owner removal decision.",
+  "results": [
+    {
+      "command": [
+        "node",
+        "scripts/verify-phase9-evidence.mjs",
+        "live",
+        "../../evidence/coverage-evidence/manifest.json"
+      ],
+      "exit": 0,
+      "stdout": "live: evidence accepted (unavailable counters remain unknown)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-phase9-evidence.mjs",
+        "live-non-bedrock",
+        "../../evidence/coverage-evidence/manifest.json"
+      ],
+      "exit": 0,
+      "stdout": "nine non-Bedrock modes accepted; Bedrock remains deferred (whole spec pending)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-phase9-evidence.mjs",
+        "eval",
+        "../../evidence/coverage-evidence/manifest.json"
+      ],
+      "exit": 0,
+      "stdout": "eval: evidence accepted (unavailable counters remain unknown)",
+      "stderr": ""
+    }
+  ]
+}

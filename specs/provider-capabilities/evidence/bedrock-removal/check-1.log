@@ -1,0 +1,10 @@
+
+> @propio-ai/providers@0.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest
+
+
+Test Suites: 31 passed, 31 total
+Tests:       627 passed, 627 total
+Snapshots:   0 total
+Time:        5.946 s
+Ran all test suites.
