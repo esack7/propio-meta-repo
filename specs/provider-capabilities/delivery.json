@@ -613,10 +613,28 @@
       "criteria": [
         "released-adoption"
       ],
-      "status": "implementing",
+      "status": "review",
       "branch": "codex/provider-capabilities-released-provider-adoption",
-      "pr": null,
-      "evidence": {},
+      "pr": 133,
+      "evidence": {
+        "released-adoption": {
+          "commit": "4f078560efeeefed7df558a9e338b30e5fc415fa",
+          "criterion": "A normal agent install resolves the exact newly released provider package containing the reviewed cache-usage, ChatGPT-plan affinity and prepaid Cloudflare gateway repairs. package.json and npm-shrinkwrap.json agree; the registry artifact's version, integrity and producer provenance are recorded. Agent checks and packed/published package compatibility pass, and the documented gateway configuration is usable through the agent config path.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/config/__tests__/providersConfig.test.ts",
+              "src/__tests__/stableAgentPrefix.test.ts",
+              "src/__tests__/sessionCacheUsage.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/config/__tests__/providersConfig.test.ts src/__tests__/stableAgentPrefix.test.ts src/__tests__/sessionCacheUsage.test.ts"
+        }
+      },
       "pr_title": "fix: adopt released provider cache and gateway repairs",
       "factory_checks": {
         "released-adoption": [
@@ -650,8 +668,43 @@
           ]
         }
       ],
-      "note": "Adopt published @propio-ai/providers EXACT0.8.0. Registry verified gitHead4c0ac74e76a1fd07c3bae0db40434f910968aa98, integrity sha512-yIWr83pWCrIqp0kjT2BNmoJR1ruz3ix4Pgxoy9yGlVyZXBjSOe0l+z8mBEJFX3269M8WVzOZQqFjkqpQQ8S6ZQ==. Release run https://github.com/esack7/propio-providers/actions/runs/46329092081 passed; registry proof in evidence/provider-release/registry.json. Update package.json and npm-shrinkwrap together through normal npm install, preserve pinned transitive versions where possible and avoid unrelated dependency updates. Document optional config-sourced gatewayId and prepaid Unified billing; update the deprecated Cloudflare Kimi example to the already live-tested DeepSeek V4.1 Flash1017/model context1048576. Inspect the real agent config loader/resolver path and add a meaningful public-factory wire integration assertion for gateway preservation/invalid gateway input if existing tests lack it; never add a test that merely repeats a version string. No auth changes, user config edits, new live API calls or Bedrock probes. Runner owns signing/checks, including full agent tests/build/format/Fallow plus focused config/prefix/session suites and exact packed and locked registry package checks. Existing intermittent MCP child-startup/recovery tests must not be weakened or timeouts relaxed; report concrete failures for unchanged retry if appropriate. Mixed Claude review and ready-PR handoff are authorized; owner decides merge, agent package publication is outside this slice.",
-      "start_order": 9
+      "note": "Local checks passed. claude approved: Ready to merge. I reviewed the full diff and inspected the worktree and installed package read-only. I did not rerun any checks; check and package results below are the runner's.\n\n**Dependency resolution**\n- `package.json`, the shrinkwrap root and the shrinkwrap package entry all pin `@propio-ai/providers` 0.8.0.\n- The lock integrity (`sha512-yIWr83pW\u2026S6ZQ==`) matches the verified registry value in the slice note. `node_modules/.package-lock.json` has the same version, registry URL and integrity.\n- The shrinkwrap diff changes only the provider pin, so no transitive versions moved.\n- The installed 0.8.0 dist contains the repairs I looked for: Cloudflare gateway validation and header, ChatGPT-plan `session-id` affinity, and `include_usage` in the Cloudflare, Gemini and xAI adapters.\n\n**Gateway configuration**\n- `Agent` uses `loadProvidersConfig` \u2192 `resolveProvider` \u2192 `resolveAgentProviderConfig` \u2192 `createProvider` (`src/agent.ts:677-718`). The resolver returns non-Ollama entries unchanged, and the 0.8.0 factory forwards `gatewayId`.\n- The new tests write a real config file and use that loader/resolver/factory sequence, with both sync and async loaders, stubbing only `fetch`. They assert one call, the account-scoped URL, `cf-aig-gateway-id`, the Bearer token and the normalized model.\n- Empty, slash-containing, 65-character and numeric IDs are rejected by both loaders with no fetch. These are behavioral tests, not version-string checks. Agent source had no gateway coverage before this.\n- No existing test was removed or weakened, and no timeouts were changed.\n\n**Documentation and scope**\n- The README replaces the Kimi example with DeepSeek V4.1 Flash 1017 (context 1048576). It documents `gatewayId` as optional and config-sourced, plus Unified billing, no direct-billing fallback, and response caching versus prompt caching. The syntax, routing and header claims match the installed adapter.\n- All four files belong in this change. Auth, production source and Bedrock are untouched.\n\n**Reported checks**\n- Full tests, build, format, Fallow, and the focused config/prefix/session suites exited 0.\n- Package build and test passed against this exact candidate commit in both modes: packed producer `4c0ac74`, and published 0.8.0. The packed artifact's 0.1.4 label comes from unbumped source, which the providers README explains.\n\n**Limits and non-blocking findings**\n1. File access was confined to the agent worktree, so I could not open `evidence/provider-release/registry.json` or the check logs. Producer provenance (gitHead `4c0ac74`, release run) rests on the supplied slice note and package reports.\n2. The README example sets `\"gatewayId\": \"propio\"` directly. The text says it is optional and must name an existing gateway, but a user copying it verbatim without that gateway may get errors. A placeholder such as `your-gateway-id` would be clearer.\n3. The wire test makes one request. Gateway header persistence across tool continuations and retries is supported by the adapter's shared `fetchStream`, but is not asserted in the agent suite.\n4. The test calls the same functions as `Agent` but does not construct an `Agent`. The sequence matches the source, so this is adequate.\n5. `README.md:2137` still says \"Providers 0.7.0 preserve explicit Ollama hosts\". This is migration history, but \"0.7.0 and later\" would be clearer.\n6. Bedrock live validation stays deferred. This approval does not certify the whole spec.\nReady for your review: https://github.com/esack7/propio-agent/pull/133 Final handoff: providers0.8.0 published from4c0ac74 with registry integrity/source proof in evidence/provider-release. PR133 ready at reviewed4f078560efeeefed7df558a9e338b30e5fc415fa; description and saved approval match. Post-description CI https://github.com/esack7/propio-agent/actions/runs/46330748198 passed. Full3071 tests/65 snapshots and37 focused tests plus build/format/Fallow passed; both packed and published build/test reports pass, actual registry mode installed0.8.0. Evidence: evidence/released-provider-adoption/README.md and handoff.json. Owner decides merging; Bedrock remains deferred and no agent publication was performed.",
+      "start_order": 9,
+      "package_evidence": [
+        {
+          "mode": "candidate",
+          "producer": "propio-providers",
+          "producer_commit": "4c0ac74e76a1fd07c3bae0db40434f910968aa98",
+          "consumer": "propio-agent",
+          "consumer_commit": "4f078560efeeefed7df558a9e338b30e5fc415fa",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "artifact_sha256": "f90dc86e7add58648d7931ce17678928b2d4036135418bac9d97e8341fae3d6d",
+          "installed_version": "0.1.4"
+        },
+        {
+          "mode": "published",
+          "producer": "propio-providers",
+          "producer_commit": "4c0ac74e76a1fd07c3bae0db40434f910968aa98",
+          "consumer": "propio-agent",
+          "consumer_commit": "4f078560efeeefed7df558a9e338b30e5fc415fa",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "installed_version": "0.8.0"
+        }
+      ]
     },
     {
       "id": "bedrock-validation",

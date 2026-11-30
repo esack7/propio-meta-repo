@@ -1,0 +1,27 @@
+{
+  "reviewedCommit": "4f078560efeeefed7df558a9e338b30e5fc415fa",
+  "pr": "https://github.com/esack7/propio-agent/pull/133",
+  "readyForReview": true,
+  "reviewerComment": "https://github.com/esack7/propio-agent/pull/133#issuecomment-7265532229",
+  "postDescriptionCI": {
+    "databaseId": 46330748198,
+    "headSha": "4f078560efeeefed7df558a9e338b30e5fc415fa",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-11-30T00:44:57Z",
+    "url": "https://github.com/esack7/propio-agent/actions/runs/46330748198"
+  },
+  "providersRelease": {
+    "name": "@propio-ai/providers",
+    "version": "0.8.0",
+    "gitHead": "4c0ac74e76a1fd07c3bae0db40434f910968aa98",
+    "integrity": "sha512-yIWr83pWCrIqp0kjT2BNmoJR1ruz3ix4Pgxoy9yGlVyZXBjSOe0l+z8mBEJFX3269M8WVzOZQqFjkqpQQ8S6ZQ==",
+    "tarball": "https://registry.npmjs.org/@propio-ai/providers/-/providers-0.8.0.tgz",
+    "verifiedAt": "2026-11-30T00:33:29.629787+00:00",
+    "releaseRun": "https://github.com/esack7/propio-providers/actions/runs/46329092081",
+    "githubRelease": "https://github.com/esack7/propio-providers/releases/tag/v0.8.0"
+  },
+  "remainingDeferredSlice": "bedrock-validation",
+  "agentPublicationPerformed": false,
+  "wholeSpecVerified": false
+}
