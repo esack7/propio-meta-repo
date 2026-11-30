@@ -1,0 +1,7 @@
+{
+  "authorizedAction": "Publish the Bedrock-free providers release and continue mixed factory agent cleanup/adoption",
+  "expectedCommit": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
+  "expectedVersion": "0.9.0",
+  "recordedAt": "2026-11-30T02:43:32.716236+00:00",
+  "source": "Owner answered yes to the concrete release-and-adoption permission question."
+}
