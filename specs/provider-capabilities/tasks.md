@@ -16,7 +16,7 @@
 
 Each row is one PR. The [delivery record](delivery.json) maps dependencies and criteria to focused commands. New test paths there name suites to deliver with their slices. Normal checks are local and credential-free. The evidence gate consumes sanitized results from explicitly selected live runs. Collect those results before reviewing the final slice. Record remaining access gaps as blocked with a next action. [Verification procedure](design.md#evidence-and-rollout)
 
-## Deferred validation
+## Historical deferral (superseded)
 
 On 2026-11-29, the owner moved postponed Bedrock live validation into the additional `bedrock-validation` slice so `coverage-evidence` can continue. The [Bedrock follow-up](follow-ups/bedrock-live-validation.md) records the selected AWS profile/model/region, support case, resume procedure and required acceptance evidence. Keep that slice blocked in `delivery.json` until the owner resumes it. The default full live gate still covers all ten modes; explicit slice checks cover the nine non-Bedrock modes or Bedrock alone. Whole-spec verification requires both slices.
 

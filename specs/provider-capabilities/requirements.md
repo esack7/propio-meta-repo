@@ -2,6 +2,8 @@
 
 An agent taking a second model step after a tool result should reuse the unchanged instructions on every eligible provider. A user should be able to tell whether that step read cached tokens. Phase 9 builds on the Phase 6 outcome evaluations and includes the Ollama endpoint isolation finding from the Phase 5 spike. [Roadmap](../maturity-audit-roadmap/design.md#provider-capabilities) · [Outcome evaluations](../outcome-evals/requirements.md) · [Spike finding](../chat-server-spike/findings.md)
 
+Current scope excludes Bedrock at the owner's request. See the removal criteria below; the original acceptance descriptions are retained for already-reviewed commits. No AWS approval is required to finish this work or start later phases.
+
 ## Acceptance
 
 | ID | Observable result |

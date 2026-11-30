@@ -334,7 +334,10 @@ Scope:
   reasoning exposure, prompt caching, structured output, and usage reporting.
 - Add request options for tool choice, output limit, and a discriminated
   provider-options extension.
-- Prompt-cache breakpoints in the Anthropic and Bedrock adapters.
+- Prompt-cache breakpoints in the Anthropic adapter. Bedrock was removed from
+  active scope at the owner's request; its historical implementation and failed
+  access attempts are retained in the Phase 9 records. Reintroduction is a
+  separate provider addition, and AWS access does not gate later phases.
 - In the agent, split the system prompt into a stable prefix and a volatile
   runtime block so the prefix is byte-identical across iterations.
 - Classify adapters as verified or experimental by live-test coverage and say so
