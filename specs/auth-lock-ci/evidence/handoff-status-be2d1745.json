@@ -1,0 +1,31 @@
+{
+  "spec": "auth-lock-ci",
+  "completion": "incomplete",
+  "acceptance_gaps": [
+    "lock-serialization: review (needs merged work and verified evidence)",
+    "linux-reproduction: no verified slice",
+    "lock-safety: no verified slice",
+    "quality: no verified slice"
+  ],
+  "repositories": [
+    {
+      "repo": "propio-agent",
+      "worktree": "present",
+      "branch": "codex/auth-lock-ci-lock-serialization",
+      "dirty": false
+    }
+  ],
+  "slices": [
+    {
+      "id": "lock-serialization",
+      "repo": "propio-agent",
+      "status": "review",
+      "branch": "codex/auth-lock-ci-lock-serialization",
+      "start_order": 1,
+      "pr": 141,
+      "note": "Ready PR #141 at signed head be2d1745ddf21196a517bd5defc59d0d8a23601f. All three review nits are addressed; updated native and Docker checks plus all required Ubuntu x64 CI checks pass (run 46526597824, attempt 1, Node 20 and 24.10.0). Review at 8842f9f approved the unchanged production fix; new test refinements await owner review and merge decision. Preserve the worktree and keep Phase 10 closed. Shared config/fileLock.ts issue is recorded for separate follow-up."
+    }
+  ],
+  "next_action": "lock-serialization: Ready PR #141 at signed head be2d1745ddf21196a517bd5defc59d0d8a23601f. All three review nits are addressed; updated native and Docker checks plus all required Ubuntu x64 CI checks pass (run 46526597824, attempt 1, Node 20 and 24.10.0). Review at 8842f9f approved the unchanged production fix; new test refinements await owner review and merge decision. Preserve the worktree and keep Phase 10 closed. Shared config/fileLock.ts issue is recorded for separate follow-up.",
+  "freshness": "local only; remote state unverified"
+}

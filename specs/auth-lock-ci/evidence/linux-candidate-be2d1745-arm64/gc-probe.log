@@ -1,0 +1,8 @@
+{
+  "ownerAliveBeforeContender": true,
+  "ownerAliveAfterContender": true,
+  "contenderRan": false,
+  "outcome": "AbortError",
+  "stderr": "",
+  "recovery": "recovered"
+}

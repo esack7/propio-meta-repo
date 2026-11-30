@@ -1,0 +1,43 @@
+
+> @propio-ai/agent@1.1.4 pretest
+> npm run test:outcomes:coding
+
+
+> @propio-ai/agent@1.1.4 test:outcomes:coding
+> node benchmarks/outcomes/coding.test.mjs
+
+✔ the registry fixture starts red, a real fix turns it green, and changing the check fails grading (41.84393ms)
+✔ fix-media-type restores original inputs after an earlier trial is tampered with (4.803422ms)
+✔ extend-locales restores original inputs after an earlier trial is tampered with (3.504807ms)
+✔ locale grading requires both translations, unchanged existing keys, and the exact file set (9.929133ms)
+✔ damaged candidate files produce failing outcomes (4.771546ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68.357685
+
+> @propio-ai/agent@1.1.4 test
+> NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" jest --runInBand --runTestsByPath src/auth/openai/__tests__/storage.test.ts
+
+PASS src/auth/openai/__tests__/storage.test.ts
+  ✓ does not treat startup output or unrelated IPC as lock ownership (129 ms)
+  ✓ serializes independent OS processes and releases a killed owner (forced GC: false) (293 ms)
+  ✓ serializes independent OS processes and releases a killed owner (forced GC: true) (421 ms)
+  ✓ migrates under both protocols, retains registration/host and retires only the selected source (76 ms)
+  ✓ refuses a POC lock collision without copying a second rotating token set (35 ms)
+  ✓ keeps defaults intact for cancelled and session-only API setup (5 ms)
+  ✓ cancels API setup before changing configuration for replies %j
+  ✓ cancels API setup before changing configuration for replies "1" (1 ms)
+  ✓ cancels API setup before changing configuration for replies "1"
+  ✓ cancels API setup before changing configuration for replies "1" (1 ms)
+  ✓ retains a session selection and reports a failed default save (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        1.55 s
+Ran all test suites within paths "src/auth/openai/__tests__/storage.test.ts".

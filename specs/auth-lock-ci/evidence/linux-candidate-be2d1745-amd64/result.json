@@ -1,0 +1,22 @@
+{
+  "runtime": {
+    "node": "v24.10.0",
+    "arch": "x64",
+    "platform": "linux",
+    "cpus": 2,
+    "release": "6.8.0-50-generic",
+    "memory": 2054631424,
+    "uid": 1000,
+    "source": "be2d1745ddf21196a517bd5defc59d0d8a23601f"
+  },
+  "os": "PRETTY_NAME=\"Debian GNU/Linux 12 (bookworm)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"12\"\nVERSION=\"12 (bookworm)\"\nVERSION_CODENAME=bookworm\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+  "fullSuiteConfig": {
+    "maxWorkers": 2,
+    "workerIdleMemoryLimit": "256MB"
+  },
+  "focusedExit": 0,
+  "gcExit": 0,
+  "fullExit": -1,
+  "memoryBefore": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "memoryAfter": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+}

@@ -22,16 +22,16 @@
       "pr": 141,
       "evidence": {
         "linux-reproduction": {
-          "commit": "8842f9f28dfa89da3ac43e509efe5532dbb8671f",
-          "check": "evidence/docker-baseline-9d0630cc.json and docker-candidate-8842f9f2.json: Linux x64/ARM64 forced-GC baseline live-owner exclusion failure, corrected probes and 11 storage tests pass on each; ARM64 full suite 3,200 tests passes with 2 workers and 256MB idle recycling. Full Ubuntu x64 PR CI passes on Node 20 and 24.10.0 (evidence/pr-ci-46522312272.json)."
+          "commit": "be2d1745ddf21196a517bd5defc59d0d8a23601f",
+          "check": "evidence/docker-baseline-9d0630cc.json and docker-candidate-be2d1745.json: original live-owner GC exclusion failure; refined storage tests (11 each) and independent GC probes pass on Linux x64 and ARM64 at this head. Full Linux ARM64 suite: 186 suites / 3,200 tests / 65 snapshots with documented worker recycling. Full Ubuntu x64 PR CI passes on Node 20 and 24.10.0 (evidence/pr-ci-46526597824.json)."
         },
         "lock-safety": {
-          "commit": "8842f9f28dfa89da3ac43e509efe5532dbb8671f",
-          "check": "Candidate storage.test.ts regression: forced GC while owner stays alive; contender abort never invokes callback; SIGKILL recovery, original non-forced scenario and private/permanent path cases pass. New test failed old lock.ts (evidence/regression-before.log)."
+          "commit": "be2d1745ddf21196a517bd5defc59d0d8a23601f",
+          "check": "evidence/nits-regression-before.log: refined test still fails the original lock implementation. nits-focused.log: fixed storage suite passes, real native attempt settles before cancellation timer begins, contender callback stays uncalled, live-owner/SIGKILL recovery and private/permanent-path cases pass. IPC messages have contextual diagnostics."
         },
         "quality": {
-          "commit": "8842f9f28dfa89da3ac43e509efe5532dbb8671f",
-          "check": "evidence/native-checks.json: 186 suites / 3,200 tests / 65 snapshots, build, format, Fallow audit/check and outcome runner/safety/report pass. PR #141 all required checks pass in run 46522312272 at this exact head (evidence/pr-141.json and pr-ci-46522312272.json); independent owner review requested."
+          "commit": "be2d1745ddf21196a517bd5defc59d0d8a23601f",
+          "check": "evidence/nits-native-checks.json: native 3,200 tests / 65 snapshots, build, formatting, Fallow audit pinned to origin/main and full Fallow check pass. All required new-head CI checks pass in run 46526597824, attempt 1 (evidence/pr-141-be2d1745.json and pr-ci-46526597824.json); independent owner review and merge decision remain pending."
         }
       },
       "factory_checks": {
@@ -60,7 +60,7 @@
         ]
       },
       "pr_title": "fix(auth): retain credential lock handles until release",
-      "note": "Ready PR #141 at signed head 8842f9f28dfa89da3ac43e509efe5532dbb8671f. Native/Docker checks and all required Ubuntu x64 CI checks pass, including Node 20 and 24.10.0 (run 46522312272, attempt 1). Independent owner review and merge decision pending. Keep worktree open and Phase 10 closed; no automated factory approval is claimed.",
+      "note": "Ready PR #141 at signed head be2d1745ddf21196a517bd5defc59d0d8a23601f. All three review nits are addressed; updated native and Docker checks plus all required Ubuntu x64 CI checks pass (run 46526597824, attempt 1, Node 20 and 24.10.0). Review at 8842f9f approved the unchanged production fix; new test refinements await owner review and merge decision. Preserve the worktree and keep Phase 10 closed. Shared config/fileLock.ts issue is recorded for separate follow-up.",
       "start_order": 1
     }
   ]

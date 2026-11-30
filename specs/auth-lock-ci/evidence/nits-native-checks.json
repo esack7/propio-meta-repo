@@ -1,0 +1,36 @@
+{
+  "commit": "be2d1745ddf21196a517bd5defc59d0d8a23601f",
+  "reviewedOriginalHead": "8842f9f28dfa89da3ac43e509efe5532dbb8671f",
+  "review": "https://github.com/esack7/propio-agent/pull/141#issuecomment-7293536451",
+  "nativeRuntime": "v22.23.3",
+  "productionLockUnchanged": true,
+  "checks": {
+    "baselineMutation": {
+      "exit": 1,
+      "failed": 1,
+      "passed": 10,
+      "failure": "forced-GC contender resolved unexpected with original lock.ts and revised test"
+    },
+    "focused": {
+      "exit": 0,
+      "tests": 11
+    },
+    "full": {
+      "exit": 0,
+      "suites": 186,
+      "tests": 3200,
+      "snapshots": 65,
+      "arguments": [
+        "--maxWorkers=2"
+      ]
+    },
+    "build": 0,
+    "format": 0,
+    "fallowAudit": {
+      "exit": 0,
+      "base": "origin/main",
+      "gate": "all"
+    },
+    "fallowCheck": 0
+  }
+}

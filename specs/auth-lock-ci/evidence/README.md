@@ -1,7 +1,8 @@
 # Credential-lock reproduction and verification
 
 Baseline: `9d0630ccb77d1e15682443c7b17b62e293e26cb0`.
-Corrected signed head: `8842f9f28dfa89da3ac43e509efe5532dbb8671f`.
+Initial corrected signed head: `8842f9f28dfa89da3ac43e509efe5532dbb8671f`.
+Current head after review nits: `be2d1745ddf21196a517bd5defc59d0d8a23601f`.
 Ready PR: https://github.com/esack7/propio-agent/pull/141.
 Both inputs use the same npm-shrinkwrap SHA-256 `07124a626b77c942369d378a67d7558407b3fc1da86d9a61ff3e97e5856d2235`, including `os-lock@2.0.0`.
 
@@ -43,3 +44,13 @@ The ready PR is for independent owner review. No automated factory approval is c
 ## GitHub handoff
 
 PR #141 is OPEN and ready for review at the corrected signed head. [CI run 46522312272](https://github.com/esack7/propio-agent/actions/runs/46522312272), attempt 1, passed all required checks on Ubuntu x64: Node 20, Node 24.10.0, Fallow, commit convention and the required aggregate. `pr-141.json` confirms the exact head; `pr-ci-46522312272.json` records every job and step. No merge has been performed.
+
+## Review nits at be2d1745
+
+[Review feedback](review-feedback.md) reports no blockers at 8842f9f. The owner requested fixing the nits immediately. The signed follow-up changes only the regression test: a native-delegating observer starts cancellation after an actual lock attempt settles, asserts an attempt occurred, and gives IPC waits context-specific messages. The PR description now limits exposure claims to the demonstrated unrooted operation. Production lock.ts is identical to the reviewed fix.
+
+`nits-regression-before.log` demonstrates the updated test still fails with the original lock.ts. `nits-native-checks.json` and logs record 186 suites / 3,200 tests / 65 snapshots, build, format, changed-file audit pinned to origin/main, and full Fallow passing. `docker-candidate-be2d1745.json` renews both Linux architectures at this exact head: 11 storage tests and independent exclusion/cancellation/killed-owner recovery probes pass on each, and the full ARM64 Linux suite passes all 3,200 tests with the same documented worker recycling. Earlier receipts remain historical evidence.
+
+Editing the PR description triggered run 46526481369 on the old 8842f9f head. It was cancelled before pushing the new head to conserve Actions minutes; `nits-superseded-ci.json` records the specific run and final cancellation. Run 46526597824 is the new-head CI validation. The separate pre-existing config/fileLock.ts finding is recorded in review-feedback.md and is outside this PR.
+
+[CI run 46526597824](https://github.com/esack7/propio-agent/actions/runs/46526597824), attempt 1, passes all required checks at be2d1745: Node 20, Node 24.10.0, Fallow, commit convention and required aggregate. `pr-141-be2d1745.json` confirms the ready PR, exact head and clarified description; `pr-ci-46526597824.json` records successful jobs and steps. Owner review and merge remain pending.

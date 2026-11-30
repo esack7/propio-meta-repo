@@ -1,0 +1,10 @@
+{
+  "node": "v24.10.0",
+  "arch": "arm64",
+  "platform": "linux",
+  "cpus": 2,
+  "release": "6.8.0-50-generic",
+  "memory": 2054631424,
+  "uid": 1000,
+  "source": "be2d1745ddf21196a517bd5defc59d0d8a23601f"
+}

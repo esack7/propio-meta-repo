@@ -1,0 +1,19 @@
+[
+  {
+    "reason": "Description-only run at superseded original head; new signed test commit will receive required CI.",
+    "run": {
+      "conclusion": "",
+      "createdAt": "2026-11-30T22:22:49Z",
+      "databaseId": 46526481369,
+      "headSha": "8842f9f28dfa89da3ac43e509efe5532dbb8671f",
+      "status": "in_progress"
+    },
+    "final": {
+      "attempt": 1,
+      "conclusion": "cancelled",
+      "headSha": "8842f9f28dfa89da3ac43e509efe5532dbb8671f",
+      "status": "completed",
+      "url": "https://github.com/esack7/propio-agent/actions/runs/46526481369"
+    }
+  }
+]
