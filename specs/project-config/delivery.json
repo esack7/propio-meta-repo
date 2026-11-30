@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "spec": "project-config",
+  "working_agreement": "Current authorization is specification/planning only: create and commit Phase 10 project-config with confirmed repository propio-agent. Do not create feature worktrees or branches, implement code, run the factory builder, push PRs or publish from this request. Preserve unrelated local meta-repo edits. Existing user preferences for subsequently authorized implementation are mixed factory (Codex gpt-6.1-sol builder, Claude claude-opus-5-5 reviewer) and the configured 12 build rounds; apply in-scope review fixes and ready-PR handoffs once implementation is requested. Owner has not authorized merging/closing this named spec or package publication. Ready-PR delivery uses run/resume; bin/factory complete project-config is used only after explicit owner authorization to merge and close this named spec. No paid provider probes, Bedrock work, cross-repo package changes or releases are required by this plan.",
+  "criteria": {
+    "resolution": "Explicit defaults, user settings, project settings, environment and CLI/application inputs resolve deterministically into one immutable snapshot with field-level origins. Scalars use CLI/application > environment > project > user > defaults. Missing optional files use documented defaults; arrays and named sections follow the merge rules in design.md. The workspace is fixed when the session starts, not inferred again from tool working directories.",
+    "validation": "Malformed JSON, unreadable present files, wrong types, unknown managed fields, invalid rules/paths and invalid limits fail with logical source file and JSON field path, without echoing private values. Every present file is validated before activation; an override cannot hide malformed settings or drop deny rules. Invalid numeric/boolean environment inputs are explicit errors rather than silent fallback. No provider authentication/network request, MCP child or tool runs after failed operational startup validation. Help, version and offline trace commands remain usable without valid operational configuration.",
+    "runtime": "The agent, tools and context limits consume the shared resolved runtime values. CLI/environment/application precedence and existing explicit constructor options remain compatible. User-only capture/approval controls cannot be enabled by a tracked project file. With no project settings, valid existing user settings and defaults preserve behavior; the old catch-and-ignore settings path is removed.",
+    "permissions": "Project settings may add ask/deny constraints but may not add allow rules, select an approval mode/preset, clear user rules or bypass the user permission ceiling. Deny > ask > allow remains source-independent, including under bypass and pending approval. User/project permissions are reread at turn/approval boundaries; a newly added deny is honored and malformed settings fail closed. Rule sources are visible to the user.",
+    "user-writes": "Always-allow and permission edit commands update only the user-owned store, atomically and with existing lock, cancellation, symlink and private-mode guarantees. Project constraints are read-only and never copied into user settings or silently removed by a user edit command. Unrelated user fields survive writes. Sandbox saves remain unavailable with an actionable host instruction.",
+    "discovery": "Skill roots come from the resolved configuration; declaring-file-relative paths, ordered precedence, duplicates and missing explicit roots have documented deterministic outcomes. Project-configured roots cannot escape the workspace through traversal or symlinks. Without configured roots, the existing project/user defaults and collision behavior remain. Existing user MCP configuration and enable/disable persistence use the shared source context without changing transport/auth behavior or copying credentials into a project file.",
+    "provenance": "Existing configuration snapshots/revision events gain a versioned settings fingerprint and logical per-field sources for the settings actually applied. Equivalent settings, key order and whitespace give the same fingerprint; effective runtime, permission or skill-root changes give a different one. Credentials, raw private MCP/provider files, arbitrary environment values, clock/random IDs and live connection state are excluded from this settings fingerprint and new trace payloads. Secret rotation alone does not change it. Old traces/sessions still load.",
+    "sandbox": "For supported mounted roots, native and sandbox runs apply equivalent runtime settings, skill roots and permission constraints, with host/container paths mapped consistently. The filtered user configuration view copies only permitted non-secret settings and skill content, preserving credential-directory exclusions, host ownership and read-only behavior. An unavailable external configured root fails clearly instead of silently loading a different set or mounting extra host paths. No automatic AWS credential forwarding is reintroduced.",
+    "reproduction": "A credential-free integration fixture using two independent home directories and checkouts demonstrates the same checked-in project behavior with distinct local credential sentinels, correct overrides and secret-free settings provenance. A project change takes effect at the documented lifecycle boundary. README and limits/configuration docs explain schema, precedence, migration, permission sources, sandbox behavior and the Phase 12 MCP boundary. All repository and criterion checks pass at reviewed commits."
+  },
+  "slices": [
+    {
+      "id": "config-resolver",
+      "repo": "propio-agent",
+      "depends_on": [],
+      "criteria": [
+        "resolution",
+        "validation"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "resolution": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/config/__tests__/projectConfig.test.ts"
+          ]
+        ],
+        "validation": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/config/__tests__/configurationValidation.test.ts",
+            "src/config/__tests__/runtimeConfig.test.ts"
+          ]
+        ]
+      },
+      "pr_title": "feat(config): resolve layered settings with validated sources",
+      "note": "Build the shared typed snapshot/source context with deterministic merge, validation and origins. Wire the existing user-only runtime compatibility adapter to avoid dead scaffolding; do not enable CLI automatic project discovery yet. Validate present files without echoing content. Preserve valid legacy no-project inputs and existing explicit application APIs."
+    },
+    {
+      "id": "project-permissions",
+      "repo": "propio-agent",
+      "depends_on": [
+        "config-resolver"
+      ],
+      "criteria": [
+        "permissions",
+        "user-writes"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "permissions": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/config/__tests__/projectPermissions.test.ts",
+            "src/policy/__tests__/engine.test.ts",
+            "src/__tests__/permissionsStartup.test.ts"
+          ]
+        ],
+        "user-writes": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/config/__tests__/projectPermissionWrites.test.ts",
+            "src/config/__tests__/permissionStore.test.ts"
+          ]
+        ]
+      },
+      "pr_title": "feat(config): apply project permission constraints",
+      "note": "Compose readonly project ask/deny with the user permission store through explicit snapshots. Deny/ask ordering applies across every source and pending approval; project settings cannot allow or select a preset. Keep all writes in the user store, preserve locks/cancellation/symlinks/private modes/unrelated keys and expose origins. Project discovery is not automatically active in CLI yet."
+    },
+    {
+      "id": "config-consumers",
+      "repo": "propio-agent",
+      "depends_on": [
+        "project-permissions"
+      ],
+      "criteria": [
+        "runtime",
+        "discovery"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "runtime": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/config/__tests__/configuredRuntime.test.ts",
+            "src/config/__tests__/runtimeConfig.test.ts"
+          ]
+        ],
+        "discovery": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/config/__tests__/configuredDiscovery.test.ts",
+            "src/skills/__tests__/loader.test.ts",
+            "src/mcp/__tests__/config.test.ts",
+            "src/mcp/__tests__/toolFilters.test.ts"
+          ]
+        ]
+      },
+      "pr_title": "feat(config): use resolved runtime and discovery settings",
+      "note": "Consume explicit resolved runtime/skill/MCP snapshots, keeping reusable policy/skills/protocol APIs filesystem-independent and old explicit constructor options compatible. Ordered skill roots replace only their own scope default; validate declared project roots against fixed workspace and their symlinks. Bridge existing user MCP configuration and persistence; do not implement project MCP servers, secret merging, new transports or credential changes. Keep project auto-discovery inactive until final integration."
+    },
+    {
+      "id": "trace-provenance",
+      "repo": "propio-agent",
+      "depends_on": [
+        "config-consumers"
+      ],
+      "criteria": [
+        "provenance"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "provenance": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/projectConfigTrace.test.ts"
+          ]
+        ]
+      },
+      "pr_title": "feat(config): trace effective settings identity",
+      "note": "Add the versioned canonical managed-settings fingerprint and logical source metadata to existing configuration trace/revision flow. Keep old overall fingerprint/revision identity semantics. Hash applied runtime/permission/skill settings, not raw private config/MCP/provider/auth/environment contents or runtime connection state. Credential rotation alone must not affect it; old journals remain readable. Apply permission refresh changes before affected operations without claiming unapplied runtime file edits took effect."
+    },
+    {
+      "id": "sandbox-config",
+      "repo": "propio-agent",
+      "depends_on": [
+        "trace-provenance"
+      ],
+      "criteria": [
+        "sandbox"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "sandbox": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/config/__tests__/sandboxConfiguration.test.ts",
+            "src/auth/openai/__tests__/sandboxLifetime.test.ts",
+            "src/permissions/__tests__/sandboxPaths.test.ts"
+          ],
+          [
+            "bash",
+            "-n",
+            "bin/propio-sandbox"
+          ]
+        ]
+      },
+      "pr_title": "feat(config): preserve layered settings in the sandbox",
+      "note": "Project config comes from the fixed mounted workspace; extend filtered user view only with validated nonsecret managed settings/allowed skills. Preserve private directory exclusions, symlink protections, subscription broker, host rule paths and read-only user writes. Validate supported root mappings; reject unavailable external roots rather than mounting extra host paths or silently omitting them. Use existing fake-process/Docker fixtures, not real Docker or paid calls; no AWS auto-forwarding."
+    },
+    {
+      "id": "cli-reproduction",
+      "repo": "propio-agent",
+      "depends_on": [
+        "sandbox-config"
+      ],
+      "criteria": [
+        "reproduction"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "reproduction": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/projectConfigStartup.test.ts",
+            "src/__tests__/projectConfigReproduction.test.ts",
+            "src/cli/__tests__/traceCommand.test.ts"
+          ]
+        ]
+      },
+      "pr_title": "feat(config): enable reproducible project configuration",
+      "note": "Now activate automatic workspace project-file discovery through one validated startup snapshot, after all consumers are ready. Gate provider authentication/model IO/MCP start/tools on successful validation, preserving early help/version/offline trace dispatch and explicit headless inputs. Use two independent home/checkouts with distinct dummy credential sentinels to prove project reproducibility and trace privacy. Document schema, precedence, rule/write sources, reload lifecycle, root constraints, native/sandbox behavior and Phase 12 MCP boundary. Replace README guidance that deletes the entire project .propio directory with a targeted legacy providers-file migration. Run full repo/focused checks and record reviewed-commit evidence; no live probes or publication."
+    }
+  ]
+}
