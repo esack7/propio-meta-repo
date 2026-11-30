@@ -1,0 +1,578 @@
+{
+  "spec": "provider-capabilities",
+  "verified": true,
+  "verified_slices": [
+    "capability-contract",
+    "cache-checkpoints",
+    "responses-caching",
+    "routed-caching",
+    "adapter-matrix",
+    "stable-agent-prefix",
+    "cache-usage",
+    "coverage-evidence",
+    "released-provider-adoption",
+    "bedrock-removal",
+    "bedrock-removal-adoption"
+  ],
+  "eligible_predecessors": [
+    "capability-contract",
+    "cache-checkpoints",
+    "responses-caching",
+    "routed-caching",
+    "adapter-matrix",
+    "stable-agent-prefix",
+    "cache-usage",
+    "coverage-evidence",
+    "released-provider-adoption",
+    "bedrock-removal",
+    "bedrock-removal-adoption"
+  ],
+  "total_slices": 11,
+  "waiting": {},
+  "issues": {},
+  "acceptance_gaps": [],
+  "evidence": {
+    "capability-contract": {
+      "merge": {
+        "head": "3969177bbdf42760e69a532e797c48b779341553",
+        "base": "main",
+        "commit": "e60bd12acf4106b210a226c3cdf95880dcbb5fd4",
+        "method": "pull_request",
+        "pr": 18
+      },
+      "criteria": {
+        "contract": {
+          "commit": "3969177bbdf42760e69a532e797c48b779341553",
+          "criterion": "Every built-in adapter describes tool calling, parallel tool calls, exposed reasoning, prompt caching, structured output and usage for the selected model and transport. Existing provider implementations, request callers and configurations remain usable. Unknown capability has an explicit consumer fallback.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/capabilityContract.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/capabilityContract.test.ts"
+        },
+        "options": {
+          "commit": "3969177bbdf42760e69a532e797c48b779341553",
+          "criterion": "A caller can request tool choice, a positive output-token limit and typed provider-specific options. Supported controls reach the selected wire API. Invalid values, mismatched options and unsupported explicit requests have actionable errors before submission. Omitted options preserve existing defaults.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/requestOptions.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/requestOptions.test.ts"
+        }
+      },
+      "packages": []
+    },
+    "cache-checkpoints": {
+      "merge": {
+        "head": "d3d6b757ee8c019f6cc20f54b7cc3ced12f9d2b7",
+        "base": "main",
+        "commit": "e3937ab699a653a92d81a207c98aa52f9fb0139a",
+        "method": "pull_request",
+        "pr": 19
+      },
+      "criteria": {
+        "checkpoints": {
+          "commit": "d3d6b757ee8c019f6cc20f54b7cc3ced12f9d2b7",
+          "criterion": "Anthropic Messages and eligible Bedrock Converse models receive a checkpoint at the last stable block. Fixtures cover model restrictions, changing runtime content and the native read/write counters.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/cacheCheckpoints.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/cacheCheckpoints.test.ts"
+        }
+      },
+      "packages": []
+    },
+    "responses-caching": {
+      "merge": {
+        "head": "40939b4aec7f5a6f5a184d72a02f9075ac72e9d3",
+        "base": "main",
+        "commit": "18805ee2f8346aaddcf14df2623dd67cbe5fabac",
+        "method": "pull_request",
+        "pr": 20
+      },
+      "criteria": {
+        "responses": {
+          "commit": "40939b4aec7f5a6f5a184d72a02f9075ac72e9d3",
+          "criterion": "OpenAI API, OpenAI ChatGPT-plan access and Meta each have independent request, continuation, capability and usage coverage. Supported OpenAI models can use automatic or explicit caching. Meta supports automatic prefixes and its documented routing and retention hints. The selected OpenAI account and billing mode survive a cache miss, rejection or retry.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/responsesCaching.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/responsesCaching.test.ts"
+        }
+      },
+      "packages": []
+    },
+    "routed-caching": {
+      "merge": {
+        "head": "d9593ae52b209d364736ff6e3e1015b31e915232",
+        "base": "main",
+        "commit": "c8daaee23fc0216e408f29cc14d397a449344073",
+        "method": "pull_request",
+        "pr": 21
+      },
+      "criteria": {
+        "routed": {
+          "commit": "d9593ae52b209d364736ff6e3e1015b31e915232",
+          "criterion": "Gemini, OpenRouter, xAI and Cloudflare each implement their applicable controls and reported metrics on Propio's actual transports. The matrix covers implicit reuse, explicit references or breakpoints, routing affinity, and unknown or changed upstream routes.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/routedCaching.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/routedCaching.test.ts"
+        }
+      },
+      "packages": []
+    },
+    "adapter-matrix": {
+      "merge": {
+        "head": "3c77e7968aa675933d406ab0e42994a6b9cf176f",
+        "base": "main",
+        "commit": "e56c51d5e661ecb93482305d560e03754ae20497",
+        "method": "pull_request",
+        "pr": 22
+      },
+      "criteria": {
+        "local": {
+          "commit": "3c77e7968aa675933d406ab0e42994a6b9cf176f",
+          "criterion": "Two Ollama instances with different explicit endpoints each reach their own endpoint under conflicting OLLAMA_HOST and IS_SANDBOX. Construction and use preserve process environment. The capability accurately describes available cache controls and measurements.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/ollamaEndpointIsolation.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/ollamaEndpointIsolation.test.ts"
+        },
+        "matrix": {
+          "commit": "3c77e7968aa675933d406ab0e42994a6b9cf176f",
+          "criterion": "A factory-driven coverage test and the providers README account for every adapter and OpenAI access mode. Each row identifies model/transport conditions, request controls, usage visibility and verified or experimental status with the scope of the evidence.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/adapterCacheMatrix.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/adapterCacheMatrix.test.ts"
+        }
+      },
+      "packages": []
+    },
+    "stable-agent-prefix": {
+      "merge": {
+        "head": "fc5777320b3022862bc0363dc317d4495bc4875a",
+        "base": "main",
+        "commit": "c115bca7ef8e8e848637713a0b912ddaf6cc5f9d",
+        "method": "pull_request",
+        "pr": 131
+      },
+      "criteria": {
+        "prefix": {
+          "commit": "fc5777320b3022862bc0363dc317d4495bc4875a",
+          "criterion": "Two production agent iterations separated by a tool result emit byte-identical stable instructions and unchanged tool definitions, even as runtime context changes. Changed instructions or tool schemas take effect on the next request. All routes retain instruction roles, current runtime context and prompt-budget behavior.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/stableAgentPrefix.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/stableAgentPrefix.test.ts"
+        }
+      },
+      "packages": [
+        {
+          "mode": "candidate",
+          "producer": "propio-providers",
+          "producer_commit": "e56c51d5e661ecb93482305d560e03754ae20497",
+          "consumer": "propio-agent",
+          "consumer_commit": "c115bca7ef8e8e848637713a0b912ddaf6cc5f9d",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "artifact_sha256": "d9616bf84f008570b83290fd07495ba35ba67a601815e0675a801eb97c81d9e5",
+          "installed_version": "0.1.4"
+        },
+        {
+          "mode": "published",
+          "producer": "propio-providers",
+          "producer_commit": "e56c51d5e661ecb93482305d560e03754ae20497",
+          "consumer": "propio-agent",
+          "consumer_commit": "c115bca7ef8e8e848637713a0b912ddaf6cc5f9d",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "installed_version": "0.7.0"
+        }
+      ]
+    },
+    "cache-usage": {
+      "merge": {
+        "head": "458542722b3bcd6b49b135245af94642036cb19a",
+        "base": "main",
+        "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+        "method": "pull_request",
+        "pr": 132
+      },
+      "criteria": {
+        "usage": {
+          "commit": "458542722b3bcd6b49b135245af94642036cb19a",
+          "criterion": "Per-attempt observed cache reads and writes survive streaming, retries, tracing and session /usage. A reported zero, a missing field and a positive count render distinctly, including when reading a legacy journal. Cache categories never inflate total tokens.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/sessionCacheUsage.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/sessionCacheUsage.test.ts"
+        }
+      },
+      "packages": [
+        {
+          "mode": "candidate",
+          "producer": "propio-providers",
+          "producer_commit": "e56c51d5e661ecb93482305d560e03754ae20497",
+          "consumer": "propio-agent",
+          "consumer_commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "artifact_sha256": "d9616bf84f008570b83290fd07495ba35ba67a601815e0675a801eb97c81d9e5",
+          "installed_version": "0.1.4"
+        },
+        {
+          "mode": "published",
+          "producer": "propio-providers",
+          "producer_commit": "e56c51d5e661ecb93482305d560e03754ae20497",
+          "consumer": "propio-agent",
+          "consumer_commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "installed_version": "0.7.0"
+        }
+      ]
+    },
+    "coverage-evidence": {
+      "merge": {
+        "head": "b266f4056017880271d8213cb2947e686f8cf477",
+        "base": "main",
+        "commit": "4c0ac74e76a1fd07c3bae0db40434f910968aa98",
+        "method": "pull_request",
+        "pr": 23
+      },
+      "criteria": {
+        "live-cache": {
+          "commit": "b266f4056017880271d8213cb2947e686f8cf477",
+          "criterion": "For the nine non-Bedrock access modes, a representative eligible model with observable cache reads shows a positive second-iteration read in a real tool turn and in the same session's /usage. For paths with unavailable counters, record the endpoint limitation and demonstrate unknown usage. Document skipped or unsuccessful live cases as pending. Bedrock live acceptance belongs to the separate bedrock-live criterion.",
+          "commands": [
+            [
+              "node",
+              "scripts/verify-phase9-evidence.mjs",
+              "live-non-bedrock",
+              "../../evidence/coverage-evidence/manifest.json"
+            ]
+          ],
+          "check": "Passed: node scripts/verify-phase9-evidence.mjs live-non-bedrock ../../evidence/coverage-evidence/manifest.json"
+        },
+        "outcomes": {
+          "commit": "b266f4056017880271d8213cb2947e686f8cf477",
+          "criterion": "Against a recorded pre-change baseline, Phase 6 reports on identical fixtures, schedules and selected model configuration show no reduction in per-task or overall pass rate. Credential-free scripted trials also pass.",
+          "commands": [
+            [
+              "node",
+              "scripts/verify-phase9-evidence.mjs",
+              "eval",
+              "../../evidence/coverage-evidence/manifest.json"
+            ]
+          ],
+          "check": "Passed: node scripts/verify-phase9-evidence.mjs eval ../../evidence/coverage-evidence/manifest.json"
+        }
+      },
+      "packages": []
+    },
+    "released-provider-adoption": {
+      "merge": {
+        "head": "4f078560efeeefed7df558a9e338b30e5fc415fa",
+        "base": "main",
+        "commit": "af48046b1540b3fcf715b2225e72c8a2bc683515",
+        "method": "pull_request",
+        "pr": 133
+      },
+      "criteria": {
+        "released-adoption": {
+          "commit": "4f078560efeeefed7df558a9e338b30e5fc415fa",
+          "criterion": "A normal agent install resolves the exact newly released provider package containing the reviewed cache-usage, ChatGPT-plan affinity and prepaid Cloudflare gateway repairs. package.json and npm-shrinkwrap.json agree; the registry artifact's version, integrity and producer provenance are recorded. Agent checks and packed/published package compatibility pass, and the documented gateway configuration is usable through the agent config path.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/config/__tests__/providersConfig.test.ts",
+              "src/__tests__/stableAgentPrefix.test.ts",
+              "src/__tests__/sessionCacheUsage.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/config/__tests__/providersConfig.test.ts src/__tests__/stableAgentPrefix.test.ts src/__tests__/sessionCacheUsage.test.ts"
+        }
+      },
+      "packages": [
+        {
+          "mode": "candidate",
+          "producer": "propio-providers",
+          "producer_commit": "4c0ac74e76a1fd07c3bae0db40434f910968aa98",
+          "consumer": "propio-agent",
+          "consumer_commit": "af48046b1540b3fcf715b2225e72c8a2bc683515",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "artifact_sha256": "f90dc86e7add58648d7931ce17678928b2d4036135418bac9d97e8341fae3d6d",
+          "installed_version": "0.1.4"
+        },
+        {
+          "mode": "published",
+          "producer": "propio-providers",
+          "producer_commit": "4c0ac74e76a1fd07c3bae0db40434f910968aa98",
+          "consumer": "propio-agent",
+          "consumer_commit": "af48046b1540b3fcf715b2225e72c8a2bc683515",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "installed_version": "0.8.0"
+        }
+      ]
+    },
+    "bedrock-removal": {
+      "merge": {
+        "head": "924d388de8520871b2d05f85139a23633dbacc60",
+        "base": "main",
+        "commit": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
+        "method": "pull_request",
+        "pr": 24
+      },
+      "criteria": {
+        "bedrock-removal": {
+          "commit": "924d388de8520871b2d05f85139a23633dbacc60",
+          "criterion": "Bedrock is removed from the provider public exports, config/options/factory/capability surfaces, adapter, active documentation and direct/transitive AWS SDK dependency. Legacy Bedrock configuration fails with an actionable migration error before I/O or billing fallback. Remaining provider behavior and Anthropic checkpoints retain coverage. The default live-evidence gate requires exactly the nine supported access modes, rejects missing/duplicate/unsupported rows and retains commit, tool-turn, cache/session and digest checks. Historical nine-mode evidence remains readable at its original pins and is not recertified as live validation of the removal commit.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/bedrockRemoval.test.ts",
+              "src/__tests__/phase9Evidence.test.ts",
+              "src/__tests__/cacheCheckpoints.test.ts",
+              "src/__tests__/adapterCacheMatrix.test.ts",
+              "src/__tests__/configValidation.test.ts",
+              "src/__tests__/requestOptions.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/bedrockRemoval.test.ts src/__tests__/phase9Evidence.test.ts src/__tests__/cacheCheckpoints.test.ts src/__tests__/adapterCacheMatrix.test.ts src/__tests__/configValidation.test.ts src/__tests__/requestOptions.test.ts"
+        }
+      },
+      "packages": []
+    },
+    "bedrock-removal-adoption": {
+      "merge": {
+        "head": "da81dd620c3320a2bae282e3357e91f4f68dbda2",
+        "base": "main",
+        "commit": "da6faae6d10f4fae71fb8e9b29836bdd3a5b2ba7",
+        "method": "pull_request",
+        "pr": 134
+      },
+      "criteria": {
+        "bedrock-removal-adoption": {
+          "commit": "da81dd620c3320a2bae282e3357e91f4f68dbda2",
+          "criterion": "The agent adopts the separately released Bedrock-free provider artifact with exact matching manifest/shrinkwrap version and recorded registry provenance. Remove Bedrock-only runtime branches, AWS credential hints and active provider examples/metadata while preserving other provider guidance, image handling, unknown cache counts and legacy session/trace readability. Legacy Bedrock config fails actionably. Full checks and packed/published compatibility pass at the exact producer and consumer commits; the installed package has no Bedrock adapter or AWS SDK runtime dependency.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/config/__tests__/providersConfig.test.ts",
+              "src/__tests__/providerGuidanceShape.test.ts",
+              "src/__tests__/commandImages.test.ts",
+              "src/__tests__/stableAgentPrefix.test.ts",
+              "src/__tests__/sessionCacheUsage.test.ts"
+            ],
+            [
+              "bash",
+              "-n",
+              "bin/propio-sandbox"
+            ],
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/sandboxDelegation.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/config/__tests__/providersConfig.test.ts src/__tests__/providerGuidanceShape.test.ts src/__tests__/commandImages.test.ts src/__tests__/stableAgentPrefix.test.ts src/__tests__/sessionCacheUsage.test.ts, bash -n bin/propio-sandbox, npm test -- --runInBand --runTestsByPath src/__tests__/sandboxDelegation.test.ts"
+        }
+      },
+      "packages": [
+        {
+          "mode": "candidate",
+          "producer": "propio-providers",
+          "producer_commit": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
+          "consumer": "propio-agent",
+          "consumer_commit": "da6faae6d10f4fae71fb8e9b29836bdd3a5b2ba7",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "artifact_sha256": "bafc15261b3d08fe58758ecca8d4a7f83e462d461967f0413c5073f71af7899d",
+          "installed_version": "0.1.4"
+        },
+        {
+          "mode": "published",
+          "producer": "propio-providers",
+          "producer_commit": "ed8304c88311d4b77bd27abae4a586d3de56c7da",
+          "consumer": "propio-agent",
+          "consumer_commit": "da6faae6d10f4fae71fb8e9b29836bdd3a5b2ba7",
+          "package": "@propio-ai/providers",
+          "node": "v22.23.3",
+          "npm": "10.9.9",
+          "checks": [
+            "build",
+            "test"
+          ],
+          "passed": true,
+          "installed_version": "0.9.0"
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "contract": [
+      "capability-contract"
+    ],
+    "options": [
+      "capability-contract"
+    ],
+    "checkpoints": [
+      "cache-checkpoints"
+    ],
+    "responses": [
+      "responses-caching"
+    ],
+    "routed": [
+      "routed-caching"
+    ],
+    "local": [
+      "adapter-matrix"
+    ],
+    "matrix": [
+      "adapter-matrix"
+    ],
+    "prefix": [
+      "stable-agent-prefix"
+    ],
+    "usage": [
+      "cache-usage"
+    ],
+    "live-cache": [
+      "coverage-evidence"
+    ],
+    "outcomes": [
+      "coverage-evidence"
+    ],
+    "released-adoption": [
+      "released-provider-adoption"
+    ],
+    "bedrock-removal": [
+      "bedrock-removal"
+    ],
+    "bedrock-removal-adoption": [
+      "bedrock-removal-adoption"
+    ]
+  }
+}

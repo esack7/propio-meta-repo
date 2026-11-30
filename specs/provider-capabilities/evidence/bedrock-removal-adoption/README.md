@@ -31,3 +31,9 @@ The owner decides merging PR134. Whole-spec verification and fresh integrated-co
 ## Final ready-PR confirmation
 
 The PR is open and ready. Its GitHub head, description pin and saved Claude approval all match `da81dd620c3320a2bae282e3357e91f4f68dbda2`. [Post-description CI run 46347756806](https://github.com/esack7/propio-agent/actions/runs/46347756806) passed both Node test jobs, Fallow, commit convention and `required`. The [handoff receipt](handoff.json) records the new run identity, edit timestamp and reviewer rationale. This supersedes the original pre-comment handoff and leaves the owner merge decision outstanding.
+
+## Merge and whole-spec verification
+
+PR134 merged at `da6faae6d10f4fae71fb8e9b29836bdd3a5b2ba7`, with exact reviewed-head proof for `da81dd620c3320a2bae282e3357e91f4f68dbda2`; the reviewed and integrated source trees match. [Main build](https://github.com/esack7/propio-agent/actions/runs/46349153704) passed. Fresh [packed-candidate](merged-candidate-package.json) and [published0.9.0](merged-published-package.json) build/test checks both passed at that integrated consumer commit against producer `ed8304c88311d4b77bd27abae4a586d3de56c7da`.
+
+The factory [verified all11/11 slices](merged-verification.json), with no waiting items, issues or acceptance gaps. [Merge receipt](merge.json) retains the source proof and main CI. Historical ready-PR records above describe the prior handoff; this section records its verified merge. Worktrees remain present until close-spec is requested. No AWS live validation is pending; Bedrock reintroduction requires a separate future provider addition.

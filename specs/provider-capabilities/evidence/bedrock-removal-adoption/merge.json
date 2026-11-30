@@ -1,0 +1,150 @@
+{
+  "pr": {
+    "baseRefName": "main",
+    "headRefOid": "da81dd620c3320a2bae282e3357e91f4f68dbda2",
+    "mergeCommit": {
+      "oid": "da6faae6d10f4fae71fb8e9b29836bdd3a5b2ba7"
+    },
+    "mergedAt": "2026-11-30T03:46:29Z",
+    "state": "MERGED",
+    "url": "https://github.com/esack7/propio-agent/pull/134"
+  },
+  "merge_proof": {
+    "head": "da81dd620c3320a2bae282e3357e91f4f68dbda2",
+    "base": "main",
+    "commit": "da6faae6d10f4fae71fb8e9b29836bdd3a5b2ba7",
+    "method": "pull_request",
+    "pr": 134
+  },
+  "reviewed_and_integrated_source_trees_match": true,
+  "main_ci": {
+    "conclusion": "success",
+    "createdAt": "2026-11-30T03:46:31Z",
+    "event": "push",
+    "headSha": "da6faae6d10f4fae71fb8e9b29836bdd3a5b2ba7",
+    "jobs": [
+      {
+        "completedAt": "2026-11-30T03:48:05Z",
+        "conclusion": "success",
+        "databaseId": 141618391850,
+        "name": "package candidate",
+        "startedAt": "2026-11-30T03:46:35Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-30T03:46:37Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-30T03:46:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:46:41Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 2,
+            "startedAt": "2026-11-30T03:46:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:46:44Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "number": 3,
+            "startedAt": "2026-11-30T03:46:41Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:46:57Z",
+            "conclusion": "success",
+            "name": "Run npm ci",
+            "number": 4,
+            "startedAt": "2026-11-30T03:46:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:47:02Z",
+            "conclusion": "success",
+            "name": "Run npm run format:check",
+            "number": 5,
+            "startedAt": "2026-11-30T03:46:57Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:47:05Z",
+            "conclusion": "success",
+            "name": "Run npm run build",
+            "number": 6,
+            "startedAt": "2026-11-30T03:47:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:47:56Z",
+            "conclusion": "success",
+            "name": "Run npm test",
+            "number": 7,
+            "startedAt": "2026-11-30T03:47:05Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:47:57Z",
+            "conclusion": "success",
+            "name": "Run npm run fallow:check",
+            "number": 8,
+            "startedAt": "2026-11-30T03:47:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:48:01Z",
+            "conclusion": "success",
+            "name": "Build inspectable package candidate",
+            "number": 9,
+            "startedAt": "2026-11-30T03:47:57Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:48:02Z",
+            "conclusion": "success",
+            "name": "Upload package candidate",
+            "number": 10,
+            "startedAt": "2026-11-30T03:48:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:48:04Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "number": 19,
+            "startedAt": "2026-11-30T03:48:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:48:04Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "number": 20,
+            "startedAt": "2026-11-30T03:48:04Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T03:48:04Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "startedAt": "2026-11-30T03:48:04Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/esack7/propio-agent/actions/runs/46349153704/job/141618391850"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/esack7/propio-agent/actions/runs/46349153704"
+  },
+  "whole_spec_verified": true,
+  "verified_slices": 11,
+  "total_slices": 11,
+  "verifiedAt": "2026-11-30T03:52:10.309956+00:00",
+  "remaining": "No acceptance or delivery gaps. Worktrees retained for separately requested cleanup. Agent package publication was not part of this authorization."
+}

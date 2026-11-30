@@ -23,3 +23,7 @@ On 2026-11-29, the owner moved postponed Bedrock live validation into the additi
 ## Current scope decision
 
 The owner replaced Bedrock deferral with removal. The historical paragraph above and original slice deliverables describe earlier commits, not current requirements. The unstarted validation plan is retained in [the retired plan](follow-ups/bedrock-validation-retired.json); it is no longer an acceptance prerequisite. Run `bedrock-removal` with the mixed profile and a ready PR. After owner merge and separately authorized provider publication, run `bedrock-removal-adoption` with the same profile. Preserve the nine verified slices and all receipt pins. No AWS calls or infrastructure cleanup. Verify both removal slices before certifying Phase 9; no AWS approval is required.
+
+## Verification complete
+
+All11 delivery slices are verified after PR134 merged at `da6faae6d10f4fae71fb8e9b29836bdd3a5b2ba7`. Main CI and fresh packed/published provider compatibility checks passed at the integrated consumer commit; published mode installed providers0.9.0. See [final verification and merge evidence](evidence/bedrock-removal-adoption/merge.json). There are no acceptance gaps or AWS access prerequisites. Historical live receipts retain their original commit/model pins; no new paid probes were needed for removal. Worktree cleanup remains a separate close-spec milestone.
