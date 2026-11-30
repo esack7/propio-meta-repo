@@ -1,0 +1,168 @@
+{
+  "mode": "cloudflare",
+  "kind": "real-model",
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "authMode": "api-key",
+  "providersCommit": "b266f4056017880271d8213cb2947e686f8cf477",
+  "configurationIdentity": "6c7d7585504423d59230d4796d6437335b5d4d6dbcf92b1239f975d591eca810",
+  "counterVisibility": "observable",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-30T00:11:25.456Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.1.4",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "success",
+    "reason": "second_request_hit",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:85faa4b9-92b2-4644-b353-289cdf75630d",
+    "attempts": [
+      {
+        "requestId": "tool-turn:2f7d8d29-d602-488e-ae6d-d34c67f526f7",
+        "attemptId": "286afc58-78c2-425b-9302-98c12ef4133c",
+        "attemptNumber": 1,
+        "actualModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "requestedModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 10334,
+          "outputTokens": 45,
+          "cacheReadInputTokens": 10240,
+          "totalTokens": 10379
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "complete"
+        }
+      },
+      {
+        "requestId": "tool-turn:85faa4b9-92b2-4644-b353-289cdf75630d",
+        "attemptId": "672442b7-2b2c-49a4-97bd-a0efd198fc32",
+        "attemptNumber": 1,
+        "actualModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "requestedModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 10375,
+          "outputTokens": 3,
+          "cacheReadInputTokens": 10304,
+          "totalTokens": 10378
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "unavailable",
+          "totalTokens": "complete"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "endpointClass": "chat_completions",
+        "attemptId": "286afc58-78c2-425b-9302-98c12ef4133c"
+      },
+      {
+        "actualModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "endpointClass": "chat_completions",
+        "attemptId": "672442b7-2b2c-49a4-97bd-a0efd198fc32"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 10375,
+        "outputTokens": 3,
+        "cacheReadInputTokens": 10304,
+        "totalTokens": 10378
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "complete"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 20709,
+        "outputTokens": 48,
+        "cacheReadInputTokens": 20544,
+        "totalTokens": 20757
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "unavailable",
+        "totalTokens": "complete"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 20709 (complete)",
+      "outputTokens: 48 (complete)",
+      "cacheReadInputTokens: 20544 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 20757 (complete)",
+      "inputTokens: 20709 (complete)",
+      "outputTokens: 48 (complete)",
+      "cacheReadInputTokens: 20544 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 20757 (complete)",
+      "inputTokens: 20709 (complete)",
+      "outputTokens: 48 (complete)",
+      "cacheReadInputTokens: 20544 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 20757 (complete)",
+      "inputTokens: 10334 (complete)",
+      "outputTokens: 45 (complete)",
+      "cacheReadInputTokens: 10240 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 10379 (complete)",
+      "inputTokens: 10375 (complete)",
+      "outputTokens: 3 (complete)",
+      "cacheReadInputTokens: 10304 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 10378 (complete)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": 20544,
+    "read": 20544
+  },
+  "promptVariant": "structured-reference-384-records-with-stable-tool-reminder",
+  "testParameters": {
+    "probePrefixTokens": 8192,
+    "referenceRecords": 384,
+    "providerOptions": {
+      "provider": "cloudflare",
+      "sessionAffinity": "phase9-current-factory"
+    }
+  },
+  "gatewayId": "propio",
+  "diagnostics": [],
+  "artifact": {
+    "providersCommit": "b266f4056017880271d8213cb2947e686f8cf477",
+    "sha256": "f90dc86e7add58648d7931ce17678928b2d4036135418bac9d97e8341fae3d6d",
+    "kind": "npm-pack",
+    "agentCommit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f"
+  }
+}

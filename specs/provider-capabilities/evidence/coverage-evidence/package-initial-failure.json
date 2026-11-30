@@ -1,0 +1,18 @@
+{
+  "mode": "candidate",
+  "producer": "propio-providers",
+  "producer_commit": "b266f4056017880271d8213cb2947e686f8cf477",
+  "consumer": "propio-agent",
+  "consumer_commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+  "package": "@propio-ai/providers",
+  "node": "v22.23.3",
+  "npm": "10.9.9",
+  "checks": [
+    "build",
+    "test"
+  ],
+  "passed": false,
+  "artifact_sha256": "f90dc86e7add58648d7931ce17678928b2d4036135418bac9d97e8341fae3d6d",
+  "installed_version": "0.1.4",
+  "error": "FAIL src/mcp/__tests__/boundary.test.ts (47.845 s)\n  \u25cf disables a pending connection and cleans up its child\n\n    Fixture did not reach expected state\n\n      91 |   while (!check()) {\n      92 |     if (Date.now() >= deadline)\n    > 93 |       throw new Error(\"Fixture did not reach expected state\");\n         |             ^\n      94 |     await new Promise((resolve) => setTimeout(resolve, 10));\n      95 |   }\n      96 | }\n\n      at waitFor (src/mcp/__tests__/boundary.test.ts:93:13)\n      at Object.<anonymous> (src/mcp/__tests__/boundary.test.ts:456:3)\n\n\nSummary of all failing tests\nFAIL src/mcp/__tests__/boundary.test.ts (47.845 s)\n  \u25cf disables a pending connection and cleans up its child\n\n    Fixture did not reach expected state\n\n      91 |   while (!check()) {\n      92 |     if (Date.now() >= deadline)\n    > 93 |       throw new Error(\"Fixture did not reach expected state\");\n         |             ^\n      94 |     await new Promise((resolve) => setTimeout(resolve, 10));\n      95 |   }\n      96 | }\n\n      at waitFor (src/mcp/__tests__/boundary.test.ts:93:13)\n      at Object.<anonymous> (src/mcp/__tests__/boundary.test.ts:456:3)\n\n\nTest Suites: 1 failed, 175 passed, 176 total\nTests:       1 failed, 3064 passed, 3065 total\nSnapshots:   65 passed, 65 total\nTime:        55.459 s\nRan all test suites."
+}

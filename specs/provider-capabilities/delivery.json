@@ -564,8 +564,9 @@
           ]
         ]
       },
-      "note": "Continue current slice with nine non-Bedrock access modes and paired outcomes; deferred Bedrock is a separate blocked slice. Preserve repairs at34446ac and the pending interleaved-attempt check. Freeze next signed candidate, collect exact-commit evidence in evidence/coverage-evidence, then complete mixed checks/review and authorized ready PR.",
-      "start_order": 8
+      "note": "Frozen candidate b266f4056017880271d8213cb2947e686f8cf477 now passes nine-mode scoped live evidence and scripted/real-model outcomes (8/8 each, zero regression). Evidence and exact SHA256 manifest: evidence/coverage-evidence/README.md and manifest.json. Eight observed cache hits; Ollama completed with unknown cache counters. All674 provider tests/build/format/Fallow pass. Exact packed consumer build/test passed unchanged retry after one MCP child-startup fixture timeout; both reports retained. Bedrock remains in the additional blocked bedrock-validation slice. Resume checks and Claude review of the frozen candidate; ready PR already authorized, publication/merge require owner action.",
+      "start_order": 8,
+      "pr_title": "feat: verify provider caching and support prepaid Cloudflare gateways"
     },
     {
       "id": "bedrock-validation",

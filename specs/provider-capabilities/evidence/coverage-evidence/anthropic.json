@@ -1,0 +1,168 @@
+{
+  "mode": "anthropic",
+  "kind": "real-model",
+  "model": "claude-sonnet-5",
+  "authMode": "api-key",
+  "providersCommit": "b266f4056017880271d8213cb2947e686f8cf477",
+  "configurationIdentity": "803bbd5be06352fc0ed08c0c2098420b12c31f12cc4d597ef8a2470b376efa6d",
+  "counterVisibility": "observable",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-30T00:11:27.090Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.1.4",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "success",
+    "reason": "second_request_hit",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:05f81f2f-2f79-4dbd-a28f-75fe4c74bc7e",
+    "attempts": [
+      {
+        "requestId": "tool-turn:fb869e42-4e2a-460c-8643-249ecc11f442",
+        "attemptId": "04171480-4a25-4fa7-9790-bf49ba5c4937",
+        "attemptNumber": 1,
+        "actualModel": "claude-sonnet-5",
+        "requestedModel": "claude-sonnet-5",
+        "endpointClass": "messages",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 100,
+          "outputTokens": 32,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 14274,
+          "reasoningTokens": 0
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "complete",
+          "reasoningTokens": "complete",
+          "totalTokens": "unavailable"
+        }
+      },
+      {
+        "requestId": "tool-turn:05f81f2f-2f79-4dbd-a28f-75fe4c74bc7e",
+        "attemptId": "6b6bb735-ddc1-43bf-87d1-0caee8e204ff",
+        "attemptNumber": 1,
+        "actualModel": "claude-sonnet-5",
+        "requestedModel": "claude-sonnet-5",
+        "endpointClass": "messages",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 146,
+          "outputTokens": 4,
+          "cacheReadInputTokens": 14274,
+          "cacheWriteInputTokens": 0,
+          "reasoningTokens": 0
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "complete",
+          "reasoningTokens": "complete",
+          "totalTokens": "unavailable"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "claude-sonnet-5",
+        "endpointClass": "messages",
+        "attemptId": "04171480-4a25-4fa7-9790-bf49ba5c4937"
+      },
+      {
+        "actualModel": "claude-sonnet-5",
+        "endpointClass": "messages",
+        "attemptId": "6b6bb735-ddc1-43bf-87d1-0caee8e204ff"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 146,
+        "outputTokens": 4,
+        "cacheReadInputTokens": 14274,
+        "cacheWriteInputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "complete",
+        "reasoningTokens": "complete",
+        "totalTokens": "unavailable"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 246,
+        "outputTokens": 36,
+        "cacheReadInputTokens": 14274,
+        "cacheWriteInputTokens": 14274,
+        "reasoningTokens": 0
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "complete",
+        "reasoningTokens": "complete",
+        "totalTokens": "unavailable"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 246 (complete)",
+      "outputTokens: 36 (complete)",
+      "cacheReadInputTokens: 14274 (complete)",
+      "cacheWriteInputTokens: 14274 (complete)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: 246 (complete)",
+      "outputTokens: 36 (complete)",
+      "cacheReadInputTokens: 14274 (complete)",
+      "cacheWriteInputTokens: 14274 (complete)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: 246 (complete)",
+      "outputTokens: 36 (complete)",
+      "cacheReadInputTokens: 14274 (complete)",
+      "cacheWriteInputTokens: 14274 (complete)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: 100 (complete)",
+      "outputTokens: 32 (complete)",
+      "cacheReadInputTokens: 0 (complete)",
+      "cacheWriteInputTokens: 14274 (complete)",
+      "totalTokens: unknown (unavailable)",
+      "inputTokens: 146 (complete)",
+      "outputTokens: 4 (complete)",
+      "cacheReadInputTokens: 14274 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: unknown (unavailable)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": 14274,
+    "read": 14274
+  },
+  "promptVariant": "structured-reference-384-records-with-stable-tool-reminder",
+  "testParameters": {
+    "probePrefixTokens": 8192,
+    "referenceRecords": 384,
+    "providerOptions": null
+  },
+  "diagnostics": [],
+  "artifact": {
+    "providersCommit": "b266f4056017880271d8213cb2947e686f8cf477",
+    "sha256": "f90dc86e7add58648d7931ce17678928b2d4036135418bac9d97e8341fae3d6d",
+    "kind": "npm-pack",
+    "agentCommit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f"
+  }
+}

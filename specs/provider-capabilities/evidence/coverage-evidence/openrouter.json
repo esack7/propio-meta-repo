@@ -1,0 +1,187 @@
+{
+  "mode": "openrouter",
+  "kind": "real-model",
+  "model": "moonshotai/kimi-k2.6",
+  "authMode": "api-key",
+  "providersCommit": "b266f4056017880271d8213cb2947e686f8cf477",
+  "configurationIdentity": "bc4ecce14e2e3961a23deebad503a3ac3358b02984f5de690e596094026c9102",
+  "counterVisibility": "observable",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-30T00:11:21.193Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.1.4",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "success",
+    "reason": "second_request_hit",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:413a81c1-7595-4693-a91e-bba0c691d03b",
+    "attempts": [
+      {
+        "requestId": "tool-turn:fce78c5b-2988-4be9-a114-cef4cb158c84",
+        "attemptId": "7f56618f-ff24-4ca2-8daa-ee049a96d742",
+        "attemptNumber": 1,
+        "actualModel": "moonshotai/kimi-k2.6",
+        "requestedModel": "moonshotai/kimi-k2.6",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 10104,
+          "outputTokens": 63,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "reasoningTokens": 49,
+          "totalTokens": 10167
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "complete",
+          "reasoningTokens": "complete",
+          "totalTokens": "complete"
+        }
+      },
+      {
+        "requestId": "tool-turn:413a81c1-7595-4693-a91e-bba0c691d03b",
+        "attemptId": "b4a37c70-59bd-45cc-9460-1e01090b5970",
+        "attemptNumber": 1,
+        "actualModel": "moonshotai/kimi-k2.6",
+        "requestedModel": "moonshotai/kimi-k2.6",
+        "endpointClass": "chat_completions",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 10189,
+          "outputTokens": 45,
+          "cacheReadInputTokens": 10096,
+          "cacheWriteInputTokens": 0,
+          "reasoningTokens": 42,
+          "totalTokens": 10234
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "complete",
+          "reasoningTokens": "complete",
+          "totalTokens": "complete"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "moonshotai/kimi-k2.6",
+        "upstreamProvider": "Crusoe",
+        "endpointClass": "chat_completions",
+        "attemptId": "7f56618f-ff24-4ca2-8daa-ee049a96d742"
+      },
+      {
+        "actualModel": "moonshotai/kimi-k2.6",
+        "endpointClass": "chat_completions",
+        "attemptId": "7f56618f-ff24-4ca2-8daa-ee049a96d742"
+      },
+      {
+        "actualModel": "moonshotai/kimi-k2.6",
+        "upstreamProvider": "Crusoe",
+        "endpointClass": "chat_completions",
+        "attemptId": "b4a37c70-59bd-45cc-9460-1e01090b5970"
+      },
+      {
+        "actualModel": "moonshotai/kimi-k2.6",
+        "endpointClass": "chat_completions",
+        "attemptId": "b4a37c70-59bd-45cc-9460-1e01090b5970"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 10189,
+        "outputTokens": 45,
+        "cacheReadInputTokens": 10096,
+        "cacheWriteInputTokens": 0,
+        "reasoningTokens": 42,
+        "totalTokens": 10234
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "complete",
+        "reasoningTokens": "complete",
+        "totalTokens": "complete"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 20293,
+        "outputTokens": 108,
+        "cacheReadInputTokens": 10096,
+        "cacheWriteInputTokens": 0,
+        "reasoningTokens": 91,
+        "totalTokens": 20401
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "complete",
+        "reasoningTokens": "complete",
+        "totalTokens": "complete"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 20293 (complete)",
+      "outputTokens: 108 (complete)",
+      "cacheReadInputTokens: 10096 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 20401 (complete)",
+      "inputTokens: 20293 (complete)",
+      "outputTokens: 108 (complete)",
+      "cacheReadInputTokens: 10096 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 20401 (complete)",
+      "inputTokens: 20293 (complete)",
+      "outputTokens: 108 (complete)",
+      "cacheReadInputTokens: 10096 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 20401 (complete)",
+      "inputTokens: 10104 (complete)",
+      "outputTokens: 63 (complete)",
+      "cacheReadInputTokens: 0 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 10167 (complete)",
+      "inputTokens: 10189 (complete)",
+      "outputTokens: 45 (complete)",
+      "cacheReadInputTokens: 10096 (complete)",
+      "cacheWriteInputTokens: 0 (complete)",
+      "totalTokens: 10234 (complete)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": 10096,
+    "read": 10096
+  },
+  "promptVariant": "structured-reference-384-records-with-stable-tool-reminder",
+  "testParameters": {
+    "probePrefixTokens": 8192,
+    "referenceRecords": 384,
+    "providerOptions": {
+      "provider": "openrouter",
+      "sessionId": "phase9-current-factory"
+    }
+  },
+  "diagnostics": [],
+  "artifact": {
+    "providersCommit": "b266f4056017880271d8213cb2947e686f8cf477",
+    "sha256": "f90dc86e7add58648d7931ce17678928b2d4036135418bac9d97e8341fae3d6d",
+    "kind": "npm-pack",
+    "agentCommit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f"
+  }
+}

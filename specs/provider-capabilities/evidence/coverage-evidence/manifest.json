@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "scope": "non-bedrock",
+  "deferred": {
+    "bedrock": {
+      "slice": "bedrock-validation",
+      "reason": "Owner moved live Bedrock validation to a separate deferred slice while AWS zero-quota support case179599373400756 is pending."
+    }
+  },
+  "providersCommit": "b266f4056017880271d8213cb2947e686f8cf477",
+  "agentCommit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+  "baselineAgentCommit": "d999d01f0f16d042684cb9f997a03be854a85c5e",
+  "notBefore": "2026-11-30T00:09:13+00:00",
+  "live": [
+    {
+      "path": "anthropic.json",
+      "sha256": "524a8fc891bdd57bfb17334fec20450fb9afc5ce5cdc59bb0ff023d0baf7d1dc"
+    },
+    {
+      "path": "ollama.json",
+      "sha256": "5a54d6e0022064a7c11772215dba6f68fbb0dd82a289730514531f9a3ba4b4b6"
+    },
+    {
+      "path": "openrouter.json",
+      "sha256": "01ff96af6dcd862dc431e37d833cc4e81a6ffc58b18d9e6adc52a04a9a74eae4"
+    },
+    {
+      "path": "openai-api.json",
+      "sha256": "0673b7799e51c84b253086a6f2b53fd42da9a990c08957e9841403eecc568140"
+    },
+    {
+      "path": "openai-plan.json",
+      "sha256": "78338cbd825e2ffeccb14b59597af16cfd45cf71d4fbdadcbb67cc943a696acd"
+    },
+    {
+      "path": "meta.json",
+      "sha256": "da8622912608708b87ab75443c3f5822b041c055f61fac40d6ec41ad98ea1174"
+    },
+    {
+      "path": "gemini.json",
+      "sha256": "ed0b3bd3e7c8d7decfaca3496403c921908a3472dc119e892a3cbd605a00cb2d"
+    },
+    {
+      "path": "xai.json",
+      "sha256": "977489870fea1883022160f38219640101ff7aff47b13db5dc8131ed6994f52a"
+    },
+    {
+      "path": "cloudflare.json",
+      "sha256": "93262bc0067526787a58f99cbd10e9d12284113128627622abce1aed70b0b6c7"
+    }
+  ],
+  "eval": [
+    {
+      "path": "scripted-pair.json",
+      "sha256": "a4769737c0bed5b7f491a14b491fabc03ad9a6db5a9895b6fe3f6056f400a53b"
+    },
+    {
+      "path": "real-model-pair.json",
+      "sha256": "d6b5dad17a44578700b9506ef1d2ede3307d6eadfb08ad46c2aae07b7c1a04bc"
+    }
+  ]
+}

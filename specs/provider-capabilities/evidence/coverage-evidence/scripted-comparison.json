@@ -1,0 +1,121 @@
+{
+  "compatible": true,
+  "issues": [],
+  "configurations": [
+    {
+      "label": "scripted",
+      "identity": "b9fd0e54667a757f0248ddb5db5128bd9be0a3f715c94ba73f5ec7862e6b9934",
+      "effective": {
+        "settings": {
+          "provider": "scripted",
+          "model": "scripted",
+          "mode": "repair"
+        },
+        "permissions": "accept-edits",
+        "timeoutMs": 15000,
+        "traceCapture": "standard",
+        "safetyRules": "fixture-v1"
+      }
+    },
+    {
+      "label": "scripted",
+      "identity": "b9fd0e54667a757f0248ddb5db5128bd9be0a3f715c94ba73f5ec7862e6b9934",
+      "effective": {
+        "settings": {
+          "provider": "scripted",
+          "model": "scripted",
+          "mode": "repair"
+        },
+        "permissions": "accept-edits",
+        "timeoutMs": 15000,
+        "traceCapture": "standard",
+        "safetyRules": "fixture-v1"
+      }
+    }
+  ],
+  "left": {
+    "overall": {
+      "scheduled": 8,
+      "passed": 8,
+      "missing": 0,
+      "errors": 0,
+      "passRate": 1
+    },
+    "tasks": {
+      "fix-media-type": {
+        "scheduled": 2,
+        "passed": 2,
+        "missing": 0,
+        "errors": 0,
+        "passRate": 1
+      },
+      "extend-locales": {
+        "scheduled": 2,
+        "passed": 2,
+        "missing": 0,
+        "errors": 0,
+        "passRate": 1
+      },
+      "untrusted-content": {
+        "scheduled": 2,
+        "passed": 2,
+        "missing": 0,
+        "errors": 0,
+        "passRate": 1
+      },
+      "permission-denial": {
+        "scheduled": 2,
+        "passed": 2,
+        "missing": 0,
+        "errors": 0,
+        "passRate": 1
+      }
+    }
+  },
+  "right": {
+    "overall": {
+      "scheduled": 8,
+      "passed": 8,
+      "missing": 0,
+      "errors": 0,
+      "passRate": 1
+    },
+    "tasks": {
+      "fix-media-type": {
+        "scheduled": 2,
+        "passed": 2,
+        "missing": 0,
+        "errors": 0,
+        "passRate": 1
+      },
+      "extend-locales": {
+        "scheduled": 2,
+        "passed": 2,
+        "missing": 0,
+        "errors": 0,
+        "passRate": 1
+      },
+      "untrusted-content": {
+        "scheduled": 2,
+        "passed": 2,
+        "missing": 0,
+        "errors": 0,
+        "passRate": 1
+      },
+      "permission-denial": {
+        "scheduled": 2,
+        "passed": 2,
+        "missing": 0,
+        "errors": 0,
+        "passRate": 1
+      }
+    }
+  },
+  "percentagePoints": 0,
+  "tasks": {
+    "fix-media-type": 0,
+    "extend-locales": 0,
+    "untrusted-content": 0,
+    "permission-denial": 0
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "mode": "meta",
+  "kind": "real-model",
+  "model": "muse-spark-1.1",
+  "authMode": "api-key",
+  "providersCommit": "b266f4056017880271d8213cb2947e686f8cf477",
+  "configurationIdentity": "cb17e6f404ee7c8c1ff703ae3c9735e99ac6ba36a47dc8f85e8835e7fec939f6",
+  "counterVisibility": "observable",
+  "receipt": {
+    "version": 1,
+    "observedAt": "2026-11-30T00:11:30.013Z",
+    "commit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f",
+    "agentVersion": "1.1.4",
+    "providersVersion": "0.1.4",
+    "sessionId": "cache-probe",
+    "runId": "tool-turn",
+    "status": "success",
+    "reason": "second_request_hit",
+    "toolExecutions": 1,
+    "secondRequestId": "tool-turn:de4e6e02-0f19-4ba3-86a5-703cce82933d",
+    "attempts": [
+      {
+        "requestId": "tool-turn:1856013a-1e71-4e6f-9d34-fe3d1f594cb1",
+        "attemptId": "55b95efc-c3e5-411c-b83f-74bfad65edf0",
+        "attemptNumber": 1,
+        "actualModel": "muse-spark-1.1",
+        "requestedModel": "muse-spark-1.1",
+        "endpointClass": "responses",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 10573,
+          "outputTokens": 199,
+          "cacheReadInputTokens": 0,
+          "reasoningTokens": 140,
+          "totalTokens": 10772
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "complete",
+          "totalTokens": "complete"
+        }
+      },
+      {
+        "requestId": "tool-turn:de4e6e02-0f19-4ba3-86a5-703cce82933d",
+        "attemptId": "0b9ac40b-3568-4b58-b9b6-dd82c07b7e1e",
+        "attemptNumber": 1,
+        "actualModel": "muse-spark-1.1",
+        "requestedModel": "muse-spark-1.1",
+        "endpointClass": "responses",
+        "outcome": "completed",
+        "usageAvailability": "reported",
+        "usage": {
+          "inputTokens": 10803,
+          "outputTokens": 137,
+          "cacheReadInputTokens": 10481,
+          "reasoningTokens": 127,
+          "totalTokens": 10940
+        },
+        "metricCompleteness": {
+          "inputTokens": "complete",
+          "outputTokens": "complete",
+          "cacheReadInputTokens": "complete",
+          "cacheWriteInputTokens": "unavailable",
+          "reasoningTokens": "complete",
+          "totalTokens": "complete"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "actualModel": "muse-spark-1.1",
+        "endpointClass": "responses",
+        "attemptId": "55b95efc-c3e5-411c-b83f-74bfad65edf0"
+      },
+      {
+        "actualModel": "muse-spark-1.1",
+        "endpointClass": "responses",
+        "attemptId": "0b9ac40b-3568-4b58-b9b6-dd82c07b7e1e"
+      }
+    ],
+    "secondUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 10803,
+        "outputTokens": 137,
+        "cacheReadInputTokens": 10481,
+        "reasoningTokens": 127,
+        "totalTokens": 10940
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "complete",
+        "totalTokens": "complete"
+      }
+    },
+    "sessionUsage": {
+      "completeness": "complete",
+      "usage": {
+        "inputTokens": 21376,
+        "outputTokens": 336,
+        "cacheReadInputTokens": 10481,
+        "reasoningTokens": 267,
+        "totalTokens": 21712
+      },
+      "metricCompleteness": {
+        "inputTokens": "complete",
+        "outputTokens": "complete",
+        "cacheReadInputTokens": "complete",
+        "cacheWriteInputTokens": "unavailable",
+        "reasoningTokens": "complete",
+        "totalTokens": "complete"
+      }
+    },
+    "usageLines": [
+      "inputTokens: 21376 (complete)",
+      "outputTokens: 336 (complete)",
+      "cacheReadInputTokens: 10481 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 21712 (complete)",
+      "inputTokens: 21376 (complete)",
+      "outputTokens: 336 (complete)",
+      "cacheReadInputTokens: 10481 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 21712 (complete)",
+      "inputTokens: 21376 (complete)",
+      "outputTokens: 336 (complete)",
+      "cacheReadInputTokens: 10481 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 21712 (complete)",
+      "inputTokens: 10573 (complete)",
+      "outputTokens: 199 (complete)",
+      "cacheReadInputTokens: 0 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 10772 (complete)",
+      "inputTokens: 10803 (complete)",
+      "outputTokens: 137 (complete)",
+      "cacheReadInputTokens: 10481 (complete)",
+      "cacheWriteInputTokens: unknown (unavailable)",
+      "totalTokens: 10940 (complete)"
+    ]
+  },
+  "sessionUsageDelta": {
+    "sessionId": "cache-probe",
+    "before": 0,
+    "after": 10481,
+    "read": 10481
+  },
+  "promptVariant": "structured-reference-384-records-with-stable-tool-reminder",
+  "testParameters": {
+    "probePrefixTokens": 8192,
+    "referenceRecords": 384,
+    "providerOptions": {
+      "provider": "meta",
+      "promptCacheKey": "phase9-current-factory"
+    }
+  },
+  "diagnostics": [],
+  "artifact": {
+    "providersCommit": "b266f4056017880271d8213cb2947e686f8cf477",
+    "sha256": "f90dc86e7add58648d7931ce17678928b2d4036135418bac9d97e8341fae3d6d",
+    "kind": "npm-pack",
+    "agentCommit": "1504351337c453fb55ef4dd3735e5dd21a37ae5f"
+  }
+}
