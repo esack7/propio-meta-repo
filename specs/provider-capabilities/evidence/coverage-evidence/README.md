@@ -51,3 +51,7 @@ node scripts/verify-phase9-evidence.mjs eval ../../evidence/coverage-evidence/ma
 ```
 
 `manifest.json` pins every sanitized artifact by SHA-256 and explicitly names the sole Bedrock deferral.
+
+## Review handoff
+
+[Providers PR #23](https://github.com/esack7/propio-providers/pull/23) is ready at the frozen commit. [Claude source/test approval](https://github.com/esack7/propio-providers/pull/23#issuecomment-7265150363) records that external evidence was outside its file-access boundary. Operator handoff assertions checked the exact manifest pins, all eight positive rows and Ollama as the sole unavailable row. [Post-description CI](https://github.com/esack7/propio-providers/actions/runs/46328176832) passed at the reviewed SHA. The owner decides merging; source repairs remain unpublished and Bedrock remains deferred. See `handoff.json` for the final observed state.

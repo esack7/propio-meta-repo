@@ -46,3 +46,13 @@ The implementation has credential-free Bedrock request, checkpoint, usage and se
 ## Acceptance impact
 
 Bedrock has its own `bedrock-live` criterion and blocked `bedrock-validation` slice. The current `coverage-evidence` slice can pass its explicitly scoped nine-mode live gate and outcome comparison checks. The default full live gate still requires Bedrock, and Phase 9 cannot be described as fully verified until this additional slice is verified. Existing successful provider observations keep their original commit and model pins.
+
+## Review carry-forward
+
+Claude approved the current source in [providers PR #23](https://github.com/esack7/propio-providers/pull/23#issuecomment-7265150363), with these non-blocking items to assess when preparing the Bedrock validation change:
+
+- Bind validation to the expected producer commit, rather than relying only on agreement between records and the supplied manifest. The current operator handoff independently confirmed providers `b266f4056017880271d8213cb2947e686f8cf477` and agent `1504351337c453fb55ef4dd3735e5dd21a37ae5f`.
+- Restrict unavailable-counter declarations to documented endpoint limitations. Ollama is the sole unavailable row in the current nine-mode evidence; all other rows have positive, complete second-request reads. The Bedrock-only gate already requires an observable hit.
+- Update the README matrix for only the tested model/mode combinations, linking receipts at their original commit pins, and move the Phase 9/gateway sections before License. The current source README deliberately underclaims live verification while the frozen-candidate evidence lives in the meta repo.
+
+The current immutable evidence and package failure/retry reports are in [coverage-evidence](../evidence/coverage-evidence/README.md). These review notes do not authorize resuming the deferred AWS probe.

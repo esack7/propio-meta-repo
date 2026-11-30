@@ -1,0 +1,22 @@
+{
+  "reviewedCommit": "b266f4056017880271d8213cb2947e686f8cf477",
+  "pr": "https://github.com/esack7/propio-providers/pull/23",
+  "readyForReview": true,
+  "reviewer": {
+    "agent": "claude",
+    "model": "claude-opus-5-5",
+    "comment": "https://github.com/esack7/propio-providers/pull/23#issuecomment-7265150363",
+    "scope": "Source and tests; external receipts unavailable to reviewer. Operator verified exact pins and only-Ollama unavailable counters."
+  },
+  "ci": {
+    "databaseId": 46328176832,
+    "headSha": "b266f4056017880271d8213cb2947e686f8cf477",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-11-30T00:19:12Z",
+    "url": "https://github.com/esack7/propio-providers/actions/runs/46328176832"
+  },
+  "postDescriptionEdit": true,
+  "remainingSlice": "bedrock-validation",
+  "wholeSpecVerified": false
+}
