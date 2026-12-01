@@ -25,7 +25,9 @@ independently review one prepared slice locally. Resume with `bin/factory resume
 Use `--ready-pr` for a CI-checked PR ready for review, or `--draft-pr` for a draft. Choose `claude`, `codex`, or
 `mixed` for the agent roles. To advance eligible slices across repositories, use
 `bin/factory run <spec>` after each merge. Use `bin/factory verify <spec> --json`
-for current merge, criterion, and package evidence across the whole spec. [Factory guide](docs/software-factory.md)
+for current merge, criterion, and package evidence across the whole spec.
+Use `bin/factory complete <spec>` to authorize merging its reviewed PRs, advancing
+its remaining slices, and closing its worktrees after acceptance and default-branch CI pass. [Factory guide](docs/software-factory.md)
 
 ## Prerequisites
 

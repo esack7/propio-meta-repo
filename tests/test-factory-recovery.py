@@ -17,7 +17,10 @@ GH = '''#!/usr/bin/env python3
 import json, os, signal, subprocess, sys
 from pathlib import Path
 args = sys.argv[1:]
-if args[:2] == ["api", "graphql"]:
+if args[:1] == ["api"] and args[1] != "graphql":
+    path, = [arg for arg in args if arg.startswith("repos/owner/")]
+    origin = Path(os.environ["FIXTURE_ORIGIN"]).with_name(path.split("/")[2] + ".git")
+elif args[:2] == ["api", "graphql"]:
     assert "--paginate" not in args and "--slurp" not in args
     assert args[args.index("--hostname") + 1] == "github.example"
     node_id, = [arg[3:] for arg in args if arg.startswith("id=")]
@@ -41,7 +44,73 @@ def remote_head(branch):
 comments_file = state.with_suffix(".comments")
 comments = json.loads(comments_file.read_text()) if comments_file.exists() else []
 viewer = os.environ.get("GH_VIEWER", "first-account")
-if args[:2] == ["api", "graphql"]:
+if args[:2] == ["api", "graphql"] and any("expectedHeadOid:" in arg for arg in args):
+    pr = json.loads(state.read_text())
+    head = remote_head(pr["headRefName"])
+    assert "head=" + head in args and not pr["isDraft"]
+    if any("enqueuePullRequest" in arg for arg in args):
+        assert os.environ.get("QUEUE")
+        pr["queued"] = True
+    else:
+        assert "method=SQUASH" in args
+        # Squash into a distinct integration commit on the configured base.
+        commit = subprocess.check_output(["git", "--git-dir", origin, "commit-tree", head + "^{tree}",
+                                          "-p", remote_head("main"), "-m", "Squash PR"], text=True).strip()
+        pr.update(state="MERGED", mergeCommit={"oid": commit})
+        subprocess.run(["git", "--git-dir", origin, "update-ref", "refs/heads/main", commit], check=True)
+    state.write_text(json.dumps(pr))
+    if os.environ.get("KILL_AFTER_MERGE"):
+        os.kill(os.getppid(), signal.SIGKILL)
+    print('{"data":{}}')
+elif args[:2] == ["api", "graphql"] and any("mergeStateStatus" in arg for arg in args):
+    pr = json.loads(state.read_text())
+    if pr.get("queued") and os.environ.get("DRAIN_QUEUE"):
+        head = remote_head(pr["headRefName"])
+        subprocess.run(["git", "--git-dir", origin, "update-ref", "refs/heads/main", head], check=True)
+        pr.update(state="MERGED", queued=False, mergeCommit={"oid": head})
+        state.write_text(json.dumps(pr))
+    pr.update(headRefOid=remote_head(pr["headRefName"]), lastEditedAt=None,
+              isMergeQueueEnabled=bool(os.environ.get("QUEUE")), isInMergeQueue=pr.get("queued", False),
+              reviewDecision=os.environ.get("DECISION"), mergeStateStatus=os.environ.get("MERGE_STATE", "CLEAN"),
+              repository=dict(nameWithOwner="owner/"+origin.stem, squashMergeAllowed=True, mergeCommitAllowed=True, rebaseMergeAllowed=True))
+    print(json.dumps(dict(data=dict(node=pr))))
+elif args[:1] == ["api"] and "graphql" not in args:
+    pr = json.loads(state.read_text())
+    head = remote_head(pr["headRefName"])
+    assert "head_sha="+head in args and "event=pull_request" in args
+    run_id = 2 if pr.get("edited") and not os.environ.get("OLD_RUN_ONLY") else 1
+    row = dict(id=run_id, head_sha=head, event="pull_request", name="CI",
+               pull_requests=[dict(number=17)], created_at="2099-01-01T00:00:00Z",
+               status="completed", conclusion="success", html_url=target+"/actions/runs/"+str(run_id))
+    if run_id == 2 and os.environ.get("FAIL_FINAL"):
+        row["conclusion"] = "failure"
+    print(json.dumps(dict(workflow_runs=[row])))
+elif args[:2] == ["run", "list"]:
+    base = args[args.index("--branch")+1]
+    head = args[args.index("--commit")+1]
+    assert base == "main" and head == remote_head(base)
+    assert args[args.index("--workflow")+1] == "main-build.yml"
+    event = args[args.index("--event")+1]
+    assert event == "push"
+    row = dict(databaseId=93, attempt=1, headSha=head, headBranch=base, event=event,
+               status="completed", conclusion="success", url=target+"/actions/runs/93")
+    if os.environ.get("POST_MERGE") == "failure":
+        row["conclusion"] = "failure"
+    if os.environ.get("POST_MERGE") == "wrong-head":
+        row["headSha"] = "0" * 40
+    if os.environ.get("POST_MERGE") == "advance":
+        commit = subprocess.check_output(["git", "--git-dir", origin, "commit-tree", head+"^{tree}",
+                                          "-p", head, "-m", "Advance base"], text=True).strip()
+        subprocess.run(["git", "--git-dir", origin, "update-ref", "refs/heads/main", commit], check=True)
+    print(json.dumps([row]))
+elif args[:2] == ["run", "view"]:
+    print(json.dumps(dict(jobs=[dict(name="required", conclusion="success")])))
+elif args[:2] == ["pr", "edit"]:
+    assert args[args.index("--body-file")+1] == "-"
+    pr = json.loads(state.read_text())
+    pr.update(body=sys.stdin.read(), edited=True)
+    state.write_text(json.dumps(pr))
+elif args[:2] == ["api", "graphql"]:
     last_page = "endCursor=next-page" in args
     assert last_page or not any(arg.startswith("endCursor=") for arg in args)
     page = dict(nodes=comments if last_page else [],
@@ -79,6 +148,9 @@ elif args[:2] == ["pr", "view"]:
         outcome = os.environ.get("CI_RESULT", "SUCCESS") if origin.name == "a.git" else "SUCCESS"
         pr["statusCheckRollup"] = [dict(__typename="CheckRun", name="required", workflowName="CI",
             status="COMPLETED", conclusion=outcome)] if outcome != "missing" else []
+        if os.environ.get("OPTIONAL_PENDING"):
+            pr["statusCheckRollup"].append(dict(__typename="CheckRun", name="scan",
+                workflowName="scan", status="IN_PROGRESS"))
         if os.environ.get("DUPLICATE_CHECK"):
             pr["statusCheckRollup"].insert(0, dict(pr["statusCheckRollup"][0], conclusion="FAILURE"))
             pr["statusCheckRollup"].append(dict(__typename="CheckRun", name="external", workflowName=None,
@@ -110,7 +182,7 @@ elif args[:2] == ["pr", "create"]:
     base = args[args.index("--base")+1]
     head = remote_head(branch)
     state.write_text(json.dumps(dict(number=17, url=target+"/pull/17", state="OPEN",
-        isDraft=True, isCrossRepository=False, headRefOid=head, headRefName=branch, baseRefName=base)))
+        isDraft=True, body=body, isCrossRepository=False, headRefOid=head, headRefName=branch, baseRefName=base)))
     if os.environ.get("KILL_AFTER_CREATE"):
         os.kill(os.getppid(), signal.SIGKILL)
     print(target+"/pull/17")
@@ -143,6 +215,7 @@ class RecoveryTests(FactoryFixture):
         self.env.update(FAKE_PR=str(self.pr), FIXTURE_ORIGIN=str(self.base / "a.git"))
         self.shim("gh", GH)
         cfg = json.loads(self.cfg_path.read_text())
+        cfg["post_merge_workflows"].update({r: {"workflow": "main-build.yml", "event": "push"} for r in ("a", "b")})
         cfg["ready_checks"]["a"] = ["CI / required"]
         self.cfg_path.write_text(json.dumps(cfg))
 
@@ -166,6 +239,135 @@ class RecoveryTests(FactoryFixture):
         binary = Path(__file__).resolve().parents[1] / "bin/factory"
         return self.call("sh", "-c", 'export FIXTURE_RUNNER_PID=$$; exec "$@"', "sh", binary,
                          "run", "example", "--slice", "first", *options, ok=ok, cwd=self.root)
+
+    def test_complete_resumes_after_merge_and_closes_dependent_spec(self):
+        self.data["slices"].append(dict(self.slice("second", "b", ["first"]),
+                                       factory_checks=self.data["slices"][0]["factory_checks"]))
+        self.save()
+        cfg = json.loads(self.cfg_path.read_text())
+        cfg["repo_checks"]["b"] = []
+        cfg["ready_checks"]["b"] = ["CI / required"]
+        self.cfg_path.write_text(json.dumps(cfg))
+        self.env["KILL_AFTER_MERGE"] = "1"
+        self.factory("complete", ok=False)
+        self.reload()
+        self.assertEqual(json.loads(self.pr.read_text())["state"], "MERGED")
+        self.assertEqual([s["status"] for s in self.data["slices"]], ["review", "planned"])
+        del self.env["KILL_AFTER_MERGE"]
+        self.assertIn("Closed spec example", self.factory("complete"))
+        self.reload()
+        self.assertEqual([s["status"] for s in self.data["slices"]], ["verified", "verified"])
+        for s in self.data["slices"]:
+            self.assertFalse(self.wt(s["repo"]).exists())
+            self.assertEqual(self.git(self.ref(s["repo"]), "rev-parse", s["branch"]), s["merge_evidence"]["head"])
+        self.assertIn("Closed spec example", self.factory("complete"))
+        calls = self.pr.with_suffix(".calls").read_text()
+        self.assertEqual(calls.count("mergePullRequest(input:"), 1)
+        self.assertNotIn('["pr", "edit"', calls)
+        for row in self.data["slices"]:
+            self.assertNotEqual(row["merge_evidence"]["head"], row["merge_evidence"]["commit"])
+
+    def test_complete_waits_for_final_ci_and_review_then_resumes_queue(self):
+        self.start_run("--ready-pr")
+        cfg = json.loads(self.cfg_path.read_text())
+        cfg["timeout_seconds"] = 1
+        self.cfg_path.write_text(json.dumps(cfg))
+        self.env["OLD_RUN_ONLY"] = "1"
+        self.assertIn("still waiting for CI / required", self.factory("complete", ok=False))
+        del self.env["OLD_RUN_ONLY"]
+        self.env["FAIL_FINAL"] = "1"
+        self.assertIn("failure on", self.factory("complete", ok=False))
+        del self.env["FAIL_FINAL"]
+        self.env["DECISION"] = "REVIEW_REQUIRED"
+        self.assertIn("REVIEW_REQUIRED", self.factory("complete", ok=False))
+        self.assertNotIn("mergePullRequest(input:", self.pr.with_suffix(".calls").read_text())
+        del self.env["DECISION"]
+        self.env.update(MERGE_STATE="UNSTABLE", OPTIONAL_PENDING="1")
+        self.assertIn("remaining PR checks", self.factory("complete", ok=False))
+        del self.env["MERGE_STATE"]
+        del self.env["OPTIONAL_PENDING"]
+        self.env["QUEUE"] = "1"
+        self.assertIn("still waiting for the merge queue", self.factory("complete", ok=False))
+        self.assertTrue(self.wt().is_dir())
+        self.env["DRAIN_QUEUE"] = "1"
+        self.assertIn("Closed spec example", self.factory("complete"))
+        self.assertEqual(self.pr.with_suffix(".calls").read_text().count("enqueuePullRequest(input:"), 1)
+
+    def test_complete_requires_green_integrated_build_before_cleanup(self):
+        self.env["POST_MERGE"] = "failure"
+        self.assertIn("post-merge CI finished with failure", self.factory("complete", ok=False))
+        self.reload()
+        self.assertEqual(self.data["slices"][0]["status"], "verified")
+        cfg = json.loads(self.cfg_path.read_text())
+        cfg["timeout_seconds"] = 1
+        self.cfg_path.write_text(json.dumps(cfg))
+        self.env["POST_MERGE"] = "wrong-head"
+        self.assertIn("still waiting for push run", self.factory("complete", ok=False))
+        self.env["POST_MERGE"] = "advance"
+        self.assertIn("main changed after post-merge CI", self.factory("complete", ok=False))
+        self.assertTrue(self.wt().is_dir())
+        del self.env["POST_MERGE"]
+        self.assertIn("Closed spec example", self.factory("complete"))
+        receipt = json.loads((self.directory / ".factory-runs/.complete.json").read_text())
+        self.assertEqual(receipt["post_merge_builds"]["a"]["headSha"], self.git(self.ref(), "rev-parse", "origin/main"))
+        self.assertEqual(self.pr.with_suffix(".calls").read_text().count("mergePullRequest(input:"), 1)
+
+    def test_complete_reviews_clean_advanced_head(self):
+        self.start_run("--ready-pr")
+        # Advance main independently, then update the PR with that integration.
+        seed = self.seeds["a"]
+        (seed / "unrelated.txt").write_text("other work")
+        self.git(seed, "add", "unrelated.txt")
+        self.git(seed, "commit", "-m", "Unrelated main change")
+        self.git(seed, "push", "origin", "main")
+        integrated_base = self.git(seed, "rev-parse", "HEAD")
+        pr = json.loads(self.pr.read_text())
+        branch = pr["headRefName"]
+        self.git(seed, "fetch", "origin", branch)
+        self.git(seed, "checkout", "-b", branch, "FETCH_HEAD")
+        (seed / "README.md").write_text("Explain greeting format.")
+        self.git(seed, "commit", "-am", "Document greeting")
+        self.git(seed, "merge", "--no-edit", "main")
+        self.git(seed, "push", "origin", branch)
+        head = self.git(seed, "rev-parse", "HEAD")
+        self.crash_git("merge")
+        self.factory("complete", ok=False)
+        self.assertEqual(self.journal()["phase"], "renew-review")
+        self.reload()
+        # Simulate an independent delivery edit between the crash and recovery.
+        self.data["slices"].append(self.slice("other", "b"))
+        self.save()
+        self.factory("resume", "--slice", "first", "--ready-pr")
+        self.assertEqual(self.journal()["base"], integrated_base)
+        self.reload()
+        self.data["slices"].pop()
+        self.save()
+        self.assertIn("Closed spec example", self.factory("complete"))
+        self.assertEqual(self.journal()["approval"]["head"], head)
+        self.assertEqual(len(json.loads(self.pr.with_suffix(".comments").read_text())), 2)
+        self.assertIn(f"Reviewed commit: `{head}`", json.loads(self.pr.read_text())["body"])
+
+    def test_complete_reports_dirty_cleanup_and_retries_without_merging_again(self):
+        # The spec selected a second repository with no slices. Its worktree
+        # participates in the normal two-phase close preflight.
+        user_file = self.wt("b") / "manual-notes"
+        user_file.write_text("retain this work")
+        self.assertIn("working tree is not clean", self.factory("complete", ok=False))
+        self.reload()
+        self.assertEqual(self.data["slices"][0]["status"], "verified")
+        self.assertTrue(self.wt("a").is_dir())
+        self.assertEqual(user_file.read_text(), "retain this work")
+        user_file.unlink()
+        self.assertIn("Closed spec example", self.factory("complete"))
+        self.assertEqual(self.pr.with_suffix(".calls").read_text().count("mergePullRequest(input:"), 1)
+
+    def test_complete_accepts_omitted_optional_keys_and_rejects_bad_profile(self):
+        del self.data["slices"][0]["branch"]
+        del self.data["slices"][0]["pr"]
+        self.save()
+        self.assertIn("unknown profile", self.factory("complete", "--profile", "mixd", ok=False))
+        self.assertFalse((self.directory / ".factory-runs/.complete.json").exists())
+        self.assertIn("Closed spec example", self.factory("complete"))
 
     def test_interrupted_unregistered_checkout(self):
         self.crash_git("checkout")
@@ -638,6 +840,121 @@ if os.environ.get("BAD_RESULT"):'''))
         self.assertIn("--adopt-edits", self.factory("resume", ok=False))
         self.factory("resume", "--adopt-edits")
         self.assertEqual(self.git(self.wt(), "show", "HEAD:partial.txt"), "legacy edit")
+
+
+class CompletionDescriptionTests(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "factory"))
+        import completion
+        self.module = completion
+
+    def test_description_replaces_owned_section_preserving_prose_and_size(self):
+        c = self.module
+        s = {"id": "first", "criteria": ["a1"], "evidence": {"a1": {"check": "passed"}}}
+        criteria = {"a1": "behavior"}
+        a = c.reviewed_description(s, criteria, "a" * 40, "Old rationale")
+        pr = {"body": "Maintainer intro\n\n" + a + "\n\nMaintainer footer", "url": "https://example/pr/1"}
+        b = c.final_body(pr, "spec", s, criteria, "b" * 40,
+                         "Reviewed commit: quoted\n" + "é" * 70000, "https://example/review/B", a)
+        self.assertLessEqual(len(b.encode()), 65536)
+        self.assertIn("Maintainer intro", b)
+        self.assertIn("Maintainer footer", b)
+        self.assertNotIn("Old rationale", b)
+        self.assertEqual(len(c.REVIEW_LINE.findall(b)), 1)
+        pr["body"] = b
+        self.assertEqual(b, c.final_body(pr, "spec", s, criteria, "b" * 40,
+                                        "Reviewed commit: quoted\n" + "é" * 70000, "https://example/review/B", a))
+
+    def test_current_section_is_final_and_quoted_markers_are_literal(self):
+        c = self.module
+        s = {"id": "first", "criteria": ["a1"], "evidence": {"a1": {"check": "passed"}}}
+        rationale = "Use `" + c.SECTION_END + "`\n```\n" + c.SECTION_START + "\n```"
+        body = c.reviewed_description(s, {"a1": "behavior"}, "a"*40, rationale)
+        pr = {"body": "\n  " + body + "\n  ", "url": "https://example/pr/1"}
+        for _ in range(5):
+            self.assertEqual(body, c.final_body(pr, "spec", s, {"a1": "behavior"},
+                                              "a"*40, rationale, "https://example/review", None))
+        self.assertEqual(body.count(c.SECTION_START), 1)
+        self.assertEqual(body.count(c.SECTION_END), 1)
+        pr["body"] = body.replace(c.SECTION_END, "") + "\nmaintainer note"
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            c.final_body(pr, "spec", s, {"a1": "behavior"}, "a"*40, rationale, "url", None)
+
+    def test_clock_skew_does_not_reject_new_github_run(self):
+        from unittest.mock import patch
+        c = self.module
+        row = dict(id=2, created_at="2026-01-01T00:00:01Z", status="completed", conclusion="success")
+        edit = dict(previous={"CI": 1}, started="2099-01-01T00:00:00Z")
+        with patch.object(c, "run", return_value='{"jobs":[{"name":"required","conclusion":"success"}]}'):
+            self.assertEqual(c.check_workflows("repo", {"lastEditedAt": "2026-01-01T00:00:00Z"},
+                                             ["CI / required"], {"CI": row}, edit), [])
+
+    def test_merge_poll_recovers_from_stale_state_and_concurrent_merge(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        c = self.module
+        pr = dict(state="OPEN", isDraft=False, isCrossRepository=False, number=1,
+                  headRefName="slice", headRefOid="a"*40, baseRefName="main",
+                  reviewDecision=None, isInMergeQueue=False, url="https://example/pr/1",
+                  mergeStateStatus="UNSTABLE", isMergeQueueEnabled=False, body="current")
+        d = SimpleNamespace(spec="spec", repos={"repo": {"url": "target", "default": "main"}})
+        st = dict(head="a"*40, ready_checks=[], ci_timeout=10, expected={"criteria": {}}, review_comment_url="url")
+        j = SimpleNamespace(state=st)
+        s = {"repo": "repo", "branch": "slice", "pr": 1}
+        # The last optional check completed after the first PR state lookup.
+        with patch.object(c, "graphql", side_effect=[{"node": pr}, {"node": dict(pr, mergeStateStatus="CLEAN")},
+                                                    {"node": dict(pr, state="MERGED")}]), \
+                patch.object(c, "lookup", return_value=dict(pr, statusCheckRollup=[])), \
+                patch.object(c, "final_body", return_value="current"), patch.object(c, "wait_for"):
+            c.merge_reviewed(d, j, s, {"url": pr["url"], "id": "id"}, "", lambda: None)
+        # Another actor merged the PR while its check rollup was being fetched.
+        with patch.object(c, "graphql", side_effect=[{"node": pr}, {"node": dict(pr, state="MERGED")}]), \
+                patch.object(c, "lookup", return_value=dict(pr, state="MERGED", statusCheckRollup=[])), \
+                patch.object(c, "final_body", return_value="current"), patch.object(c, "wait_for"):
+            c.merge_reviewed(d, j, s, {"url": pr["url"], "id": "id"}, "", lambda: None)
+
+    def test_inconsistent_pr_responses_observe_polling_deadline(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        c = self.module
+        pr = dict(state="OPEN", isDraft=False, isCrossRepository=False, number=1,
+                  headRefName="slice", headRefOid="a"*40, baseRefName="main",
+                  reviewDecision=None, isInMergeQueue=False, url="https://example/pr/1",
+                  mergeStateStatus="UNSTABLE", isMergeQueueEnabled=False, body="current")
+        d = SimpleNamespace(spec="spec", repos={"repo": {"url": "target", "default": "main"}})
+        st = dict(head="a"*40, ready_checks=[], ci_timeout=1, expected={"criteria": {}}, review_comment_url="url")
+        j = SimpleNamespace(state=st)
+        s = {"repo": "repo", "branch": "slice", "pr": 1}
+        for changed in (dict(pr, state="MERGED"), dict(pr, headRefOid="b"*40)):
+            with self.subTest(change=changed), \
+                    patch.object(c, "graphql", return_value={"node": pr}), \
+                    patch.object(c, "lookup", return_value=dict(changed, statusCheckRollup=[])), \
+                    patch.object(c, "final_body", return_value="current"), \
+                    patch.object(c.time, "monotonic", side_effect=[0, 2]), \
+                    patch.object(c.time, "sleep") as sleep:
+                with self.assertRaisesRegex(ValueError, "still waiting for consistent PR head"):
+                    c.merge_reviewed(d, j, s, {"url": pr["url"], "id": "id"}, "", lambda: None)
+                sleep.assert_not_called()
+        with patch.object(c, "graphql", side_effect=[{"node": pr}, {"node": dict(pr, mergeStateStatus="CLEAN")}]), \
+                patch.object(c, "lookup", return_value=dict(pr, statusCheckRollup=[])), \
+                patch.object(c, "final_body", return_value="current"), \
+                patch.object(c.time, "monotonic", side_effect=[0, 2]):
+            with self.assertRaisesRegex(ValueError, "still waiting for consistent GitHub mergeability"):
+                c.merge_reviewed(d, j, s, {"url": pr["url"], "id": "id"}, "", lambda: None)
+
+    def test_queue_field_lag_is_confirmed_before_reporting_removal(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        c = self.module
+        pr = dict(state="OPEN", isDraft=False, isCrossRepository=False, number=1,
+                  headRefName="slice", headRefOid="a"*40, baseRefName="main",
+                  reviewDecision=None, isInMergeQueue=True, url="https://example/pr/1")
+        states = [pr, dict(pr, isInMergeQueue=False), dict(pr, state="MERGED")]
+        d = SimpleNamespace(repos={"repo": {"url": "target", "default": "main"}})
+        j = SimpleNamespace(state={"head": "a"*40, "ready_checks": ["CI / required"], "ci_timeout": 10})
+        with patch.object(c, "graphql", side_effect=[{"node": p} for p in states]), patch.object(c, "wait_for") as wait:
+            c.merge_reviewed(d, j, {"repo": "repo", "branch": "slice", "pr": 1}, {"url": pr["url"], "id": "id"}, "", lambda: None)
+            self.assertEqual(wait.call_count, 2)
 
 
 class WorkerLeaseTests(unittest.TestCase):

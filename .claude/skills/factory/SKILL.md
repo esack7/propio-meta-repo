@@ -20,6 +20,12 @@ after preparation and after each merge. Use `bin/factory verify <spec> [--json]`
 to reconcile current merges, package compatibility and acceptance across the
 spec. Report any blocked dependency and the outstanding action.
 
+When the user authorizes merging the planned PRs and closing one named spec,
+run `bin/factory complete <spec> [--profile <profile>]`. Rerun the same
+command after an interruption. It verifies GitHub integration and acceptance
+before starting dependent slices and requires successful default-branch test runs at the integrated tips before normal close.
+Report a required review, release, scope change, or other blocker to the user.
+
 Use the preview to explain missing prerequisites. Preserve the working
 agreement and report the command's handoff, evidence, and any blocker.
 When `--ready-pr` returns, apply the
