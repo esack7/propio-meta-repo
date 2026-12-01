@@ -2,7 +2,15 @@
 
 [delivery.json](delivery.json) owns slice order, dependencies, checks and commit-specific evidence. [Requirements](requirements.md) define acceptance and the [design](design.md) describes the implementation and risk fixtures.
 
-| Proposed PR | Deliverable | Acceptance |
+## Completion receipt
+
+Factory completed Phase 11 on 2026-11-30. All seven slices and eleven criteria are verified in the delivery record, with exact reviewed-head and merge evidence for PRs #142–#148. The final integrated commit is `9a8229a08d5aabd04d14cbdff2314fba954fe797`. Its [main-build run](https://github.com/esack7/propio-agent/actions/runs/46602124961) passed before normal worktree removal. Branches and review history are retained.
+
+The final candidate passed 195 suites, 3,358 tests and 65 snapshots, including 71 focused rewind tests, plus build, formatting and Fallow. The owner authorized a fresh twelve-round budget for rewind after round 12; approval arrived at round 24. Reviewer observations remain in the delivery record. Rewind can report incomplete coverage under storage limits or when safe removal cannot be established, and external concurrent writers remain a documented limitation.
+
+## Slice plan
+
+| Slice | Deliverable | Acceptance |
 | --- | --- | --- |
 | `tool-boundary` | Separate the registry from local tool implementations. | boundary, configuration |
 | `ordered-execution` | Run independent calls together and preserve ordered results. | scheduling, interruption |

@@ -42,7 +42,7 @@ and note which behaviors are the most disruptive.
 
 ## Starting the next session
 
-Phase 10, [project configuration](../project-config/delivery.json), is complete. Phase 11 now has a [tools-hardening specification](../tools-hardening/requirements.md) and a [seven-slice delivery plan](../tools-hardening/delivery.json). The first slice separates the reusable registry from local implementations and checks compatibility with the existing public tools API.
+Phase 10, [project configuration](../project-config/delivery.json), and Phase 11, [tools hardening](../tools-hardening/delivery.json), are complete. Phase 11's seven slices merged as PRs #142–#148, all eleven criteria verified, the integrated main build passed, and its worktree was removed. See the [completion receipt](../tools-hardening/tasks.md#completion-receipt). The next roadmap phase is `mcp-maturity` (Phase 12), covering project servers, resources, prompts and deferred schemas.
 
 ### Historical handoff (2026-11-15)
 

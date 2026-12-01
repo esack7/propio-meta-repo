@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "tools-hardening",
-  "working_agreement": "The owner requested: \"Let's implement the spec using factory complete\". This authorizes preparation, implementation, checks, independent review, pushes, PR creation, eligible merges, whole-spec verification and normal worktree close for the seven planned tools-hardening slices using bin/factory complete tools-hardening. Use the configured mixed profile (Codex gpt-6.1-sol builder and Claude claude-opus-5-5 reviewer), 12 build rounds per slice and saved recovery journals. Apply routine in-scope fixes and resume transient interruptions autonomously. Preserve unrelated local meta-repo edits and retain branch and commit-specific review, CI and merge evidence. Respect required reviews and branch protections. Package publication and material scope changes require separate authorization. The owner approved the revised defaults after review of Claude session f348c84b-6c7d-4f1b-9d70-4bb7e78b3830.",
+  "working_agreement": "The owner requested: \"Let's implement the spec using factory complete\". This authorizes preparation, implementation, checks, independent review, pushes, PR creation, eligible merges, whole-spec verification and normal worktree close for the seven planned tools-hardening slices using bin/factory complete tools-hardening. Use the configured mixed profile (Codex gpt-6.1-sol builder and Claude claude-opus-5-5 reviewer), 12 build rounds per slice and saved recovery journals. Apply routine in-scope fixes and resume transient interruptions autonomously. Preserve unrelated local meta-repo edits and retain branch and commit-specific review, CI and merge evidence. Respect required reviews and branch protections. Package publication and material scope changes require separate authorization. The owner approved the revised defaults after review of Claude session f348c84b-6c7d-4f1b-9d70-4bb7e78b3830. The owner subsequently instructed \"Let's reset rounds and continue\", authorizing a fresh 12-round repair budget for workspace-rewind only. Preserve rounds 1\u201312 and continue with numbered rounds 13\u201324.",
   "criteria": {
     "boundary": "A packed MCP-only consumer imports and constructs the registry without loading local shell, filesystem implementations, application code or process state. A separate local entry point accepts explicit dependencies. The existing public tools consumer still builds and runs.",
     "configuration": "Production tool modules accept explicit workspace and focused options and have no RuntimeConfig imports or process.cwd() fallbacks. Two tool sets in one process use independent roots and limits. CLI and sandbox defaults resolve through existing configuration.",
@@ -408,11 +408,42 @@
         "rewind",
         "rewind-integrity"
       ],
-      "status": "blocked",
+      "status": "verified",
       "branch": "codex/tools-hardening-workspace-rewind",
-      "pr": null,
-      "evidence": {},
-      "note": "build round limit reached. Outstanding feedback: npm test failed (exit 1).\nal, \"later journal activity\");\n      773 |       const preview = agent.previewRewind();\n    > 774 |       expect(preview.paths).toEqual([path.join(workspace, \"dirty\")]);\n          |                             ^\n      775 |       expect(preview.lines.join(\"\\n\")).toContain(\"storage is excluded\");\n      776 |       await rewindCommand(agent, true);\n      777 |       expect(fs.readFileSync(path.join(workspace, \"dirty\"), \"utf8\")).toBe(\n\n      at Object.<anonymous> (src/trace/__tests__/workspaceRewind.test.ts:774:29)\n\nFAIL src/mcp/__tests__/scopedOAuth.test.ts\n  \u25cf isolates owners, serializes rotated refresh, and rejects late responses after clearing\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 2\n    Received: 1\n\n      82 |       (await store.load(key(\"b\"))).tokens,\n      83 |     );\n    > 84 |     expect(local.sessions.size).toBe(2);\n         |                                 ^\n      85 |     expect((await call(a)).status).toBe(\"success\");\n      86 |     expect((await call(b)).status).toBe(\"success\");\n      87 |     expect((await call(a)).content).not.toBe((await call(b)).content);\n\n      at Object.<anonymous> (src/mcp/__tests__/scopedOAuth.test.ts:84:33)\n\n\nSummary of all failing tests\nFAIL src/trace/__tests__/workspaceRewind.test.ts (22.952 s)\n  \u25cf private workspace rewind \u203a Agent excludes its session and rewind storage inside the workspace\n\n    expect(received).toEqual(expected) // deep equality\n\n    - Expected  - 1\n    + Received  + 5\n\n      Array [\n    -   \"/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/rewind-test-iAn8SH/workspace/dirty\",\n    +   \"/private/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/rewind-test-iAn8SH/workspace/dirty\",\n    +   \"/private/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/rewind-test-iAn8SH/workspace/rewind/cc6fb13c1151c4d2dff3a5339997c90cac6dd08ee0fa8aadea682cd9a2ae24c0/15e7f8bc1815ac612f321c34feced1bb8fef0958c339fd46d82b2af9d2c7\nInspect .factory-runs/workspace-rewind/run-k_sd3qew and the slice worktree.",
+      "pr": 148,
+      "evidence": {
+        "rewind": {
+          "commit": "50e6338848a43f932f87603f54c054b6172b498b",
+          "criterion": "Interactive CLI sessions capture rewind data by default in a private owner/session-scoped store with user-controlled runtime.rewind disabling. Noninteractive capture is opt-in. Rewind works with trace capture off and retained checkpoints survive save/resume. The CLI previews created, modified and deleted paths, cancellation changes nothing, and confirmed rewind restores original bytes, including pre-existing uncommitted content. History records the operation. Missing or incomplete capture has an actionable explanation and is labeled in the preview.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/trace/__tests__/workspaceRewind.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/trace/__tests__/workspaceRewind.test.ts"
+        },
+        "rewind-integrity": {
+          "commit": "50e6338848a43f932f87603f54c054b6172b498b",
+          "criterion": "The initial store bounds are 50 MB per session, 5 MB per file and ten completed turns. Eviction reclaims unreferenced material while preserving retained checkpoints and unfinished restores. Oversized files, exhausted budgets, exclusions and missing material produce visible incomplete coverage. Changed-after-capture, path escapes and symlink ancestors are checked again immediately before mutation. Tracked background jobs must stop before restore. Detected conflicts preserve later edits, and partial I/O failures identify completed paths and permit safe retry. Tests cover edits after preflight, shared-material eviction and unchanged bytes reused across both checkpoints and turns. The preview documents the capture window and residual races with external writers.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/trace/__tests__/workspaceRewind.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/trace/__tests__/workspaceRewind.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: Approve. I reviewed the full diff and inspected the surrounding agent, session and CLI wiring read-only. I did not rerun the checks. The supplied results show exit 0 for npm test, build, format:check, fallow audit and the focused workspaceRewind suite. I found no defect that violates a criterion or silently loses covered content.\n\n**rewind**\n- Capture is wired through `createInitializedAgent` into `Agent.streamChat` (begin, checkpoint, finish), separately from the trace recorder. The CLI tests run with no trace recorder installed.\n- `runtime.rewind` is user-only: project settings that set it are rejected, with a projectConfig test. `rewindCaptureEnabled` requires an explicit user or environment opt-in for noninteractive runs, and the test matrix covers both modes.\n- The store sits under a hashed owner/session directory (0700 directory, 0600 files) and refuses linked roots. Session import closes the outgoing store and adopts the resumed session's checkpoints.\n- Tests drive the real `/rewind` handler through `handleInteractiveSubmission`. They cover preview, inert cancellation, confirmed restore of pre-existing dirty bytes, retained history, deny rules and incomplete-coverage labels. Binary bytes are compared exactly after reopening the store.\n\n**rewind-integrity**\n- Defaults are 50 MiB per session, 5 MiB per file and ten turns. Reads are bounded before allocation and metadata space is reserved. Unfinished restores stay pinned.\n- `applyChange` rechecks symlink ancestors and digests immediately before rename or unlink. For removals it also rechecks inode identity and spelling, with the content check last.\n- Tests inject an edit and a symlink after preflight, an alias swap, rename I/O failure, progress-persistence failure and finalization failure. They then retry safely.\n- Tests also cover shared-material eviction, byte pressure, pinned restores, oversized, ignored, tracked-sensitive and missing material, exhausted budgets, and a running background job blocking restore.\n- Read counts are asserted across checkpoints, turns and a growing workspace. Created files are kept, and labeled, when baseline absence or source content cannot be proven.\n- The preview states the capture window and the external-writer race.\n\n**Scope and tests:** No existing test was weakened; config tests were only added to. All 14 intended files belong in the change: implementation, configuration, sandbox forwarding, permission channel, help, docs and tests. The `workspace.ts` edits only export helpers and add an exclusion predicate whose default preserves trace behavior.\n\n**Non-blocking findings**\n1. In workspaces above the roughly 49 MB admission limit, cached unchanged files can fill the budget. A second consecutive turn editing the same file may then be labeled budget-exhausted, and older checkpoints may be evicted early. This is visible and allowed by the design. A later change could prefer recently edited files.\n2. Any uncaptured file (ignored, sensitive, or inside `.git`/`dist`) that disappears during a turn makes that turn's created files unremovable. This is conservative and labeled, but builds that clean hashed output will trigger it often.\n3. An excluded source that is copied and then overwritten in place (not deleted) does not trigger that protection. The created copy is listed as \"created (remove)\" and is removed on confirmation.\n4. Files created in a turn that are hard-linked to each other cause a preflight conflict for the whole checkpoint. The workspace stays intact.\n5. `removalAliases` and the inventory walk run synchronously over all directories, including `node_modules` and `.git`. A directory that becomes unreadable after capture makes the preview fail with a raw error.\n6. A corrupt index shows a raw parse error, and missing material shows ENOENT. More specific recovery advice would help.\n7. Running `/rewind` right after resume, before any turn, may emit a spurious \"Session recovery checkpoint failed\" warning if `this.sessionsDir` is still unset. History remains in the session and is saved on exit.\n8. Leftover code: `Checkpoint.snapshots` and `protectedPaths` are never written, and `unstoredSources` is always empty when persisted. `reconcileRestore` has a redundant block. `console.error` from capture bypasses TerminalUi.\nReady for your review: https://github.com/esack7/propio-agent/pull/148",
       "factory_checks": {
         "rewind": [
           [
@@ -435,7 +466,14 @@
           ]
         ]
       },
-      "start_order": 7
+      "start_order": 7,
+      "merge_evidence": {
+        "head": "50e6338848a43f932f87603f54c054b6172b498b",
+        "base": "main",
+        "commit": "9a8229a08d5aabd04d14cbdff2314fba954fe797",
+        "method": "pull_request",
+        "pr": 148
+      }
     }
   ]
 }
