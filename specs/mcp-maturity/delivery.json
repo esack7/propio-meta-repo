@@ -28,11 +28,42 @@
         "context",
         "sandbox"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Make connection execution context explicit",
+      "status": "verified",
+      "branch": "codex/mcp-maturity-connection-context",
+      "pr": 149,
+      "evidence": {
+        "context": {
+          "commit": "a42e02b44cf701292816fcc9c8dceba3eaea350e",
+          "criterion": "Two simultaneous public MCP managers launch stdio servers with independent explicit cwd and environment under conflicting parent defaults, without changing host cwd or process.env. Existing user stdio settings and remote OAuth behavior remain usable. Construction performs no ambient discovery or connection I/O.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/mcp/__tests__/connectionContext.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/mcp/__tests__/connectionContext.test.ts"
+        },
+        "sandbox": {
+          "commit": "a42e02b44cf701292816fcc9c8dceba3eaea350e",
+          "criterion": "The native and sandbox CLI resolve supported project cwd and server environment consistently through the shared loader and existing mounts. Unavailable or escaping roots fail before child startup, and credential sentinels remain absent from diagnostics and provenance.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/mcp/__tests__/connectionContext.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/mcp/__tests__/connectionContext.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: Ready to merge. I reviewed the full diff against base and read the surrounding code: the sandbox launcher and host preflight, the config loader, the cleanup shim and the pinned SDK stdio source. I did not run anything. Check results are the supplied ones: npm test, build, format:check, fallow audit and the focused connectionContext suite all exit 0.\n\n**context**\n- `McpConnectionManager` takes `executionContexts` (absolute cwd plus complete base env). It validates and detaches them without I/O, and applies server `env` last.\n- `ExplicitStdioTransport` replaces the SDK transport, which always merges `getDefaultEnvironment()` from the parent, so explicit isolation was not possible with it.\n- A focused test launches two managers' real children at once under conflicting parent env. It asserts each child's exact cwd and exact env (apart from one OS-injected macOS variable), and that host cwd and `process.env` are unchanged.\n- A second test constructs managers with fs reads, `process.cwd` and transport start stubbed to fail. `connectionManager` and the public index do not import the CLI-only loader.\n- CLI compatibility holds. `McpManager` supplies the same SDK allowlist that the old transport merged, plus the fixed workspace as default cwd. A real-child test confirms overrides work and unrelated parent secrets are excluded.\n- HTTP/OAuth construction moved into `createTransport` without behavior change. Existing remote and OAuth suites are untouched.\n\n**sandbox**\n- `loadMcpExecutionContexts` is called from both the startup snapshot loader and `McpManager`. Relative cwd resolves at the declaring file using host identity. It then maps onto the existing `/workspace` and `/app/.propio` mounts, is canonicalized, and is rejected if unavailable or escaping through a symlink.\n- The check runs in `loadStartupSnapshot`, before any provider or MCP startup, and in the host preflight. No mounts are added.\n- Tests cover relative mapping, native/sandbox parity of env and entries, symlink escape, unavailable disabled entries, field pointers including JSON-pointer escaping, and absence of sentinels in loader errors, origins, summaries, details and launch failures. Sandbox behavior is simulated with mocks, not Docker.\n- Server stderr is drained but no longer enters diagnostics. Launch errors are generic.\n- No project-scoped containment check exists yet because project definitions are introduced inactive in the `project-sources` slice. User cwd is intentionally not confined natively.\n\n**Tests and files**\n- No tests were weakened. `cleanup.test.ts` moved to the production transport with its assertions kept. The scratchpad test now isolates itself from the developer's real mcp.json.\n- All `intended_files` belong. The direct `cross-spawn` 7.0.6 dependency matches the version already locked through the SDK, and the README documents the changed public default (`/` and empty env).\n\n**Non-blocking findings**\n1. `stdioTransport.ts`: the SDK attached a `stdout` 'error' listener, and this transport does not (nor one on stderr). A rare pipe read error would become an uncaught exception. Add handlers that forward a generic `onerror`. The SDK also kept `onmessage` inside its try block; here it is outside.\n2. `docs/limits.md:63` still lists the removed `MAX_STDERR_TAIL_CHARS`. The `cleanup.ts` comment still attributes `_process` to the SDK.\n3. `connectionError` passes stdio server-authored JSON-RPC error text through unchanged, as it did before, while HTTP reduces it to a code. A misbehaving server could echo its own env there. Consider matching the HTTP treatment.\n4. `child.on(\"error\")` reports \"startup failed\" even for errors after spawn, such as a kill failure.\n5. Context env keys are not checked for `=` or NUL the way config env keys are. `executionContexts?.[name]` lookups are not own-property checks, so a server named `constructor` with a relative cwd bypasses the absolute-path guard.\n6. Absolute sandbox cwd values using a non-canonical host spelling (such as `/tmp` versus `/private/tmp`) fail closed because the mapping compares with `pwd -P` paths. An external cwd passes the host preflight and is rejected only inside the container, still before any MCP child.\n7. The no-I/O construction test stubs `start` to reject but does not assert it was never called, and its servers are disabled. Asserting zero calls with an enabled server would be stronger.\n8. `cross-spawn` is appended out of alphabetical order in `package.json` and `npm-shrinkwrap.json`, so npm will reorder it later.\nReady for your review: https://github.com/esack7/propio-agent/pull/149",
       "factory_checks": {
         "context": [
           [
@@ -54,6 +85,14 @@
             "src/mcp/__tests__/connectionContext.test.ts"
           ]
         ]
+      },
+      "start_order": 1,
+      "merge_evidence": {
+        "head": "a42e02b44cf701292816fcc9c8dceba3eaea350e",
+        "base": "main",
+        "commit": "6e3b11b1e5e700f0078f21f7365f79de8a1c7783",
+        "method": "pull_request",
+        "pr": 149
       }
     },
     {
@@ -65,11 +104,27 @@
       "criteria": [
         "content"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Preserve typed MCP content and report projection losses",
+      "status": "verified",
+      "branch": "codex/mcp-maturity-content-contract",
+      "pr": 150,
+      "evidence": {
+        "content": {
+          "commit": "75bd4f16d78273845f48d3aa4a0988a95499ef1f",
+          "criterion": "Public tool responses preserve text, structured JSON, MIME types, resource URIs and image/audio/blob content in typed JSON-serializable fields while retaining the existing text projection. Text-only projections expose explicit loss or truncation metadata. Remote error status and unknown-completion semantics survive adaptation and replay. Oversize and cancelled results are bounded, explicit outcomes.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/mcp/__tests__/contentContract.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/mcp/__tests__/contentContract.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: The change is ready to merge. The `content` criterion is implemented end to end and exercised by tests at the public API, tool, runtime, snapshot and replay boundaries. I inspected the source and diff read-only and relied on the supplied check results: `npm test`, build, `format:check`, `fallow audit` and the focused `contentContract` suite all exited 0. I did not re-run them.\n\n**How the criterion is met**\n- **Typed content:** `projectMcpResult` (`src/mcp/content.ts`) returns a detached JSON payload. It keeps exact text, image/audio base64, MIME types, resource URI/text/blob, links as references, structured JSON and `isError`. The string projection is retained. A real stdio server test checks every block kind.\n- **Explicit loss:** `projection.losses` and `truncated` cover media descriptions, resource references, trimmed text, depth, oversize and truncation. `boundMcpText` caps the whole text, including error prefix and marker, on UTF-8 boundaries. It also bounds protocol-error diagnostics. Both are tested with multibyte input.\n- **Error and unknown completion:** the payload and outcome pass through `createExecutableTool`, the execution registry (which spreads results), `AgentRuntime` artifacts and events, and `Agent.formatRuntimeEvent`. They also pass through the context codec and the strict numbered-event schema. The recovery journal reuses `persistArtifact`. Output persistence spreads results, so metadata survives there too. Tests run a real `Agent` with `DurableEventLog` reopened from disk, for both remote `isError` and protocol failure with `unknown` completion.\n- **Bounded oversize and cancellation:** oversize and over-depth results have empty blocks, an explicit reason and confirmed completion. Depth is checked before serialization, and 80 levels leaves room under the protocol cap of 100. Cancellation before dispatch is `not_started`; in flight it is `unknown`. A receipt counter proves no replay. The HTTP test proves cancellation does not dispose the shared connection.\n- **Compatibility:** the new session fields are optional, so older sessions still parse. Standard traces record the outcome but not the typed payload.\n\n**Tests and files:** No test was weakened. The `backgroundBash.test.ts` edit fixes a race by waiting for a nonempty PID before aborting, and its assertions are unchanged. It is unrelated to MCP but small, and it stabilizes the required repository gate. All other intended files belong to this slice. The README covers defaults, limits, losses and cancellation.\n\n**Non-blocking findings**\n1. When a whole turn is interrupted, `AgentRuntime` ignores the late MCP result and records its existing \"may have had partial effects\u2026 not retried\" text plus the `interrupted` tool state. No `mcpOutcome` is stored. This is explicit and consistent with existing cleanup, but attaching the structured cancelled/unknown outcome and adding a runtime-level cancellation test would be a useful follow-up.\n2. Resource links may carry SDK `icons`. These stay in live blocks and snapshots, but `mcpContentSchema` uses `z.object`, so numbered replay strips them. Zod records likewise skip a `__proto__` key. Neither is in the criterion's required content; consider modelling `icons`.\n3. The fixed oversize, depth and cancellation messages are not reduced to very small `projectionLimitBytes` values. They remain small and bounded.\n4. Payloads up to 8 MiB are cloned on every `getConversationState()`, which is called several times per turn. Consider sharing frozen payloads if media-heavy sessions become slow.\n5. `context/codec.ts` now imports schemas from `agent-core/protocolJson.ts`. There is no runtime cycle, but a neutral module would fit the layer boundaries better.\nReady for your review: https://github.com/esack7/propio-agent/pull/150",
       "factory_checks": {
         "content": [
           [
@@ -81,6 +136,14 @@
             "src/mcp/__tests__/contentContract.test.ts"
           ]
         ]
+      },
+      "start_order": 2,
+      "merge_evidence": {
+        "head": "75bd4f16d78273845f48d3aa4a0988a95499ef1f",
+        "base": "main",
+        "commit": "c18ce9b02eb44fa97f6b935fe6fde87252e17991",
+        "method": "pull_request",
+        "pr": 150
       }
     },
     {
@@ -93,8 +156,8 @@
         "sources",
         "persistence"
       ],
-      "status": "planned",
-      "branch": null,
+      "status": "implementing",
+      "branch": "codex/mcp-maturity-project-sources",
       "pr": null,
       "evidence": {},
       "note": "Resolve project server definitions and source-aware persistence",
@@ -119,7 +182,8 @@
             "src/config/__tests__/projectMcp.test.ts"
           ]
         ]
-      }
+      },
+      "start_order": 3
     },
     {
       "id": "project-activation",
