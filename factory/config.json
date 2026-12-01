@@ -9,6 +9,10 @@
   },
   "max_build_rounds": 12,
   "timeout_seconds": 1200,
+  "post_merge_workflows": {
+    "propio-agent": {"workflow": "main-build.yml", "event": "push"},
+    "propio-providers": {"workflow": "main-build.yml", "event": "push"}
+  },
   "ready_checks": {
     "propio-server": ["CI / required"],
     "propio-agent": ["CI / required"],
