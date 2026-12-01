@@ -8,10 +8,10 @@
     "scheduling": "Two independent authorized reads overlap, the active count stays at or below the internal four-call bound, and writes and unknown-effect calls execute exclusively in request order. Invalid or denied calls never reach implementations. The next model request contains exactly one result per call in request order.",
     "interruption": "A fixture interrupts a mixed batch with completed, active and queued calls. Per-call state distinguishes queued, awaiting-approval, running and completed calls. A later call that finishes before an earlier pending call is durably recorded immediately and survives interruption and resume, queued effects never start, and uncertain calls never replay automatically. Numbered live and replayed events identify the same calls and terminal outcomes.",
     "fetch": "A permitted GET returns bounded external content. Denial prevents any request, redirect authorization covers the new destination, and unsupported URLs, excess size, timeout and cancellation return structured outcomes. A fixture confirms no ambient credentials are forwarded. Web fetch is read-only and not concurrency-safe initially, including when a redirect needs approval.",
-    "tasks": "The normal tool registry exposes task creation, listing and status updates. IDs stay stable across save/resume, unknown IDs and invalid statuses leave the list intact, legacy snapshots load, and two concurrent sessions cannot read or change each other’s tasks.",
+    "tasks": "The normal tool registry exposes task creation, listing and status updates. IDs stay stable across save/resume, unknown IDs and invalid statuses leave the list intact, legacy snapshots load, and two concurrent sessions cannot read or change each other\u2019s tasks.",
     "questions": "An interactive CLI and a headless protocol consumer answer a tool question by ID. A wrong-session, stale or duplicate answer cannot resolve a question or grant permission. Interrupt, replay, close and noninteractive operation without an answer channel leave no blocked turn.",
     "jobs": "An authorized background command returns a session-scoped job ID while a child is running. At most four jobs run per session. Jobs have no default timeout and survive beyond the foreground timeout, with an independent explicit positive timeout supported. The latest 1 MiB of combined output is retained with visible truncation while the process keeps running. Status, exit and stop are observable across turns. Denial prevents launch, other sessions cannot access jobs, and a stale ID cannot signal an unrelated process.",
-    "cleanup": "Acknowledged jobs survive turn interrupt and /clear. Switching to another session through load/recover validates the target, then confirms and stops outgoing jobs. Cancelling preserves the active session and jobs. A caller without confirmation receives an actionable refusal. Process-group tests observe descendants exit after stop, explicit timeout, interrupted launch, orderly shutdown and end of a noninteractive run. Another live session’s jobs continue running. Restart marks old handles unavailable. Existing foreground bash and operator shell cleanup continue to work.",
+    "cleanup": "Acknowledged jobs survive turn interrupt and /clear. Switching to another session through load/recover validates the target, then confirms and stops outgoing jobs. Cancelling preserves the active session and jobs. A caller without confirmation receives an actionable refusal. Process-group tests observe descendants exit after stop, explicit timeout, interrupted launch, orderly shutdown and end of a noninteractive run. Another live session\u2019s jobs continue running. Restart marks old handles unavailable. Existing foreground bash and operator shell cleanup continue to work.",
     "rewind": "Interactive CLI sessions capture rewind data by default in a private owner/session-scoped store with user-controlled runtime.rewind disabling. Noninteractive capture is opt-in. Rewind works with trace capture off and retained checkpoints survive save/resume. The CLI previews created, modified and deleted paths, cancellation changes nothing, and confirmed rewind restores original bytes, including pre-existing uncommitted content. History records the operation. Missing or incomplete capture has an actionable explanation and is labeled in the preview.",
     "rewind-integrity": "The initial store bounds are 50 MB per session, 5 MB per file and ten completed turns. Eviction reclaims unreferenced material while preserving retained checkpoints and unfinished restores. Oversized files, exhausted budgets, exclusions and missing material produce visible incomplete coverage. Changed-after-capture, path escapes and symlink ancestors are checked again immediately before mutation. Tracked background jobs must stop before restore. Detected conflicts preserve later edits, and partial I/O failures identify completed paths and permit safe retry. Tests cover edits after preflight, shared-material eviction and unchanged bytes reused across both checkpoints and turns. The preview documents the capture window and residual races with external writers."
   },
@@ -24,11 +24,42 @@
         "boundary",
         "configuration"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Separate the registry from local tool implementations",
+      "status": "verified",
+      "branch": "codex/tools-hardening-tool-boundary",
+      "pr": 142,
+      "evidence": {
+        "boundary": {
+          "commit": "7ccb0e6ef7fbb8a2e8bf37cf3f5de9061a9ee183",
+          "criterion": "A packed MCP-only consumer imports and constructs the registry without loading local shell, filesystem implementations, application code or process state. A separate local entry point accepts explicit dependencies. The existing public tools consumer still builds and runs.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/tools/__tests__/toolImportBoundary.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/tools/__tests__/toolImportBoundary.test.ts"
+        },
+        "configuration": {
+          "commit": "7ccb0e6ef7fbb8a2e8bf37cf3f5de9061a9ee183",
+          "criterion": "Production tool modules accept explicit workspace and focused options and have no RuntimeConfig imports or process.cwd() fallbacks. Two tool sets in one process use independent roots and limits. CLI and sandbox defaults resolve through existing configuration.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/tools/__tests__/toolImportBoundary.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/tools/__tests__/toolImportBoundary.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: Ready to merge. I reviewed the full diff against the worktree read-only. I ran nothing myself; the pass results come from the supplied check results, all exit 0: npm test, build, format:check, fallow audit and the focused suite.\n\n**boundary: met**\n- `src/tools/core.ts` reaches only executionRegistry, execution, adaptTool, argumentValidation, display, types and `policy/capabilities`. I checked these imports in source. The only others are ajv and provider types.\n- `src/tools/local.ts` exposes `createLocalTools`, which requires an absolute `workspaceRoot` and an explicit `shellExecutor`. `index.ts` is now a facade over both, and its exports are a superset of the previous list.\n- `toolImportBoundary.test.ts` compiles and `npm pack`s the package, then extracts the tarball.\n  - It walks the transitive `.d.ts` graph.\n  - It runs an MCP-style consumer under an ESM loader that allowlists the permitted dist modules and rejects fs, child_process and process imports. `process.cwd` throws during import, construction and dispatch.\n  - It runs the packed `examples/tools-consumer.mjs` through the old entry point, which covers real local writes and reads.\n- The agent-core type imports and the cache probe moved to the narrow entry point.\n\n**configuration: met**\n- Production `src/tools` has no `process.cwd` use and no RuntimeConfig import. One helper, `createShellRunOptionsFromRuntimeConfig`, keeps the name but takes a two-field structural type. `normalizeToolPath` is gone, and path resolvers, the bash workspace and the executor are required.\n- Two registries in one process are asserted to have distinct cwd, default and maximum timeouts, and output buffers. The existing `tools/__tests__/boundary.test.ts` runs all seven tools against a supplied root and asserts ambient cwd is never read.\n- `Agent` composes defaults from its resolved runtime config and snapshot workspace, with the same cwd fallback as before. `configuredRuntime.test.ts` exercises snapshot workspace and timeout through Agent and the legacy cwd case. Existing sandbox and runtime config suites cover the rest.\n\n**Lifecycle**\n- The live-group set, exit hook and drain moved to `cli/shellLifecycle.ts`. Agent bash (`executeHostShell`) and operator shell (`processBashCommand`) both inject it, and `cli/exit.ts` drains it. The process-exit fixture uses the host executor, so CLI cleanup remains exercised.\n\n**Tests and files**\n- Tests were not weakened. Edits to existing suites supply newly required dependencies and leave the assertions intact. Every intended file belongs to this slice.\n\n**Non-blocking findings**\n1. `@propio-ai/agent/tools/local` is not imported by its package subpath from the tarball. Its module is loaded only through the facade, and the source entry is tested directly. Adding one import to the packed consumer would guard the export-map entry.\n2. No test asserts that `processBashCommand` passes `trackHostShellProcessGroup`. The wiring is correct by inspection, but dropping it would silently lose exit cleanup for `!` commands. Add this by the background-bash slice.\n3. The absence of cwd and RuntimeConfig in tools is enforced by types and behavior tests, with no static scan. A small source assertion would prevent regressions.\n4. The two-set test covers bash limits and roots only. Filesystem tools are covered for one root at a time.\n5. `executeNodeShell` embedders no longer get the process-exit SIGKILL hook. This follows from host-owned lifecycle and is documented in the README; mention it in release notes.\n6. `agent.ts` and `ui/processBashCommand.ts` now import from `cli/`. Consider a neutral host module or injected executor when background jobs need per-session ownership.\n7. Skill file touches and plan paths still resolve against `process.cwd()` in application code. This preserves prior behavior but can differ from a snapshot workspace.\n8. `...{ cwd: process.cwd() }` in the shell tests could be plain `cwd: process.cwd()`.\nReady for your review: https://github.com/esack7/propio-agent/pull/142",
       "factory_checks": {
         "boundary": [
           [
@@ -50,6 +81,14 @@
             "src/tools/__tests__/toolImportBoundary.test.ts"
           ]
         ]
+      },
+      "start_order": 1,
+      "merge_evidence": {
+        "head": "7ccb0e6ef7fbb8a2e8bf37cf3f5de9061a9ee183",
+        "base": "main",
+        "commit": "c1e41b6faf2fd224f8fdb4534511275d65b7b416",
+        "method": "pull_request",
+        "pr": 142
       }
     },
     {
@@ -62,11 +101,42 @@
         "scheduling",
         "interruption"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Run independent calls together and preserve ordered results",
+      "status": "verified",
+      "branch": "codex/tools-hardening-ordered-execution",
+      "pr": 143,
+      "evidence": {
+        "scheduling": {
+          "commit": "18070af0d42ecee47b70094c584cc11d725bb287",
+          "criterion": "Two independent authorized reads overlap, the active count stays at or below the internal four-call bound, and writes and unknown-effect calls execute exclusively in request order. Invalid or denied calls never reach implementations. The next model request contains exactly one result per call in request order.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/agent-core/__tests__/orderedToolBatch.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/agent-core/__tests__/orderedToolBatch.test.ts"
+        },
+        "interruption": {
+          "commit": "18070af0d42ecee47b70094c584cc11d725bb287",
+          "criterion": "A fixture interrupts a mixed batch with completed, active and queued calls. Per-call state distinguishes queued, awaiting-approval, running and completed calls. A later call that finishes before an earlier pending call is durably recorded immediately and survives interruption and resume, queued effects never start, and uncertain calls never replay automatically. Numbered live and replayed events identify the same calls and terminal outcomes.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/agent-core/__tests__/orderedToolBatch.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/agent-core/__tests__/orderedToolBatch.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: Ready to merge: both criteria are implemented in the production runtime and exercised by deterministic, latch-based tests. This was a read-only review of the diff and worktree. I did not rerun the checks. The supplied results show exit 0 for npm test, build, format:check, fallow audit and the focused orderedToolBatch suite.\n\n**Scheduling**\n- `AgentRuntime.executeToolCalls` overlaps a call only when registered metadata says both `readOnly` and `concurrencySafe`. It never reads a model-supplied flag.\n- Active calls are bounded by `MAX_CONCURRENT_TOOL_CALLS = 4`. Every other call, including MCP calls with no registry metadata, drains earlier work and runs alone.\n- Admission of the next call waits for authorization of the previous one. `beforeApproval` drains earlier reads before a prompt, in both `ToolPermissions.ask` and `ToolRegistry.approve`, so questions appear one at a time in request order.\n- Invalid, out-of-scope and denied calls return before the implementation is called.\n- Duplicate or missing call IDs are made unique. Results are upserted by ID and rendered in request order in context, in the journal and in provider messages.\n- Output-budget processing also runs in request order.\n- Tests prove positive overlap and a peak of exactly 4. They check active counts at each start ([1,2,3,4,4,1,1]), barrier order, no dispatch for denied or invalid calls, and ordered results and budgets under reversed completion.\n\n**Interruption**\n- Each raw outcome is recorded and checkpointed synchronously before its `completed` event, even while an earlier call is pending.\n- On abort, admissions stop. Running calls become `interrupted`; queued and awaiting-approval calls become `not_run`. Late results are ignored.\n- Observer, checkpoint and processing failures still settle sibling calls, and completed outcomes are processed only once.\n- `orderedBatchRecovery.ts` goes through the real `Agent`, `AgentSession`, recovery journal and `DurableEventLog`. It reads the journal while call 0 is still pending and finds only result-1, then interrupts.\n- It then checks that replayed numbered events equal the live events and checks terminal outcomes. Finally it resumes from both the crash and the interrupted snapshots, with ordered results and no re-execution.\n- `registryApprovalBatch.test.ts` covers `awaiting-approval`, and an answer arriving after interruption that does not dispatch.\n- The `recoveryJournalState` test shows incremental upserts match a full export without duplicating artifacts. Older journal records keep append behavior because the upsert is flagged.\n\n**Test integrity and scope**\n- No test was weakened in substance. The `session.test.ts` assertion now depends on whether the call actually dispatched, with an exact expected message for each branch. This matches the new, documented `not_run` semantics.\n- The recovery helper lacks a `.test` suffix but is imported by the named focused suite, so the criterion check runs it. Test directories are excluded from the TypeScript build.\n- All 17 intended files belong in this source change. The README documents the behavior and the `AgentContextStore` upsert migration.\n\n**Non-blocking findings**\n1. In `executionRegistry.ts`, `managesExecutionAdmission` sits between `executeWithStatus` and its JSDoc, so the comment now documents the wrong member.\n2. If an observer throws during the `running` event for a registry-managed call, the registry catches it and returns a tool error instead of failing the turn. The tool does not run.\n3. `finishHiddenToolStatus` clears the in-progress flag when the first of several overlapping hidden calls ends. This affects cosmetic status only.\n4. With reads overlapping, `tool_finished` order and the tool names in the synthesized reasoning summary follow completion order.\n5. `registryApprovalBatch.test.ts` runs twice in the full suite, once directly and once by import. It interrupts at the first approval, so it does not check the second question being presented after the first is answered.\n6. Session logs containing `tool_state` will not validate in older versions with strict schemas. Consider noting this in the protocol guide.\n7. `conversationManager` upserts only within a turn. Results recorded before any turn still append, but the runtime cannot reach that path during a batch.\nReady for your review: https://github.com/esack7/propio-agent/pull/143",
       "factory_checks": {
         "scheduling": [
           [
@@ -88,6 +158,14 @@
             "src/agent-core/__tests__/orderedToolBatch.test.ts"
           ]
         ]
+      },
+      "start_order": 2,
+      "merge_evidence": {
+        "head": "18070af0d42ecee47b70094c584cc11d725bb287",
+        "base": "main",
+        "commit": "98fb2a7ca46de50db718653498852aedf68e919c",
+        "method": "pull_request",
+        "pr": 143
       }
     },
     {
@@ -99,11 +177,27 @@
       "criteria": [
         "fetch"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Fetch bounded web content under network policy",
+      "status": "verified",
+      "branch": "codex/tools-hardening-web-fetch",
+      "pr": 144,
+      "evidence": {
+        "fetch": {
+          "commit": "c03ab5dfa6bc58d04f34454fb48319a83312bafe",
+          "criterion": "A permitted GET returns bounded external content. Denial prevents any request, redirect authorization covers the new destination, and unsupported URLs, excess size, timeout and cancellation return structured outcomes. A fixture confirms no ambient credentials are forwarded. Web fetch is read-only and not concurrency-safe initially, including when a redirect needs approval.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/tools/__tests__/webFetch.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/tools/__tests__/webFetch.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: Ready to merge: I found no merge-blocking defect in the `fetch` criterion. I read the diff and the surrounding runtime, registry, permission and policy code. I had no way to run commands, so the check results below are the supplied ones.\n\n**Criterion coverage**\n- **Bounded GET:** `WebFetchTool` streams at most 1 MiB, also refusing early on content-length. It rejects non-HTTP(S) schemes and URL credentials, and labels output `source: \"external\"`. Tests cover success, both size paths, the redirect limit and transport failure.\n- **Denial before any request:** The tool declares the `network` capability and falls under existing policy, which asks by default and is denied by the read-only preset. `agentPermissions.test.ts` runs the real `Agent` with `globalThis.fetch` spied. It shows zero requests on operator denial and in non-interactive runs.\n- **Redirect authorization:** Redirects are manual. The destination is resolved and validated, then passed through `ToolPermissions.authorize` with the new URL before the next request. With no callback the redirect is denied. The unit test confirms ordering. The production-path test confirms the second prompt carries the new URL and that denial stops at one request.\n- **Structured outcomes:** Failures carry a typed `web_fetch` classification. Timeout and cancellation are tested for a stalled transport, a stalled body and a pending redirect approval. The abort signal and post-approval checks prevent a late approval from issuing a request.\n- **Credentials:** Fixtures assert `credentials: \"omit\"`, empty headers and manual redirects, including on the hop after a redirect.\n- **Read-only and exclusive:** Metadata is asserted. `webFetchBatch.test.ts` shows a following read does not start while a redirect approval or request is pending. The `everAdmitted` change in `runtime.ts` correctly records a fetch interrupted during redirect approval as `interrupted` rather than `not_run`. Calls that were never admitted keep their previous result.\n\n**Checks and scope:** The repository checks (test, build, format, Fallow) and the focused suite all exited 0. Existing tests changed only to include the new tool in expected lists, so nothing was weakened. All 13 intended files belong to this slice.\n\n**Non-blocking findings**\n1. Redirect authorizations do not produce a `tool_policy_decision` trace record and pass no `toolCallId` to the approval request (`src/agent.ts:668`). The README says each decision is traced, so a follow-up should thread both through.\n2. An exception from redirect authorization, such as a mismatched approval answer, is classified `fetch_failed` instead of `redirect_denied`. It still fails closed.\n3. When policy allows a redirect without asking, `context.admitted()` emits a duplicate `running` `tool_state` event (`src/tools/webFetch.ts:204`).\n4. The agent-core README still says calls awaiting approval are recorded as not run. An admitted fetch awaiting redirect approval is now recorded as interrupted.\n5. The README says URL patterns are unsupported. In practice a patterned deny or ask rule for `web_fetch` conservatively matches every call, which is safe but worth stating.\n6. The credentials fixture inspects request init and does not seed ambient secrets such as environment variables or cookies. The implementation reads none, and the design allows injected transport. No test sends an approved redirect through the full `Agent` to completion; the unit test and the runtime batch request-phase case cover following it.\n7. `webFetch.test.ts` has an unused, misnamed second parameter in its `authorizeRedirect` callback.\nReady for your review: https://github.com/esack7/propio-agent/pull/144",
       "factory_checks": {
         "fetch": [
           [
@@ -115,6 +209,14 @@
             "src/tools/__tests__/webFetch.test.ts"
           ]
         ]
+      },
+      "start_order": 3,
+      "merge_evidence": {
+        "head": "c03ab5dfa6bc58d04f34454fb48319a83312bafe",
+        "base": "main",
+        "commit": "1d9fcda495545e88a0a7e2ba07d834ee679d4d7d",
+        "method": "pull_request",
+        "pr": 144
       }
     },
     {
@@ -126,11 +228,27 @@
       "criteria": [
         "tasks"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Manage a task list within a conversation",
+      "status": "verified",
+      "branch": "codex/tools-hardening-session-tasks",
+      "pr": 145,
+      "evidence": {
+        "tasks": {
+          "commit": "26b11564af8f3cbd6e85f96feeaa8f575ba19022",
+          "criterion": "The normal tool registry exposes task creation, listing and status updates. IDs stay stable across save/resume, unknown IDs and invalid statuses leave the list intact, legacy snapshots load, and two concurrent sessions cannot read or change each other\u2019s tasks.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/sessions/__tests__/sessionTaskTools.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/sessions/__tests__/sessionTaskTools.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: Ready to merge: the `tasks` criterion is met and no blocking defects were found. I reviewed the full diff and inspected the worktree read-only. I did not rerun the checks; the supplied results show exit 0 for npm test, build, format:check, fallow audit and the focused sessionTaskTools suite.\n\n**Why each part of the criterion holds**\n- **Exposure in the normal registry:** `createDefaultToolRegistry` \u2192 `createBuiltinToolManifest` registers `task_create`, `task_list` and `task_update`, all enabled by default. `Agent` is the only production caller and injects its own `SessionTaskList`. `implementations.test.ts` was extended with exact full and enabled lists rather than loosened. The focused suite runs the tools through the registry and through `Agent.streamChat`.\n- **Stable IDs across save/resume:** IDs are UUIDs. `sessionMetadata()` includes tasks, and it feeds both `exportSession` and the recovery-journal baseline and deltas, so normal saves and crash recovery both carry them. `importSession` restores them. The test creates a task through a production Agent turn, imports the snapshot into a second Agent and compares tasks exactly.\n- **Rejections leave the list intact:** An invalid status is refused by the schema enum (`invalid_arguments`), with a second guard in `update`. An unknown ID throws before any mutation. The test compares the list before and after, and also covers blank titles.\n- **Malformed snapshots:** `validateMetadata` rejects bad tasks as `SessionParseError` inside `parseSession`, before `importSession` changes any state. The test confirms existing tasks survive. `restore` parses completely before assigning, and duplicate IDs are refused.\n- **Legacy snapshots:** Missing `tasks` loads as an empty list and replaces any existing tasks. This is tested through `Agent`.\n- **Isolation:** The list is a per-Agent instance field with no module-level state. Copies are detached. Tests run two registries concurrently, refuse a foreign ID, and show that a source Agent is unaffected when its resumed copy is changed.\n\n**Lifecycle and policy**\n- `/clear` and an account switch into a new conversation empty the list, while transcript transfer keeps it. All three are tested on exported metadata and on a subsequent `task_list` call through the same Agent.\n- `task_list` is read-only and runs in ask mode. Mutations declare no capabilities, so they ask. Every task tool has `concurrencySafe: false`, so updates run in order. The policy test covers the default outcomes, and the README matches them.\n\n**Scope:** All nine intended files belong in the change. No tests were weakened, and `taskList.ts` depends only on `node:crypto`, so it adds no CLI or local-tool dependency to persistence.\n\n**Non-blocking findings**\n1. Because mutations declare no capabilities, the `read-only` preset asks for `task_create` and `task_update` instead of denying them. In noninteractive ask runs they are denied without an allow rule. This is conservative and changes no workspace files, but the preset documentation could mention it.\n2. Plan and discover allowlists omit the task tools, so they are unavailable in those modes. The README does not say so.\n3. There is no cap on task count or title length, so metadata is rewritten in full in each recovery delta. A future bound would be reasonable.\n4. Schema selection by nested name ternaries in `tasks.ts` would read better as three small definitions.\n5. Agent-level two-session isolation is exercised through the export/import pair; truly concurrent use is tested at registry level. Instance ownership makes this sufficient.\n6. The tests cover snapshot save/resume, but no test asserts tasks specifically through `/session recover`; that path shares `sessionMetadata()` with the tested export.\nReady for your review: https://github.com/esack7/propio-agent/pull/145",
       "factory_checks": {
         "tasks": [
           [
@@ -142,6 +260,14 @@
             "src/sessions/__tests__/sessionTaskTools.test.ts"
           ]
         ]
+      },
+      "start_order": 4,
+      "merge_evidence": {
+        "head": "26b11564af8f3cbd6e85f96feeaa8f575ba19022",
+        "base": "main",
+        "commit": "d3fba75f8b153e0c85d8daa6f9f4569375fea2e8",
+        "method": "pull_request",
+        "pr": 145
       }
     },
     {
@@ -153,11 +279,27 @@
       "criteria": [
         "questions"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Ask and answer a question through the session protocol",
+      "status": "verified",
+      "branch": "codex/tools-hardening-operator-question",
+      "pr": 146,
+      "evidence": {
+        "questions": {
+          "commit": "feed11954f8595e58bb727b433c8c2c6ac6775e5",
+          "criterion": "An interactive CLI and a headless protocol consumer answer a tool question by ID. A wrong-session, stale or duplicate answer cannot resolve a question or grant permission. Interrupt, replay, close and noninteractive operation without an answer channel leave no blocked turn.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/agent-core/__tests__/operatorQuestion.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/agent-core/__tests__/operatorQuestion.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: Ready to merge. The slice meets the `questions` criterion, and I found no blocking defects. This was a read-only review: I inspected the worktree but did not rerun checks. The supplied results show `npm test`, build, `format:check`, `fallow audit` and the focused `operatorQuestion` suite all exiting 0. The log files themselves were outside my readable scope.\n\n**Behavior and evidence**\n- **Answer by ID, headless:** `AgentSession.questionChannel` emits a numbered, schema-validated `question_requested` event with a random UUID. `answer_question` resolves only the pending question with that ID. The focused test drives the tool through JSON round-tripped protocol events and asserts the event order and the returned tool data.\n- **Answer by ID, interactive CLI:** `answerQuestionsThrough` is wired in `runInteractiveSession`. It borrows the keyboard and hides the running call preview. `interactiveSteering.test.ts` runs the real Agent, TerminalUi and key reader. It checks that the answer reaches the next model request as a tool result, that the guidance draft is kept, and that no keypress listeners leak.\n- **Wrong session, stale or duplicate answers:** Tests cover a foreign ID while both sessions have a pending question, an ID from a previous turn, a late answer after withdrawal and a duplicate. Each is refused, the foreign case with `unknown_question`. `finish` clears the pending state before emitting, so a reentrant answer cannot resolve a question twice.\n- **No permission grant:** Questions and approvals use separate pending stores. Tests confirm that `answer_question` with a pending approval ID leaves the approval waiting, and that `answer_approval` with a question ID is refused. `ask_operator` is read-only but not concurrency-safe, so it runs as an exclusive barrier.\n- **No blocked turn:** Turn interrupt, `session.stop`, turn end, caller abort, Ctrl+C or Ctrl+D, Escape, and prompt read or show failures all release the waiter, with direct tests for all but turn end. A second concurrent question returns immediately. `runNonInteractiveSession` sets no channel, and a production Agent test completes with `unavailable`.\n- **Replay:** Tests cover answered and withdrawn recordings through the production `createTerminalReplay`. Output is escaped, including control sequences and an answer whose text begins with \"withdrawn\", and nothing prompts again.\n\n**Tests and files**\n- No existing assertion was weakened. Changes to existing suites add the new tool name, the new event fixtures to the exhaustive protocol map, the Agent mock method, and new CLI cases.\n- All 17 intended files belong to this feature: protocol, tool, wiring, tests and user documentation. Session trace records add only the event type and sequence, so this path puts no answer text into standard traces.\n\n**Non-blocking findings**\n1. `ask_operator` is not added to the plan/discover mode tool lists. This matches the documented mode restrictions, but allowing it in planning may be worth a follow-up.\n2. `withdrawApprovals` in `session.ts` now withdraws questions too; a name such as `withdrawPending` would be clearer.\n3. The CLI prompt prints the full request UUID (`Question <uuid>: \u2026`), which is noise for an interactive user.\n4. The `question_resolved` schema does not tie `answer` to `resolution: \"answered\"`, so a hand-built record could omit it. Replay handles that as an empty answer.\n5. If `question_requested` could not be encoded as a protocol event (for example, sequence exhaustion), protocol subscribers would not see it and the turn would wait until interrupted. This is a remote case, and approvals share it.\n6. The dispose function returned by `answerQuestionsThrough` is not called by the CLI and has no direct test. The approval equivalent is also left uncalled, and turn end or stop withdraws any pending question.\nReady for your review: https://github.com/esack7/propio-agent/pull/146",
       "factory_checks": {
         "questions": [
           [
@@ -169,6 +311,14 @@
             "src/agent-core/__tests__/operatorQuestion.test.ts"
           ]
         ]
+      },
+      "start_order": 5,
+      "merge_evidence": {
+        "head": "feed11954f8595e58bb727b433c8c2c6ac6775e5",
+        "base": "main",
+        "commit": "0956bc52c87016a758786c3ca42a7088d4c23e17",
+        "method": "pull_request",
+        "pr": 146
       }
     },
     {
@@ -181,11 +331,42 @@
         "jobs",
         "cleanup"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Start, inspect and stop session-owned processes",
+      "status": "verified",
+      "branch": "codex/tools-hardening-background-bash",
+      "pr": 147,
+      "evidence": {
+        "jobs": {
+          "commit": "76fc6d612e2e1ea39a449f9896c0e7baccc3d05f",
+          "criterion": "An authorized background command returns a session-scoped job ID while a child is running. At most four jobs run per session. Jobs have no default timeout and survive beyond the foreground timeout, with an independent explicit positive timeout supported. The latest 1 MiB of combined output is retained with visible truncation while the process keeps running. Status, exit and stop are observable across turns. Denial prevents launch, other sessions cannot access jobs, and a stale ID cannot signal an unrelated process.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/tools/__tests__/backgroundBash.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/tools/__tests__/backgroundBash.test.ts"
+        },
+        "cleanup": {
+          "commit": "76fc6d612e2e1ea39a449f9896c0e7baccc3d05f",
+          "criterion": "Acknowledged jobs survive turn interrupt and /clear. Switching to another session through load/recover validates the target, then confirms and stops outgoing jobs. Cancelling preserves the active session and jobs. A caller without confirmation receives an actionable refusal. Process-group tests observe descendants exit after stop, explicit timeout, interrupted launch, orderly shutdown and end of a noninteractive run. Another live session\u2019s jobs continue running. Restart marks old handles unavailable. Existing foreground bash and operator shell cleanup continue to work.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/tools/__tests__/backgroundBash.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/tools/__tests__/backgroundBash.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: Ready to merge. I read the full diff plus the surrounding scheduler, registry, process-group, session and CLI shutdown code. I could not run checks or open the check logs. The supplied results show exit 0 for npm test, build, format:check, fallow audit and the focused backgroundBash suite.\n\n**jobs**\n- `BackgroundJobs.start` registers a UUID handle synchronously after spawn. `executeBackground` has no further asynchronous I/O before returning, and the runtime commits the result through promise continuations only, so I found no lost-handle window. An abort seen at launch terminates the group.\n- Limits:\n  - Admission is capped at four unsettled jobs, and the slot is released only once the group is gone.\n  - There is no default timeout. An explicit timeout is validated separately and does not use the foreground cap.\n  - Output rolls at 1 MiB with a visible marker and a `dropped_bytes` count.\n- Authorization:\n  - A launch goes through the normal bash authorization on the actual command.\n  - Status and stop are authorized against the stored command, cwd and env, so deny rules still apply.\n  - Argument validation rejects mixed forms, so a job ID cannot be used to smuggle a command.\n- Handles live only in an in-memory map per session. Settled jobs are never signalled again.\n- Tests cover the four-job limit and slot release, foreign handles, survival past a 1 ms foreground limit, explicit timeout, rollover while running, denial (registry and Agent policy), prefix-grant policy through the production Agent, and no signal after settlement.\n\n**cleanup**\n- `restoreValidatedSession` checks the protocol checkpoint, account, conversation and grants before asking for confirmation, and replaces state only after owned jobs stop. Refusal, cancellation and a missing callback keep the session and jobs; the missing callback gets an actionable error. Direct `importSession` also refuses while jobs run.\n- `Agent.close` awaits job cleanup. It runs in the `finally` that covers both interactive and piped runs. The host tracker adds the forced-exit kill.\n- Tests observe descendants exiting after stop, timeout, owner close, interrupted launch, `Agent.close`, a skipped-drain exit, and a noninteractive run in a child process with a SIGTERM-ignoring descendant. Others cover real turn interruption, `/clear` context clearing, another live Agent, restarted handles, and `/session load` and `/session recover`.\n- Existing foreground and operator-shell cleanup tests are retained.\n\n**Test changes**: the `argumentValidation` edit is not a weakening. `bash` no longer has one universally required field, and the test now adds job-specific invalid cases and forbids top-level schema combinators. All `intended_files` belong to this change.\n\n**Non-blocking findings**\n1. `backgroundJobs.ts` timeout callback sets `timed_out` unconditionally. If an explicit timeout fires during the stop grace period (up to about 3 s), a stopped job is relabelled. Guard with `state === \"running\"`. Likewise, `stop()` can relabel a job whose shell has already exited while its descendants are still draining.\n2. Finished jobs are kept, with up to 1 MiB each, until the session closes. Consider evicting old settled handles in long sessions.\n3. The bash schema now affects foreground calls: zero or negative timeouts and unknown properties are rejected, and direct tool callers get invalid-argument content. The README does not mention this. `type: [\"object\",\"null\"]` and `exclusiveMinimum` are the only such constructs in `src`, and the providers package passes schemas through, so confirm strict tool-schema backends accept them.\n4. A launch failure such as a bad cwd is acknowledged as running, then reports `exited` with a null exit code and the error in output. A distinct failed state would be clearer.\n5. Cancelling the job confirmation is shown as \"Failed to load session: Load cancelled\u2026\", and an interactive switch can prompt twice.\n6. Some tests use short fixed sleeps. The noninteractive fixture reproduces `runConfiguredSession`'s `finally` instead of running `main()`. The load/recover test accepts either of two confirmation prompts, though the Agent-level test covers the job prompt directly.\n7. Status and stop are refused in plan and discover modes. This is documented in the README.\nReady for your review: https://github.com/esack7/propio-agent/pull/147",
       "factory_checks": {
         "jobs": [
           [
@@ -207,6 +388,14 @@
             "src/tools/__tests__/backgroundBash.test.ts"
           ]
         ]
+      },
+      "start_order": 6,
+      "merge_evidence": {
+        "head": "76fc6d612e2e1ea39a449f9896c0e7baccc3d05f",
+        "base": "main",
+        "commit": "2b1611c2291cc14877d4ef3ff76144cf1b47daf5",
+        "method": "pull_request",
+        "pr": 147
       }
     },
     {
@@ -219,11 +408,11 @@
         "rewind",
         "rewind-integrity"
       ],
-      "status": "planned",
-      "branch": null,
+      "status": "implementing",
+      "branch": "codex/tools-hardening-workspace-rewind",
       "pr": null,
       "evidence": {},
-      "note": "Preview and restore the previous turn’s workspace changes",
+      "note": "Preview and restore the previous turn\u2019s workspace changes",
       "factory_checks": {
         "rewind": [
           [
@@ -245,7 +434,8 @@
             "src/trace/__tests__/workspaceRewind.test.ts"
           ]
         ]
-      }
+      },
+      "start_order": 7
     }
   ]
 }
