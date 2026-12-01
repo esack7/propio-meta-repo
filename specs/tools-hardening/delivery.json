@@ -408,11 +408,11 @@
         "rewind",
         "rewind-integrity"
       ],
-      "status": "implementing",
+      "status": "blocked",
       "branch": "codex/tools-hardening-workspace-rewind",
       "pr": null,
       "evidence": {},
-      "note": "Preview and restore the previous turn\u2019s workspace changes",
+      "note": "build round limit reached. Outstanding feedback: npm test failed (exit 1).\nal, \"later journal activity\");\n      773 |       const preview = agent.previewRewind();\n    > 774 |       expect(preview.paths).toEqual([path.join(workspace, \"dirty\")]);\n          |                             ^\n      775 |       expect(preview.lines.join(\"\\n\")).toContain(\"storage is excluded\");\n      776 |       await rewindCommand(agent, true);\n      777 |       expect(fs.readFileSync(path.join(workspace, \"dirty\"), \"utf8\")).toBe(\n\n      at Object.<anonymous> (src/trace/__tests__/workspaceRewind.test.ts:774:29)\n\nFAIL src/mcp/__tests__/scopedOAuth.test.ts\n  \u25cf isolates owners, serializes rotated refresh, and rejects late responses after clearing\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 2\n    Received: 1\n\n      82 |       (await store.load(key(\"b\"))).tokens,\n      83 |     );\n    > 84 |     expect(local.sessions.size).toBe(2);\n         |                                 ^\n      85 |     expect((await call(a)).status).toBe(\"success\");\n      86 |     expect((await call(b)).status).toBe(\"success\");\n      87 |     expect((await call(a)).content).not.toBe((await call(b)).content);\n\n      at Object.<anonymous> (src/mcp/__tests__/scopedOAuth.test.ts:84:33)\n\n\nSummary of all failing tests\nFAIL src/trace/__tests__/workspaceRewind.test.ts (22.952 s)\n  \u25cf private workspace rewind \u203a Agent excludes its session and rewind storage inside the workspace\n\n    expect(received).toEqual(expected) // deep equality\n\n    - Expected  - 1\n    + Received  + 5\n\n      Array [\n    -   \"/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/rewind-test-iAn8SH/workspace/dirty\",\n    +   \"/private/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/rewind-test-iAn8SH/workspace/dirty\",\n    +   \"/private/var/folders/13/6_vt6t2n1x712kzynb2_cy4m0000gn/T/rewind-test-iAn8SH/workspace/rewind/cc6fb13c1151c4d2dff3a5339997c90cac6dd08ee0fa8aadea682cd9a2ae24c0/15e7f8bc1815ac612f321c34feced1bb8fef0958c339fd46d82b2af9d2c7\nInspect .factory-runs/workspace-rewind/run-k_sd3qew and the slice worktree.",
       "factory_checks": {
         "rewind": [
           [
