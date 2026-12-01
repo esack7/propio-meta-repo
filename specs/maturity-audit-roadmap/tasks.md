@@ -42,7 +42,11 @@ and note which behaviors are the most disruptive.
 
 ## Starting the next session
 
-**Current (2026-11-15):** phases 1–3 are complete. `tool-permissions`
+Phase 10, [project configuration](../project-config/delivery.json), is complete. Phase 11 now has a [tools-hardening specification](../tools-hardening/requirements.md) and a [seven-slice delivery plan](../tools-hardening/delivery.json). The first slice separates the reusable registry from local implementations and checks compatibility with the existing public tools API.
+
+### Historical handoff (2026-11-15)
+
+Phases 1–3 were complete. `tool-permissions`
 (#102–#105), `turn-steering` (#106–#109), and `tool-call-rendering` (#110–#114)
 have verified delivery records and closed worktrees. Phase 4,
 [trace-commands](../trace-commands/requirements.md), is now specified and planned

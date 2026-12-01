@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "spec": "tools-hardening",
+  "working_agreement": "The owner requested creation of the Phase 11 tools-hardening specification for propio-agent. This agreement covers planning and committing the initial spec. Implementation, PR delivery, merge and publication require separate authorization.",
+  "criteria": {
+    "boundary": "A packed MCP-only consumer imports and constructs the registry without loading local shell, filesystem implementations, application code or process state. A separate local entry point accepts explicit dependencies. The existing public tools consumer still builds and runs.",
+    "configuration": "Production tool modules accept explicit workspace and focused options and have no RuntimeConfig imports or process.cwd() fallbacks. Two tool sets in one process use independent roots and limits. CLI and sandbox defaults resolve through existing configuration.",
+    "scheduling": "Two independent authorized reads overlap, the active count stays within the bound, and writes and unknown-effect calls execute exclusively in request order. Invalid or denied calls never reach implementations. The next model request contains exactly one result per call in request order.",
+    "interruption": "A fixture interrupts a mixed batch with completed, active and queued calls. Completed results survive resume, queued effects never start, and uncertain calls never replay automatically. Numbered live and replayed events identify the same calls and terminal outcomes.",
+    "fetch": "A permitted GET returns bounded external content. Denial prevents any request, redirect authorization covers the new destination, and unsupported URLs, excess size, timeout and cancellation return structured outcomes. A fixture confirms no ambient credentials are forwarded.",
+    "tasks": "The normal tool registry exposes task creation, listing and status updates. IDs stay stable across save/resume, unknown IDs and invalid statuses leave the list intact, legacy snapshots load, and two concurrent sessions cannot read or change each other\u2019s tasks.",
+    "questions": "An interactive CLI and a headless protocol consumer answer a tool question by ID. A wrong-session, stale or duplicate answer cannot resolve a question or grant permission. Interrupt, replay, close and noninteractive operation without an answer channel leave no blocked turn.",
+    "jobs": "An authorized background command returns a job ID while a child is running. Status, bounded output, exit, timeout and stop are observable across turns. Denial prevents launch, other sessions cannot access jobs, and a stale ID cannot signal an unrelated process.",
+    "cleanup": "Process-group tests observe descendants exit after stop, timeout, interrupted launch and orderly session shutdown. A second session\u2019s job continues running. Existing foreground bash, interrupt and operator shell cleanup continue to work.",
+    "rewind": "The built CLI previews created, modified and deleted paths, cancellation changes nothing, and confirmed rewind restores original bytes, including pre-existing uncommitted content. History records the operation. A session without usable capture receives an actionable explanation.",
+    "rewind-integrity": "Changed-after-capture, missing material, path escape, sensitive files and active writers are handled explicitly without overwriting unrelated data. Failure during apply identifies completed paths and permits safe retry. Doubling unchanged eligible files does not cause their bytes to be recaptured at every checkpoint."
+  },
+  "slices": [
+    {
+      "id": "tool-boundary",
+      "repo": "propio-agent",
+      "depends_on": [],
+      "criteria": [
+        "boundary",
+        "configuration"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Separate the registry from local tool implementations",
+      "factory_checks": {
+        "boundary": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/tools/__tests__/toolImportBoundary.test.ts"
+          ]
+        ],
+        "configuration": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/tools/__tests__/toolImportBoundary.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ordered-execution",
+      "repo": "propio-agent",
+      "depends_on": [
+        "tool-boundary"
+      ],
+      "criteria": [
+        "scheduling",
+        "interruption"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Run independent calls together and preserve ordered results",
+      "factory_checks": {
+        "scheduling": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/agent-core/__tests__/orderedToolBatch.test.ts"
+          ]
+        ],
+        "interruption": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/agent-core/__tests__/orderedToolBatch.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "web-fetch",
+      "repo": "propio-agent",
+      "depends_on": [
+        "ordered-execution"
+      ],
+      "criteria": [
+        "fetch"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Fetch bounded web content under network policy",
+      "factory_checks": {
+        "fetch": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/tools/__tests__/webFetch.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "session-tasks",
+      "repo": "propio-agent",
+      "depends_on": [
+        "ordered-execution"
+      ],
+      "criteria": [
+        "tasks"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Manage a task list within a conversation",
+      "factory_checks": {
+        "tasks": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/sessions/__tests__/sessionTaskTools.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "operator-question",
+      "repo": "propio-agent",
+      "depends_on": [
+        "ordered-execution"
+      ],
+      "criteria": [
+        "questions"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Ask and answer a question through the session protocol",
+      "factory_checks": {
+        "questions": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/agent-core/__tests__/operatorQuestion.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "background-bash",
+      "repo": "propio-agent",
+      "depends_on": [
+        "ordered-execution"
+      ],
+      "criteria": [
+        "jobs",
+        "cleanup"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Start, inspect and stop session-owned processes",
+      "factory_checks": {
+        "jobs": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/tools/__tests__/backgroundBash.test.ts"
+          ]
+        ],
+        "cleanup": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/tools/__tests__/backgroundBash.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "workspace-rewind",
+      "repo": "propio-agent",
+      "depends_on": [
+        "background-bash"
+      ],
+      "criteria": [
+        "rewind",
+        "rewind-integrity"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Preview and restore the previous turn\u2019s workspace changes",
+      "factory_checks": {
+        "rewind": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/trace/__tests__/workspaceRewind.test.ts"
+          ]
+        ],
+        "rewind-integrity": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/trace/__tests__/workspaceRewind.test.ts"
+          ]
+        ]
+      }
+    }
+  ]
+}
