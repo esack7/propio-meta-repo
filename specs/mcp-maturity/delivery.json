@@ -1,0 +1,333 @@
+{
+  "version": 1,
+  "spec": "mcp-maturity",
+  "working_agreement": "The owner requested creation of the next roadmap specification after identifying Phase 12 mcp-maturity in propio-agent. This authorizes requirements, design, slice planning and committing the specification. Record separate authorization before implementation delivery, merging or publication.",
+  "criteria": {
+    "context": "Two simultaneous public MCP managers launch stdio servers with independent explicit cwd and environment under conflicting parent defaults, without changing host cwd or process.env. Existing user stdio settings and remote OAuth behavior remain usable. Construction performs no ambient discovery or connection I/O.",
+    "sandbox": "The native and sandbox CLI resolve supported project cwd and server environment consistently through the shared loader and existing mounts. Unavailable or escaping roots fail before child startup, and credential sentinels remain absent from diagnostics and provenance.",
+    "content": "Public tool responses preserve text, structured JSON, MIME types, resource URIs and image/audio/blob content in typed JSON-serializable fields while retaining the existing text projection. Text-only projections expose explicit loss or truncation metadata. Remote error status and unknown-completion semantics survive adaptation and replay. Oversize and cancelled results are bounded, explicit outcomes.",
+    "sources": "The shared loader accepts project mcp.mcpServers definitions and existing user mcp.json, validates every supplied source before activation, and records non-secret logical origins. Distinct servers merge and same-name user entries win whole. Normalized-name collisions and malformed or escaping entries fail with source and field. A project file adds a server without changing user file bytes.",
+    "persistence": "CLI toggles for project servers write only private workspace-scoped user overrides tied to the definition identity. User-server toggles retain their existing persistence. Project files never acquire credentials, trust grants or permission allows. Settings fingerprints and errors exclude secret and environment values. Until activation is implemented, project records remain inactive.",
+    "activation": "A checked-in server cannot spawn or connect before an explicit trust decision. The CLI shows the effective operation and source, supports one-time/persisted trust and revocation, and revalidates a changed definition before launch. Matching trust survives restart only for its canonical workspace, owner and definition. Noninteractive runs never wait for trust input.",
+    "authority": "Project activation cannot elevate tool permission or inherit another owner/workspace grant. Changing a command, cwd, args, endpoint, environment configuration or filters invalidates matching trust. Revocation during connection or discovery closes the affected generation and prevents late exposure. Current deny constraints still block dispatch after activation.",
+    "catalog": "Negotiated list-change notifications add, remove and change tools at the next model boundary through atomic validated catalog revisions. Filters and validators refresh, queued or approval-pending calls use current descriptors, and already dispatched calls retain their recorded identity. A reconnect or close invalidates late replies and handlers from older generations.",
+    "refresh-bounds": "Notification bursts coalesce with at most one refresh and one pending follow-up. Paginated catalogs enforce deadlines, count and byte bounds and repeated-cursor detection. A failed refresh marks affected invocations stale without disrupting another server or replaying a call. Growing-catalog fixtures assert bounded refresh and adapter work.",
+    "resources": "Public APIs and the CLI list paginated resources and templates and read concrete server URIs under negotiated capabilities. Selected model resource tools use the same activated server, owner and policy. A denied or unsupported request never reaches the server. No resource URI is implicitly read from local disk or fetched by the host.",
+    "resource-context": "Resource content has a safely rendered preview and explicit user-controlled context insertion. Typed content or loss metadata survives the API, tool and session round trip. Replaying a read makes zero remote requests. Listing changes invalidate resource metadata without silently replacing already inserted context.",
+    "prompts": "Public APIs and CLI list paginated prompts and retrieve one with validated required string arguments. Unsupported, denied or cancelled operations return promptly with structured status. An explicitly selected prompt is previewed and inserted as attributed external content under user authority. It cannot replace system instructions or create permission grants. Save/replay retains the chosen content without refetching.",
+    "deferral": "With a 500-tool MCP fixture exceeding the proposed 32768-byte budget, the initial model request exposes bounded discovery instead of every tool schema or an unbounded catalog. Discovery selects an exact current schema and the next model step can invoke it through ordinary authorization. Small catalogs retain eager exposure. Captured model requests verify the serialized active MCP schemas stay within the configured budget.",
+    "selection": "Filtered, revoked, stale and unactivated tools cannot be discovered or dispatched by guessed names. A changed schema invalidates its active entry and validator. Selection is session-scoped with deterministic byte-bounded eviction between requests and pinning for a dispatched batch. One schema above the limit returns an explicit oversize result. Loading a schema never grants execution permission.",
+    "workflow": "A built-CLI fixture and a clean installed tarball consumer exercise project source resolution, activation, tools, live updates, resource/prompt operations and deferred discovery with two owners. Invalid startup creates no child or provider request. Existing Phase 7 filters, credential isolation, explicit login, timeout/no-replay and disable/cleanup tests pass. README, public examples and protocol/configuration docs describe defaults, trust, overrides, loss metadata, sandbox behavior and schema-budget limits."
+  },
+  "slices": [
+    {
+      "id": "connection-context",
+      "repo": "propio-agent",
+      "depends_on": [],
+      "criteria": [
+        "context",
+        "sandbox"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Make connection execution context explicit",
+      "factory_checks": {
+        "context": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/connectionContext.test.ts"
+          ]
+        ],
+        "sandbox": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/connectionContext.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "content-contract",
+      "repo": "propio-agent",
+      "depends_on": [
+        "connection-context"
+      ],
+      "criteria": [
+        "content"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Preserve typed MCP content and report projection losses",
+      "factory_checks": {
+        "content": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/contentContract.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "project-sources",
+      "repo": "propio-agent",
+      "depends_on": [
+        "connection-context"
+      ],
+      "criteria": [
+        "sources",
+        "persistence"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Resolve project server definitions and source-aware persistence",
+      "factory_checks": {
+        "sources": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/config/__tests__/projectMcp.test.ts"
+          ]
+        ],
+        "persistence": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/config/__tests__/projectMcp.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "project-activation",
+      "repo": "propio-agent",
+      "depends_on": [
+        "project-sources"
+      ],
+      "criteria": [
+        "activation",
+        "authority"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Require explicit trust before activating a project definition",
+      "factory_checks": {
+        "activation": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/projectActivation.test.ts"
+          ]
+        ],
+        "authority": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/projectActivation.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "catalog-updates",
+      "repo": "propio-agent",
+      "depends_on": [
+        "content-contract",
+        "project-activation"
+      ],
+      "criteria": [
+        "catalog",
+        "refresh-bounds"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Refresh live server catalogs safely",
+      "factory_checks": {
+        "catalog": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/catalogUpdates.test.ts"
+          ]
+        ],
+        "refresh-bounds": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/catalogUpdates.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "resources",
+      "repo": "propio-agent",
+      "depends_on": [
+        "catalog-updates"
+      ],
+      "criteria": [
+        "resources",
+        "resource-context"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "List and read scoped MCP resources",
+      "factory_checks": {
+        "resources": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/resources.test.ts"
+          ]
+        ],
+        "resource-context": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/resources.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "prompts",
+      "repo": "propio-agent",
+      "depends_on": [
+        "resources"
+      ],
+      "criteria": [
+        "prompts"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Retrieve and explicitly apply server prompt templates",
+      "factory_checks": {
+        "prompts": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/prompts.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "deferred-schemas",
+      "repo": "propio-agent",
+      "depends_on": [
+        "catalog-updates"
+      ],
+      "criteria": [
+        "deferral",
+        "selection"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Discover and activate tool schemas within a prompt budget",
+      "factory_checks": {
+        "deferral": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/agent-core/__tests__/deferredMcpSchemas.test.ts"
+          ]
+        ],
+        "selection": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/agent-core/__tests__/deferredMcpSchemas.test.ts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "consumer-verification",
+      "repo": "propio-agent",
+      "depends_on": [
+        "prompts",
+        "deferred-schemas"
+      ],
+      "criteria": [
+        "workflow"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Verify integrated CLI and packed public-consumer workflows",
+      "factory_checks": {
+        "workflow": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/mcp/__tests__/maturityWorkflow.test.ts"
+          ]
+        ]
+      }
+    }
+  ]
+}

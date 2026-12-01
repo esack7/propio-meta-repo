@@ -42,7 +42,7 @@ and note which behaviors are the most disruptive.
 
 ## Starting the next session
 
-Phase 10, [project configuration](../project-config/delivery.json), and Phase 11, [tools hardening](../tools-hardening/delivery.json), are complete. Phase 11's seven slices merged as PRs #142–#148, all eleven criteria verified, the integrated main build passed, and its worktree was removed. See the [completion receipt](../tools-hardening/tasks.md#completion-receipt). The next roadmap phase is `mcp-maturity` (Phase 12), covering project servers, resources, prompts and deferred schemas.
+Phase 10, [project configuration](../project-config/delivery.json), and Phase 11, [tools hardening](../tools-hardening/delivery.json), are complete. Phase 11's seven slices merged as PRs #142–#148, all eleven criteria verified, the integrated main build passed, and its worktree was removed. See the [completion receipt](../tools-hardening/tasks.md#completion-receipt). Phase 12 now has an [MCP maturity specification](../mcp-maturity/requirements.md) and a [nine-slice delivery plan](../mcp-maturity/delivery.json), covering project servers, resources, prompts, live catalogs and deferred schemas. Its first slice makes per-connection execution context explicit.
 
 ### Historical handoff (2026-11-15)
 
