@@ -22,6 +22,6 @@ A collaborator can use checked-in MCP server definitions after explicitly trusti
 
 ## Scope and working agreement
 
-The request authorizes creating and committing this specification. Implementation delivery needs its own authorization. The plan covers the existing CLI and reusable MCP entry point inside the agent package. The [design](design.md) proposes project-definition trust, whole-entry user precedence, a 32 KiB active schema budget, explicit prompt insertion, and scoped external-content handling.
+The owner has authorized implementing, reviewing, merging, verifying and closing this named spec through factory complete. The working agreement in delivery.json records that authorization. The plan covers the existing CLI and reusable MCP entry point inside the agent package. The [design](design.md) proposes project-definition trust, whole-entry user precedence, a 32 KiB active schema budget, explicit prompt insertion, and scoped external-content handling.
 
-The owner should review those defaults before implementation. Resources, prompts and list notifications follow the negotiated capabilities supported by the locked SDK. The plan includes local transport and model fixtures, synthetic credentials, packed-consumer checks and existing repository gates. Publication and standalone primitive packages belong to Phase 14.
+The implementation request accepts the documented defaults. Resources, prompts and list notifications follow the negotiated capabilities supported by the locked SDK. The plan includes local transport and model fixtures, synthetic credentials, packed-consumer checks and existing repository gates. Publication and standalone primitive packages belong to Phase 14.
