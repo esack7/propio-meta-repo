@@ -42,7 +42,7 @@ and note which behaviors are the most disruptive.
 
 ## Starting the next session
 
-Phase 10, [project configuration](../project-config/delivery.json), and Phase 11, [tools hardening](../tools-hardening/delivery.json), are complete. Phase 11's seven slices merged as PRs #142–#148, all eleven criteria verified, the integrated main build passed, and its worktree was removed. See the [completion receipt](../tools-hardening/tasks.md#completion-receipt). Phase 12 now has an [MCP maturity specification](../mcp-maturity/requirements.md) and a [nine-slice delivery plan](../mcp-maturity/delivery.json), covering project servers, resources, prompts, live catalogs and deferred schemas. Its first slice makes per-connection execution context explicit.
+Phases 10–12 are complete: [project configuration](../project-config/delivery.json), [tools hardening](../tools-hardening/delivery.json), and [MCP maturity](../mcp-maturity/delivery.json). Phase 12's nine slices merged as PRs #149–#157, all fifteen criteria verified, the integrated main build passed, and its worktree was removed. See its [completion receipt](../mcp-maturity/tasks.md#completion-receipt). The next planned phase is Phase 13, [`subagents-and-skills`](design.md#subagents-and-skills), covering forked skills. Create its specification before preparing new feature worktrees.
 
 ### Historical handoff (2026-11-15)
 

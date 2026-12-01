@@ -516,11 +516,42 @@
         "deferral",
         "selection"
       ],
-      "status": "implementing",
+      "status": "verified",
       "branch": "codex/mcp-maturity-deferred-schemas",
-      "pr": null,
-      "evidence": {},
-      "note": "Discover and activate tool schemas within a prompt budget",
+      "pr": 156,
+      "evidence": {
+        "deferral": {
+          "commit": "d4cbd89a994bf457299f9653b190401b02d6f0a5",
+          "criterion": "With a 500-tool MCP fixture exceeding the proposed 32768-byte budget, the initial model request exposes bounded discovery instead of every tool schema or an unbounded catalog. Discovery selects an exact current schema and the next model step can invoke it through ordinary authorization. Small catalogs retain eager exposure. Captured model requests verify the serialized active MCP schemas stay within the configured budget.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/agent-core/__tests__/deferredMcpSchemas.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/agent-core/__tests__/deferredMcpSchemas.test.ts"
+        },
+        "selection": {
+          "commit": "d4cbd89a994bf457299f9653b190401b02d6f0a5",
+          "criterion": "Filtered, revoked, stale and unactivated tools cannot be discovered or dispatched by guessed names. A changed schema invalidates its active entry and validator. Selection is session-scoped with deterministic byte-bounded eviction between requests and pinning for a dispatched batch. One schema above the limit returns an explicit oversize result. Loading a schema never grants execution permission.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/agent-core/__tests__/deferredMcpSchemas.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/agent-core/__tests__/deferredMcpSchemas.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: Approve. I reviewed the full diff and traced it read-only through `agent.ts`, the runtime loop, `McpManager` and the connection manager. I ran no checks myself. The supplied results show `npm test`, build, format check, `npx fallow audit` and the focused suite all exiting 0.\n\n**deferral**\n- `DeferredMcpSchemas.expose` runs in `resolveToolScope`. The runtime calls that once at each model-step boundary, before building the plan and tools.\n- When the serialized scope-filtered catalog fits the budget, it is exposed eagerly in sorted order. Otherwise only the local discovery schema and byte-bounded selections are exposed.\n- Provider requests use the non-mutating `read()`, so a mid-request catalog change can only shrink the set. The system prompt's tool list uses `preview()` over the same exposure, so it does not leak an unbounded catalog.\n- Search pages hold ten results, with names, descriptions and query length capped.\n- The Agent-level 500-tool test captures every model request and asserts that no individual MCP schemas appear initially. It then follows search, select and invoke, and checks the 32768-byte bound. It dispatches once under `bypass` and zero times under `ask`, which shows that selection grants no execution permission. Small-catalog and custom-budget cases are also covered.\n\n**selection**\n- The exact exposed schema digest is checked against the live catalog at validation, authorization, the approval recheck loop and execution. Validation also applies the mode/skill scope.\n- The catalog source excludes filtered, disabled, untrusted, disconnected and stale tools, and its adapter cache version includes staleness and connection identity. A changed schema fails its digest check. The MCP manager owns the argument validator and uses current descriptors.\n- Selections are promoted and evicted only at boundaries, using LRU with a name tie-break, so a dispatched batch stays pinned. State resets on clear and import.\n- Real-manager tests under `bypass` confirm that guessed, filtered, disabled, same-batch, changed and removed tools never reach `callTool`. Other tests cover eviction, pinning, oversize, inspection purity, plan/discover/skill scopes, and clear/import resets.\n\n**Configuration and file scope**\n- The budget is a positive integer, defaults to 32768 and cannot be set by project settings. It can be set through the environment and is forwarded to the sandbox; the docs match.\n- All intended files belong in this change. `contentContract.test.ts` only adds the exposure state that dispatch now requires.\n- The `prompts.test.ts` edit is an adjacent deflake (polling plus an explicit deadline). It does not weaken any assertion.\n- I found no weakened tests.\n\n**Non-blocking findings**\n1. The `refresh_needed` unit assertion uses a nonexistent name. Add a case with an existing tool and an old revision, so the `args.revision !== identity` check is pinned by a test.\n2. The focused suite has no Agent-level case for a `list_changed` stale catalog or `untrustServer` while a deferred tool is active. Today this rests on the removed-tool case plus the manager tests in `catalogUpdates` and `projectActivation`. The consumer-verification slice should cover both end to end.\n3. The positive deferred invocation uses a stub manager, while the real-manager cases are negative only. The skill case stubs `resolveAllowedTools`. Consumer-verification should include a successful real-transport deferred call.\n4. `getTools()` and the redacted configuration snapshot now reflect mode/skill scope and current exposure instead of the whole merged catalog. `getTools()` also omits the discovery schema under a restricted skill scope, because that allowlist lacks `mcp_discover_tools`; model requests are unaffected. Mention this in release notes.\n5. Discovery bypasses permission rules, so an explicit deny on `mcp_discover_tools` has no effect. This is acceptable for local metadata, but it should be documented.\n6. The README says revoked or changed tools become unavailable immediately. The earlier reusable-API text still describes re-review after a schema change during approval, whereas the CLI now refuses the changed schema. Clarify the distinction.\nReady for your review: https://github.com/esack7/propio-agent/pull/156",
       "factory_checks": {
         "deferral": [
           [
@@ -543,7 +574,14 @@
           ]
         ]
       },
-      "start_order": 8
+      "start_order": 8,
+      "merge_evidence": {
+        "head": "d4cbd89a994bf457299f9653b190401b02d6f0a5",
+        "base": "main",
+        "commit": "babcc8518beef2643923a63a80c61afa4b2a968e",
+        "method": "pull_request",
+        "pr": 156
+      }
     },
     {
       "id": "consumer-verification",
@@ -555,11 +593,27 @@
       "criteria": [
         "workflow"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Verify integrated CLI and packed public-consumer workflows",
+      "status": "verified",
+      "branch": "codex/mcp-maturity-consumer-verification",
+      "pr": 157,
+      "evidence": {
+        "workflow": {
+          "commit": "a5f069bcccb48899344bf580a6d350f2d3b91eae",
+          "criterion": "A built-CLI fixture and a clean installed tarball consumer exercise project source resolution, activation, tools, live updates, resource/prompt operations and deferred discovery with two owners. Invalid startup creates no child or provider request. Existing Phase 7 filters, credential isolation, explicit login, timeout/no-replay and disable/cleanup tests pass. README, public examples and protocol/configuration docs describe defaults, trust, overrides, loss metadata, sandbox behavior and schema-budget limits.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/mcp/__tests__/maturityWorkflow.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/mcp/__tests__/maturityWorkflow.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: **Ready to merge.** I read the diff and the related source. I could not execute anything, and the check logs are outside my readable tree, so check status below relies on the supplied exit codes. No product source changes: this adds an integration fixture, a shipped public example, docs and package file entries.\n\n**How the `workflow` criterion is exercised**\n- **Built CLI and installed tarball:** `maturityWorkflow.test.ts` compiles into a temp package, so the shared `dist/` is untouched. It runs `maturity-driver.mjs` there, then packs and `npm install`s into a separate consumer and runs the same driver against the installed package. A loopback HTTP Ollama endpoint and a real 500-tool stdio server stand in for manager stubs. The built and installed `bin/propio.cjs` are also spawned.\n- **Project sources and activation:** two homes and workspaces (alice, bob) start with zero child receipts while untrusted, including in the executable. After `/mcp trust --persist`, each reaches its own cwd and owner environment, and the executable reuses the grant.\n- **Deferral:** the initial executable request has no `mcp__` schemas. Discovery selects an exact revision, the next request exposes it, and a receipt confirms one dispatch. All captured requests are checked against 32768 bytes.\n- **Live updates, stale and revoked calls:** a negotiated list-change notification removes an active tool, and `untrust` runs mid-provider-turn. Receipts show zero rejected dispatches and the schema leaves the next request. The public consumer also checks added, removed and changed descriptors. Positive dispatches rule out a vacuous pass.\n- **Resources, prompts and replay:** read/insert and image-prompt/insert go through the slash-command handlers. The test asserts exact image bytes, equal typed payloads after restore, replayed events and unchanged server receipts. The consumer asserts list/read/get success and projection losses.\n- **Invalid startup:** an escaping project cwd fails naming `settings.json` and `cwd`, with no provider request and no child. A launchable user server and valid provider serve as the positive control: both run once the file is repaired.\n- **Phase 7:** the filter, OAuth, timeout and cleanup suites are unmodified and ran in the full `npm test`.\n\n**Docs.** The budget, env override and project rejection match `projectConfig.ts` (env names are derived, and `mcpSchemaBudgetBytes` is refused for projects). The discovery permission statement matches the `local_discovery` rule in `agent.ts`. Inspection not changing selection matches `preview`/`read` in `deferredSchemas.ts`. The removed `MAX_STDERR_TAIL_CHARS` row was stale, since no such constant remains in `src/mcp`. Trust, overrides, loss metadata and sandbox behavior are covered by the existing README sections and this diff.\n\n**Tests not weakened.** The only existing-test edit raises one resource-notification timeout to 20s because of the concurrent compile/install load; its latch and assertions are unchanged.\n\n**Checks.** `npm test`, build, format, Fallow and the focused workflow suite are all reported exit 0.\n\n**Intended files.** All nine belong. Shipping the two docs in `package.json` fits the README links, and the test requires the shipped example.\n\n**Non-blocking findings**\n1. The suite can need registry access and a native toolchain on a cold cache, and it adds that to ordinary `npm test`. This is documented. Synchronous `execFileSync` calls (180s each) also mean Jest's 240s timeout cannot interrupt them.\n2. The driver does not assert that bob stays at zero children after alice's grant and before bob's own; only the initial state is checked. Separate homes and the activation suite cover the isolation.\n3. The driver's budget check excludes `mcp_discover_tools`, consistent with `limits.md`, which treats that schema as separate, and only one tool is ever selected. Eviction and oversize rely on the deferred-schema suite.\n4. The shipped example needs a fixture that exists only in a source checkout. The README names the path, but installed users cannot run it from the tarball alone.\n5. The remaining line references in the `docs/limits.md` MCP table (lines 26/27) were not revised. The file already warns that they may be stale.\n6. The docs disclose that no TTY keyboard or Docker end-to-end run is included; sandbox behavior relies on earlier slice tests.\nReady for your review: https://github.com/esack7/propio-agent/pull/157",
       "factory_checks": {
         "workflow": [
           [
@@ -571,6 +625,14 @@
             "src/mcp/__tests__/maturityWorkflow.test.ts"
           ]
         ]
+      },
+      "start_order": 9,
+      "merge_evidence": {
+        "head": "a5f069bcccb48899344bf580a6d350f2d3b91eae",
+        "base": "main",
+        "commit": "7bb1e612c292b3fea5fe0e73b745beb60e13dc35",
+        "method": "pull_request",
+        "pr": 157
       }
     }
   ]
