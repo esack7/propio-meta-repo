@@ -69,7 +69,7 @@ def final_body(pr, spec, s, criteria, head, rationale, comment, previous):
     if start >= 0 and end >= 0:
         current = body[start:end + len(SECTION_END)]
         if current == reviewed_description(s, criteria, head, rationale):
-            return body
+            return body.strip()
         before, after = body[:start], body[end + len(SECTION_END):]
     elif legacy_previous and body.startswith(legacy_previous):
         # Migrate descriptions created before factory sections were marked.
@@ -232,6 +232,7 @@ def merge_reviewed(d, j, s, reference, rationale, validate):
         pending = check_workflows(target, pr, workflow_gates, runs, edit)
         checks = lookup(target, s, checks=True)
         if checks["state"] != pr["state"] or checks["headRefOid"] != head:
+            wait_for(deadline, pr["url"], "consistent PR head and state")
             continue
         verify_pr(checks, s, base, head, draft=False)
         if standalone:
@@ -253,6 +254,7 @@ def merge_reviewed(d, j, s, reference, rationale, validate):
         queue = pr["isMergeQueueEnabled"]
         if pr["mergeStateStatus"] not in ({"CLEAN", "HAS_HOOKS", "BLOCKED"} if queue else {"CLEAN", "HAS_HOOKS"}):
             if graphql(host, PR_STATE, id=node)["node"] != pr:
+                wait_for(deadline, pr["url"], "consistent GitHub mergeability")
                 continue
             raise FactoryError(f"{pr['url']}: merge state {pr['mergeStateStatus']}; resolve the repository requirement")
         validate()

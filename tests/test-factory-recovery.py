@@ -870,7 +870,7 @@ class CompletionDescriptionTests(unittest.TestCase):
         s = {"id": "first", "criteria": ["a1"], "evidence": {"a1": {"check": "passed"}}}
         rationale = "Use `" + c.SECTION_END + "`\n```\n" + c.SECTION_START + "\n```"
         body = c.reviewed_description(s, {"a1": "behavior"}, "a"*40, rationale)
-        pr = {"body": body, "url": "https://example/pr/1"}
+        pr = {"body": "\n  " + body + "\n  ", "url": "https://example/pr/1"}
         for _ in range(5):
             self.assertEqual(body, c.final_body(pr, "spec", s, {"a1": "behavior"},
                                               "a"*40, rationale, "https://example/review", None))
@@ -905,13 +905,42 @@ class CompletionDescriptionTests(unittest.TestCase):
         with patch.object(c, "graphql", side_effect=[{"node": pr}, {"node": dict(pr, mergeStateStatus="CLEAN")},
                                                     {"node": dict(pr, state="MERGED")}]), \
                 patch.object(c, "lookup", return_value=dict(pr, statusCheckRollup=[])), \
-                patch.object(c, "final_body", return_value="current"):
+                patch.object(c, "final_body", return_value="current"), patch.object(c, "wait_for"):
             c.merge_reviewed(d, j, s, {"url": pr["url"], "id": "id"}, "", lambda: None)
         # Another actor merged the PR while its check rollup was being fetched.
         with patch.object(c, "graphql", side_effect=[{"node": pr}, {"node": dict(pr, state="MERGED")}]), \
                 patch.object(c, "lookup", return_value=dict(pr, state="MERGED", statusCheckRollup=[])), \
-                patch.object(c, "final_body", return_value="current"):
+                patch.object(c, "final_body", return_value="current"), patch.object(c, "wait_for"):
             c.merge_reviewed(d, j, s, {"url": pr["url"], "id": "id"}, "", lambda: None)
+
+    def test_inconsistent_pr_responses_observe_polling_deadline(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        c = self.module
+        pr = dict(state="OPEN", isDraft=False, isCrossRepository=False, number=1,
+                  headRefName="slice", headRefOid="a"*40, baseRefName="main",
+                  reviewDecision=None, isInMergeQueue=False, url="https://example/pr/1",
+                  mergeStateStatus="UNSTABLE", isMergeQueueEnabled=False, body="current")
+        d = SimpleNamespace(spec="spec", repos={"repo": {"url": "target", "default": "main"}})
+        st = dict(head="a"*40, ready_checks=[], ci_timeout=1, expected={"criteria": {}}, review_comment_url="url")
+        j = SimpleNamespace(state=st)
+        s = {"repo": "repo", "branch": "slice", "pr": 1}
+        for changed in (dict(pr, state="MERGED"), dict(pr, headRefOid="b"*40)):
+            with self.subTest(change=changed), \
+                    patch.object(c, "graphql", return_value={"node": pr}), \
+                    patch.object(c, "lookup", return_value=dict(changed, statusCheckRollup=[])), \
+                    patch.object(c, "final_body", return_value="current"), \
+                    patch.object(c.time, "monotonic", side_effect=[0, 2]), \
+                    patch.object(c.time, "sleep") as sleep:
+                with self.assertRaisesRegex(ValueError, "still waiting for consistent PR head"):
+                    c.merge_reviewed(d, j, s, {"url": pr["url"], "id": "id"}, "", lambda: None)
+                sleep.assert_not_called()
+        with patch.object(c, "graphql", side_effect=[{"node": pr}, {"node": dict(pr, mergeStateStatus="CLEAN")}]), \
+                patch.object(c, "lookup", return_value=dict(pr, statusCheckRollup=[])), \
+                patch.object(c, "final_body", return_value="current"), \
+                patch.object(c.time, "monotonic", side_effect=[0, 2]):
+            with self.assertRaisesRegex(ValueError, "still waiting for consistent GitHub mergeability"):
+                c.merge_reviewed(d, j, s, {"url": pr["url"], "id": "id"}, "", lambda: None)
 
     def test_queue_field_lag_is_confirmed_before_reporting_removal(self):
         from types import SimpleNamespace
