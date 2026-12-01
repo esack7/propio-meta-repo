@@ -156,11 +156,42 @@
         "sources",
         "persistence"
       ],
-      "status": "implementing",
+      "status": "verified",
       "branch": "codex/mcp-maturity-project-sources",
-      "pr": null,
-      "evidence": {},
-      "note": "Resolve project server definitions and source-aware persistence",
+      "pr": 151,
+      "evidence": {
+        "sources": {
+          "commit": "b826fd2cff58aa49b3eaa6efe9f24084bcb931a3",
+          "criterion": "The shared loader accepts project mcp.mcpServers definitions and existing user mcp.json, validates every supplied source before activation, and records non-secret logical origins. Distinct servers merge and same-name user entries win whole. Normalized-name collisions and malformed or escaping entries fail with source and field. A project file adds a server without changing user file bytes.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/config/__tests__/projectMcp.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/config/__tests__/projectMcp.test.ts"
+        },
+        "persistence": {
+          "commit": "b826fd2cff58aa49b3eaa6efe9f24084bcb931a3",
+          "criterion": "CLI toggles for project servers write only private workspace-scoped user overrides tied to the definition identity. User-server toggles retain their existing persistence. Project files never acquire credentials, trust grants or permission allows. Settings fingerprints and errors exclude secret and environment values. Until activation is implemented, project records remain inactive.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/config/__tests__/projectMcp.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/config/__tests__/projectMcp.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: Ready to merge: project MCP definitions are loaded, validated and shown, with toggles stored privately, and nothing in a checked-in file can start or sign in to a server. I reviewed the diff and the surrounding source read-only. I did not rerun the checks. The supplied results show exit 0 for npm test, build, format:check, fallow audit and the focused projectMcp suite.\n\n**sources**\n- `loadConfigurationSnapshot` is the shared loader for native startup and sandbox preflight. It validates the user file and every project entry, including shadowed and disabled ones, before any Agent or manager is constructed.\n- `resolveProjectMcp` merges distinct names, and a same-name user entry replaces the project entry whole. It rejects normalized-name collisions within the project file and across sources.\n- Project cwd resolves from the declaring file, is canonicalized, and must stay inside the canonical workspace. `ConfigurationError` gives the source and an escaped JSON pointer without echoing values.\n- Origins are fixed logical labels (\"project settings\", \"user mcp.json\"), shown by `/mcp get`.\n- Tests cover whole-entry merge, unchanged user bytes, shadowed-invalid entries, collisions in both forms, lexical and symlink escapes, missing cwd, HTTP and stdio field attribution, and secret absence.\n\n**persistence**\n- `McpManager.setServerEnabled` sends project-scoped records only to a 0600 file under `~/.propio/mcp-overrides/<workspace>/<definition>.json`. User servers, including user entries that shadow a project one, keep the existing `mcp.json` update path.\n- Project entries enter the effective config with `enabled: false`. Reconnect, CLI login, public `loginServer` and logout are refused for them, so no path reaches spawn or connect. A test uses a spawn marker with initialize, enable and reconnect.\n- The settings provenance projection does not read MCP data, and a test shows equal provenance for differing env secrets.\n- The real-Agent test drives `/mcp enable`, `disable` and `get`, and checks both source files byte for byte. Further tests cover isolation by workspace and definition, and confirm that explicit `mcpConfig`/`mcpConfigPath` options ignore snapshot records.\n- `/mcp` output is escaped with `visibleText`, which covers checked-in strings.\n\n**Test integrity and scope**\n- The only removed test case asserted that project `mcp: {}` is rejected. The criterion now requires it to be accepted, so this is not a weakening.\n- All 14 intended files belong to the slice. The `validation.ts` edits give errors precise fields, and the `executionContext.ts` prefix gives project errors the `/mcp` pointer.\n\n**Non-blocking findings**\n1. `persistProjectMcpToggle`'s sandbox message (\"Edit MCP preferences on the host\") is a plain Error, so `handleMcpEnableDisable` replaces it with the generic storage message. Throwing `McpAuthorizationError` would surface it.\n2. A corrupt override file stops startup with the source \"private MCP overrides\" and no path, which makes recovery hard to find.\n3. Override identity is an unkeyed hash that includes env literals, and the sandbox view copies `mcp-overrides`. It stays out of provenance and traces. Consider excluding that directory from the view, and do not reuse this digest for published trust records in project-activation.\n4. Sandbox workspace identity is `/workspace`, so host preferences are not reflected there. Records are inactive, so this is only a display difference now, but project-activation must resolve it.\n5. `/mcp get` does not show cwd or filters. The trust review in the next slice needs them.\n6. The `SourceOptions.userMcpPath` comment and `renderSummaries`' \"Edit mcp.json\" hint predate project definitions. New sandbox-mode project cwd cases and the owner-only directory mode lack direct tests in this suite.\nReady for your review: https://github.com/esack7/propio-agent/pull/151",
       "factory_checks": {
         "sources": [
           [
@@ -183,7 +214,14 @@
           ]
         ]
       },
-      "start_order": 3
+      "start_order": 3,
+      "merge_evidence": {
+        "head": "b826fd2cff58aa49b3eaa6efe9f24084bcb931a3",
+        "base": "main",
+        "commit": "5d9782f38a147ad5e01c973af2098c37d4fbb0aa",
+        "method": "pull_request",
+        "pr": 151
+      }
     },
     {
       "id": "project-activation",
@@ -195,11 +233,42 @@
         "activation",
         "authority"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Require explicit trust before activating a project definition",
+      "status": "verified",
+      "branch": "codex/mcp-maturity-project-activation",
+      "pr": 152,
+      "evidence": {
+        "activation": {
+          "commit": "8b3ca57db8939309a4f23cb1107770917a61b5b3",
+          "criterion": "A checked-in server cannot spawn or connect before an explicit trust decision. The CLI shows the effective operation and source, supports one-time/persisted trust and revocation, and revalidates a changed definition before launch. Matching trust survives restart only for its canonical workspace, owner and definition. Noninteractive runs never wait for trust input.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/mcp/__tests__/projectActivation.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/mcp/__tests__/projectActivation.test.ts"
+        },
+        "authority": {
+          "commit": "8b3ca57db8939309a4f23cb1107770917a61b5b3",
+          "criterion": "Project activation cannot elevate tool permission or inherit another owner/workspace grant. Changing a command, cwd, args, endpoint, environment configuration or filters invalidates matching trust. Revocation during connection or discovery closes the affected generation and prevents late exposure. Current deny constraints still block dispatch after activation.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/mcp/__tests__/projectActivation.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/mcp/__tests__/projectActivation.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: **Approve.** Both criteria are implemented at a single connection choke point and exercised by real stdio and HTTP fixtures. I found no blocking defect. I reviewed the code read-only and did not rerun the checks. The supplied results show exit 0 for `npm test`, build, `format:check`, `npx fallow audit` and the `projectActivation` criterion suite.\n\n**activation**\n- Project entries are loaded with `enabled: false`. Every connect path (startup, trust, enable, reconnect, post-login) goes through `connectServer`, which calls `beforeConnect` before any transport is built. That hook requires an in-memory trust decision, re-reads and canonicalizes the source, and compares the definition identity before launch.\n- Persisted trust is a private file keyed by a hash of the owner and identity. The identity covers canonical workspace, real source path, server name and the resolved definition. Tests cover restart reuse, another owner, another workspace with the same source and cwd, one-time trust not surviving a restart, and unreadable storage failing closed without aborting startup.\n- `/mcp trust <server>` only reviews. It shows source label, workspace, command/args or full endpoint, cwd, env key names, the inheritance policy and filters, all rendered through `visibleText`. Activation needs an explicit `--once` or `--persist`. Tests check that review activates and persists nothing, that env values stay hidden, and that a definition changed after review is refused with no saved grant.\n- Startup never prompts. A loopback counter shows zero HTTP requests for an untrusted server, and the existing `projectMcp` marker test still shows no child is spawned.\n\n**authority**\n- Changes to command, args, cwd, env, filters and transport/endpoint, plus source and cwd symlink replacement, each leave the server pending trust.\n- Revocation bumps the connection generation, clears tools and aborts logins. Tests hold a real child at `initialize` and at `tools/list`, revoke, release the late reply, then confirm the child is gone and no tools appear. Revocation during pre-connect validation and during login is also covered.\n- The real `Agent` path shows that project deny blocks dispatch even under bypass, that default ask still denies noninteractively after activation, and that activation leaves session grants, project settings bytes and user settings unchanged.\n- OAuth credentials for project servers are scoped to owner and workspace. The HTTP fixture confirms that neither a user-owner nor an other-workspace token is sent.\n\n**Tests and scope**\n- No assertions were weakened. The `contentContract` change only waits for the complete receipt before the same assertion, fixing a partial-write race. The `mcpMenu`, `slashCommands` and sandbox-view tests add coverage.\n- All intended files belong in the change. Excluding `mcp-trust` from the sandbox view is needed to keep durable trust host-only, and the docs describe the behavior and the preference reset.\n\n**Non-blocking findings**\n1. Saved allow rules and session grants match server aliases, so a user-global `mcp__docs` allow also covers a trusted project server named `docs` in another workspace. Activation creates no such rule, the behavior follows the existing owner-global policy, and the README discloses it. I read the criterion's \"grant\" as trust and OAuth grants, which the design uses separately from permission allows. Consider definition- or workspace-bound MCP grants in a later permissions change.\n2. `/mcp untrust` revokes only the currently loaded definition identity. A grant saved for an earlier definition becomes valid again if the checkout reverts to it. This fits the definition-bound design but should be documented, or revocation could cover all identities for that workspace and server.\n3. In `untrustServer`, a throw from `trustStore.has` or `set` (corrupt or unwritable storage) rejects before `closing` is awaited. Revocation in memory and generation invalidation have already happened synchronously, so it fails safe, but cleanup may still be running and a durable grant that could not be rewritten remains on disk.\n4. `initializeProjects` wraps `activateServer` in the trust-read `catch`. If `close()` races startup, the closed-manager error is recorded as a storage failure and then rethrown. Narrow the try to `trustStore.has`.\n5. The review shows the source as the label \"project settings\" plus the workspace. Showing the settings path would be clearer for custom or symlinked sources.\n6. The README's list of credential directories that sandbox settings links may not enter omits `mcp-trust`, although the code refuses it.\n7. Several definition-change cases infer no spawn from the pending status and empty catalog. A spawn marker in each would be stronger evidence.\n8. The HTTP variant of the change matrix switches transport from stdio. It does not change only the URL of a trusted HTTP entry, though the identity covers the URL by construction.\nReady for your review: https://github.com/esack7/propio-agent/pull/152",
       "factory_checks": {
         "activation": [
           [
@@ -221,6 +290,14 @@
             "src/mcp/__tests__/projectActivation.test.ts"
           ]
         ]
+      },
+      "start_order": 4,
+      "merge_evidence": {
+        "head": "8b3ca57db8939309a4f23cb1107770917a61b5b3",
+        "base": "main",
+        "commit": "0668aa88843258ec84791769ff20f28100c3913e",
+        "method": "pull_request",
+        "pr": 152
       }
     },
     {
@@ -234,11 +311,42 @@
         "catalog",
         "refresh-bounds"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Refresh live server catalogs safely",
+      "status": "verified",
+      "branch": "codex/mcp-maturity-catalog-updates",
+      "pr": 153,
+      "evidence": {
+        "catalog": {
+          "commit": "c3b5a7ef6a431b65f7a74ebd26828049aedb0940",
+          "criterion": "Negotiated list-change notifications add, remove and change tools at the next model boundary through atomic validated catalog revisions. Filters and validators refresh, queued or approval-pending calls use current descriptors, and already dispatched calls retain their recorded identity. A reconnect or close invalidates late replies and handlers from older generations.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/mcp/__tests__/catalogUpdates.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/mcp/__tests__/catalogUpdates.test.ts"
+        },
+        "refresh-bounds": {
+          "commit": "c3b5a7ef6a431b65f7a74ebd26828049aedb0940",
+          "criterion": "Notification bursts coalesce with at most one refresh and one pending follow-up. Paginated catalogs enforce deadlines, count and byte bounds and repeated-cursor detection. A failed refresh marks affected invocations stale without disrupting another server or replaying a call. Growing-catalog fixtures assert bounded refresh and adapter work.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/mcp/__tests__/catalogUpdates.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/mcp/__tests__/catalogUpdates.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: Ready to merge. I read the full diff against the worktree and the pinned SDK client source. I had no shell, so I relied on the supplied check results and ran nothing. Those show npm test, build, format:check, fallow audit and the focused catalogUpdates suite all exiting 0.\n\n**catalog**\n- **Subscription and publication:** `watchCatalog` subscribes only when `tools.listChanged` is negotiated. It marks the catalog stale synchronously and builds and validates a full filtered candidate. It then swaps `remoteTools`, `tools` and the revision with no await in between. A notification during initial discovery is kept and the catalog stays hidden until the follow-up refresh.\n- **Old generations:** The handler and refresh both check closed state, connection generation and client identity. Tests cover late refresh replies after reconnect and after close, old handlers, and a late call reply after reconnect.\n- **Current descriptors:** Input validators are keyed by schema content. The executable adapter cache is keyed by descriptor identity. `getToolCatalogVersion` includes revision and staleness, so the next model request sees the change. A test captures real Agent ChatRequests for add, remove, change and pending states.\n- **Approval and queueing:** The Agent compares descriptor identity before and after policy review, and revalidates and re-authorizes if it changed. Execution then validates again in the manager. MCP calls run exclusively, so a queued call is authorized after the earlier one finishes. Agent-level tests cover schema change, removal, a new deny rule during approval, and a queued second call. Each asserts that no stale call is dispatched.\n- **Dispatched identity:** Outcomes carry `connectionGeneration` and `catalogRevision` on success and failure, as optional fields in the persisted schema. Using `client.request` avoids the SDK's mutable per-page `cacheToolMetadata`. Output schema and task requirements come from the pinned descriptor, with tests across a successful and a rejected refresh.\n\n**refresh-bounds**\n- **Coalescing:** The running/pending flags allow one refresh and one follow-up. 1,000 notifications produce exactly two extra list requests.\n- **Limits:** `readToolCatalog` applies one deadline across all pages plus item and byte limits and repeated-cursor detection. Tests cover each limit and recovery by notification or reconnect.\n- **Failure:** A failed refresh hides and blocks only its own server. Another server still executes, and call counts show no replay.\n- **Growing catalogs:** Fixtures of 10, 100, 500 and 500 tools assert no validator check during refresh, one compilation for a shared schema, and one adapter per distinct tool.\n\n**Tests and files:** No tests were weakened. The boundary.test.ts edit only reflects the stable name ordering the design requires, and its existing output-validation and side-effect test is unchanged. All ten intended files belong in the source change.\n\n**Non-blocking findings**\n1. `src/mcp/manager.ts:375`: adapter cache pruning calls linear `hasTool` per cached name, so it is quadratic per catalog change near the 10,000-tool limit. Use a Set of current names.\n2. The per-server validator cache is never pruned or reset on reconnect. A long-lived server that keeps changing schemas on invoked tools grows it.\n3. Output validation now uses `ToolArgumentValidator`: `format` is not enforced, and an output schema that cannot compile as 2020-12 is reported after dispatch as a content mismatch. A distinct message would help.\n4. All of a server's tools are hidden while a refresh is pending. This is documented and fails safe, but a server that sends list_changed on every tools/list would refresh continuously and stay hidden. Consider a backoff.\n5. Test gaps: there is no approval case where the arguments stay valid under the changed descriptor, which would directly assert the second approval prompt. The focused tests spy on the SDK Client, so there is no stdio or HTTP list_changed fixture here; the planned workflow slice should include one. The timeout recovery test uses a 20 ms sleep, where the design prefers latches.\n6. The comment at `src/mcp/connectionManager.ts:305` about the 2020-12 dialect now sits above an unrelated field and should move to `validatorFor`.\nReady for your review: https://github.com/esack7/propio-agent/pull/153",
       "factory_checks": {
         "catalog": [
           [
@@ -260,6 +368,14 @@
             "src/mcp/__tests__/catalogUpdates.test.ts"
           ]
         ]
+      },
+      "start_order": 5,
+      "merge_evidence": {
+        "head": "c3b5a7ef6a431b65f7a74ebd26828049aedb0940",
+        "base": "main",
+        "commit": "760cb8c7a139fd245871a3805c0933f626455bc0",
+        "method": "pull_request",
+        "pr": 153
       }
     },
     {
@@ -272,11 +388,42 @@
         "resources",
         "resource-context"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "List and read scoped MCP resources",
+      "status": "verified",
+      "branch": "codex/mcp-maturity-resources",
+      "pr": 154,
+      "evidence": {
+        "resources": {
+          "commit": "f5ff74bef469655107383e1e3305e8121510a182",
+          "criterion": "Public APIs and the CLI list paginated resources and templates and read concrete server URIs under negotiated capabilities. Selected model resource tools use the same activated server, owner and policy. A denied or unsupported request never reaches the server. No resource URI is implicitly read from local disk or fetched by the host.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/mcp/__tests__/resources.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/mcp/__tests__/resources.test.ts"
+        },
+        "resource-context": {
+          "commit": "f5ff74bef469655107383e1e3305e8121510a182",
+          "criterion": "Resource content has a safely rendered preview and explicit user-controlled context insertion. Typed content or loss metadata survives the API, tool and session round trip. Replaying a read makes zero remote requests. Listing changes invalidate resource metadata without silently replacing already inserted context.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/mcp/__tests__/resources.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/mcp/__tests__/resources.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: Approve. I reviewed the complete diff and inspected the resource, permission, session, context and CLI paths in the worktree. I ran no commands. The supplied receipts show exit 0 for npm test, the build, format:check, the Fallow audit and the focused resources suite.\n\n**resources: met**\n- `listResources`, `listResourceTemplates` and `readResource` all go through one `resourceOperation`. It checks, before any dispatch, that the server is activated and connected and advertises resources. It then checks the URI, abort state and connection generation, and calls `authorizeResource`. A missing callback denies. Abort state and generation are rechecked after approval and after the response.\n- The CLI uses ordinary `ToolPermissions.authorize` with auditable identities such as `mcp__<server>__resource_read` and current deny rules. Model tools appear only after explicit selection. They go through the normal Agent catalog and approval gate, then a fresh deny recheck (`hasNoDeny`), so one call asks once.\n- Selections clear on disconnect, disable, revocation, `/clear` and session import. Name conflicts with remote tools fail closed, and tool filters do not authorize resource reads.\n- URIs are passed only to the selected server's client. I found no host file or fetch path.\n- Tests use a real stdio fixture with a call receipt. They cover two-page resource and template listings, an opaque `file:///` URI, and denied, unsupported, foreign and cancelled operations with zero calls. They also cover revocation or close during approval, in-flight cancellation, replacement without replay, repeated cursors, and item, byte and read bounds. A five-way Agent policy matrix (ask, allow, deny, noninteractive, foreign owner) checks prompt counts and actual server reads.\n\n**resource-context: met**\n- `/mcp read` shows an escaped, bounded preview. Only `/mcp insert` adds it, as a completed user-role turn labelled untrusted, and the typed artifact is retained.\n- Agent tests check the exact blob and the truncation metadata through export/import, the recovery journal and protocol events. They also check terminal replay of the retained text, the model request's user role and explicit truncation notice, and an unchanged server receipt across save, replay and the next turn.\n- List-change notifications invalidate in-flight listings, relisting recovers, and inserted context is unchanged. The host keeps no metadata cache that could go stale. If protocol recording fails, the insertion is kept and partial replay coverage is reported.\n\n**Supporting changes and scope**\n- Idle `/mcp` approvals can occur outside a turn, so `turnSession` rebinds the durable log before each one. The new test covers contiguous numbering after insertion and no writes to the previous session's log.\n- Skipping `tools/list` when a server does not advertise tools lets resource-only servers connect.\n- All 22 intended files belong in the change, and docs and slash-command help are updated. Existing tests were only extended: the exhaustive protocol fixture map gains the new event, and no assertions were removed or weakened.\n\n**Non-blocking findings**\n1. `resourceContext` truncates with `slice(0, 16000)`, which can split a surrogate pair. Some providers may reject a lone surrogate, and it would stay in context. Trim to a code-point boundary in a follow-up.\n2. Local listing-limit and repeated-cursor errors are plain `Error`s passed to `invalidateFailedCall`. On streamable HTTP these appear likely to be classified as transport failures and disconnect the server. That fails closed but is heavy-handed. The bounds tests use stdio only.\n3. Deadline expiry is reported as `cancelled`, the same status as caller cancellation. Generic failures return one opaque message.\n4. Operator list and read calls pass no abort signal, so the CLI relies on the catalog deadline after approval.\n5. `insertMcpResource` clears `resourcePreview` twice. Unknown-subcommand help omits `--off`. One README line is left unwrapped. The \"CLI methods are referenced\" comment above `getMcpServerSummaries` is duplicated.\n6. The Agent policy matrix drives `resource_read` only. Model `resource_list` shares the same path but has no direct end-to-end test.\nReady for your review: https://github.com/esack7/propio-agent/pull/154",
       "factory_checks": {
         "resources": [
           [
@@ -298,6 +445,14 @@
             "src/mcp/__tests__/resources.test.ts"
           ]
         ]
+      },
+      "start_order": 6,
+      "merge_evidence": {
+        "head": "f5ff74bef469655107383e1e3305e8121510a182",
+        "base": "main",
+        "commit": "7efd811b501d47e79fc56db48f4bed2c4399ca5c",
+        "method": "pull_request",
+        "pr": 154
       }
     },
     {
@@ -309,11 +464,27 @@
       "criteria": [
         "prompts"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Retrieve and explicitly apply server prompt templates",
+      "status": "verified",
+      "branch": "codex/mcp-maturity-prompts",
+      "pr": 155,
+      "evidence": {
+        "prompts": {
+          "commit": "e40cb4f5a5c78b9556ba17cb45f9936c12a9da5c",
+          "criterion": "Public APIs and CLI list paginated prompts and retrieve one with validated required string arguments. Unsupported, denied or cancelled operations return promptly with structured status. An explicitly selected prompt is previewed and inserted as attributed external content under user authority. It cannot replace system instructions or create permission grants. Save/replay retains the chosen content without refetching.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/mcp/__tests__/prompts.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/mcp/__tests__/prompts.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: **Ready to merge: the candidate meets the `prompts` criterion, and I found no blocking defects.** I read the diff and surrounding code. I did not rerun the checks and rely on the supplied results: full tests, build, format check, Fallow audit and the focused prompt suite all exit 0.\n\n**Listing and retrieval**\n- `listPrompts` and `getPrompt` reuse the catalog item, byte and deadline limits and reject repeated cursors.\n- Names and string arguments are validated before authorization. Required arguments are checked against the current catalog before `prompts/get`.\n- The stdio fixture has two pages and a request receipt. It shows that missing or non-string arguments never dispatch a get, and that repeated-cursor, count, byte and result limits return errors.\n\n**Structured status and prompt return**\n- Capability, activation, generation and abort state are checked around authorization, and the request races the caller, connection-lifetime and shutdown signals.\n- Receipts stay empty for denied get, denied implicit list and unsupported servers; a pre-aborted listing also sends nothing.\n- Close or disable during a never-resolving approval returns `cancelled`. In-flight cancellation ignores the late reply.\n- Loopback HTTP tests separate three failures: a protocol rejection keeps the connection, a transport failure invalidates it without replay, and an authorization callback error leaves it untouched with zero prompt requests.\n- A list-change notification invalidates an in-flight listing, and a later listing recovers.\n\n**Authority and policy**\n- Operator operations use the ordinary permission path under `prompt_list` and `prompt_get`. Retrieval authorizes both before any request.\n- Agent tests cover ask, allow, deny, noninteractive, list-denied and server-denied. Stored rules and session grants are unchanged, including for prompt text that asks for permissions.\n- No prompt tool is exposed to the model.\n\n**Insertion and retention**\n- Remote roles become labelled data. `/mcp insert` is a separate explicit action that creates an attributed, completed user turn.\n- The captured model request shows the content only under the user role and absent from system messages.\n- Numbered replay and save/import retain the content while the server receipt is unchanged.\n- The CLI test covers escaping, quoted names, verbatim JSON whitespace, malformed input and no implicit insertion.\n\n**Scope**\n- All 13 intended files belong in this change. No existing test was edited or weakened.\n- The `mcpMenu` dispatch refactor preserves behavior, including a guard for inherited object keys. The optional `onError` hook in `resources.ts` leaves existing resource callers unchanged.\n- The README documents commands, API, permission identities and the namespace overlap.\n\n**Non-blocking findings**\n1. Prompt failures and cancellations reuse shared \"MCP resource request\u2026\" wording (`src/mcp/resources.ts:117`, `:130`, and `resourceRequestState`). Status is correct, but the text is misleading for prompts, and protocol rejections lose their code. Parameterize the label.\n2. `resourcePreview`, `insertMcpResource` and the `resource_context_inserted` event now carry prompts too. Prompt provenance in the event exists only in the content text; a later neutral name or kind field would help.\n3. `getMcpPrompt` and `listMcpPrompts` pass no caller signal, so the CLI relies on the deadline and connection lifetime for an in-flight request. This matches the resource commands.\n4. Retrieval re-lists the whole catalog each time and needs two approvals in ask mode. This is documented and bounded.\n5. Retaining image, audio or resource blocks from a prompt is covered only through the shared `projectMcpResult` path. The final workflow fixture could include a media prompt message.\nReady for your review: https://github.com/esack7/propio-agent/pull/155",
       "factory_checks": {
         "prompts": [
           [
@@ -325,6 +496,14 @@
             "src/mcp/__tests__/prompts.test.ts"
           ]
         ]
+      },
+      "start_order": 7,
+      "merge_evidence": {
+        "head": "e40cb4f5a5c78b9556ba17cb45f9936c12a9da5c",
+        "base": "main",
+        "commit": "bc5dbf8aa445321769d9373649999ac63214a7e9",
+        "method": "pull_request",
+        "pr": 155
       }
     },
     {
@@ -337,8 +516,8 @@
         "deferral",
         "selection"
       ],
-      "status": "planned",
-      "branch": null,
+      "status": "implementing",
+      "branch": "codex/mcp-maturity-deferred-schemas",
       "pr": null,
       "evidence": {},
       "note": "Discover and activate tool schemas within a prompt budget",
@@ -363,7 +542,8 @@
             "src/agent-core/__tests__/deferredMcpSchemas.test.ts"
           ]
         ]
-      }
+      },
+      "start_order": 8
     },
     {
       "id": "consumer-verification",
