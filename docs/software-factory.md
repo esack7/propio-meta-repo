@@ -120,7 +120,8 @@ and normal worktree cleanup for the named spec. The factory processes the planne
 slices in dependency order. A newly opened PR carries the review summary, criterion
 checks, and reviewed SHA before CI runs. For an existing PR, the factory preserves
 maintainer prose and replaces its marked review section with the current summary,
-checks, reviewed SHA, and review link. Long rationales are shortened to fit the
+checks, reviewed SHA, and review link. Newly created descriptions are already final
+before CI, so the completion loop can merge them after that run. Long rationales are shortened to fit the
 description limit, with the full rationale available in the review comment.
 
 For each configured Actions gate (`Workflow / job`), completion checks the latest
@@ -171,3 +172,8 @@ Declare the producer as a direct dependency on the consumer slice in `delivery.j
 The default `candidate` mode builds and packs the integrated producer commit, installs that artifact into a temporary copy of the consumer, and runs the listed scripts. The reviewer receives the result for the candidate consumer commit. Spec verification repeats the check if integration produced a different commit, including a consumer squash merge. A saved pass is reusable only for the same repositories, commits, mode and scripts. Add a separate `published` entry to test the consumer's locked registry package. Both modes use the existing package verifier. [Package prerequisites](DELIVERY.md#package-integration-without-publication)
 
 Run `python3 tests/test-factory-spec.py` for the two-repository pilot with local Git remotes, scripted agent and GitHub responses, and real npm packages.
+
+The CI matrix runs all shell helper checks and all four Python integration suites
+on Ubuntu and macOS. CI sets `TEST_PYTHON_PARALLEL=1` to run two independent Python
+suites at a time on each runner. Output identifies each suite and test, followed by
+its elapsed time. Local `sh tests/run-tests.sh` runs suites sequentially by default.

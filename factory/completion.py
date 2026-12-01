@@ -44,6 +44,8 @@ def graphql(host, query, **variables):
 def reviewed_description(s, criteria, head, rationale, limit=BODY_LIMIT, links=""):
     evidence = "\n".join(f"- {criteria[c]}\n  {s['evidence'][c]['check']}" for c in s["criteria"])
     rationale = neutralize_markdown(rationale)
+    for marker in (SECTION_START, SECTION_END):
+        rationale = rationale.replace(marker, marker.replace("<!--", "<\u200b!--"))
     rationale = REVIEW_LINE.sub(lambda m: m[0].replace("Reviewed commit:", "Reviewed commit\u200b:"), rationale)
     prefix = SECTION_START + "\n## Summary\n\n"
     suffix = f"\n\n## Verification\n\n{evidence}\n\nReviewed commit: `{head}`{links}\n{SECTION_END}"
@@ -62,7 +64,12 @@ def final_body(pr, spec, s, criteria, head, rationale, comment, previous):
     legacy_previous = (previous or "").replace(SECTION_START + "\n", "").removesuffix("\n" + SECTION_END)
     start = body.find(SECTION_START)
     end = body.find(SECTION_END, start)
+    if body.count(SECTION_START) != body.count(SECTION_END) or body.count(SECTION_START) > 1 or (start >= 0 and end < start):
+        raise FactoryError("PR description has incomplete or duplicate factory markers; repair the markers before continuing")
     if start >= 0 and end >= 0:
+        current = body[start:end + len(SECTION_END)]
+        if current == reviewed_description(s, criteria, head, rationale):
+            return body
         before, after = body[:start], body[end + len(SECTION_END):]
     elif legacy_previous and body.startswith(legacy_previous):
         # Migrate descriptions created before factory sections were marked.
@@ -224,6 +231,8 @@ def merge_reviewed(d, j, s, reference, rationale, validate):
             continue
         pending = check_workflows(target, pr, workflow_gates, runs, edit)
         checks = lookup(target, s, checks=True)
+        if checks["state"] != pr["state"] or checks["headRefOid"] != head:
+            continue
         verify_pr(checks, s, base, head, draft=False)
         if standalone:
             # At this boundary contradictory reports cannot authorize a merge.
@@ -243,6 +252,8 @@ def merge_reviewed(d, j, s, reference, rationale, validate):
             continue
         queue = pr["isMergeQueueEnabled"]
         if pr["mergeStateStatus"] not in ({"CLEAN", "HAS_HOOKS", "BLOCKED"} if queue else {"CLEAN", "HAS_HOOKS"}):
+            if graphql(host, PR_STATE, id=node)["node"] != pr:
+                continue
             raise FactoryError(f"{pr['url']}: merge state {pr['mergeStateStatus']}; resolve the repository requirement")
         validate()
         # CI lookups can take time. Recheck the description, base, queue and review decision.

@@ -263,6 +263,7 @@ class RecoveryTests(FactoryFixture):
         self.assertIn("Closed spec example", self.factory("complete"))
         calls = self.pr.with_suffix(".calls").read_text()
         self.assertEqual(calls.count("mergePullRequest(input:"), 1)
+        self.assertNotIn('["pr", "edit"', calls)
         for row in self.data["slices"]:
             self.assertNotEqual(row["merge_evidence"]["head"], row["merge_evidence"]["commit"])
 
@@ -864,6 +865,21 @@ class CompletionDescriptionTests(unittest.TestCase):
         self.assertEqual(b, c.final_body(pr, "spec", s, criteria, "b" * 40,
                                         "Reviewed commit: quoted\n" + "é" * 70000, "https://example/review/B", a))
 
+    def test_current_section_is_final_and_quoted_markers_are_literal(self):
+        c = self.module
+        s = {"id": "first", "criteria": ["a1"], "evidence": {"a1": {"check": "passed"}}}
+        rationale = "Use `" + c.SECTION_END + "`\n```\n" + c.SECTION_START + "\n```"
+        body = c.reviewed_description(s, {"a1": "behavior"}, "a"*40, rationale)
+        pr = {"body": body, "url": "https://example/pr/1"}
+        for _ in range(5):
+            self.assertEqual(body, c.final_body(pr, "spec", s, {"a1": "behavior"},
+                                              "a"*40, rationale, "https://example/review", None))
+        self.assertEqual(body.count(c.SECTION_START), 1)
+        self.assertEqual(body.count(c.SECTION_END), 1)
+        pr["body"] = body.replace(c.SECTION_END, "") + "\nmaintainer note"
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            c.final_body(pr, "spec", s, {"a1": "behavior"}, "a"*40, rationale, "url", None)
+
     def test_clock_skew_does_not_reject_new_github_run(self):
         from unittest.mock import patch
         c = self.module
@@ -872,6 +888,30 @@ class CompletionDescriptionTests(unittest.TestCase):
         with patch.object(c, "run", return_value='{"jobs":[{"name":"required","conclusion":"success"}]}'):
             self.assertEqual(c.check_workflows("repo", {"lastEditedAt": "2026-01-01T00:00:00Z"},
                                              ["CI / required"], {"CI": row}, edit), [])
+
+    def test_merge_poll_recovers_from_stale_state_and_concurrent_merge(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        c = self.module
+        pr = dict(state="OPEN", isDraft=False, isCrossRepository=False, number=1,
+                  headRefName="slice", headRefOid="a"*40, baseRefName="main",
+                  reviewDecision=None, isInMergeQueue=False, url="https://example/pr/1",
+                  mergeStateStatus="UNSTABLE", isMergeQueueEnabled=False, body="current")
+        d = SimpleNamespace(spec="spec", repos={"repo": {"url": "target", "default": "main"}})
+        st = dict(head="a"*40, ready_checks=[], ci_timeout=10, expected={"criteria": {}}, review_comment_url="url")
+        j = SimpleNamespace(state=st)
+        s = {"repo": "repo", "branch": "slice", "pr": 1}
+        # The last optional check completed after the first PR state lookup.
+        with patch.object(c, "graphql", side_effect=[{"node": pr}, {"node": dict(pr, mergeStateStatus="CLEAN")},
+                                                    {"node": dict(pr, state="MERGED")}]), \
+                patch.object(c, "lookup", return_value=dict(pr, statusCheckRollup=[])), \
+                patch.object(c, "final_body", return_value="current"):
+            c.merge_reviewed(d, j, s, {"url": pr["url"], "id": "id"}, "", lambda: None)
+        # Another actor merged the PR while its check rollup was being fetched.
+        with patch.object(c, "graphql", side_effect=[{"node": pr}, {"node": dict(pr, state="MERGED")}]), \
+                patch.object(c, "lookup", return_value=dict(pr, state="MERGED", statusCheckRollup=[])), \
+                patch.object(c, "final_body", return_value="current"):
+            c.merge_reviewed(d, j, s, {"url": pr["url"], "id": "id"}, "", lambda: None)
 
     def test_queue_field_lag_is_confirmed_before_reporting_removal(self):
         from types import SimpleNamespace

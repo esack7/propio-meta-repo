@@ -1019,6 +1019,13 @@ else
 	printf 'NOTE: Propio CLI unavailable; native discovery unverified\n'
 fi
 
+if [ "${TEST_PYTHON_PARALLEL:-0}" = 1 ]; then
+	if python3 "$ROOT/tests/run-python-tests.py"; then
+		pass 'concurrent Python integration suites'
+	else
+		fail 'concurrent Python integration suites'
+	fi
+else
 if python3 "$ROOT/tests/test-delivery.py"; then
 	pass 'delivery and package integration tests'
 else
@@ -1041,6 +1048,8 @@ if python3 "$ROOT/tests/test-factory-spec.py"; then
 	pass 'software factory multi-repository delivery and package verification'
 else
 	fail 'software factory multi-repository delivery and package verification'
+fi
+
 fi
 
 printf '\nTests complete: %s passed, %s failed\n' "$PASS" "$FAIL"
