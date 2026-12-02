@@ -1,0 +1,51 @@
+{
+  "runId": 46849007687,
+  "sourceHead": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+  "runUrl": "https://github.com/esack7/propio-agent/actions/runs/46849007687",
+  "result": "passed",
+  "verification": "All retained tarball SHA512 integrities and SHA1 shasums match every receipt in each matrix artifact. Supplemental platform metadata verified for npm10 omitted-libc records.",
+  "matrices": [
+    {
+      "matrix": "node-22",
+      "runtimeVersions": [
+        "v22.23.5"
+      ],
+      "testedMergeSnapshots": [
+        "65db88883418bf8b6f60ed999f7c3672c32914f4"
+      ],
+      "criteria": [
+        "consumer",
+        "headless",
+        "workspace",
+        "isolation"
+      ],
+      "tarballsVerified": 9,
+      "layouts": [
+        "hoisted",
+        "linked"
+      ]
+    },
+    {
+      "matrix": "node-24.10.0",
+      "runtimeVersions": [
+        "v24.10.0"
+      ],
+      "testedMergeSnapshots": [
+        "65db88883418bf8b6f60ed999f7c3672c32914f4"
+      ],
+      "criteria": [
+        "consumer",
+        "headless",
+        "workspace",
+        "isolation"
+      ],
+      "tarballsVerified": 9,
+      "layouts": [
+        "hoisted",
+        "linked"
+      ]
+    }
+  ],
+  "localArtifactDirectory": "specs/primitive-packages/.factory-runs/consumer-install/accepted-ci-46849007687",
+  "crossMatrixTarballsIdentical": true
+}

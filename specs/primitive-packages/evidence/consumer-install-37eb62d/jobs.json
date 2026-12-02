@@ -1,0 +1,793 @@
+{
+  "total_count": 7,
+  "jobs": [
+    {
+      "id": 143348540496,
+      "run_id": 46849007687,
+      "workflow_name": "CI",
+      "head_branch": "codex/primitive-packages-consumer-install",
+      "run_url": "https://api.github.com/repos/esack7/propio-agent/actions/runs/46849007687",
+      "run_attempt": 1,
+      "node_id": "CR_kwDORKPG6s8AAAAhYD0kUA",
+      "head_sha": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+      "url": "https://api.github.com/repos/esack7/propio-agent/actions/jobs/143348540496",
+      "html_url": "https://github.com/esack7/propio-agent/actions/runs/46849007687/job/143348540496",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T09:14:32Z",
+      "started_at": "2026-12-02T09:14:35Z",
+      "completed_at": "2026-12-02T09:15:36Z",
+      "name": "fallow",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T09:14:36Z",
+          "completed_at": "2026-12-02T09:14:37Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T09:14:37Z",
+          "completed_at": "2026-12-02T09:14:39Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T09:14:39Z",
+          "completed_at": "2026-12-02T09:14:47Z"
+        },
+        {
+          "name": "Run npm install --global npm@10.9.9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T09:14:47Z",
+          "completed_at": "2026-12-02T09:14:49Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T09:14:49Z",
+          "completed_at": "2026-12-02T09:15:00Z"
+        },
+        {
+          "name": "Run npm run fallow:audit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T09:15:00Z",
+          "completed_at": "2026-12-02T09:15:02Z"
+        },
+        {
+          "name": "Run npm run fallow:check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T09:15:02Z",
+          "completed_at": "2026-12-02T09:15:02Z"
+        },
+        {
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T09:15:02Z",
+          "completed_at": "2026-12-02T09:15:16Z"
+        },
+        {
+          "name": "Run npm run pack:cli -- --pack-destination /tmp",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T09:15:16Z",
+          "completed_at": "2026-12-02T09:15:30Z"
+        },
+        {
+          "name": "Run npm run fallow:audit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T09:15:30Z",
+          "completed_at": "2026-12-02T09:15:31Z"
+        },
+        {
+          "name": "Run npm run fallow:check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T09:15:31Z",
+          "completed_at": "2026-12-02T09:15:32Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-02T09:15:32Z",
+          "completed_at": "2026-12-02T09:15:32Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-02T09:15:32Z",
+          "completed_at": "2026-12-02T09:15:32Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-02T09:15:32Z",
+          "completed_at": "2026-12-02T09:15:32Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/esack7/propio-agent/check-runs/143348540496",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000001728,
+      "runner_name": "GitHub Actions 1000001728",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143348540840,
+      "run_id": 46849007687,
+      "workflow_name": "CI",
+      "head_branch": "codex/primitive-packages-consumer-install",
+      "run_url": "https://api.github.com/repos/esack7/propio-agent/actions/runs/46849007687",
+      "run_attempt": 1,
+      "node_id": "CR_kwDORKPG6s8AAAAhYD0lqA",
+      "head_sha": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+      "url": "https://api.github.com/repos/esack7/propio-agent/actions/jobs/143348540840",
+      "html_url": "https://github.com/esack7/propio-agent/actions/runs/46849007687/job/143348540840",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T09:14:32Z",
+      "started_at": "2026-12-02T09:14:35Z",
+      "completed_at": "2026-12-02T09:14:40Z",
+      "name": "commit convention",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T09:14:36Z",
+          "completed_at": "2026-12-02T09:14:36Z"
+        },
+        {
+          "name": "Validate the squash commit title",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T09:14:36Z",
+          "completed_at": "2026-12-02T09:14:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T09:14:38Z",
+          "completed_at": "2026-12-02T09:14:38Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/esack7/propio-agent/check-runs/143348540840",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000001731,
+      "runner_name": "GitHub Actions 1000001731",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143348540873,
+      "run_id": 46849007687,
+      "workflow_name": "CI",
+      "head_branch": "codex/primitive-packages-consumer-install",
+      "run_url": "https://api.github.com/repos/esack7/propio-agent/actions/runs/46849007687",
+      "run_attempt": 1,
+      "node_id": "CR_kwDORKPG6s8AAAAhYD0lyQ",
+      "head_sha": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+      "url": "https://api.github.com/repos/esack7/propio-agent/actions/jobs/143348540873",
+      "html_url": "https://github.com/esack7/propio-agent/actions/runs/46849007687/job/143348540873",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T09:14:32Z",
+      "started_at": "2026-12-02T09:14:35Z",
+      "completed_at": "2026-12-02T09:25:05Z",
+      "name": "primitive consumers (Node.js 24.10.0)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T09:14:36Z",
+          "completed_at": "2026-12-02T09:14:37Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T09:14:37Z",
+          "completed_at": "2026-12-02T09:14:39Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T09:14:39Z",
+          "completed_at": "2026-12-02T09:14:44Z"
+        },
+        {
+          "name": "Run npm install --global npm@10.9.9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T09:14:44Z",
+          "completed_at": "2026-12-02T09:14:47Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T09:14:47Z",
+          "completed_at": "2026-12-02T09:15:04Z"
+        },
+        {
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T09:15:04Z",
+          "completed_at": "2026-12-02T09:15:18Z"
+        },
+        {
+          "name": "Run npx --yes playwright-core@1.51.1 install-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T09:15:18Z",
+          "completed_at": "2026-12-02T09:15:38Z"
+        },
+        {
+          "name": "Run for criterion in boundary isolation headless workspace consumer; do",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T09:15:38Z",
+          "completed_at": "2026-12-02T09:25:00Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T09:25:00Z",
+          "completed_at": "2026-12-02T09:25:02Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T09:25:02Z",
+          "completed_at": "2026-12-02T09:25:02Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T09:25:02Z",
+          "completed_at": "2026-12-02T09:25:02Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T09:25:02Z",
+          "completed_at": "2026-12-02T09:25:02Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/esack7/propio-agent/check-runs/143348540873",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000001730,
+      "runner_name": "GitHub Actions 1000001730",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143348540983,
+      "run_id": 46849007687,
+      "workflow_name": "CI",
+      "head_branch": "codex/primitive-packages-consumer-install",
+      "run_url": "https://api.github.com/repos/esack7/propio-agent/actions/runs/46849007687",
+      "run_attempt": 1,
+      "node_id": "CR_kwDORKPG6s8AAAAhYD0mNw",
+      "head_sha": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+      "url": "https://api.github.com/repos/esack7/propio-agent/actions/jobs/143348540983",
+      "html_url": "https://github.com/esack7/propio-agent/actions/runs/46849007687/job/143348540983",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T09:14:32Z",
+      "started_at": "2026-12-02T09:14:35Z",
+      "completed_at": "2026-12-02T09:24:13Z",
+      "name": "primitive consumers (Node.js 22)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T09:14:35Z",
+          "completed_at": "2026-12-02T09:14:36Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T09:14:36Z",
+          "completed_at": "2026-12-02T09:14:37Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T09:14:37Z",
+          "completed_at": "2026-12-02T09:14:38Z"
+        },
+        {
+          "name": "Run npm install --global npm@10.9.9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T09:14:38Z",
+          "completed_at": "2026-12-02T09:14:42Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T09:14:42Z",
+          "completed_at": "2026-12-02T09:14:58Z"
+        },
+        {
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T09:14:58Z",
+          "completed_at": "2026-12-02T09:15:15Z"
+        },
+        {
+          "name": "Run npx --yes playwright-core@1.51.1 install-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T09:15:15Z",
+          "completed_at": "2026-12-02T09:15:30Z"
+        },
+        {
+          "name": "Run for criterion in boundary isolation headless workspace consumer; do",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T09:15:30Z",
+          "completed_at": "2026-12-02T09:24:10Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T09:24:10Z",
+          "completed_at": "2026-12-02T09:24:11Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T09:24:11Z",
+          "completed_at": "2026-12-02T09:24:11Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T09:24:11Z",
+          "completed_at": "2026-12-02T09:24:11Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T09:24:11Z",
+          "completed_at": "2026-12-02T09:24:11Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/esack7/propio-agent/check-runs/143348540983",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000001729,
+      "runner_name": "GitHub Actions 1000001729",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143348541111,
+      "run_id": 46849007687,
+      "workflow_name": "CI",
+      "head_branch": "codex/primitive-packages-consumer-install",
+      "run_url": "https://api.github.com/repos/esack7/propio-agent/actions/runs/46849007687",
+      "run_attempt": 1,
+      "node_id": "CR_kwDORKPG6s8AAAAhYD0mtw",
+      "head_sha": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+      "url": "https://api.github.com/repos/esack7/propio-agent/actions/jobs/143348541111",
+      "html_url": "https://github.com/esack7/propio-agent/actions/runs/46849007687/job/143348541111",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T09:14:32Z",
+      "started_at": "2026-12-02T09:14:35Z",
+      "completed_at": "2026-12-02T09:18:49Z",
+      "name": "test (Node.js 22)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T09:14:36Z",
+          "completed_at": "2026-12-02T09:14:38Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T09:14:38Z",
+          "completed_at": "2026-12-02T09:14:42Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T09:14:42Z",
+          "completed_at": "2026-12-02T09:14:50Z"
+        },
+        {
+          "name": "Run npm install --global npm@10.9.9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T09:14:50Z",
+          "completed_at": "2026-12-02T09:14:52Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T09:14:52Z",
+          "completed_at": "2026-12-02T09:15:00Z"
+        },
+        {
+          "name": "Run npm run format:check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T09:15:00Z",
+          "completed_at": "2026-12-02T09:15:09Z"
+        },
+        {
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T09:15:09Z",
+          "completed_at": "2026-12-02T09:15:20Z"
+        },
+        {
+          "name": "Run npm run verify:primitive-packages -- cli-composition cli",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T09:15:20Z",
+          "completed_at": "2026-12-02T09:16:26Z"
+        },
+        {
+          "name": "Run npm test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T09:16:26Z",
+          "completed_at": "2026-12-02T09:18:24Z"
+        },
+        {
+          "name": "Run npm run test:outcomes:runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T09:18:24Z",
+          "completed_at": "2026-12-02T09:18:31Z"
+        },
+        {
+          "name": "Run npm run test:outcomes:safety",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T09:18:31Z",
+          "completed_at": "2026-12-02T09:18:35Z"
+        },
+        {
+          "name": "Run npm run test:outcomes:report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-02T09:18:35Z",
+          "completed_at": "2026-12-02T09:18:46Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-02T09:18:46Z",
+          "completed_at": "2026-12-02T09:18:46Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-02T09:18:46Z",
+          "completed_at": "2026-12-02T09:18:47Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-02T09:18:47Z",
+          "completed_at": "2026-12-02T09:18:47Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/esack7/propio-agent/check-runs/143348541111",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000001732,
+      "runner_name": "GitHub Actions 1000001732",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143348541243,
+      "run_id": 46849007687,
+      "workflow_name": "CI",
+      "head_branch": "codex/primitive-packages-consumer-install",
+      "run_url": "https://api.github.com/repos/esack7/propio-agent/actions/runs/46849007687",
+      "run_attempt": 1,
+      "node_id": "CR_kwDORKPG6s8AAAAhYD0nOw",
+      "head_sha": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+      "url": "https://api.github.com/repos/esack7/propio-agent/actions/jobs/143348541243",
+      "html_url": "https://github.com/esack7/propio-agent/actions/runs/46849007687/job/143348541243",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T09:14:32Z",
+      "started_at": "2026-12-02T09:14:34Z",
+      "completed_at": "2026-12-02T09:18:08Z",
+      "name": "test (Node.js 24.10.0)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T09:14:35Z",
+          "completed_at": "2026-12-02T09:14:37Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T09:14:37Z",
+          "completed_at": "2026-12-02T09:14:40Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T09:14:40Z",
+          "completed_at": "2026-12-02T09:14:45Z"
+        },
+        {
+          "name": "Run npm install --global npm@10.9.9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T09:14:45Z",
+          "completed_at": "2026-12-02T09:14:46Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T09:14:46Z",
+          "completed_at": "2026-12-02T09:14:55Z"
+        },
+        {
+          "name": "Run npm run format:check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T09:14:55Z",
+          "completed_at": "2026-12-02T09:15:02Z"
+        },
+        {
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T09:15:02Z",
+          "completed_at": "2026-12-02T09:15:11Z"
+        },
+        {
+          "name": "Run npm run verify:primitive-packages -- cli-composition cli",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T09:15:11Z",
+          "completed_at": "2026-12-02T09:16:07Z"
+        },
+        {
+          "name": "Run npm test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T09:16:07Z",
+          "completed_at": "2026-12-02T09:17:44Z"
+        },
+        {
+          "name": "Run npm run test:outcomes:runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T09:17:44Z",
+          "completed_at": "2026-12-02T09:17:51Z"
+        },
+        {
+          "name": "Run npm run test:outcomes:safety",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T09:17:51Z",
+          "completed_at": "2026-12-02T09:17:55Z"
+        },
+        {
+          "name": "Run npm run test:outcomes:report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-02T09:17:55Z",
+          "completed_at": "2026-12-02T09:18:06Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-02T09:18:06Z",
+          "completed_at": "2026-12-02T09:18:06Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-02T09:18:06Z",
+          "completed_at": "2026-12-02T09:18:07Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-02T09:18:07Z",
+          "completed_at": "2026-12-02T09:18:07Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/esack7/propio-agent/check-runs/143348541243",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000001733,
+      "runner_name": "GitHub Actions 1000001733",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143354580899,
+      "run_id": 46849007687,
+      "workflow_name": "CI",
+      "head_branch": "codex/primitive-packages-consumer-install",
+      "run_url": "https://api.github.com/repos/esack7/propio-agent/actions/runs/46849007687",
+      "run_attempt": 1,
+      "node_id": "CR_kwDORKPG6s8AAAAhYJlPow",
+      "head_sha": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+      "url": "https://api.github.com/repos/esack7/propio-agent/actions/jobs/143354580899",
+      "html_url": "https://github.com/esack7/propio-agent/actions/runs/46849007687/job/143354580899",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T09:25:05Z",
+      "started_at": "2026-12-02T09:25:09Z",
+      "completed_at": "2026-12-02T09:25:14Z",
+      "name": "required",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T09:25:09Z",
+          "completed_at": "2026-12-02T09:25:10Z"
+        },
+        {
+          "name": "Require every validation job to pass",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T09:25:10Z",
+          "completed_at": "2026-12-02T09:25:12Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T09:25:12Z",
+          "completed_at": "2026-12-02T09:25:12Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/esack7/propio-agent/check-runs/143354580899",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000001734,
+      "runner_name": "GitHub Actions 1000001734",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

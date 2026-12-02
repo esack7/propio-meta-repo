@@ -1,0 +1,1315 @@
+{
+  "slice": "consumer-install",
+  "criterion": "consumer",
+  "node": "v22.23.5",
+  "npm": "10.9.9",
+  "reviewedRevision": "65db88883418bf8b6f60ed999f7c3672c32914f4",
+  "artifacts": [
+    {
+      "name": "@propio-ai/policy",
+      "version": "2.0.0",
+      "integrity": "sha512-AOKBuO1vae67Oz/HJe6O9Z0VrhP8u9qxmJHbMxNWe2vXHexCY0OJPKU0ywbB95GXFV48NP0ODbH/5MH+Jr4UJA==",
+      "shasum": "648e73cd3d77353cc542c705cfd29e651ef1169c",
+      "sourceSha256": "c0d3dc3d04fa9c3cf13d25081fd768a788f963ac0618416937361b3db318d211"
+    },
+    {
+      "name": "@propio-ai/skills",
+      "version": "2.0.0",
+      "integrity": "sha512-pqe7JYjvS8nWdGHvm6YlQFr9kVT1brF5M8pO0N0rlaKl1erIewRIoZqfdH5ExMMnPatiNzC8sbwOzFzIgRMSMQ==",
+      "shasum": "4a161458e4e29a4fa1adc1fe08071be560d1d48a",
+      "sourceSha256": "f07a3fb9ca155fe81fa16aa12464f72cedbc96d2a4ad01f9a34b7ac216ceff3c"
+    },
+    {
+      "name": "@propio-ai/trace",
+      "version": "2.0.0",
+      "integrity": "sha512-sJjBt1wJNvTRaf6KBhdGON81U4jw5LmHHudghjA4lPC3ciHFL6iHFqiW0A6CnlDUD/g56fpWGATZTxfS6judwQ==",
+      "shasum": "5d9ab415523cfa64aee517a9031cc9700e0f2e2f",
+      "sourceSha256": "bec424f9355da8876665e22990a3f1d09bc36aab1c805d60d8292fc0d1adcdaf"
+    },
+    {
+      "name": "@propio-ai/context",
+      "version": "2.0.0",
+      "integrity": "sha512-I1zeh/q+VCUdiy1ZPShTP3Li/MmdskuE9NX7qAxH6ZsZWqV5ZbxNo/bFWr5zYIUocEDqPAImkEIDf5zsY+8jSQ==",
+      "shasum": "7c34561db1f4c7158e2e1c271ecf98bb5732e0b8",
+      "sourceSha256": "849a9fecc9faabbe7eaee838dba94404f8498f3ca369911ad32b229e941e3c39"
+    },
+    {
+      "name": "@propio-ai/tools",
+      "version": "2.0.0",
+      "integrity": "sha512-HMfwp2bTpITBAB4rnSOdSNvc9wQ6k6SjJTKxFp77vGNXWgSq7wHmOgJRyN1f0hyoYB4P2vluB+ZAV2+e9ShKCg==",
+      "shasum": "2f70126b2951f03fb4fa26c4c20f9b3e94023595",
+      "sourceSha256": "c95ece8ee6e94f17747e0ad9cb365a066586f11d18cc79f0a2b944641eb82a2d"
+    },
+    {
+      "name": "@propio-ai/tools-local",
+      "version": "2.0.0",
+      "integrity": "sha512-O6CJ2XgASz/czZK1sjZit/X7WCjMUbg8JtU5QEwR4VTj01LXslQfqRWOFHAHMuthgUBfuNoHdRywvOhXFQFPCA==",
+      "shasum": "288ce4e864c6cafe1069004ba14f852340f79e18",
+      "sourceSha256": "620bd1ea2c3d53c4d7995166ac99650c6b80d5bc0178dab2c55ef5da5883ba83"
+    },
+    {
+      "name": "@propio-ai/mcp",
+      "version": "2.0.0",
+      "integrity": "sha512-c9cERRJrsIMV+XgLYuJiU+mMWgTskoiiPAUSPmGCRzBnfTReK/ZD+2JXrL2on9mW9CJefDlCV/CU8AbIDL464w==",
+      "shasum": "316279463f5a99f4b5d3d74c910c27df4de94793",
+      "sourceSha256": "10da5ffecd2f7ef1b0a083bd6d64c896da8480acf1c61e92a6b18d0132687cd9"
+    },
+    {
+      "name": "@propio-ai/agent-core",
+      "version": "2.0.0",
+      "integrity": "sha512-DLs03vrbFG5qsbg8ltFrUq8qTl9F0FfNMR9M3PxHdpKHshjdi+TA+iiwL/o5f9JAZu7bdF7oLdJ8HXNASXe3RA==",
+      "shasum": "2b48f497641de62108a643522b642e91cdd18adf",
+      "sourceSha256": "616df1e06f6f823d33dcfa64c41165c645543ea444a2fdbaa1fda97d5b283e36"
+    },
+    {
+      "name": "@propio-ai/agent",
+      "version": "2.0.0",
+      "integrity": "sha512-j982DT2vBpxYkF4mSORBk5vyK6EF+nl64TrzblevvjJ8MoNJSUX3PrhtB/U/75QTaWnfRGs1evIhZgIvoOkx7g==",
+      "shasum": "05987be02f098919b15a2ea7760f070125869f7f",
+      "sourceSha256": "9168a9c6826c0c320282d116ad1fa4325bdf1f61fad10bb88da10915ac70be98"
+    }
+  ],
+  "installs": [
+    {
+      "strategy": "hoisted",
+      "browser": {
+        "browser": "134.0.6998.35",
+        "scenario": "remote echo; deny then approve; numbered events; two owners",
+        "playwright": "1.51.1",
+        "chromiumRevision": "1161",
+        "platform": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+        "acceptanceEnvironment": true
+      },
+      "node": "v22.23.5",
+      "npm": "10.9.9",
+      "installed": [
+        [
+          "node_modules/@anthropic-ai/sdk",
+          {
+            "version": "0.100.1",
+            "resolved": "https://registry.npmjs.org/@anthropic-ai/sdk/-/sdk-0.100.1.tgz",
+            "integrity": "sha512-RANcEe7LpiLczkKGOwoXOTuFdPhuubS0i4xaAKOMpcqc55YO0mukgxppV7eygx3DXNjxWT6RYOLPyOy0aIAmwg==",
+            "license": "MIT",
+            "dependencies": {
+              "json-schema-to-ts": "^3.1.1",
+              "standardwebhooks": "^1.0.0"
+            },
+            "bin": {
+              "anthropic-ai-sdk": "bin/cli"
+            },
+            "peerDependencies": {
+              "zod": "^3.25.0 || ^4.0.0"
+            },
+            "peerDependenciesMeta": {
+              "zod": {
+                "optional": true
+              }
+            }
+          }
+        ],
+        [
+          "node_modules/@babel/runtime",
+          {
+            "version": "7.29.16",
+            "resolved": "https://registry.npmjs.org/@babel/runtime/-/runtime-7.29.16.tgz",
+            "integrity": "sha512-LKBjGopxrQE0aFucNL69OyyyF143MOWUULEOftU3oCgyD35Sy84UUpVnt/sNvTb7ZmCyALSt7om+fojlW35zYQ==",
+            "license": "MIT",
+            "engines": {
+              "node": ">=6.9.0"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/agent-core",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-agent-core-2.0.0.tgz",
+            "integrity": "sha512-DLs03vrbFG5qsbg8ltFrUq8qTl9F0FfNMR9M3PxHdpKHshjdi+TA+iiwL/o5f9JAZu7bdF7oLdJ8HXNASXe3RA==",
+            "license": "MIT",
+            "dependencies": {
+              "@propio-ai/context": "2.0.0",
+              "@propio-ai/policy": "2.0.0",
+              "@propio-ai/providers": "0.9.0",
+              "@propio-ai/tools": "2.0.0",
+              "@propio-ai/trace": "2.0.0",
+              "zod": "4.4.3"
+            },
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/context",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-context-2.0.0.tgz",
+            "integrity": "sha512-I1zeh/q+VCUdiy1ZPShTP3Li/MmdskuE9NX7qAxH6ZsZWqV5ZbxNo/bFWr5zYIUocEDqPAImkEIDf5zsY+8jSQ==",
+            "license": "MIT",
+            "dependencies": {
+              "@propio-ai/providers": "0.9.0",
+              "zod": "4.4.3"
+            },
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/mcp",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-mcp-2.0.0.tgz",
+            "integrity": "sha512-c9cERRJrsIMV+XgLYuJiU+mMWgTskoiiPAUSPmGCRzBnfTReK/ZD+2JXrL2on9mW9CJefDlCV/CU8AbIDL464w==",
+            "license": "MIT",
+            "dependencies": {
+              "@propio-ai/tools": "2.0.0",
+              "eventsource-parser": "3.0.8",
+              "pkce-challenge": "5.0.1",
+              "zod": "4.4.3",
+              "zod-to-json-schema": "3.25.2"
+            },
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/policy",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-policy-2.0.0.tgz",
+            "integrity": "sha512-AOKBuO1vae67Oz/HJe6O9Z0VrhP8u9qxmJHbMxNWe2vXHexCY0OJPKU0ywbB95GXFV48NP0ODbH/5MH+Jr4UJA==",
+            "license": "MIT",
+            "dependencies": {
+              "minimatch": "^10.2.5"
+            },
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/providers",
+          {
+            "version": "0.9.0",
+            "resolved": "https://registry.npmjs.org/@propio-ai/providers/-/providers-0.9.0.tgz",
+            "integrity": "sha512-2GiNkgh1tZKOtnrsSSooFVU49iu7Mj7Yn8q97MQ4/r1kiy/xrBXipZMunKBKny7dlNEy3yMcZ9EqFueHaV74Ig==",
+            "license": "MIT",
+            "dependencies": {
+              "@anthropic-ai/sdk": "^0.100.1",
+              "ollama": "0.6.3"
+            },
+            "engines": {
+              "node": ">=20"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/skills",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-skills-2.0.0.tgz",
+            "integrity": "sha512-pqe7JYjvS8nWdGHvm6YlQFr9kVT1brF5M8pO0N0rlaKl1erIewRIoZqfdH5ExMMnPatiNzC8sbwOzFzIgRMSMQ==",
+            "license": "MIT",
+            "dependencies": {
+              "minimatch": "^10.2.5",
+              "yaml": "^2.9.0"
+            },
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/tools",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-tools-2.0.0.tgz",
+            "integrity": "sha512-HMfwp2bTpITBAB4rnSOdSNvc9wQ6k6SjJTKxFp77vGNXWgSq7wHmOgJRyN1f0hyoYB4P2vluB+ZAV2+e9ShKCg==",
+            "license": "MIT",
+            "dependencies": {
+              "@propio-ai/policy": "2.0.0",
+              "ajv": "8.20.0"
+            },
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/trace",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-trace-2.0.0.tgz",
+            "integrity": "sha512-sJjBt1wJNvTRaf6KBhdGON81U4jw5LmHHudghjA4lPC3ciHFL6iHFqiW0A6CnlDUD/g56fpWGATZTxfS6judwQ==",
+            "license": "MIT",
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@stablelib/base64",
+          {
+            "version": "1.0.1",
+            "resolved": "https://registry.npmjs.org/@stablelib/base64/-/base64-1.0.1.tgz",
+            "integrity": "sha512-1bnPQqSxSuc3Ii6MhBysoWCg58j97aUjuCSZrGSmDxNqtytIi0k8utUenAwTZN4V5mXXYGsVUI9zeBqy+jBOSQ==",
+            "license": "MIT"
+          }
+        ],
+        [
+          "node_modules/ajv",
+          {
+            "version": "8.20.0",
+            "resolved": "https://registry.npmjs.org/ajv/-/ajv-8.20.0.tgz",
+            "integrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+            "license": "MIT",
+            "dependencies": {
+              "fast-deep-equal": "^3.1.3",
+              "fast-uri": "^3.0.1",
+              "json-schema-traverse": "^1.0.0",
+              "require-from-string": "^2.0.2"
+            },
+            "funding": {
+              "type": "github",
+              "url": "https://github.com/sponsors/epoberezkin"
+            }
+          }
+        ],
+        [
+          "node_modules/balanced-match",
+          {
+            "version": "4.0.4",
+            "resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
+            "integrity": "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==",
+            "license": "MIT",
+            "engines": {
+              "node": "18 || 20 || >=22"
+            }
+          }
+        ],
+        [
+          "node_modules/brace-expansion",
+          {
+            "version": "5.1.2",
+            "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.2.tgz",
+            "integrity": "sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==",
+            "license": "MIT",
+            "dependencies": {
+              "balanced-match": "^4.0.2"
+            },
+            "engines": {
+              "node": "20 || >=22"
+            }
+          }
+        ],
+        [
+          "node_modules/eventsource-parser",
+          {
+            "version": "3.0.8",
+            "resolved": "https://registry.npmjs.org/eventsource-parser/-/eventsource-parser-3.0.8.tgz",
+            "integrity": "sha512-70QWGkr4snxr0OXLRWsFLeRBIRPuQOvt4s8QYjmUlmlkyTZkRqS7EDVRZtzU3TiyDbXSzaOeF0XUKy8PchzukQ==",
+            "license": "MIT",
+            "engines": {
+              "node": ">=18.0.0"
+            }
+          }
+        ],
+        [
+          "node_modules/fast-deep-equal",
+          {
+            "version": "3.1.3",
+            "resolved": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz",
+            "integrity": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==",
+            "license": "MIT"
+          }
+        ],
+        [
+          "node_modules/fast-sha256",
+          {
+            "version": "1.3.0",
+            "resolved": "https://registry.npmjs.org/fast-sha256/-/fast-sha256-1.3.0.tgz",
+            "integrity": "sha512-n11RGP/lrWEFI/bWdygLxhI+pVeo1ZYIVwvvPkW7azl/rOy+F3HYRZ2K5zeE9mmkhQppyv9sQFx0JM9UabnpPQ==",
+            "license": "Unlicense"
+          }
+        ],
+        [
+          "node_modules/fast-uri",
+          {
+            "version": "3.1.9",
+            "resolved": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz",
+            "integrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==",
+            "funding": [
+              {
+                "type": "github",
+                "url": "https://github.com/sponsors/fastify"
+              },
+              {
+                "type": "opencollective",
+                "url": "https://opencollective.com/fastify"
+              }
+            ],
+            "license": "BSD-3-Clause"
+          }
+        ],
+        [
+          "node_modules/json-schema-to-ts",
+          {
+            "version": "3.1.1",
+            "resolved": "https://registry.npmjs.org/json-schema-to-ts/-/json-schema-to-ts-3.1.1.tgz",
+            "integrity": "sha512-+DWg8jCJG2TEnpy7kOm/7/AxaYoaRbjVB4LFZLySZlWn8exGs3A4OLJR966cVvU26N7X9TWxl+Jsw7dzAqKT6g==",
+            "license": "MIT",
+            "dependencies": {
+              "@babel/runtime": "^7.18.3",
+              "ts-algebra": "^2.0.0"
+            },
+            "engines": {
+              "node": ">=16"
+            }
+          }
+        ],
+        [
+          "node_modules/json-schema-traverse",
+          {
+            "version": "1.0.0",
+            "resolved": "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz",
+            "integrity": "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==",
+            "license": "MIT"
+          }
+        ],
+        [
+          "node_modules/minimatch",
+          {
+            "version": "10.2.6",
+            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+            "integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+            "license": "BlueOak-1.0.0",
+            "dependencies": {
+              "brace-expansion": "^5.0.8"
+            },
+            "engines": {
+              "node": "18 || 20 || >=22"
+            },
+            "funding": {
+              "url": "https://github.com/sponsors/isaacs"
+            }
+          }
+        ],
+        [
+          "node_modules/ollama",
+          {
+            "version": "0.6.3",
+            "resolved": "https://registry.npmjs.org/ollama/-/ollama-0.6.3.tgz",
+            "integrity": "sha512-KEWEhIqE5wtfzEIZbDCLH51VFZ6Z3ZSa6sIOg/E/tBV8S51flyqBOXi+bRxlOYKDf8i327zG9eSTb8IJxvm3Zg==",
+            "license": "MIT",
+            "dependencies": {
+              "whatwg-fetch": "^3.6.20"
+            }
+          }
+        ],
+        [
+          "node_modules/pkce-challenge",
+          {
+            "version": "5.0.1",
+            "resolved": "https://registry.npmjs.org/pkce-challenge/-/pkce-challenge-5.0.1.tgz",
+            "integrity": "sha512-wQ0b/W4Fr01qtpHlqSqspcj3EhBvimsdh0KlHhH8HRZnMsEa0ea2fTULOXOS9ccQr3om+GcGRk4e+isrZWV8qQ==",
+            "license": "MIT",
+            "engines": {
+              "node": ">=16.20.0"
+            }
+          }
+        ],
+        [
+          "node_modules/require-from-string",
+          {
+            "version": "2.0.2",
+            "resolved": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz",
+            "integrity": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==",
+            "license": "MIT",
+            "engines": {
+              "node": ">=0.10.0"
+            }
+          }
+        ],
+        [
+          "node_modules/standardwebhooks",
+          {
+            "version": "1.3.0",
+            "resolved": "https://registry.npmjs.org/standardwebhooks/-/standardwebhooks-1.3.0.tgz",
+            "integrity": "sha512-5W9skHjqAm2dlA9wWvglTP+oX47JX4lFXVk1aJV7+TG1snvTR4QXaVgPscEzvOw9GRreeavMwbqEeL+MGhZHCg==",
+            "license": "MIT",
+            "dependencies": {
+              "@stablelib/base64": "^1.0.0",
+              "fast-sha256": "^1.3.0"
+            }
+          }
+        ],
+        [
+          "node_modules/ts-algebra",
+          {
+            "version": "2.0.0",
+            "resolved": "https://registry.npmjs.org/ts-algebra/-/ts-algebra-2.0.0.tgz",
+            "integrity": "sha512-FPAhNPFMrkwz76P7cdjdmiShwMynZYN6SgOujD1urY4oNm80Ou9oMdmbR45LotcKOXoy7wSmHkRFE6Mxbrhefw==",
+            "license": "MIT"
+          }
+        ],
+        [
+          "node_modules/whatwg-fetch",
+          {
+            "version": "3.6.20",
+            "resolved": "https://registry.npmjs.org/whatwg-fetch/-/whatwg-fetch-3.6.20.tgz",
+            "integrity": "sha512-EqhiFU6daOA8kpjOWTL0olhVOF3i7OrFzSYiGsEMB8GcXS+RrzauAERX65xMeNWVqxA6HXH2m69Z9LaKKdisfg==",
+            "license": "MIT"
+          }
+        ],
+        [
+          "node_modules/yaml",
+          {
+            "version": "2.9.1",
+            "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz",
+            "integrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
+            "license": "ISC",
+            "bin": {
+              "yaml": "bin.mjs"
+            },
+            "engines": {
+              "node": ">= 14.6"
+            },
+            "funding": {
+              "url": "https://github.com/sponsors/eemeli"
+            }
+          }
+        ],
+        [
+          "node_modules/zod",
+          {
+            "version": "4.4.3",
+            "resolved": "https://registry.npmjs.org/zod/-/zod-4.4.3.tgz",
+            "integrity": "sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==",
+            "license": "MIT",
+            "funding": {
+              "url": "https://github.com/sponsors/colinhacks"
+            }
+          }
+        ],
+        [
+          "node_modules/zod-to-json-schema",
+          {
+            "version": "3.25.2",
+            "resolved": "https://registry.npmjs.org/zod-to-json-schema/-/zod-to-json-schema-3.25.2.tgz",
+            "integrity": "sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA==",
+            "license": "ISC",
+            "peerDependencies": {
+              "zod": "^3.25.28 || ^4"
+            }
+          }
+        ]
+      ],
+      "physicalPackages": [
+        {
+          "name": "@anthropic-ai/sdk",
+          "version": "0.100.1",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@anthropic-ai/sdk"
+        },
+        {
+          "name": "@babel/runtime",
+          "version": "7.29.16",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@babel/runtime"
+        },
+        {
+          "name": "@propio-ai/agent-core",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/agent-core"
+        },
+        {
+          "name": "@propio-ai/context",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/context"
+        },
+        {
+          "name": "@propio-ai/mcp",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/mcp"
+        },
+        {
+          "name": "@propio-ai/policy",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/policy"
+        },
+        {
+          "name": "@propio-ai/providers",
+          "version": "0.9.0",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/providers"
+        },
+        {
+          "name": "@propio-ai/skills",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/skills"
+        },
+        {
+          "name": "@propio-ai/tools",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/tools"
+        },
+        {
+          "name": "@propio-ai/trace",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/trace"
+        },
+        {
+          "name": "@stablelib/base64",
+          "version": "1.0.1",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@stablelib/base64"
+        },
+        {
+          "name": "ajv",
+          "version": "8.20.0",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/ajv"
+        },
+        {
+          "name": "balanced-match",
+          "version": "4.0.4",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/balanced-match"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "5.1.2",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/brace-expansion"
+        },
+        {
+          "name": "eventsource-parser",
+          "version": "3.0.8",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/eventsource-parser"
+        },
+        {
+          "name": "fast-deep-equal",
+          "version": "3.1.3",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/fast-deep-equal"
+        },
+        {
+          "name": "fast-sha256",
+          "version": "1.3.0",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/fast-sha256"
+        },
+        {
+          "name": "fast-uri",
+          "version": "3.1.9",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/fast-uri"
+        },
+        {
+          "name": "json-schema-to-ts",
+          "version": "3.1.1",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/json-schema-to-ts"
+        },
+        {
+          "name": "json-schema-traverse",
+          "version": "1.0.0",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/json-schema-traverse"
+        },
+        {
+          "name": "minimatch",
+          "version": "10.2.6",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/minimatch"
+        },
+        {
+          "name": "ollama",
+          "version": "0.6.3",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/ollama"
+        },
+        {
+          "name": "pkce-challenge",
+          "version": "5.0.1",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/pkce-challenge"
+        },
+        {
+          "name": "require-from-string",
+          "version": "2.0.2",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/require-from-string"
+        },
+        {
+          "name": "standardwebhooks",
+          "version": "1.3.0",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/standardwebhooks"
+        },
+        {
+          "name": "ts-algebra",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/ts-algebra"
+        },
+        {
+          "name": "whatwg-fetch",
+          "version": "3.6.20",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/whatwg-fetch"
+        },
+        {
+          "name": "yaml",
+          "version": "2.9.1",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/yaml"
+        },
+        {
+          "name": "zod",
+          "version": "4.4.3",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/zod"
+        },
+        {
+          "name": "zod-to-json-schema",
+          "version": "3.25.2",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/zod-to-json-schema"
+        }
+      ],
+      "supplementalPlatformMetadata": [],
+      "paths": [
+        {
+          "name": "policy",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/policy"
+        },
+        {
+          "name": "skills",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/skills"
+        },
+        {
+          "name": "trace",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/trace"
+        },
+        {
+          "name": "context",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/context"
+        },
+        {
+          "name": "tools",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/tools"
+        },
+        {
+          "name": "mcp",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/mcp"
+        },
+        {
+          "name": "agent-core",
+          "path": "/tmp/propio-integrated-2W04re/hoisted/node_modules/@propio-ai/agent-core"
+        }
+      ]
+    },
+    {
+      "strategy": "linked",
+      "browser": {
+        "browser": "134.0.6998.35",
+        "scenario": "remote echo; deny then approve; numbered events; two owners",
+        "playwright": "1.51.1",
+        "chromiumRevision": "1161",
+        "platform": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+        "acceptanceEnvironment": true
+      },
+      "node": "v22.23.5",
+      "npm": "10.9.9",
+      "installed": [
+        [
+          "node_modules/@anthropic-ai/sdk",
+          {
+            "version": "0.100.1",
+            "resolved": "https://registry.npmjs.org/@anthropic-ai/sdk/-/sdk-0.100.1.tgz",
+            "integrity": "sha512-RANcEe7LpiLczkKGOwoXOTuFdPhuubS0i4xaAKOMpcqc55YO0mukgxppV7eygx3DXNjxWT6RYOLPyOy0aIAmwg==",
+            "license": "MIT",
+            "dependencies": {
+              "json-schema-to-ts": "^3.1.1",
+              "standardwebhooks": "^1.0.0"
+            },
+            "bin": {
+              "anthropic-ai-sdk": "bin/cli"
+            },
+            "peerDependencies": {
+              "zod": "^3.25.0 || ^4.0.0"
+            },
+            "peerDependenciesMeta": {
+              "zod": {
+                "optional": true
+              }
+            }
+          }
+        ],
+        [
+          "node_modules/@babel/runtime",
+          {
+            "version": "7.29.16",
+            "resolved": "https://registry.npmjs.org/@babel/runtime/-/runtime-7.29.16.tgz",
+            "integrity": "sha512-LKBjGopxrQE0aFucNL69OyyyF143MOWUULEOftU3oCgyD35Sy84UUpVnt/sNvTb7ZmCyALSt7om+fojlW35zYQ==",
+            "license": "MIT",
+            "engines": {
+              "node": ">=6.9.0"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/agent-core",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-agent-core-2.0.0.tgz",
+            "integrity": "sha512-DLs03vrbFG5qsbg8ltFrUq8qTl9F0FfNMR9M3PxHdpKHshjdi+TA+iiwL/o5f9JAZu7bdF7oLdJ8HXNASXe3RA==",
+            "license": "MIT",
+            "dependencies": {
+              "@propio-ai/context": "2.0.0",
+              "@propio-ai/policy": "2.0.0",
+              "@propio-ai/providers": "0.9.0",
+              "@propio-ai/tools": "2.0.0",
+              "@propio-ai/trace": "2.0.0",
+              "zod": "4.4.3"
+            },
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/context",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-context-2.0.0.tgz",
+            "integrity": "sha512-I1zeh/q+VCUdiy1ZPShTP3Li/MmdskuE9NX7qAxH6ZsZWqV5ZbxNo/bFWr5zYIUocEDqPAImkEIDf5zsY+8jSQ==",
+            "license": "MIT",
+            "dependencies": {
+              "@propio-ai/providers": "0.9.0",
+              "zod": "4.4.3"
+            },
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/mcp",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-mcp-2.0.0.tgz",
+            "integrity": "sha512-c9cERRJrsIMV+XgLYuJiU+mMWgTskoiiPAUSPmGCRzBnfTReK/ZD+2JXrL2on9mW9CJefDlCV/CU8AbIDL464w==",
+            "license": "MIT",
+            "dependencies": {
+              "@propio-ai/tools": "2.0.0",
+              "eventsource-parser": "3.0.8",
+              "pkce-challenge": "5.0.1",
+              "zod": "4.4.3",
+              "zod-to-json-schema": "3.25.2"
+            },
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/policy",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-policy-2.0.0.tgz",
+            "integrity": "sha512-AOKBuO1vae67Oz/HJe6O9Z0VrhP8u9qxmJHbMxNWe2vXHexCY0OJPKU0ywbB95GXFV48NP0ODbH/5MH+Jr4UJA==",
+            "license": "MIT",
+            "dependencies": {
+              "minimatch": "^10.2.5"
+            },
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/providers",
+          {
+            "version": "0.9.0",
+            "resolved": "https://registry.npmjs.org/@propio-ai/providers/-/providers-0.9.0.tgz",
+            "integrity": "sha512-2GiNkgh1tZKOtnrsSSooFVU49iu7Mj7Yn8q97MQ4/r1kiy/xrBXipZMunKBKny7dlNEy3yMcZ9EqFueHaV74Ig==",
+            "license": "MIT",
+            "dependencies": {
+              "@anthropic-ai/sdk": "^0.100.1",
+              "ollama": "0.6.3"
+            },
+            "engines": {
+              "node": ">=20"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/skills",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-skills-2.0.0.tgz",
+            "integrity": "sha512-pqe7JYjvS8nWdGHvm6YlQFr9kVT1brF5M8pO0N0rlaKl1erIewRIoZqfdH5ExMMnPatiNzC8sbwOzFzIgRMSMQ==",
+            "license": "MIT",
+            "dependencies": {
+              "minimatch": "^10.2.5",
+              "yaml": "^2.9.0"
+            },
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/tools",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-tools-2.0.0.tgz",
+            "integrity": "sha512-HMfwp2bTpITBAB4rnSOdSNvc9wQ6k6SjJTKxFp77vGNXWgSq7wHmOgJRyN1f0hyoYB4P2vluB+ZAV2+e9ShKCg==",
+            "license": "MIT",
+            "dependencies": {
+              "@propio-ai/policy": "2.0.0",
+              "ajv": "8.20.0"
+            },
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@propio-ai/trace",
+          {
+            "version": "2.0.0",
+            "resolved": "file:../propio-ai-trace-2.0.0.tgz",
+            "integrity": "sha512-sJjBt1wJNvTRaf6KBhdGON81U4jw5LmHHudghjA4lPC3ciHFL6iHFqiW0A6CnlDUD/g56fpWGATZTxfS6judwQ==",
+            "license": "MIT",
+            "engines": {
+              "node": ">=22"
+            }
+          }
+        ],
+        [
+          "node_modules/@stablelib/base64",
+          {
+            "version": "1.0.1",
+            "resolved": "https://registry.npmjs.org/@stablelib/base64/-/base64-1.0.1.tgz",
+            "integrity": "sha512-1bnPQqSxSuc3Ii6MhBysoWCg58j97aUjuCSZrGSmDxNqtytIi0k8utUenAwTZN4V5mXXYGsVUI9zeBqy+jBOSQ==",
+            "license": "MIT"
+          }
+        ],
+        [
+          "node_modules/ajv",
+          {
+            "version": "8.20.0",
+            "resolved": "https://registry.npmjs.org/ajv/-/ajv-8.20.0.tgz",
+            "integrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+            "license": "MIT",
+            "dependencies": {
+              "fast-deep-equal": "^3.1.3",
+              "fast-uri": "^3.0.1",
+              "json-schema-traverse": "^1.0.0",
+              "require-from-string": "^2.0.2"
+            },
+            "funding": {
+              "type": "github",
+              "url": "https://github.com/sponsors/epoberezkin"
+            }
+          }
+        ],
+        [
+          "node_modules/balanced-match",
+          {
+            "version": "4.0.4",
+            "resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
+            "integrity": "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==",
+            "license": "MIT",
+            "engines": {
+              "node": "18 || 20 || >=22"
+            }
+          }
+        ],
+        [
+          "node_modules/brace-expansion",
+          {
+            "version": "5.1.2",
+            "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.2.tgz",
+            "integrity": "sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==",
+            "license": "MIT",
+            "dependencies": {
+              "balanced-match": "^4.0.2"
+            },
+            "engines": {
+              "node": "20 || >=22"
+            }
+          }
+        ],
+        [
+          "node_modules/eventsource-parser",
+          {
+            "version": "3.0.8",
+            "resolved": "https://registry.npmjs.org/eventsource-parser/-/eventsource-parser-3.0.8.tgz",
+            "integrity": "sha512-70QWGkr4snxr0OXLRWsFLeRBIRPuQOvt4s8QYjmUlmlkyTZkRqS7EDVRZtzU3TiyDbXSzaOeF0XUKy8PchzukQ==",
+            "license": "MIT",
+            "engines": {
+              "node": ">=18.0.0"
+            }
+          }
+        ],
+        [
+          "node_modules/fast-deep-equal",
+          {
+            "version": "3.1.3",
+            "resolved": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz",
+            "integrity": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==",
+            "license": "MIT"
+          }
+        ],
+        [
+          "node_modules/fast-sha256",
+          {
+            "version": "1.3.0",
+            "resolved": "https://registry.npmjs.org/fast-sha256/-/fast-sha256-1.3.0.tgz",
+            "integrity": "sha512-n11RGP/lrWEFI/bWdygLxhI+pVeo1ZYIVwvvPkW7azl/rOy+F3HYRZ2K5zeE9mmkhQppyv9sQFx0JM9UabnpPQ==",
+            "license": "Unlicense"
+          }
+        ],
+        [
+          "node_modules/fast-uri",
+          {
+            "version": "3.1.9",
+            "resolved": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz",
+            "integrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==",
+            "funding": [
+              {
+                "type": "github",
+                "url": "https://github.com/sponsors/fastify"
+              },
+              {
+                "type": "opencollective",
+                "url": "https://opencollective.com/fastify"
+              }
+            ],
+            "license": "BSD-3-Clause"
+          }
+        ],
+        [
+          "node_modules/json-schema-to-ts",
+          {
+            "version": "3.1.1",
+            "resolved": "https://registry.npmjs.org/json-schema-to-ts/-/json-schema-to-ts-3.1.1.tgz",
+            "integrity": "sha512-+DWg8jCJG2TEnpy7kOm/7/AxaYoaRbjVB4LFZLySZlWn8exGs3A4OLJR966cVvU26N7X9TWxl+Jsw7dzAqKT6g==",
+            "license": "MIT",
+            "dependencies": {
+              "@babel/runtime": "^7.18.3",
+              "ts-algebra": "^2.0.0"
+            },
+            "engines": {
+              "node": ">=16"
+            }
+          }
+        ],
+        [
+          "node_modules/json-schema-traverse",
+          {
+            "version": "1.0.0",
+            "resolved": "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz",
+            "integrity": "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==",
+            "license": "MIT"
+          }
+        ],
+        [
+          "node_modules/minimatch",
+          {
+            "version": "10.2.6",
+            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+            "integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+            "license": "BlueOak-1.0.0",
+            "dependencies": {
+              "brace-expansion": "^5.0.8"
+            },
+            "engines": {
+              "node": "18 || 20 || >=22"
+            },
+            "funding": {
+              "url": "https://github.com/sponsors/isaacs"
+            }
+          }
+        ],
+        [
+          "node_modules/ollama",
+          {
+            "version": "0.6.3",
+            "resolved": "https://registry.npmjs.org/ollama/-/ollama-0.6.3.tgz",
+            "integrity": "sha512-KEWEhIqE5wtfzEIZbDCLH51VFZ6Z3ZSa6sIOg/E/tBV8S51flyqBOXi+bRxlOYKDf8i327zG9eSTb8IJxvm3Zg==",
+            "license": "MIT",
+            "dependencies": {
+              "whatwg-fetch": "^3.6.20"
+            }
+          }
+        ],
+        [
+          "node_modules/pkce-challenge",
+          {
+            "version": "5.0.1",
+            "resolved": "https://registry.npmjs.org/pkce-challenge/-/pkce-challenge-5.0.1.tgz",
+            "integrity": "sha512-wQ0b/W4Fr01qtpHlqSqspcj3EhBvimsdh0KlHhH8HRZnMsEa0ea2fTULOXOS9ccQr3om+GcGRk4e+isrZWV8qQ==",
+            "license": "MIT",
+            "engines": {
+              "node": ">=16.20.0"
+            }
+          }
+        ],
+        [
+          "node_modules/require-from-string",
+          {
+            "version": "2.0.2",
+            "resolved": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz",
+            "integrity": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==",
+            "license": "MIT",
+            "engines": {
+              "node": ">=0.10.0"
+            }
+          }
+        ],
+        [
+          "node_modules/standardwebhooks",
+          {
+            "version": "1.3.0",
+            "resolved": "https://registry.npmjs.org/standardwebhooks/-/standardwebhooks-1.3.0.tgz",
+            "integrity": "sha512-5W9skHjqAm2dlA9wWvglTP+oX47JX4lFXVk1aJV7+TG1snvTR4QXaVgPscEzvOw9GRreeavMwbqEeL+MGhZHCg==",
+            "license": "MIT",
+            "dependencies": {
+              "@stablelib/base64": "^1.0.0",
+              "fast-sha256": "^1.3.0"
+            }
+          }
+        ],
+        [
+          "node_modules/ts-algebra",
+          {
+            "version": "2.0.0",
+            "resolved": "https://registry.npmjs.org/ts-algebra/-/ts-algebra-2.0.0.tgz",
+            "integrity": "sha512-FPAhNPFMrkwz76P7cdjdmiShwMynZYN6SgOujD1urY4oNm80Ou9oMdmbR45LotcKOXoy7wSmHkRFE6Mxbrhefw==",
+            "license": "MIT"
+          }
+        ],
+        [
+          "node_modules/whatwg-fetch",
+          {
+            "version": "3.6.20",
+            "resolved": "https://registry.npmjs.org/whatwg-fetch/-/whatwg-fetch-3.6.20.tgz",
+            "integrity": "sha512-EqhiFU6daOA8kpjOWTL0olhVOF3i7OrFzSYiGsEMB8GcXS+RrzauAERX65xMeNWVqxA6HXH2m69Z9LaKKdisfg==",
+            "license": "MIT"
+          }
+        ],
+        [
+          "node_modules/yaml",
+          {
+            "version": "2.9.1",
+            "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz",
+            "integrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
+            "license": "ISC",
+            "bin": {
+              "yaml": "bin.mjs"
+            },
+            "engines": {
+              "node": ">= 14.6"
+            },
+            "funding": {
+              "url": "https://github.com/sponsors/eemeli"
+            }
+          }
+        ],
+        [
+          "node_modules/zod",
+          {
+            "version": "4.4.3",
+            "resolved": "https://registry.npmjs.org/zod/-/zod-4.4.3.tgz",
+            "integrity": "sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==",
+            "license": "MIT",
+            "funding": {
+              "url": "https://github.com/sponsors/colinhacks"
+            }
+          }
+        ],
+        [
+          "node_modules/zod-to-json-schema",
+          {
+            "version": "3.25.2",
+            "resolved": "https://registry.npmjs.org/zod-to-json-schema/-/zod-to-json-schema-3.25.2.tgz",
+            "integrity": "sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA==",
+            "license": "ISC",
+            "peerDependencies": {
+              "zod": "^3.25.28 || ^4"
+            }
+          }
+        ]
+      ],
+      "physicalPackages": [
+        {
+          "name": "@anthropic-ai/sdk",
+          "version": "0.100.1",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@anthropic-ai/sdk@0.100.1-cAriPUY0NXjCZM3fLm5K4Q/node_modules/@anthropic-ai/sdk"
+        },
+        {
+          "name": "json-schema-to-ts",
+          "version": "3.1.1",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/json-schema-to-ts@3.1.1-QoI6oDEWYv-wNvmdEj6KNw/node_modules/json-schema-to-ts"
+        },
+        {
+          "name": "standardwebhooks",
+          "version": "1.3.0",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/standardwebhooks@1.3.0-hdsddjU4YjgfG7ZdRHSfSw/node_modules/standardwebhooks"
+        },
+        {
+          "name": "zod",
+          "version": "4.4.3",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/zod@4.4.3-Y2QHKDBnKQIiMDW04xrVgg/node_modules/zod"
+        },
+        {
+          "name": "@babel/runtime",
+          "version": "7.29.16",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@babel/runtime@7.29.16-Xyg402H1UxlFiQNw5PEX3w/node_modules/@babel/runtime"
+        },
+        {
+          "name": "@propio-ai/agent-core",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/agent-core@2.0.0-f3mu0cys5NvGC7KSOL10Ig/node_modules/@propio-ai/agent-core"
+        },
+        {
+          "name": "@propio-ai/context",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/context@2.0.0-uERGlVRi1mZA9G6NYWDw_A/node_modules/@propio-ai/context"
+        },
+        {
+          "name": "@propio-ai/policy",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/policy@2.0.0-uxk4WceevAaETdcYfHWclg/node_modules/@propio-ai/policy"
+        },
+        {
+          "name": "@propio-ai/providers",
+          "version": "0.9.0",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/providers@0.9.0-oIVPddpdfH-nVqF8qGg7PA/node_modules/@propio-ai/providers"
+        },
+        {
+          "name": "@propio-ai/tools",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/tools@2.0.0-_MumbL-G4RzKht63JSS8kA/node_modules/@propio-ai/tools"
+        },
+        {
+          "name": "@propio-ai/trace",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/trace@2.0.0-d4QyLTV_pRTki4cerpn2dQ/node_modules/@propio-ai/trace"
+        },
+        {
+          "name": "@propio-ai/mcp",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/mcp@2.0.0-5IRYKKYjo3V-wa8b8oMnYg/node_modules/@propio-ai/mcp"
+        },
+        {
+          "name": "eventsource-parser",
+          "version": "3.0.8",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/eventsource-parser@3.0.8-nmMplN6i2sZnAAcD0l7-1A/node_modules/eventsource-parser"
+        },
+        {
+          "name": "pkce-challenge",
+          "version": "5.0.1",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/pkce-challenge@5.0.1-paQjYbYBGeWDp4ubUqSqJA/node_modules/pkce-challenge"
+        },
+        {
+          "name": "zod-to-json-schema",
+          "version": "3.25.2",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/zod-to-json-schema@3.25.2-nyaMYVD7wREX_Z1-pVpcbg/node_modules/zod-to-json-schema"
+        },
+        {
+          "name": "minimatch",
+          "version": "10.2.6",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/minimatch@10.2.6-xBWh2ZN2RkYo1mBchLPnUA/node_modules/minimatch"
+        },
+        {
+          "name": "ollama",
+          "version": "0.6.3",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/ollama@0.6.3-rhimsJ6EUNjZIoyj7pQNbA/node_modules/ollama"
+        },
+        {
+          "name": "@propio-ai/skills",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/skills@2.0.0---kVOpOoBhpmQ1hn1QErgw/node_modules/@propio-ai/skills"
+        },
+        {
+          "name": "yaml",
+          "version": "2.9.1",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/yaml@2.9.1-yT2Aywgbo6BAuqiwRiztiw/node_modules/yaml"
+        },
+        {
+          "name": "ajv",
+          "version": "8.20.0",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv"
+        },
+        {
+          "name": "@stablelib/base64",
+          "version": "1.0.1",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@stablelib/base64@1.0.1-mGGiWYVpNTeGmAbPnIInVw/node_modules/@stablelib/base64"
+        },
+        {
+          "name": "fast-deep-equal",
+          "version": "3.1.3",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/fast-deep-equal@3.1.3-Dk0kpzcWCOUHE1bkOO2LLA/node_modules/fast-deep-equal"
+        },
+        {
+          "name": "fast-uri",
+          "version": "3.1.9",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/fast-uri@3.1.9-HSkvHmj8VdJYjKefKYno_w/node_modules/fast-uri"
+        },
+        {
+          "name": "json-schema-traverse",
+          "version": "1.0.0",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/json-schema-traverse@1.0.0-AJeHsNouz1HT5XgS_tBQIA/node_modules/json-schema-traverse"
+        },
+        {
+          "name": "require-from-string",
+          "version": "2.0.2",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/require-from-string@2.0.2-vbaKzpPxaTdeU7wJnTK62Q/node_modules/require-from-string"
+        },
+        {
+          "name": "balanced-match",
+          "version": "4.0.4",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/balanced-match@4.0.4-vHh4rD2OkWOnGG5oGfmyNw/node_modules/balanced-match"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "5.1.2",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/brace-expansion@5.1.2-GKWH4PlHlzc6ar9Vsc6ZHg/node_modules/brace-expansion"
+        },
+        {
+          "name": "fast-sha256",
+          "version": "1.3.0",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/fast-sha256@1.3.0-6bLuwMgm0tv71XR9UtoDqw/node_modules/fast-sha256"
+        },
+        {
+          "name": "ts-algebra",
+          "version": "2.0.0",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/ts-algebra@2.0.0-D9ICZxxUTCKFzJvdEYP3uw/node_modules/ts-algebra"
+        },
+        {
+          "name": "whatwg-fetch",
+          "version": "3.6.20",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/whatwg-fetch@3.6.20-wMp1hf4k7CnZkHoSBuLQBQ/node_modules/whatwg-fetch"
+        }
+      ],
+      "supplementalPlatformMetadata": [],
+      "paths": [
+        {
+          "name": "policy",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/policy@2.0.0-uxk4WceevAaETdcYfHWclg/node_modules/@propio-ai/policy"
+        },
+        {
+          "name": "skills",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/skills@2.0.0---kVOpOoBhpmQ1hn1QErgw/node_modules/@propio-ai/skills"
+        },
+        {
+          "name": "trace",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/trace@2.0.0-d4QyLTV_pRTki4cerpn2dQ/node_modules/@propio-ai/trace"
+        },
+        {
+          "name": "context",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/context@2.0.0-uERGlVRi1mZA9G6NYWDw_A/node_modules/@propio-ai/context"
+        },
+        {
+          "name": "tools",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/tools@2.0.0-_MumbL-G4RzKht63JSS8kA/node_modules/@propio-ai/tools"
+        },
+        {
+          "name": "mcp",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/mcp@2.0.0-5IRYKKYjo3V-wa8b8oMnYg/node_modules/@propio-ai/mcp"
+        },
+        {
+          "name": "agent-core",
+          "path": "/tmp/propio-integrated-2W04re/linked/node_modules/.store/@propio-ai/agent-core@2.0.0-f3mu0cys5NvGC7KSOL10Ig/node_modules/@propio-ai/agent-core"
+        }
+      ]
+    }
+  ],
+  "comparison": "Phase 5 stdio echo observable workflow retained with remote MCP; no local process transport in server closure"
+}

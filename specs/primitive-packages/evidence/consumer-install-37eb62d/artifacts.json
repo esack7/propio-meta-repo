@@ -1,0 +1,45 @@
+{
+  "total_count": 2,
+  "artifacts": [
+    {
+      "id": 15589231563,
+      "node_id": "MDg6QXJ0aWZhY3QxNTU4OTIzMTU2Mw==",
+      "name": "primitive-consumers-node-22",
+      "size_in_bytes": 877897,
+      "url": "https://api.github.com/repos/esack7/propio-agent/actions/artifacts/15589231563",
+      "archive_download_url": "https://api.github.com/repos/esack7/propio-agent/actions/artifacts/15589231563/zip",
+      "expired": false,
+      "digest": "sha256:54f25d90c11ce549534883a0220d4b1782b947822ee116c0170e6b4f22d2197f",
+      "created_at": "2026-12-02T09:24:11Z",
+      "updated_at": "2026-12-02T09:24:11Z",
+      "expires_at": "2027-03-02T09:14:31Z",
+      "workflow_run": {
+        "id": 46849007687,
+        "repository_id": 1151583978,
+        "head_repository_id": 1151583978,
+        "head_branch": "codex/primitive-packages-consumer-install",
+        "head_sha": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7"
+      }
+    },
+    {
+      "id": 15588621358,
+      "node_id": "MDg6QXJ0aWZhY3QxNTU4ODYyMTM1OA==",
+      "name": "primitive-consumers-node-24.10.0",
+      "size_in_bytes": 877901,
+      "url": "https://api.github.com/repos/esack7/propio-agent/actions/artifacts/15588621358",
+      "archive_download_url": "https://api.github.com/repos/esack7/propio-agent/actions/artifacts/15588621358/zip",
+      "expired": false,
+      "digest": "sha256:368007246fbcc468bcec4d31cdb5a0526457aca5c221a698d8d3b173ab3a4919",
+      "created_at": "2026-12-02T09:25:01Z",
+      "updated_at": "2026-12-02T09:25:01Z",
+      "expires_at": "2027-03-02T09:14:31Z",
+      "workflow_run": {
+        "id": 46849007687,
+        "repository_id": 1151583978,
+        "head_repository_id": 1151583978,
+        "head_branch": "codex/primitive-packages-consumer-install",
+        "head_sha": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7"
+      }
+    }
+  ]
+}
