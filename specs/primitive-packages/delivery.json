@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "primitive-packages",
-  "working_agreement": "Implement primitive-packages using factory complete, as authorized by the user in this session. Build and independently review the planned slices, fix in-scope findings, push branches, create PRs and merge after required checks, verify integration and perform normal closeout when all criteria are met. The agreed MCP feasibility slice returns a maintained-custom-client scope decision to the owner if needed. Prepare the exact release manifest and dry-run evidence before requesting the distinct npm publication decision required by the design; registry-receipt remains pending until an authorized release exists. Preserve unrelated existing work. The user subsequently authorized implementing and maintaining a custom remote MCP client after both SDK 1.29.0 and client 2.4.0 failed the installed dependency requirement. Continue the custom client implementation, existing OAuth/cancellation regression coverage, extraction and all remaining authorized slices without another custom-client scope confirmation.",
+  "working_agreement": "Implement primitive-packages using factory complete, as authorized by the user in this session. Build and independently review the planned slices, fix in-scope findings, push branches, create PRs and merge after required checks, verify integration and perform normal closeout when all criteria are met. The agreed MCP feasibility slice returns a maintained-custom-client scope decision to the owner if needed. Prepare the exact release manifest and dry-run evidence before requesting the distinct npm publication decision required by the design; registry-receipt remains pending until an authorized release exists. Preserve unrelated existing work. The user subsequently authorized implementing and maintaining a custom remote MCP client after both SDK 1.29.0 and client 2.4.0 failed the installed dependency requirement. Continue the custom client implementation, existing OAuth/cancellation regression coverage, extraction and all remaining authorized slices without another custom-client scope confirmation. The user explicitly approved first-publication setup and publication of the exact nine-package 2.0.0 bundle on this turn, replying yes, approved to the concrete release decision. Approved source be61edae23de48601fc865a8d3d3b9090f320f01, Release dry-run46869998079, manifest SHA2561bd509a631ef0fdb22c814fbe95fe1f8e2f0b362fe6ab8624388ea6cb15ebecb. Approval includes the documented new-name latest exposure, npm setup, subsequent exact registry acceptance and normal factory closeout. Preserve approved artifact bytes and provenance; do not publish placeholders or omit provenance.",
   "criteria": {
     "provider": "A clean ESM/TypeScript consumer imports the existing providers package, constructs two isolated adapters with explicit options and completes a deterministic request. Its public declarations and runtime have no dependency on the agent workspace.",
     "workspace": "A clean checkout can install from one root lock, build in dependency order and pack each public workspace independently. Every tarball resolves its declared JavaScript and type entries on supported Node versions. The private workspace root cannot be published.",
@@ -670,10 +670,41 @@
         "published",
         "cli-pins"
       ],
-      "status": "blocked",
+      "status": "verified",
       "branch": "codex/primitive-packages-registry-receipt",
-      "pr": null,
-      "evidence": {},
+      "pr": 174,
+      "evidence": {
+        "published": {
+          "commit": "efc464d1cb6424c1b31791b1c0252ca484561616",
+          "criterion": "After an authorized release, clean registry-only installs of the exact released versions pass the CLI and server acceptance workflows. Record package names, versions, integrity digests, source revisions, workflow URLs and results.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "registry-receipt",
+              "published"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- registry-receipt published"
+        },
+        "cli-pins": {
+          "commit": "efc464d1cb6424c1b31791b1c0252ca484561616",
+          "criterion": "The CLI tarball contains a production npm-shrinkwrap.json generated with its final dependency versions. An ordinary clean installation resolves the same production versions and integrity digests as the release manifest for the tested platform.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "registry-receipt",
+              "cli-pins"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- registry-receipt cli-pins"
+        }
+      },
       "factory_checks": {
         "published": [
           [
@@ -696,8 +727,15 @@
           ]
         ]
       },
-      "note": "Ten slices verified. Integrated exact release bundle retained in evidence/release-workflow/release-manifest.json and raw .factory-runs/release-workflow/accepted-dry-run-46869998079. Source be61edae23de48601fc865a8d3d3b9090f320f01; Release dry-run46869998079 and main-build46869249870 passed, all9 tarball digests and byte equality verified. Await the distinct npm publication decision and a first-publication authentication/provenance plan for eight new names; public versions/receipts do not yet exist. No usable local npm auth was found. See evidence/release-workflow/README.md for exact versions, tag exposure and prerequisites. After authorized publication, verify exact registry versions, provenance and CLI closure, then rerun factory complete for final verification and normal close.",
-      "start_order": 11
+      "note": "Local checks passed. claude approved: **Approve.** The authorized 2.0.0 release of all nine packages is complete, and this change commits its immutable evidence. It also adds a verifier that checks that evidence again against the public npm registry. All six required checks passed: `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit`, and `verify:primitive-packages -- registry-receipt published` and `cli-pins`. I read the diff and `scripts/verify-registry-release.mjs` without changing anything, and did not re-run the checks myself.\n\n**published criterion**\n- `validateReleaseReceipt` (`scripts/registry-receipt.mjs`) requires all of the following:\n  - a receipt with status `tagged` and no pending artifact or error;\n  - a successful `workflow_dispatch` run of `release.yml` on `main` (run 46910912107) whose head SHA equals the manifest source `be61eda\u2026`;\n  - receipt tag `v2.0.0`;\n  - exactly nine distinct artifacts whose versions and integrity digests match the manifest.\n- The new unit tests change each of these fields in turn and confirm the check fails.\n- `verify-registry-receipt.mjs` makes these further checks:\n  - the committed annotated tag object `v2.0.0` points to `be61eda`;\n  - for each package it fetches the public registry metadata and checks `propioSourceRevision` and the integrity digest;\n  - it downloads the actual tarball and compares both SHA-256 and SHA-512 with the manifest;\n  - it fetches the public SLSA attestation and checks it with npm 11.21.3's Sigstore verifier.\n- The attestation check is strict:\n  - it pins the certificate issuer and signing identity (the release workflow on `main` for the CLI, the bootstrap branch for the eight new packages);\n  - it pins the commit that ran the signing workflow (`e2c6997` for the eight, `be61eda` for the CLI);\n  - the signed subject must be the approved SHA-512 digest;\n  - the approved source revision and manifest digest must appear in the provenance.\n- A test runs this provenance check against the committed real attestations, plus variants with altered fields.\n- The verifier then runs `verify-registry-release.mjs` with exact registry versions:\n  - the server consumer in ordinary and linked layouts, with the browser and NodeNext type checks, plus the CLI consumer;\n  - npm 10.9.9 does the installs, and `npm audit signatures` runs in each consumer as a fatal check.\n- The committed files record the package names, versions, integrity digests, the source commit, the commit that ran the signing workflow, and the workflow URLs and results that the criterion asks for. This includes the CLI upload run 46909369517, which failed during registry confirmation. The successful final run reused that already-accepted package.\n\n**cli-pins criterion**\n- `verify-registry-release.mjs` (lines 195\u2013239) installs the published CLI from the public registry. Every installed dependency must match the manifest's production closure by name, version and integrity.\n- It also requires the full set of packages that apply to this platform to equal the manifest's production lock, with optional platform packages accounted for.\n- `public-sibling-shrinkwrap-check.json` records that the shrinkwrap entries for the eight sibling packages point at the public registry with matching integrity.\n\n**Tests and files**\n- No tests were weakened. The digest check in `publish-workspace` moved into `verifyRegistryBytes` and is equivalent.\n- `publishCandidate` still rejects a digest conflict. Its post-upload confirmation now polls for up to 15 minutes while the registry processes an accepted upload, which is the problem behind the CLI run failure. New tests cover the polling and the timeout case.\n- All intended files belong to this slice: the release evidence, the verifier scripts, the bootstrap script and workflow job that produced the eight new packages' attestations, the publish polling fix, and the `.fallowrc` entry for the new test file.\n\n**Non-blocking findings**\n1. The `bootstrap-provenance` job only runs on `refs/heads/codex/primitive-packages-registry-receipt`, so it never runs once merged to `main`. The \"reproducibility\" it is kept for depends on that branch. If anyone recreates the branch, they can obtain signatures with the same certificate identity. The verifier's pin on the signing-workflow commit limits the effect, but consider removing the job, or adding a guard comment, after closeout.\n2. Two evidence files are duplicated under different names: `policy-public-attestations.json` and `policy-upload-accepted.json` match the `propio-ai-policy-2.0.0-*` copies. Removing the duplicates would make the inventory clearer.\n3. The `PRIMITIVE_RELEASE_*` overrides replace the manifest, receipt and workflow inputs only. The tag, publication and attestation files are always read from the committed 2.0.0 folder, and `registry-provenance.mjs` hardcodes the 2.0.0 manifest digest and bootstrap commit. So the overrides cannot verify any other release yet.\n4. The `published` and `cli-pins` criteria run the same steps (the same pattern as the release-workflow slice). Both sets of checks run either way.\n5. The maturity table puts all nine packages in one row. The design asks for per-package columns for boundary checks, install checks and named consumers. The table does state that independent adoption is still pending for every primitive, and that skills and tools-local still need a second consumer, but a row per package would match the design more literally.\n6. After a confirmation timeout, a rerun will upload again if the registry still reports no version (see the timeout test). The recorded pending upload is not used to block that retry. npm's immutable versions limit the risk, but the documented \"do not duplicate-upload\" advice is not enforced in code.\n7. The committed npm metadata includes the maintainer's email and local `_from` file paths. These are already public in the npm registry, so this is informational only.\n8. The verifier needs network access to registry.npmjs.org and installs npm 11.21.3 at run time, so it is not hermetic. This is acceptable for a public-registry receipt.\nReady for your review: https://github.com/esack7/propio-agent/pull/174",
+      "start_order": 11,
+      "merge_evidence": {
+        "head": "efc464d1cb6424c1b31791b1c0252ca484561616",
+        "base": "main",
+        "commit": "6fdee8bee61039a46ae30d0919e90b6f81cad22f",
+        "method": "pull_request",
+        "pr": 174
+      }
     }
   ]
 }

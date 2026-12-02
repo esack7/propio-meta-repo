@@ -1,0 +1,61 @@
+{
+  "spec": "primitive-packages",
+  "verified": true,
+  "verifiedSlices": 11,
+  "publishedVersions": "all9workspacepackages2.0.0",
+  "publishedSourceRevision": "be61edae23de48601fc865a8d3d3b9090f320f01",
+  "receiptMergeRevision": "6fdee8bee61039a46ae30d0919e90b6f81cad22f",
+  "normalFactoryClose": "completed",
+  "featureWorktreesRemoved": [
+    "propio-agent",
+    "propio-providers"
+  ],
+  "registeredBranchesRetained": [
+    {
+      "repo": "propio-providers",
+      "branch": "codex/primitive-packages-provider-contract"
+    },
+    {
+      "repo": "propio-agent",
+      "branch": "codex/primitive-packages-workspace-baseline"
+    },
+    {
+      "repo": "propio-agent",
+      "branch": "codex/primitive-packages-mcp-feasibility"
+    },
+    {
+      "repo": "propio-agent",
+      "branch": "codex/primitive-packages-leaf-packages"
+    },
+    {
+      "repo": "propio-agent",
+      "branch": "codex/primitive-packages-tool-packages"
+    },
+    {
+      "repo": "propio-agent",
+      "branch": "codex/primitive-packages-mcp-package"
+    },
+    {
+      "repo": "propio-agent",
+      "branch": "codex/primitive-packages-runtime-package"
+    },
+    {
+      "repo": "propio-agent",
+      "branch": "codex/primitive-packages-cli-composition"
+    },
+    {
+      "repo": "propio-agent",
+      "branch": "codex/primitive-packages-consumer-install"
+    },
+    {
+      "repo": "propio-agent",
+      "branch": "codex/primitive-packages-release-workflow"
+    },
+    {
+      "repo": "propio-agent",
+      "branch": "codex/primitive-packages-registry-receipt"
+    }
+  ],
+  "specDocumentsRetained": true,
+  "isolatedNpmSessionRevoked": true
+}

@@ -1,0 +1,37 @@
+{
+  "reviewedSourceRevision": "efc464d1cb6424c1b31791b1c0252ca484561616",
+  "pr": "https://github.com/esack7/propio-agent/pull/174",
+  "localChecks": {
+    "commit": "efc464d1cb6424c1b31791b1c0252ca484561616",
+    "results": {
+      "npm test": {
+        "exit": 0,
+        "log": "check-1.log"
+      },
+      "npm run build": {
+        "exit": 0,
+        "log": "check-2.log"
+      },
+      "npm run format:check": {
+        "exit": 0,
+        "log": "check-3.log"
+      },
+      "npx fallow audit": {
+        "exit": 0,
+        "log": "check-4.log"
+      },
+      "npm run verify:primitive-packages -- registry-receipt published": {
+        "exit": 0,
+        "log": "check-5.log"
+      },
+      "npm run verify:primitive-packages -- registry-receipt cli-pins": {
+        "exit": 0,
+        "log": "check-6.log"
+      }
+    }
+  },
+  "review": {
+    "outcome": "approve",
+    "summary": "**Approve.** The authorized 2.0.0 release of all nine packages is complete, and this change commits its immutable evidence. It also adds a verifier that checks that evidence again against the public npm registry. All six required checks passed: `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit`, and `verify:primitive-packages -- registry-receipt published` and `cli-pins`. I read the diff and `scripts/verify-registry-release.mjs` without changing anything, and did not re-run the checks myself.\n\n**published criterion**\n- `validateReleaseReceipt` (`scripts/registry-receipt.mjs`) requires all of the following:\n  - a receipt with status `tagged` and no pending artifact or error;\n  - a successful `workflow_dispatch` run of `release.yml` on `main` (run 46910912107) whose head SHA equals the manifest source `be61eda\u2026`;\n  - receipt tag `v2.0.0`;\n  - exactly nine distinct artifacts whose versions and integrity digests match the manifest.\n- The new unit tests change each of these fields in turn and confirm the check fails.\n- `verify-registry-receipt.mjs` makes these further checks:\n  - the committed annotated tag object `v2.0.0` points to `be61eda`;\n  - for each package it fetches the public registry metadata and checks `propioSourceRevision` and the integrity digest;\n  - it downloads the actual tarball and compares both SHA-256 and SHA-512 with the manifest;\n  - it fetches the public SLSA attestation and checks it with npm 11.21.3's Sigstore verifier.\n- The attestation check is strict:\n  - it pins the certificate issuer and signing identity (the release workflow on `main` for the CLI, the bootstrap branch for the eight new packages);\n  - it pins the commit that ran the signing workflow (`e2c6997` for the eight, `be61eda` for the CLI);\n  - the signed subject must be the approved SHA-512 digest;\n  - the approved source revision and manifest digest must appear in the provenance.\n- A test runs this provenance check against the committed real attestations, plus variants with altered fields.\n- The verifier then runs `verify-registry-release.mjs` with exact registry versions:\n  - the server consumer in ordinary and linked layouts, with the browser and NodeNext type checks, plus the CLI consumer;\n  - npm 10.9.9 does the installs, and `npm audit signatures` runs in each consumer as a fatal check.\n- The committed files record the package names, versions, integrity digests, the source commit, the commit that ran the signing workflow, and the workflow URLs and results that the criterion asks for. This includes the CLI upload run 46909369517, which failed during registry confirmation. The successful final run reused that already-accepted package.\n\n**cli-pins criterion**\n- `verify-registry-release.mjs` (lines 195\u2013239) installs the published CLI from the public registry. Every installed dependency must match the manifest's production closure by name, version and integrity.\n- It also requires the full set of packages that apply to this platform to equal the manifest's production lock, with optional platform packages accounted for.\n- `public-sibling-shrinkwrap-check.json` records that the shrinkwrap entries for the eight sibling packages point at the public registry with matching integrity.\n\n**Tests and files**\n- No tests were weakened. The digest check in `publish-workspace` moved into `verifyRegistryBytes` and is equivalent.\n- `publishCandidate` still rejects a digest conflict. Its post-upload confirmation now polls for up to 15 minutes while the registry processes an accepted upload, which is the problem behind the CLI run failure. New tests cover the polling and the timeout case.\n- All intended files belong to this slice: the release evidence, the verifier scripts, the bootstrap script and workflow job that produced the eight new packages' attestations, the publish polling fix, and the `.fallowrc` entry for the new test file.\n\n**Non-blocking findings**\n1. The `bootstrap-provenance` job only runs on `refs/heads/codex/primitive-packages-registry-receipt`, so it never runs once merged to `main`. The \"reproducibility\" it is kept for depends on that branch. If anyone recreates the branch, they can obtain signatures with the same certificate identity. The verifier's pin on the signing-workflow commit limits the effect, but consider removing the job, or adding a guard comment, after closeout.\n2. Two evidence files are duplicated under different names: `policy-public-attestations.json` and `policy-upload-accepted.json` match the `propio-ai-policy-2.0.0-*` copies. Removing the duplicates would make the inventory clearer.\n3. The `PRIMITIVE_RELEASE_*` overrides replace the manifest, receipt and workflow inputs only. The tag, publication and attestation files are always read from the committed 2.0.0 folder, and `registry-provenance.mjs` hardcodes the 2.0.0 manifest digest and bootstrap commit. So the overrides cannot verify any other release yet.\n4. The `published` and `cli-pins` criteria run the same steps (the same pattern as the release-workflow slice). Both sets of checks run either way.\n5. The maturity table puts all nine packages in one row. The design asks for per-package columns for boundary checks, install checks and named consumers. The table does state that independent adoption is still pending for every primitive, and that skills and tools-local still need a second consumer, but a row per package would match the design more literally.\n6. After a confirmation timeout, a rerun will upload again if the registry still reports no version (see the timeout test). The recorded pending upload is not used to block that retry. npm's immutable versions limit the risk, but the documented \"do not duplicate-upload\" advice is not enforced in code.\n7. The committed npm metadata includes the maintainer's email and local `_from` file paths. These are already public in the npm registry, so this is informational only.\n8. The verifier needs network access to registry.npmjs.org and installs npm 11.21.3 at run time, so it is not hermetic. This is acceptable for a public-registry receipt."
+  }
+}

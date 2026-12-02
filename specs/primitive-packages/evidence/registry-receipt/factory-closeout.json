@@ -1,0 +1,27 @@
+{
+  "profile": "mixed",
+  "post_merge_builds": {
+    "propio-agent": {
+      "attempt": 1,
+      "conclusion": "success",
+      "databaseId": 46917863877,
+      "event": "push",
+      "headBranch": "main",
+      "headSha": "6fdee8bee61039a46ae30d0919e90b6f81cad22f",
+      "status": "completed",
+      "url": "https://github.com/esack7/propio-agent/actions/runs/46917863877",
+      "workflow": "main-build.yml"
+    },
+    "propio-providers": {
+      "attempt": 1,
+      "conclusion": "success",
+      "databaseId": 46799987908,
+      "event": "push",
+      "headBranch": "main",
+      "headSha": "d8acbd9bb90f4c0935ee3336af5bf094a5fd5dfc",
+      "status": "completed",
+      "url": "https://github.com/esack7/propio-providers/actions/runs/46799987908",
+      "workflow": "main-build.yml"
+    }
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "spec": "primitive-packages",
+  "verified": true,
+  "verified_slices": [
+    "provider-contract",
+    "workspace-baseline",
+    "mcp-feasibility",
+    "leaf-packages",
+    "tool-packages",
+    "mcp-package",
+    "runtime-package",
+    "cli-composition",
+    "consumer-install",
+    "release-workflow",
+    "registry-receipt"
+  ],
+  "eligible_predecessors": [
+    "provider-contract",
+    "workspace-baseline",
+    "mcp-feasibility",
+    "leaf-packages",
+    "tool-packages",
+    "mcp-package",
+    "runtime-package",
+    "cli-composition",
+    "consumer-install",
+    "release-workflow",
+    "registry-receipt"
+  ],
+  "total_slices": 11,
+  "waiting": {},
+  "issues": {},
+  "acceptance_gaps": [],
+  "evidence": {
+    "provider-contract": {
+      "merge": {
+        "head": "06bcb60a51cd3f8285ed5f6f8b7995d746b6165f",
+        "base": "main",
+        "commit": "d8acbd9bb90f4c0935ee3336af5bf094a5fd5dfc",
+        "method": "pull_request",
+        "pr": 25
+      },
+      "criteria": {
+        "provider": {
+          "commit": "06bcb60a51cd3f8285ed5f6f8b7995d746b6165f",
+          "criterion": "A clean ESM/TypeScript consumer imports the existing providers package, constructs two isolated adapters with explicit options and completes a deterministic request. Its public declarations and runtime have no dependency on the agent workspace.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "provider-contract",
+              "provider"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- provider-contract provider"
+        }
+      },
+      "packages": []
+    },
+    "workspace-baseline": {
+      "merge": {
+        "head": "2eddfe225b4c7bd2c1b9adfe7e1a83f53ff026e6",
+        "base": "main",
+        "commit": "d675782bcf78c0258d7b810b584b397931023680",
+        "method": "pull_request",
+        "pr": 165
+      },
+      "criteria": {
+        "baseline": {
+          "commit": "2eddfe225b4c7bd2c1b9adfe7e1a83f53ff026e6",
+          "criterion": "A clean checkout installs the private root and CLI workspace from the root lockfile, builds and packs the CLI, and refuses publication of the root. CI exercises the new CLI major on Node 22 and 24.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "workspace-baseline",
+              "baseline"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- workspace-baseline baseline"
+        }
+      },
+      "packages": []
+    },
+    "mcp-feasibility": {
+      "merge": {
+        "head": "fc70f0c03d737f1cc87f55af69f22e3deb75d16e",
+        "base": "main",
+        "commit": "dc3352b4251a47b073d24ea36e14246c2fbf7ad3",
+        "method": "pull_request",
+        "pr": 166
+      },
+      "criteria": {
+        "mcp-feasibility": {
+          "commit": "fc70f0c03d737f1cc87f55af69f22e3deb75d16e",
+          "criterion": "An isolated production install of an exact remote MCP client candidate completes a remote tool call and passes the existing OAuth and cancellation scenarios. Its installed tree excludes shell and terminal dependencies. Record the candidate version or SHA, integrity and dependency paths so the result can be reproduced.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "mcp-feasibility",
+              "mcp-feasibility"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- mcp-feasibility mcp-feasibility"
+        }
+      },
+      "packages": []
+    },
+    "leaf-packages": {
+      "merge": {
+        "head": "e52e5ecd85c537a5368aef7607cf1e09b12137d5",
+        "base": "main",
+        "commit": "f9ba8fdf7839e256166498808b8e72a36d79ad3e",
+        "method": "pull_request",
+        "pr": 167
+      },
+      "criteria": {
+        "leaf-contracts": {
+          "commit": "e52e5ecd85c537a5368aef7607cf1e09b12137d5",
+          "criterion": "The packed policy, skills, trace and context packages resolve their declared ESM and type entries, obey the package graph, construct without application I/O and isolate state between two owners.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "leaf-packages",
+              "leaf-contracts"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- leaf-packages leaf-contracts"
+        }
+      },
+      "packages": []
+    },
+    "tool-packages": {
+      "merge": {
+        "head": "d365eb92f06f102955a8058eadaec68766da9e3e",
+        "base": "main",
+        "commit": "039bd7e9f5e6e76318659da12592f9fa6fae1de5",
+        "method": "pull_request",
+        "pr": 168
+      },
+      "criteria": {
+        "tool-split": {
+          "commit": "d365eb92f06f102955a8058eadaec68766da9e3e",
+          "criterion": "Portable tools validate and dispatch registered calls in a production install free of tools-local and shell dependencies. A separate local-tools install exercises file access and shell job control through its public entries.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "tool-packages",
+              "tool-split"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- tool-packages tool-split"
+        }
+      },
+      "packages": []
+    },
+    "mcp-package": {
+      "merge": {
+        "head": "777b5205af6c217c8c23a84eaf3ee1d591552b45",
+        "base": "main",
+        "commit": "b1f0f57b37e4b4d0408b3f43d7436d6045707bd3",
+        "method": "pull_request",
+        "pr": 169
+      },
+      "criteria": {
+        "mcp-contracts": {
+          "commit": "777b5205af6c217c8c23a84eaf3ee1d591552b45",
+          "criterion": "The packed MCP library exercises remote OAuth, discovery, cancellation, typed results and independent owners in a clean remote-only install. The local host adapter separately passes its stdio parity tests.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "mcp-package",
+              "mcp-contracts"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- mcp-package mcp-contracts"
+        }
+      },
+      "packages": []
+    },
+    "runtime-package": {
+      "merge": {
+        "head": "df8e86d0a99202b35fcfeac80edf9d48ecc98009",
+        "base": "main",
+        "commit": "ac2c7275dea37a506415cbc589e2c00ad1891c3f",
+        "method": "pull_request",
+        "pr": 170
+      },
+      "criteria": {
+        "runtime": {
+          "commit": "df8e86d0a99202b35fcfeac80edf9d48ecc98009",
+          "criterion": "Headless consumers can submit, steer, interrupt, approve and resume through the public session protocol. Replay sequence numbers, child permission ceilings, bounded child results and trace lineage retain their Phase 13 behavior.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "runtime-package",
+              "runtime"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- runtime-package runtime"
+        }
+      },
+      "packages": []
+    },
+    "cli-composition": {
+      "merge": {
+        "head": "007293fc5cfcbcd73b800080cd3467703c820787",
+        "base": "main",
+        "commit": "6676b402f1cb736def8d27616c0432bcbef3e6f2",
+        "method": "pull_request",
+        "pr": 171
+      },
+      "criteria": {
+        "cli": {
+          "commit": "007293fc5cfcbcd73b800080cd3467703c820787",
+          "criterion": "Installing the CLI tarball provides the propio executable and sandbox assets. Existing documented install, help/version, one-shot, interactive, session restore, forked skill and trace workflows pass using public primitive imports. Existing saved sessions load without a package-layout migration. The new CLI major declares Node 22 as its minimum and passes installed CLI tests on Node 22 and 24.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "cli-composition",
+              "cli"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- cli-composition cli"
+        }
+      },
+      "packages": []
+    },
+    "consumer-install": {
+      "merge": {
+        "head": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+        "base": "main",
+        "commit": "df135a6305c2188662274fb72fb8c493de1eda10",
+        "method": "pull_request",
+        "pr": 172
+      },
+      "criteria": {
+        "consumer": {
+          "commit": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+          "criterion": "In an isolated production install a browser completes an MCP turn, denies then approves a tool and observes numbered events. Two owners remain isolated. Runtime imports and type declarations resolve using only declared dependencies. Run ordinary and linked production installs with a pinned npm version. Pin Playwright and its matching Chromium revision on Ubuntu 24.04.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "consumer-install",
+              "consumer"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- consumer-install consumer Retained CI evidence: evidence/consumer-install-37eb62d/verification.json and final-gate.json; accepted run46849007687, final gate46850874754 attempt2, reviewed source37eb62de6305eb1f048dafafa5cbf1b24d798bc7, tested PR merge snapshot65db88883418bf8b6f60ed999f7c3672c32914f4. All9 tarballs verified against receipts; bytes identical across Node22/24."
+        },
+        "headless": {
+          "commit": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+          "criterion": "A production-only install of the server package set excludes the CLI, local tools, terminal UI, local shell execution and their runtime dependencies, including transitive or optional dependencies installed by default. The server can execute a remote MCP tool using this install.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "consumer-install",
+              "headless"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- consumer-install headless Retained CI evidence: evidence/consumer-install-37eb62d/verification.json and final-gate.json; accepted run46849007687, final gate46850874754 attempt2, reviewed source37eb62de6305eb1f048dafafa5cbf1b24d798bc7, tested PR merge snapshot65db88883418bf8b6f60ed999f7c3672c32914f4. All9 tarballs verified against receipts; bytes identical across Node22/24."
+        },
+        "workspace": {
+          "commit": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+          "criterion": "A clean checkout can install from one root lock, build in dependency order and pack each public workspace independently. Every tarball resolves its declared JavaScript and type entries on supported Node versions. The private workspace root cannot be published.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "consumer-install",
+              "workspace"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- consumer-install workspace Retained CI evidence: evidence/consumer-install-37eb62d/verification.json and final-gate.json; accepted run46849007687, final gate46850874754 attempt2, reviewed source37eb62de6305eb1f048dafafa5cbf1b24d798bc7, tested PR merge snapshot65db88883418bf8b6f60ed999f7c3672c32914f4. All9 tarballs verified against receipts; bytes identical across Node22/24."
+        },
+        "boundary": {
+          "commit": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+          "criterion": "Source, emitted JavaScript, declarations and manifests respect the package graph. Every public primitive has explicit exports, a documented API and versioning policy. Undocumented deep imports fail.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "consumer-install",
+              "boundary"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- consumer-install boundary Retained CI evidence: evidence/consumer-install-37eb62d/verification.json and final-gate.json; accepted run46849007687, final gate46850874754 attempt2, reviewed source37eb62de6305eb1f048dafafa5cbf1b24d798bc7, tested PR merge snapshot65db88883418bf8b6f60ed999f7c3672c32914f4. All9 tarballs verified against receipts; bytes identical across Node22/24."
+        },
+        "isolation": {
+          "commit": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+          "criterion": "Importing and constructing each primitive with supplied fakes performs zero application filesystem reads/writes, process launches or network requests. Two concurrent owners in one process keep conversations, approvals, credentials, MCP selections and trace state independent.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "consumer-install",
+              "isolation"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- consumer-install isolation Retained CI evidence: evidence/consumer-install-37eb62d/verification.json and final-gate.json; accepted run46849007687, final gate46850874754 attempt2, reviewed source37eb62de6305eb1f048dafafa5cbf1b24d798bc7, tested PR merge snapshot65db88883418bf8b6f60ed999f7c3672c32914f4. All9 tarballs verified against receipts; bytes identical across Node22/24."
+        }
+      },
+      "packages": []
+    },
+    "release-workflow": {
+      "merge": {
+        "head": "be3a388792cb7399d95c4dcbf8af4214d4483f7e",
+        "base": "main",
+        "commit": "be61edae23de48601fc865a8d3d3b9090f320f01",
+        "method": "pull_request",
+        "pr": 173
+      },
+      "criteria": {
+        "release": {
+          "commit": "be3a388792cb7399d95c4dcbf8af4214d4483f7e",
+          "criterion": "A dry run at a pinned revision produces a versioned artifact inventory, dependency order, migration notes and a safe partial-release retry procedure. Each published package has a tested public entry and explicit compatibility policy.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "release-workflow",
+              "release"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- release-workflow release Retained evidence: evidence/release-workflow/README.md, source-review.json, release-manifest.json and dry-run-verification.json. PR173 sourcebe3a388792cb7399d95c4dcbf8af4214d4483f7e mergedbe61edae23de48601fc865a8d3d3b9090f320f01; CI46867496431, main-build46869249870 and manual Release dry-run46869998079 passed. All9 final2.0.0 tarball identities/source/digests verified; bytes identical across main and manual dry-run. Disposable registry acceptance only; no public publication."
+        },
+        "cli-pins": {
+          "commit": "be3a388792cb7399d95c4dcbf8af4214d4483f7e",
+          "criterion": "The CLI tarball contains a production npm-shrinkwrap.json generated with its final dependency versions. An ordinary clean installation resolves the same production versions and integrity digests as the release manifest for the tested platform.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "release-workflow",
+              "cli-pins"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- release-workflow cli-pins Retained evidence: evidence/release-workflow/README.md, source-review.json, release-manifest.json and dry-run-verification.json. PR173 sourcebe3a388792cb7399d95c4dcbf8af4214d4483f7e mergedbe61edae23de48601fc865a8d3d3b9090f320f01; CI46867496431, main-build46869249870 and manual Release dry-run46869998079 passed. All9 final2.0.0 tarball identities/source/digests verified; bytes identical across main and manual dry-run. Disposable registry acceptance only; no public publication."
+        }
+      },
+      "packages": []
+    },
+    "registry-receipt": {
+      "merge": {
+        "head": "efc464d1cb6424c1b31791b1c0252ca484561616",
+        "base": "main",
+        "commit": "6fdee8bee61039a46ae30d0919e90b6f81cad22f",
+        "method": "pull_request",
+        "pr": 174
+      },
+      "criteria": {
+        "published": {
+          "commit": "efc464d1cb6424c1b31791b1c0252ca484561616",
+          "criterion": "After an authorized release, clean registry-only installs of the exact released versions pass the CLI and server acceptance workflows. Record package names, versions, integrity digests, source revisions, workflow URLs and results.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "registry-receipt",
+              "published"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- registry-receipt published"
+        },
+        "cli-pins": {
+          "commit": "efc464d1cb6424c1b31791b1c0252ca484561616",
+          "criterion": "The CLI tarball contains a production npm-shrinkwrap.json generated with its final dependency versions. An ordinary clean installation resolves the same production versions and integrity digests as the release manifest for the tested platform.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "registry-receipt",
+              "cli-pins"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- registry-receipt cli-pins"
+        }
+      },
+      "packages": []
+    }
+  },
+  "criteria": {
+    "provider": [
+      "provider-contract"
+    ],
+    "workspace": [
+      "consumer-install"
+    ],
+    "boundary": [
+      "consumer-install"
+    ],
+    "isolation": [
+      "consumer-install"
+    ],
+    "headless": [
+      "consumer-install"
+    ],
+    "runtime": [
+      "runtime-package"
+    ],
+    "cli": [
+      "cli-composition"
+    ],
+    "consumer": [
+      "consumer-install"
+    ],
+    "release": [
+      "release-workflow"
+    ],
+    "published": [
+      "registry-receipt"
+    ],
+    "baseline": [
+      "workspace-baseline"
+    ],
+    "mcp-feasibility": [
+      "mcp-feasibility"
+    ],
+    "leaf-contracts": [
+      "leaf-packages"
+    ],
+    "tool-split": [
+      "tool-packages"
+    ],
+    "mcp-contracts": [
+      "mcp-package"
+    ],
+    "cli-pins": [
+      "release-workflow",
+      "registry-receipt"
+    ]
+  }
+}
