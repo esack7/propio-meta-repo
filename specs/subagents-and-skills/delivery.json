@@ -254,7 +254,7 @@
       "criteria": [
         "lineage"
       ],
-      "status": "review",
+      "status": "verified",
       "branch": "codex/subagents-and-skills-child-tracing",
       "pr": 161,
       "evidence": {
@@ -274,7 +274,7 @@
           "check": "Passed: npm test -- --runInBand --runTestsByPath src/trace/__tests__/childTracing.test.ts"
         }
       },
-      "note": "Local checks passed. claude approved: **Approve: child-tracing is ready to merge.** It meets the `lineage` criterion. All six files in `intended_files` belong to this change. No existing test was changed or weakened; the only test change is the new `src/trace/__tests__/childTracing.test.ts`. I did not rerun the checks myself. I relied on the reported results: `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit` and the focused `childTracing.test.ts` run all exited 0.\n\n**How the change works**\n- **Every child run is linked to its parent and initiating operation.** `AgentRuntime.runChild` gives each child a distinct run ID under the parent's session. The child's identity records `parentRunId`, `initiatingOperationId` and an optional `skillInvocationId`.\n- **The parent journal points to the child.** Before the child starts, the parent records `child_run_requested` under the initiating `operationId`, with `childRunId` in the payload.\n- **The child gets its own journal.** It is allocated through the new `AgentTraceRecorder.fork`, which the CLI implements with `createTraceRun` (`src/agent.ts:1725`). The journal lands at the standard `traces/<session>/<runId>.jsonl` path, so the offline trace commands can find it.\n- **The child records its outcome exactly once.** It records `child_run_started`. Every exit status (success, failed, cancelled, limit_reached) then goes through the single `envelope` helper, which records one durable `child_run_completed` and closes the child journal.\n- **The operation ID comes from the actual tool call.** When the model calls a tool, the runtime stores that call's operation ID in `AsyncLocalStorage` while the tool runs (`runtime.ts:1923`). A tool that delegates therefore picks up its real operation without having to pass it. Concurrent read-only calls stay separate. A host-started fork (the CLI slash command) passes `operationId` explicitly, as the design requires.\n- **Retry/resume lineage stays separate.** `previousRunId` is untouched; the new fields are separate and additive.\n\n**Evidence from the focused test**\n- **Real join across two invocations, plus failure and cancellation.** Two successful children with distinct skill invocation IDs, one failed child (provider throws) and one cancelled child are each written to real `JsonlTraceJournal` files. For each, the test finds the parent's `child_run_requested` by operation ID, matches `childRunId` to the result's `runId`, and opens the child journal with `readTraceSnapshot` (0 records omitted). It then asserts:\n  - every child event carries `parentRunId` and the matching `initiatingOperationId`;\n  - there is exactly one `child_run_completed`;\n  - successful and failed children have real turn/request events.\n- **Standard capture and export omit content.** Seeded `PRIVATE_` markers in the input, skill instructions and model output are absent from the parent journal, every child journal and every standard export bundle. The parent export still contains the child run ID and the skill invocation ID.\n- **The operation ID is inherited from a real tool call.** A real model tool call to `delegate` produces a child whose `initiatingOperationId` equals the parent's `tool_execution_started` operation ID.\n- **Degraded tracing does not affect execution.** A child sink that throws still yields `success` and the correct result, across two invocations, and the parent can still run a second child afterwards.\n- **A missing operation ID is rejected.** A traced call made outside any tool without an operation ID is refused.\n\n**Non-blocking findings**\n1. **Cancellation is only tested before the child's turn starts.** The test aborts inside the `tools()` factory, before the child's `streamChat` runs. That covers the cancelled join and the single terminal record. It does not show a child cancelled during a model request or tool dispatch keeping its lineage on `turn_cancelled` and the tool interruption records. Those use the same identity-merging recorder, so the risk is low, but a mid-turn case would make the evidence stronger.\n2. **Degraded tracing is only tested with a throwing child sink.** Three other paths are untested:\n   - `fork` throwing, which is what the CLI does when `createTraceRun` is missing;\n   - the parent's `child_run_requested` write throwing;\n   - a journal reporting failure through `onCaptureFailure`.\n\n   All three fall into the `catch` in `createChildTrace` and leave the child untraced but still running.\n3. **Tracing being enabled can turn a missing operation ID into an error.** When tracing is on, a call with no `operationId` and no tool context throws. The same call with tracing off succeeds. This matches the design (\"The CLI starts an operation for a user-issued fork\"). The `forked-skills` slice must pass `operationId` on the slash path, or traced CLI sessions will fail where untraced ones work.\n4. **Child records lack `configurationRevisionId`.** The CLI stamps it on parent records, but the child identity built in `createChildTrace` and the CLI `fork` drop it. Consider carrying it over for consistency.\n5. **When child tracing degrades, the parent holds a request with no outcome.** It has `child_run_requested` but no matching record. That is acceptable under existing degraded-tracing behaviour, but the `consumer-verification` docs could say so.\nDraft PR: https://github.com/esack7/propio-agent/pull/161",
+      "note": "Local checks passed. claude approved: **Approve: child-tracing is ready to merge.** It meets the `lineage` criterion. All six files in `intended_files` belong to this change. No existing test was changed or weakened; the only test change is the new `src/trace/__tests__/childTracing.test.ts`. I did not rerun the checks myself. I relied on the reported results: `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit` and the focused `childTracing.test.ts` run all exited 0.\n\n**How the change works**\n- **Every child run is linked to its parent and initiating operation.** `AgentRuntime.runChild` gives each child a distinct run ID under the parent's session. The child's identity records `parentRunId`, `initiatingOperationId` and an optional `skillInvocationId`.\n- **The parent journal points to the child.** Before the child starts, the parent records `child_run_requested` under the initiating `operationId`, with `childRunId` in the payload.\n- **The child gets its own journal.** It is allocated through the new `AgentTraceRecorder.fork`, which the CLI implements with `createTraceRun` (`src/agent.ts:1725`). The journal lands at the standard `traces/<session>/<runId>.jsonl` path, so the offline trace commands can find it.\n- **The child records its outcome exactly once.** It records `child_run_started`. Every exit status (success, failed, cancelled, limit_reached) then goes through the single `envelope` helper, which records one durable `child_run_completed` and closes the child journal.\n- **The operation ID comes from the actual tool call.** When the model calls a tool, the runtime stores that call's operation ID in `AsyncLocalStorage` while the tool runs (`runtime.ts:1923`). A tool that delegates therefore picks up its real operation without having to pass it. Concurrent read-only calls stay separate. A host-started fork (the CLI slash command) passes `operationId` explicitly, as the design requires.\n- **Retry/resume lineage stays separate.** `previousRunId` is untouched; the new fields are separate and additive.\n\n**Evidence from the focused test**\n- **Real join across two invocations, plus failure and cancellation.** Two successful children with distinct skill invocation IDs, one failed child (provider throws) and one cancelled child are each written to real `JsonlTraceJournal` files. For each, the test finds the parent's `child_run_requested` by operation ID, matches `childRunId` to the result's `runId`, and opens the child journal with `readTraceSnapshot` (0 records omitted). It then asserts:\n  - every child event carries `parentRunId` and the matching `initiatingOperationId`;\n  - there is exactly one `child_run_completed`;\n  - successful and failed children have real turn/request events.\n- **Standard capture and export omit content.** Seeded `PRIVATE_` markers in the input, skill instructions and model output are absent from the parent journal, every child journal and every standard export bundle. The parent export still contains the child run ID and the skill invocation ID.\n- **The operation ID is inherited from a real tool call.** A real model tool call to `delegate` produces a child whose `initiatingOperationId` equals the parent's `tool_execution_started` operation ID.\n- **Degraded tracing does not affect execution.** A child sink that throws still yields `success` and the correct result, across two invocations, and the parent can still run a second child afterwards.\n- **A missing operation ID is rejected.** A traced call made outside any tool without an operation ID is refused.\n\n**Non-blocking findings**\n1. **Cancellation is only tested before the child's turn starts.** The test aborts inside the `tools()` factory, before the child's `streamChat` runs. That covers the cancelled join and the single terminal record. It does not show a child cancelled during a model request or tool dispatch keeping its lineage on `turn_cancelled` and the tool interruption records. Those use the same identity-merging recorder, so the risk is low, but a mid-turn case would make the evidence stronger.\n2. **Degraded tracing is only tested with a throwing child sink.** Three other paths are untested:\n   - `fork` throwing, which is what the CLI does when `createTraceRun` is missing;\n   - the parent's `child_run_requested` write throwing;\n   - a journal reporting failure through `onCaptureFailure`.\n\n   All three fall into the `catch` in `createChildTrace` and leave the child untraced but still running.\n3. **Tracing being enabled can turn a missing operation ID into an error.** When tracing is on, a call with no `operationId` and no tool context throws. The same call with tracing off succeeds. This matches the design (\"The CLI starts an operation for a user-issued fork\"). The `forked-skills` slice must pass `operationId` on the slash path, or traced CLI sessions will fail where untraced ones work.\n4. **Child records lack `configurationRevisionId`.** The CLI stamps it on parent records, but the child identity built in `createChildTrace` and the CLI `fork` drop it. Consider carrying it over for consistency.\n5. **When child tracing degrades, the parent holds a request with no outcome.** It has `child_run_requested` but no matching record. That is acceptable under existing degraded-tracing behaviour, but the `consumer-verification` docs could say so.\nReady for your review: https://github.com/esack7/propio-agent/pull/161",
       "factory_checks": {
         "lineage": [
           [
@@ -287,7 +287,14 @@
           ]
         ]
       },
-      "start_order": 4
+      "start_order": 4,
+      "merge_evidence": {
+        "head": "c54417a51b7184e532d141ec0a6052b663eb0bbc",
+        "base": "main",
+        "commit": "143af4f4a7b55d7d806d277358fc917033da2458",
+        "method": "pull_request",
+        "pr": 161
+      }
     },
     {
       "id": "task-tool",
@@ -299,11 +306,27 @@
       "criteria": [
         "task"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Inspect the registered delegation description and drive argument validation, result projection and permission admission. Verify task_create, task_list and task_update still operate on the parent list. Implement the focused acceptance fixtures at the paths named in factory_checks; those checks must exercise the scenarios above, not just smoke tests.",
+      "status": "verified",
+      "branch": "codex/subagents-and-skills-task-tool",
+      "pr": 162,
+      "evidence": {
+        "task": {
+          "commit": "977058810c4f3fc101b789bec84aa2dc0032eb60",
+          "criterion": "The task tool delegates one explicit instruction to a foreground child. Existing conversation task-list tools retain their behavior.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/tools/__tests__/taskDelegation.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/tools/__tests__/taskDelegation.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: **Approve: the `task` tool slice is ready to merge.** The change adds the foreground `task` tool and connects it to the existing child-runtime contract. The conversation task-list tools still read and write the parent's list. All six intended files belong in the change, and no test was weakened.\n\n**Why it meets the `task` criterion**\n- **One instruction, one foreground child.** `src/tools/task.ts` uses the exact design description: \"Delegate one instruction to a child and wait for its result.\" Its schema requires a non-blank `instruction`, with `minLength`, a `\\S` pattern and `additionalProperties: false`. `execute` re-checks the instruction and forwards the execution context, including the cancellation signal, to the invoker. It returns only `{runId, status, text, truncated}`.\n- **Admission.** The tool declares `external` capability and is neither read-only nor concurrency-safe. It therefore goes through the normal policy path and runs exclusively.\n- **Agent wiring.** In `src/agent.ts`, the invoker calls the current turn's `AgentRuntime.runChild` and refuses outside a turn. The child is given the base rules plus AGENTS.md as instructions and a tool factory built from the parent's enabled tools. `runChild` and `childToolBoundary` (`src/agent-core/childBoundary.ts:29-73`) already enforce the parts this slice relies on:\n  - nested `task` is rejected\n  - managed bash jobs are denied\n  - task lists and `ask_operator` are replaced with child-local versions\n  - MCP tools are unavailable without a deferred catalog\n  - the parent's scope and `authorizeTool` are inherited\n- **Trace linkage.** Tool dispatch wraps execution in `initiatingOperation.run` (`runtime.ts:1923`), so traced CLI runs supply the operation ID that `runChild` requires.\n\n**Checks that exercise each scenario** (`src/tools/__tests__/taskDelegation.test.ts`)\n- **Registered description and metadata** are asserted against the registry.\n- **Argument validation:** six malformed cases (missing, empty, whitespace, wrong type, extra `background`, extra `model`) return `invalid_arguments` and the invoker is never called.\n- **Result projection:** for all four statuses, an injected `privateHistory` field is dropped and the truncation flag is kept.\n- **Admission:**\n  - Registry approval allow/deny gates the launch.\n  - A pre-aborted signal returns an error and makes no second invocation.\n  - A real Agent with an `ask` preset launches a child only when an allow rule for `task` exists (3 vs 2 provider requests).\n  - Approving the outer `task` does not approve the child's `task_create`: only `[\"task\", \"task_create\"]` reach the approval channel, and the denied child task is never created.\n- **End-to-end Agent run with a deterministic provider:**\n  - The parent creates and completes a task, then delegates.\n  - The child's first request contains the explicit instruction and exactly one user message, with no parent-history marker.\n  - The child's `task_list` starts empty, and its private task has a different ID.\n  - The parent receives the success envelope with no child marker.\n  - The parent's `task_list` afterwards still shows only its own completed task, which shows `task_create`, `task_update` and `task_list` keep their parent-list behaviour.\n  - A direct call outside a turn errors without a provider request.\n- **Test change in `implementations.test.ts`:** it only adds `task` to the expected tool lists; no assertions were loosened.\n- **Results reported with the candidate:** `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit` and the focused criterion check all exited 0. I read those results; I did not run the commands myself.\n\n**Non-blocking findings to keep**\n1. `createBuiltinToolManifest` and `createDefaultToolRegistry` now always register an enabled `task` tool, even when no `taskToolInvoker` is supplied; calling it then fails with \"Task delegation is unavailable.\" Consider registering it only when an invoker is provided, or disabled by default, so other embedders don't expose a tool that always fails.\n2. The README's built-in tools table and its permission table for `ask` mode don't list `task` yet. Under `ask` it asks, because it is an external capability. This fits with the documentation planned for the consumer-verification slice.\n3. `createChildTaskTools` leaves `skill` out of the child. The design allows eligible inline skills inside a child, so the forked-skills slice should revisit this. The method's name is also misleading, since it builds the child's whole tool surface. Its own `createTaskTools` registration is redundant because `childToolBoundary` replaces those tools anyway.\n4. Child calls to wrapped tools run through the parent registry. Any parent registry hooks, such as output processing or `web_fetch` redirect authorization, therefore act on the parent's behalf for child calls. This is acceptable under the shared-workspace design but worth noting.\nReady for your review: https://github.com/esack7/propio-agent/pull/162",
       "factory_checks": {
         "task": [
           [
@@ -315,6 +338,14 @@
             "src/tools/__tests__/taskDelegation.test.ts"
           ]
         ]
+      },
+      "start_order": 5,
+      "merge_evidence": {
+        "head": "977058810c4f3fc101b789bec84aa2dc0032eb60",
+        "base": "main",
+        "commit": "dbe81928a05a38eebf06c5b893be7601d9a1a6f6",
+        "method": "pull_request",
+        "pr": 162
       }
     },
     {
@@ -328,11 +359,27 @@
       "criteria": [
         "fork"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Drive slash and model invocation through the shared child runtime. Check materialized arguments, source flags, inline compatibility, result delivery, child-local inline narrowing and nested-fork rejection. Implement the focused acceptance fixtures at the paths named in factory_checks; those checks must exercise the scenarios above, not just smoke tests.",
+      "status": "verified",
+      "branch": "codex/subagents-and-skills-forked-skills",
+      "pr": 163,
+      "evidence": {
+        "fork": {
+          "commit": "9eb8dd64f5cdd4b9b415030a0b6c91de27a373a0",
+          "criterion": "Both the user /skill command and the model skill tool execute a forked skill once, enforce invocation-source restrictions, and deliver the child result.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/forkedSkills.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/forkedSkills.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: I recommend approving. The diff meets the `fork` criterion. The `/skill` command and the model `skill` tool now run forked skills through the shared child runtime (`AgentRuntime.runChild`). Each fork runs once, source restrictions are enforced before any child starts, and the child result is delivered to the parent.\n\n**What the change does**\n- `Agent.invokeSkill` checks the invocation source and builds the materialized skill text once. It then branches. A fork goes to `runForkedSkill`, which calls `runChild`. An inline skill keeps the old path: it records the invocation and returns the skill content.\n- Fork requests that name an `agent` are rejected with \"Unsupported skill agent\" before the run starts, as the design requires.\n- User forks start their own `skill_invocation_*` trace operation, and a trace run if none is active. The JSON result is inserted into the parent conversation once as external context. `runInteractiveTurn` prints it and does not send an empty parent request.\n- Model forks return the result under the original tool-call ID. Inline model calls still return the existing \"Activated skill X[ with arguments].\" message.\n- Inside a child, the `skill` tool rejects a fork with \"Nested delegation is not supported\" before another runtime is created. Inline skills in the child narrow only the child's own allowed tools.\n- Narrowing can't widen access. `runtime.ts:345-358` fixes the fork's allowed-tools list as an upper limit when the child starts, then intersects it with the parent scope and the current narrowing at every dispatch. A later inline skill in the child can only narrow further.\n- Cancellation from the slash prompt reaches the child through `SkillInvocationOptions.signal`.\n\n**How the focused tests cover each scenario** (`src/__tests__/forkedSkills.test.ts`, with a fake model provider whose requests are recorded)\n- **Arguments:** argument markers reach the child for slash, direct and model calls.\n- **Isolation:** the parent's next request has the child result but not the private skill body.\n- **Runs once:** the slash fork makes exactly one model request and no parent request.\n- **Source flags:** a user call to a skill that isn't user-invocable, a model call to a skill with model invocation disabled, and a named agent are all rejected with zero model requests. A model-side rejection comes back under the original call ID.\n- **Inline compatibility:** the content still comes back directly. The model's tool result is still the activation message, and the body is not in the tool result.\n- **Inline narrowing in the child:** an empty allowed-tools list in the child leaves zero tools. The parent still has the `skill` tool afterwards, and the child's inline text never reaches the parent.\n- **Nested fork:** rejected, and no second child is launched.\n- **Slash cancellation:** aborts the in-flight child request, and its late output is not shown.\n- **Trace linkage:** both child runs join to the model's tool operation and to the recorded slash operation respectively.\n\nThese are real scenario tests, not smoke tests.\n\n**Test edits elsewhere don't weaken anything**\n- `display.test.ts`: the stub now returns the activation string because `SkillTool` passes through what the invoker returns. The assertions are unchanged.\n- `metadata.test.ts`: renamed only.\n- `childPermissions.test.ts`: the fake provider now copies only the messages and tool list from each request instead of `structuredClone` on the whole request, which also carries callbacks and abort signals. The assertions are unchanged.\n\nAll nine files listed as intended belong to this change. Every reported check exited 0, including the focused fixture: `npm test`, `npm run build`, `npm run format:check` and `npx fallow audit`.\n\n**Non-blocking findings**\n1. A slash fork skips `turnSession.runTurn`, so the result inserted into the parent conversation may not get a recovery checkpoint until the next turn. It is still saved with the session, but a crash right after a slash fork could lose it. Worth covering in the consumer-verification slice.\n2. A cancelled or failed user fork still inserts its result into the parent conversation. That is defensible as delivering the outcome, but it should be documented or confirmed as intended.\n3. Inside a child, an inline skill's materialized body comes back as the tool result instead of the \"Activated\" message. It stays inside the child, so isolation holds, but this differs from inline behaviour in the parent.\n4. Callers check `isForkedSkill(name)` and then call `invokeSkill`, so the skill is looked up twice. A refresh between the two calls could misclassify it. That's unlikely, and it could be avoided by having `invokeSkill` return a tagged result.\n5. Fork nesting has two separate guards: the child `SkillTool` and `runChild`'s `isChild` check. The two error messages differ (\"\u2026not supported\" vs \"\u2026unavailable\"). Consider using one message.\nReady for your review: https://github.com/esack7/propio-agent/pull/163",
       "factory_checks": {
         "fork": [
           [
@@ -344,6 +391,14 @@
             "src/__tests__/forkedSkills.test.ts"
           ]
         ]
+      },
+      "start_order": 6,
+      "merge_evidence": {
+        "head": "9eb8dd64f5cdd4b9b415030a0b6c91de27a373a0",
+        "base": "main",
+        "commit": "16348e60b22594547bf1f8db779cc2129032ed9c",
+        "method": "pull_request",
+        "pr": 163
       }
     },
     {
@@ -360,11 +415,95 @@
         "lifecycle",
         "isolation"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Run the packed public consumer and compiled CLI against deterministic fixtures. Verify subsequent parent requests, restored state, denied-tool counters and exported trace linkage. Document the supported authoring contract. Implement the focused acceptance fixtures at the paths named in factory_checks; those checks must exercise the scenarios above, not just smoke tests. Close earlier review follow-ups as part of integrated acceptance: preserve historical fallback invocation IDs for legacy records with empty optional strings or unknown fields by hashing the restored historical shape; add independent expected-ID regressions plus legacy recovery deltas. Strengthen the context import-boundary scan to cover recursive production modules and static/side-effect/dynamic imports. Keep the skills public entrypoint independent of application-owned declarations. Verify the real Agent plan-file and absent-approval paths; actual inline child skills must narrow tools. Exercise crash/recovery after a child effect and prove it is never replayed; distinguish parent-only prompt markers from child instructions. Preserve genuine trailing U+FFFD characters when bounding UTF-8 output. Fix or remove the obsolete getSubagentToolAllowlist execute-mode bypass. Preserve the plan-mode no-skill write/edit baseline and use a forbidden MCP tool's own correct revision when testing denied selection. Document real task/fork authoring and host integration. Repair any in-scope acceptance gaps these checks expose before closeout.",
+      "status": "verified",
+      "branch": "codex/subagents-and-skills-consumer-verification",
+      "pr": 164,
+      "evidence": {
+        "workflow": {
+          "commit": "0429df4274514710029c2255b2c7afa18b022d19",
+          "criterion": "An installed package consumer and the CLI exercise delegation with a deterministic provider. The integrated workflow verifies isolation, permission enforcement and trace lineage.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/subagentsWorkflow.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/subagentsWorkflow.test.ts"
+        },
+        "compatibility": {
+          "commit": "0429df4274514710029c2255b2c7afa18b022d19",
+          "criterion": "Versions 1\u20134 and legacy recovery data retain inline prompt content and stable invocation identities. An active legacy empty list adds no restriction. A fresh explicit empty list permits zero tools. Both meanings survive save and restore.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/subagentsWorkflow.test.ts",
+              "src/skills/__tests__/invocationState.test.ts",
+              "src/agent-core/__tests__/childRuntime.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/subagentsWorkflow.test.ts src/skills/__tests__/invocationState.test.ts src/agent-core/__tests__/childRuntime.test.ts"
+        },
+        "boundary": {
+          "commit": "0429df4274514710029c2255b2c7afa18b022d19",
+          "criterion": "Production context code has no skill-record dependency. The application owns inline invocation records, prompt rendering and their persistence adapter.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/subagentsWorkflow.test.ts",
+              "src/skills/__tests__/invocationState.test.ts",
+              "src/agent-core/__tests__/childRuntime.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/subagentsWorkflow.test.ts src/skills/__tests__/invocationState.test.ts src/agent-core/__tests__/childRuntime.test.ts"
+        },
+        "lifecycle": {
+          "commit": "0429df4274514710029c2255b2c7afa18b022d19",
+          "criterion": "Each child starts with its own counter and the configured iteration limit. The parent counts the round that requests delegation and retains its remaining rounds. A child that exhausts its limit before a final answer returns its run ID, limit_reached and a bounded diagnostic. Parent cancellation stops child work and pending interactions. Each child terminates once and recovery never replays its work.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/subagentsWorkflow.test.ts",
+              "src/skills/__tests__/invocationState.test.ts",
+              "src/agent-core/__tests__/childRuntime.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/subagentsWorkflow.test.ts src/skills/__tests__/invocationState.test.ts src/agent-core/__tests__/childRuntime.test.ts"
+        },
+        "isolation": {
+          "commit": "0429df4274514710029c2255b2c7afa18b022d19",
+          "criterion": "A child starts with the delegated input and approved instructions in a fresh conversation. Only its bounded final result and status enter the parent conversation.",
+          "commands": [
+            [
+              "npm",
+              "test",
+              "--",
+              "--runInBand",
+              "--runTestsByPath",
+              "src/__tests__/subagentsWorkflow.test.ts",
+              "src/skills/__tests__/invocationState.test.ts",
+              "src/agent-core/__tests__/childRuntime.test.ts"
+            ]
+          ],
+          "check": "Passed: npm test -- --runInBand --runTestsByPath src/__tests__/subagentsWorkflow.test.ts src/skills/__tests__/invocationState.test.ts src/agent-core/__tests__/childRuntime.test.ts"
+        }
+      },
+      "note": "Local checks passed. claude approved: **Approve: the consumer-verification slice is ready to merge.** The final slice adds the integrated acceptance fixtures named in the factory checks and closes the earlier review follow-ups. All six recorded checks exited 0: tests, build, format, Fallow and both focused fixture runs. I reviewed the diff and the surrounding source read-only and did not run anything.\n\n**Why it is ready, by criterion**\n\n- **workflow:** `src/__tests__/subagentsWorkflow.test.ts` compiles into a staging directory, runs `npm pack`, and extracts the exact tarball into a clean consumer. It then runs `fixtures/subagents-consumer.mjs` there against the installed `@propio-ai/agent` subpaths. That fixture checks the following:\n  - **Isolation:** the deterministic provider asserts in every child request that the child prompt has no `PARENT_PRIVATE` and does contain the approved instructions. The parent prompt never sees `CHILD_INSTRUCTIONS`, and the next parent request contains `BOUNDED_RESULT` but not `CHILD_INPUT`.\n  - **Restored state:** serialise and parse keep the result and keep the child instructions out.\n  - **Denied tools:** with an empty child scope, a forbidden child call never dispatches (`effects === 0`).\n  - **Trace lineage:** the exported standard traces are joined by ID. Every child event carries `parentRunId` and the initiating `operationId`. `child_run_requested` points at the child run, there is exactly one `child_run_completed`, and child content is absent from the export.\n  - **Compiled CLI:** the installed `dist/index.js` runs with the real Ollama adapter and a preloaded fake `fetch`, so no credentials or sockets are needed. The child request has no parent input, and the third parent request carries the child result. A SIGKILL after a child `bash` effect, followed by `--continue`, leaves `effect.txt` written exactly once and makes a single new request with no child tool arguments.\n- **compatibility:** `restoreInvokedSkill` now hashes the shape the legacy restore produced: the explicit fields, `arguments` only when non-empty, and the scope with empty optional strings and unknown keys removed. It does this before applying the legacy rule that an active empty list adds no restriction. `createTraceRevisionId` canonicalises its input, so key order cannot change the ID. The new v3/v4 regression checks a hard-coded expected ID across:\n  - a direct restore;\n  - a recovery baseline plus an appended delta in the old unversioned format;\n  - a save followed by a second restore.\n\n  It also asserts that the active legacy empty list is unrestricted. The existing round-trip test still covers fresh empty lists.\n- **boundary:**\n  - **Scan:** the new TypeScript-AST scan (`fixtures/importBoundary.ts`) walks `src/context` and `src/skills` recursively. It catches static, re-export, side-effect, dynamic and `import()`-type specifiers.\n  - **Ownership:** `InvokedSkillRecord` and its cloning now live only in `src/application/invocationState.ts`. The skills type re-export and the unused `SkillRegistry.recordInvocation` are removed, and the README documents that removal as a breaking change to the provisional skills API. A grep confirms nothing in production `src/skills` mentions the application or invocation records.\n- **lifecycle and isolation:**\n  - **Truncation:** `boundedChildResult` now uses a streaming `TextDecoder`, which drops an incomplete UTF-8 tail instead of stripping a real U+FFFD. The new test puts a genuine U+FFFD exactly at the 64-byte limit, so it fails under the old code.\n  - **Prompt markers:** `childRuntime.test.ts` now gives the parent a distinct system prompt and asserts it is absent from every child request, which separates parent-only markers from child instructions.\n  - **Crash and recovery:** a child effect followed by a crash is never replayed, as shown by the CLI scenario above.\n- **Other follow-ups:**\n  - **Agent tests:** real `Agent` tests show that without an approval responder a child `write` is denied and leaves no file. In plan mode, a child edits only the approved plan file, and a later parent request with no skill still has `write` and `edit`. An actual inline `allowed-tools: []` skill activated inside a fork gives the child zero schemas, while the parent keeps `write` and never sees the inline text.\n  - **Removed helper:** the obsolete `getSubagentToolAllowlist`, which let execute mode bypass the ceiling, is deleted and nothing references it.\n  - **MCP revision:** `childPermissions.test.ts` now builds the forbidden tool's revision with the same SHA-256-of-JSON method `deferredSchemas.ts` uses. The test is therefore denied by scope, not by a stale revision.\n\n**Weakened tests and intended files**\n\n- **No weakening found:**\n  - **OAuth timeouts:** `scopedOAuth.test.ts` raises the connect and default login timeouts because of load from the concurrent packed build. The expired-login case still passes an explicit 10 ms deadline and still expects a rejection, and the test gains an assertion that both logins reach `connected`.\n  - **Boundary scan:** the old regex scan in `context/__tests__/boundary.test.ts` is replaced by the stricter AST scan.\n- **All 21 intended files belong in this change.** `.fallowrc.json` and `docs/fallow.md` are needed because the consumer fixture is launched as a separate process, so Fallow cannot see it as an import. The README adds the authoring contract for `task`, `context: fork`, `allowed-tools` semantics and `runChild` host integration.\n\n**Non-blocking findings**\n\n1. **Resume content is not asserted.** The CLI `--continue` scenario passes because the exit code is 0 (the CLI refuses `--continue` when nothing can be resumed), output says `RECOVERED`, and the effect was not replayed. It never checks what was restored: neither that the resumed request contains the earlier `CLI_PARENT_PRIVATE` turn nor that the interrupted `task` call is recorded with an unknown outcome. Asserting both would make \"restored state\" explicit for the CLI path.\n2. **The CLI runs use `--permissions bypass`.** CLI permission enforcement is therefore not exercised inside the packed workflow. Coverage comes from the packed consumer's scope denial and the in-process real-`Agent` tests in the same file.\n3. **The installed package uses the repository's `node_modules` through a symlink.** The packed bytes are exact, but dependency resolution is not a fully independent `npm install`. That is reasonable for an offline runner, but the README's \"installs a consumer\" wording slightly overstates it.\nReady for your review: https://github.com/esack7/propio-agent/pull/164",
       "factory_checks": {
         "workflow": [
           [
@@ -424,6 +563,14 @@
             "src/agent-core/__tests__/childRuntime.test.ts"
           ]
         ]
+      },
+      "start_order": 7,
+      "merge_evidence": {
+        "head": "0429df4274514710029c2255b2c7afa18b022d19",
+        "base": "main",
+        "commit": "f7a04e0bb48999164730e2d830ae2106700ea618",
+        "method": "pull_request",
+        "pr": 164
       }
     }
   ]
