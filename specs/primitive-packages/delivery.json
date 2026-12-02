@@ -28,10 +28,26 @@
       "criteria": [
         "provider"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
+      "status": "verified",
+      "branch": "codex/primitive-packages-provider-contract",
+      "pr": 25,
+      "evidence": {
+        "provider": {
+          "commit": "06bcb60a51cd3f8285ed5f6f8b7995d746b6165f",
+          "criterion": "A clean ESM/TypeScript consumer imports the existing providers package, constructs two isolated adapters with explicit options and completes a deterministic request. Its public declarations and runtime have no dependency on the agent workspace.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "provider-contract",
+              "provider"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- provider-contract provider"
+        }
+      },
       "factory_checks": {
         "provider": [
           [
@@ -44,7 +60,15 @@
           ]
         ]
       },
-      "note": "Verify public ESM types, explicit configuration, instance isolation and the packed providers artifact. Document the existing version policy and preserve provider API compatibility."
+      "note": "Local checks passed. claude approved: **Approve: provider-contract (propio-providers @ 06bcb60, base ed8304c).**\n\nThis is ready to merge. The `provider` criterion is now checked against a real packed artifact installed in a clean consumer. No provider source or tests changed, so the provider API is unchanged and no tests were weakened. All five required checks exited 0: `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit`, and `npm run verify:primitive-packages -- provider-contract provider`.\n\n**How each part of the criterion is exercised**\n- **Clean ESM/TypeScript consumer of the existing package.** `scripts/verify-primitive-packages.mjs` packs the producer with `npm pack`; `prepack` rebuilds `dist`. It installs the tarball with `--omit=dev --ignore-scripts` into a fresh directory under the system temp dir, outside both the agent and providers checkouts. The script uses a fresh npm cache and clears `NODE_PATH` and `NODE_OPTIONS`.\n  - It then checks the installed manifest: `type: module`, `engines.node >=20`, and a single `\".\"` export. Each of `main`, `types`, `exports[\".\"].import` and `exports[\".\"].types` must resolve to a non-empty file.\n  - The consumer is compiled with `tsc` using `module`/`moduleResolution` `NodeNext`, `--strict` and `--skipLibCheck false`. That means the published `.d.ts` files are fully type-checked from the consumer's own `node_modules`. The compiled output is then run under Node ESM.\n- **Two isolated adapters with explicit options and a deterministic request.** `scripts/fixtures/provider-contract/consumer.ts` builds two OpenAI adapters through the public `createProvider`, each with its own explicit `apiKey`, model and context window.\n  - After construction it mutates each config object. This proves the adapters don't keep a live reference to caller config.\n  - It asserts that construction makes zero requests.\n  - A stubbed `globalThis.fetch` returns a fixed SSE stream. The two adapters run concurrently with `Promise.all`, then one runs again.\n  - The fixture asserts that each stream echoes its own `Bearer` key, ends with a `terminal` event, and that the recorded per-call key, model and input contain no cross-owner leakage.\n- **No dependency on the agent workspace.** Declarations and runtime resolve only from the isolated consumer tree, and nothing above the temp dir is reachable. A grep of `src` finds `propio-agent` only inside a test-fixture path string, not in any import.\n- **Undocumented deep imports fail.** Importing `@propio-ai/providers/dist/index.js` is asserted to reject with `ERR_PACKAGE_PATH_NOT_EXPORTED`.\n- **Harness contract from `tasks.md`.** Any slice/criterion pair other than `provider-contract provider` fails the argument assertion. A missing fixture fails at `copyFileSync`. The script prints node and npm versions, the artifact name and version, npm integrity, a tarball sha256, and the reviewed commit from `PRIMITIVE_PACKAGES_COMMIT` (null when not supplied, which the docs say certifies nothing).\n\n**Version policy and compatibility**\n- The new README section matches `.releaserc.json`: releases from `main`, `v${version}` tags, Conventional Commit analysis, and reverts mapped to patch.\n- It states that the manifest version (`0.1.4`) is not a release receipt, consistent with design.md's warning that source versions alone don't identify a release.\n- It keeps the independent Node >=20 engine policy and explicitly preserves the factory's positional arguments and the async-iterable event contract.\n\n**Intended files:** all four belong to this change. `README.md` holds the policy docs, `package.json` adds only the `verify:primitive-packages` script, and the remaining two files are the new harness and its fixture. No unrelated changes are included.\n\n**Non-blocking findings (can be done later)**\n1. The harness adds `@types/node` to the consumer with `npm install --no-save` before running the runtime check. It is type-only and can't hide a missing runtime dependency. Still, to match design.md's \"separate verification stage\" wording, it could run the runtime after the production install and before adding type tooling, or compile in a separate copy.\n2. The no-agent-dependency guarantee is only implied by the isolated install. A cheap explicit check would help, such as grepping the installed `dist/**/*.{js,d.ts}` and manifest for `@propio-ai/agent` or relative paths that leave the package.\n3. The child npm processes inherit the parent `npm run` environment, including `npm_config_*`. It works today (the install landed in the temp dir), but dropping inherited `npm_config_*`/`npm_package_*` variables would make the isolation independent of npm's precedence rules. Pinning and recording an exact npm version would also align with the later consumer-install requirements.\n4. Only the OpenAI adapter type is exercised, and the README says so. Other adapter families rely on existing unit tests.\n5. The new README section sits after `## License`. Moving it above License would read better.\nReady for your review: https://github.com/esack7/propio-providers/pull/25",
+      "start_order": 1,
+      "merge_evidence": {
+        "head": "06bcb60a51cd3f8285ed5f6f8b7995d746b6165f",
+        "base": "main",
+        "commit": "d8acbd9bb90f4c0935ee3336af5bf094a5fd5dfc",
+        "method": "pull_request",
+        "pr": 25
+      }
     },
     {
       "id": "workspace-baseline",
@@ -55,10 +79,26 @@
       "criteria": [
         "baseline"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
+      "status": "verified",
+      "branch": "codex/primitive-packages-workspace-baseline",
+      "pr": 165,
+      "evidence": {
+        "baseline": {
+          "commit": "2eddfe225b4c7bd2c1b9adfe7e1a83f53ff026e6",
+          "criterion": "A clean checkout installs the private root and CLI workspace from the root lockfile, builds and packs the CLI, and refuses publication of the root. CI exercises the new CLI major on Node 22 and 24.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "workspace-baseline",
+              "baseline"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- workspace-baseline baseline"
+        }
+      },
       "factory_checks": {
         "baseline": [
           [
@@ -71,7 +111,15 @@
           ]
         ]
       },
-      "note": "Introduce the private root and CLI workspace, preserve root CI commands and inventory all existing public subpaths, consumers, dependency edges and release assumptions. Establish a reproducible pack/install harness. Set the new CLI engine floor to Node 22, test 22 and 24, and establish a staging recipe for a publishable CLI shrinkwrap."
+      "note": "Local checks passed. claude approved: Approve. The change meets the `baseline` criterion and the workspace-baseline slice note without weakening any test.\n\n**Why it's ready to merge**\n- **Private root and CLI workspace from one lock.** The root `package.json` is now `private: true` with `workspaces: [\"packages/*\"]`. `npm-shrinkwrap.json` becomes the root `package-lock.json`. That lock contains `packages/agent` and a `node_modules/@propio-ai/agent` link entry, and the verifier checks both. CI and main-build pin npm 10.9.9 and run `npm ci` from the root.\n- **Build and pack the CLI.** `packages/agent/package.json` carries the public manifest (`bin`, exports, `files`, `publishConfig`, `engines >=22`). Its `prepack` builds the root source and copies only the allowlisted files into the workspace. `npm run pack:cli` and the main-build artifact now pack that workspace.\n- **Root publication refused.** The root is private and also has `prepublishOnly` → `scripts/refuse-root-publish.mjs`. The verifier checks that root `publish --dry-run` fails.\n- **Reproducible harness.** `scripts/verify-primitive-packages.mjs`:\n  - rejects any arguments other than `workspace-baseline baseline`;\n  - installs a pinned npm 10.9.9 into a temporary tooling directory and uses it with a fresh cache and empty `NODE_PATH`;\n  - checks that the CLI staging manifest's production and optional dependencies match the root's;\n  - packs the workspace and checks that the tarball contains the bin, the sandbox assets, `dist` and declarations;\n  - installs the tarball into a fresh `--omit=dev` consumer, imports every named subpath, checks `engines.node` is `>=22`, and runs the installed bin with `--version`;\n  - prints the commit, Node and npm versions, and the packed integrity.\n- **Node 22 and 24 in CI.** The CI matrix moves from 20 to 22, keeps 24.10.0, and runs the verifier on both.\n- **Inventory and shrinkwrap recipe.** `docs/primitive-packages-baseline.md` lists all 11 named subpaths plus the wildcard with their planned owners, the existing consumers and packed tests, the dependency edges, the 1.1.4 → 2.0.0 release assumption, and a staging recipe for a publishable CLI shrinkwrap. It states plainly that `cli-pins`, linked installs and the multi-package graph are not claimed yet.\n- **Release safety.** `release.yml` now stops publication with an explicit failure until the release-workflow slice lands. The existing SHA, enablement, trusted-publishing and provenance steps are kept.\n- **No tests weakened.** Four packed-consumer tests now read `packages/agent/package.json` instead of the root manifest. `maturityWorkflow` no longer copies the shrinkwrap, which no longer exists. All of them still pack with `--ignore-scripts`, so the workspace `prepack` hook can't break their staging.\n- **Reported results.** npm test, build, format:check, fallow audit and the criterion check all exited 0.\n\n**Non-blocking findings (keep for later slices)**\n1. **Loose refusal check.** `assert.throws(() => run([\"publish\",\"--dry-run\"]))` passes on any error, network failures included. It should match the refusal itself: the `refuse-root-publish` message or `EPRIVATE`.\n2. **Undeclared file.** `src/tools/executionRegistry.ts` is in the diff but missing from `intended_files`. It adds a `fallow-ignore-next-line unused-class-member` comment on `managesExecutionAdmission`, which `AgentRuntime` reads structurally. The comment belongs in the change, but the file should be listed, and the PR should explain the suppression as README asks.\n3. **Duplicate package name.** The private root is still named `@propio-ai/agent`, the same as the workspace. npm handles it, but a distinct root name would avoid confusion in later multi-workspace commands.\n4. **Stale Node 20 references.** These still mention Node 20 after the floor moved to 22:\n   - `.devcontainer/devcontainer.json` (typescript-node:20 image)\n   - `docs/fallow.md` (\"Node.js 20 minimum\")\n   - `docs/openai-subscription.md`\n   - README sections whose \"Node.js 20+\" is split across a line break, so the diff missed them (MCP and tools API)\n   \n   Update them in this PR or in cli-composition.\n5. **Sandbox build from an installed CLI.** The shipped Dockerfile builds from `src`, `tsconfig.json`, `package-lock.json` and `packages/agent/package.json`. None of these are in the tarball, so `propio --sandbox` can't build from an installed copy. This already happened at the base (src and tsconfig were never shipped), so it isn't a regression here. cli-composition's installed sandbox smoke test should cover it.\n6. **Duplicated dependency lists.** Production dependencies are declared in both the root and CLI manifests during staging. The harness assertion and the exact-path Fallow ignore contain this, and both are documented as temporary until the source moves into its workspaces.\nReady for your review: https://github.com/esack7/propio-agent/pull/165",
+      "start_order": 2,
+      "merge_evidence": {
+        "head": "2eddfe225b4c7bd2c1b9adfe7e1a83f53ff026e6",
+        "base": "main",
+        "commit": "d675782bcf78c0258d7b810b584b397931023680",
+        "method": "pull_request",
+        "pr": 165
+      }
     },
     {
       "id": "mcp-feasibility",
@@ -79,8 +127,8 @@
       "depends_on": [
         "workspace-baseline"
       ],
-      "status": "planned",
-      "branch": null,
+      "status": "blocked",
+      "branch": "codex/primitive-packages-mcp-feasibility",
       "pr": null,
       "evidence": {},
       "criteria": [
@@ -98,7 +146,8 @@
           ]
         ]
       },
-      "note": "Install an exact client candidate in a disposable consumer, inspect its full production tree and run the remote tool, OAuth and cancellation probes. If only a maintained custom client appears viable, record the failed paths, implementation and maintenance estimate, and obtain a scope decision before building it. Keep the headless criterion in force."
+      "note": "SDK 1.29.0 passed 10/10 isolated OAuth/cancellation tests but its installed production tree contains cross-spawn. Exact client 2.4.0 also installs cross-spawn. Failed candidate receipts, locks and trees are retained in evidence/mcp-sdk-1.29.0 and evidence/mcp-client-2.4.0. No acceptance evidence is claimed. Next action: owner decides whether to authorize maintaining a custom remote client, nominate another exact maintained candidate, or wait for an upstream dependency split before continuing MCP extraction.",
+      "start_order": 3
     },
     {
       "id": "leaf-packages",
@@ -234,7 +283,7 @@
           ]
         ]
       },
-      "note": "Finish application decomposition, launchers, asset paths and explicit compatibility exports. Remove the wildcard, document the major migration, exercise saved v1–v4 and current sessions, and smoke-test the installed bin and sandbox launcher. Provide the deep-import migration table and Node 22 upgrade instructions before the major release."
+      "note": "Finish application decomposition, launchers, asset paths and explicit compatibility exports. Remove the wildcard, document the major migration, exercise saved v1–v4 and current sessions, and smoke-test the installed bin and sandbox launcher. Provide the deep-import migration table and Node 22 upgrade instructions before the major release. Carry forward workspace-baseline review follow-ups: distinguish root publish refusal from arbitrary network failure; give the private root a distinct package name; remove temporary duplicate staging dependency declarations/exclusions after source extraction; update remaining Node 20 references in devcontainer and docs; prove the sandbox builds from an installed CLI with its shipped assets."
     },
     {
       "id": "consumer-install",
