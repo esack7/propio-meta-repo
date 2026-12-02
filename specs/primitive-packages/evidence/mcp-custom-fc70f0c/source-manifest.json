@@ -1,0 +1,51 @@
+{
+  "sourceSha": "1c8810a4b54124c5d66c4c729189c654429132d0234f1327048faa06e22db010",
+  "algorithm": "sha256",
+  "files": {
+    "mcp/remote.js": "19efbf80519129d8882a632b285f237d272a84fe0bcf70d013849d6530c0c094",
+    "mcp/index.js": "33ba5d1022cfab682a133f8262ac83327f087d55590bc115d91e1345f2c4cb2e",
+    "protocol/client/streamableHttp.js": "de65c706bdfbffe52e1b6257909fb83d0ececa320b5c9f31ff995cfeece1ebd5",
+    "protocol/shared/transport.js": "b24b95dfa0680ca8dde0f55457442f8d8f18d146148b3bde8f241e9b5192aac4",
+    "protocol/types.js": "9958e74afed14dcf63e1933348f8d829a0683581dc7fc28681a8cf864aad47b5",
+    "protocol/client/auth.js": "be795e0d5b933816d3ed312b5e88648745e809b0eacb84823116bf1229a3cf10",
+    "protocol/shared/auth.js": "c7dd84af50284d0903609792e2101c21edf38da4a59a9044b30aae41588d4360",
+    "protocol/shared/auth-utils.js": "0fc1d6c7f84c992c0bf5b7804964511a5d220b83b65f14c759100500247e1f17",
+    "protocol/server/auth/errors.js": "f48c8e8ac341c845edd14222996df5233b2311ab58e158f6178273501fdef293",
+    "mcp/connectionManager.js": "4b305facf62ddcaa25640778d0a11a802c78d93a29facd37851be8529ddca72b",
+    "protocol/shared/protocol.js": "5d0ce21577def64e6b8fe351af8c3f364e0c3f27897c7569ee4cc11ebe2f3bb8",
+    "protocol/server/zod-compat.js": "58127cdbf3352259c745f619de0f4c4c1648e913c396d82e3dcb1c557978d553",
+    "protocol/experimental/tasks/interfaces.js": "2cda395d1ce4492f0482b427ca74011fbca06d19f3e33a6ece4b5a18be957a1b",
+    "protocol/server/zod-json-schema-compat.js": "dc826d8d781e3761abc92491571f6731d2a28eee94be42e5ab7dd314fa6513e6",
+    "mcp/remoteClient.js": "9e83013c2e0c32c4dead56f8fcc22e60a0b7fe3af55751520f9f5cdacd899fb8",
+    "mcp/catalog.js": "7efed116c273fa2973d22020313e49ab7040038a34a8ad04f989c41f25617a64",
+    "mcp/cleanup.js": "c435c9d80dc352196427636163064839fc9b583200e810511eee071148dcc48b",
+    "mcp/content.js": "a24c1ad59ea22fbca6d5e89363a51ecc526cb700917f03ad089948432de0c264",
+    "mcp/internalTypes.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "mcp/oauth.js": "b1fd94427983485f248a7c492b415703ef7ce3257edc3d81ba8d929e7db9137e",
+    "mcp/prompts.js": "4a76277a72af55c25b1a8b834b539ccd184c052bd095756d3aef967f96dada4b",
+    "mcp/resources.js": "497f25f3969348122e4bf5498ec7d31299fc4fefc381b7aa37eb6833adac0f08",
+    "mcp/toolName.js": "8bb1838a0bc83968fbe5f9e9766a353867c60620f44f5d54cfff218d583d4be8",
+    "mcp/types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "mcp/validation.js": "160845deb7d02a294d87655a0f6000c7974d583ff24191078c15ad1a456fbee7",
+    "tools/argumentValidation.js": "01fdae2148adcf2e6b021dd9c4372bcb80db0a48cb4cf99eda4e09e229249a0c",
+    "tools/contentTypes.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "tools/types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+  },
+  "upstream": {
+    "name": "@modelcontextprotocol/sdk",
+    "version": "1.29.0",
+    "modules": [
+      "client/auth.js",
+      "client/streamableHttp.js",
+      "experimental/tasks/interfaces.js",
+      "server/auth/errors.js",
+      "server/zod-compat.js",
+      "server/zod-json-schema-compat.js",
+      "shared/auth-utils.js",
+      "shared/auth.js",
+      "shared/protocol.js",
+      "shared/transport.js",
+      "types.js"
+    ]
+  }
+}
