@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "subagents-and-skills",
-  "working_agreement": "Create and commit the Phase 13 specification and delivery plan. Implementation and delivery require a subsequent instruction for this spec.",
+  "working_agreement": "Implement subagents-and-skills using factory complete, as authorized by the user on 2026-12-01. Build and independently review all seven planned slices, fix in-scope findings, push and create PRs, merge after required checks, verify integrated acceptance and default-branch tests, and perform normal worktree closeout. Preserve unrelated existing changes. Package publication and other specs are outside this authorization.",
   "criteria": {
     "isolation": "A child starts with the delegated input and approved instructions in a fresh conversation. Only its bounded final result and status enter the parent conversation.",
     "lifecycle": "Each child starts with its own counter and the configured iteration limit. The parent counts the round that requests delegation and retains its remaining rounds. A child that exhausts its limit before a final answer returns its run ID, limit_reached and a bounded diagnostic. Parent cancellation stops child work and pending interactions. Each child terminates once and recovery never replays its work.",
@@ -11,7 +11,7 @@
     "fork": "Both the user /skill command and the model skill tool execute a forked skill once, enforce invocation-source restrictions, and deliver the child result.",
     "lineage": "Every traced child run can be joined to its parent run and initiating operation, including failed and cancelled runs. Standard capture omits child content.",
     "boundary": "Production context code has no skill-record dependency. The application owns inline invocation records, prompt rendering and their persistence adapter.",
-    "compatibility": "Versions 1–4 and legacy recovery data retain inline prompt content and stable invocation identities. An active legacy empty list adds no restriction. A fresh explicit empty list permits zero tools. Both meanings survive save and restore.",
+    "compatibility": "Versions 1\u20134 and legacy recovery data retain inline prompt content and stable invocation identities. An active legacy empty list adds no restriction. A fresh explicit empty list permits zero tools. Both meanings survive save and restore.",
     "workflow": "An installed package consumer and the CLI exercise delegation with a deterministic provider. The integrated workflow verifies isolation, permission enforcement and trace lineage."
   },
   "slices": [
@@ -27,7 +27,30 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Load v1–v4 snapshots and recovery fixtures. Round-trip legacy active and freshly recorded empty lists twice, checking their distinct restriction semantics, prompt content, stable IDs and clearing. Check the production import boundary."
+      "note": "Load v1\u2013v4 snapshots and recovery fixtures. Round-trip legacy active and freshly recorded empty lists twice, checking their distinct restriction semantics, prompt content, stable IDs and clearing. Check the production import boundary. Implement the focused acceptance fixtures at the paths named in factory_checks; those checks must exercise the scenarios above, not just smoke tests.",
+      "factory_checks": {
+        "boundary": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/context/__tests__/boundary.test.ts",
+            "src/skills/__tests__/invocationState.test.ts"
+          ]
+        ],
+        "compatibility": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/skills/__tests__/invocationState.test.ts"
+          ]
+        ]
+      }
     },
     {
       "id": "child-runtime",
@@ -41,7 +64,29 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Use distinct parent, child and sibling markers. With the limit set to four, delegate on parent rounds two and three. Have the first child exhaust all four rounds and the second succeed on its fourth. Assert the parent receives both outcomes and finishes on its own fourth round. Exercise success on the last iteration and limit_reached with partial text kept private. Check bounded results, the shared nesting guard, cancellation before and during dispatch, and failure cleanup."
+      "note": "Use distinct parent, child and sibling markers. With the limit set to four, delegate on parent rounds two and three. Have the first child exhaust all four rounds and the second succeed on its fourth. Assert the parent receives both outcomes and finishes on its own fourth round. Exercise success on the last iteration and limit_reached with partial text kept private. Check bounded results, the shared nesting guard, cancellation before and during dispatch, and failure cleanup. Implement the focused acceptance fixtures at the paths named in factory_checks; those checks must exercise the scenarios above, not just smoke tests.",
+      "factory_checks": {
+        "isolation": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/agent-core/__tests__/childRuntime.test.ts"
+          ]
+        ],
+        "lifecycle": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/agent-core/__tests__/childRuntime.test.ts"
+          ]
+        ]
+      }
     },
     {
       "id": "permission-ceiling",
@@ -58,7 +103,29 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Count dispatches for allow, ask, deny, absent approval, plan-file constraints and stale scopes. In each mode, check empty schema exposure and a direct discovery denial. With a nonempty scope and eligible deferred MCP tools, verify filtered discovery and selection. Exercise the child tool table, including managed job starts and parent job IDs, sibling state isolation, inline narrowing and operator channels present, absent and cancelled."
+      "note": "Count dispatches for allow, ask, deny, absent approval, plan-file constraints and stale scopes. In each mode, check empty schema exposure and a direct discovery denial. With a nonempty scope and eligible deferred MCP tools, verify filtered discovery and selection. Exercise the child tool table, including managed job starts and parent job IDs, sibling state isolation, inline narrowing and operator channels present, absent and cancelled. Implement the focused acceptance fixtures at the paths named in factory_checks; those checks must exercise the scenarios above, not just smoke tests.",
+      "factory_checks": {
+        "ceiling": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/childPermissions.test.ts"
+          ]
+        ],
+        "allowlist": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/childPermissions.test.ts"
+          ]
+        ]
+      }
     },
     {
       "id": "child-tracing",
@@ -73,7 +140,19 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Join actual trace records across two invocations. Exercise success, failure, cancellation, standard export and degraded tracing."
+      "note": "Join actual trace records across two invocations. Exercise success, failure, cancellation, standard export and degraded tracing. Implement the focused acceptance fixtures at the paths named in factory_checks; those checks must exercise the scenarios above, not just smoke tests.",
+      "factory_checks": {
+        "lineage": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/trace/__tests__/childTracing.test.ts"
+          ]
+        ]
+      }
     },
     {
       "id": "task-tool",
@@ -89,7 +168,19 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Inspect the registered delegation description and drive argument validation, result projection and permission admission. Verify task_create, task_list and task_update still operate on the parent list."
+      "note": "Inspect the registered delegation description and drive argument validation, result projection and permission admission. Verify task_create, task_list and task_update still operate on the parent list. Implement the focused acceptance fixtures at the paths named in factory_checks; those checks must exercise the scenarios above, not just smoke tests.",
+      "factory_checks": {
+        "task": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/tools/__tests__/taskDelegation.test.ts"
+          ]
+        ]
+      }
     },
     {
       "id": "forked-skills",
@@ -106,7 +197,19 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Drive slash and model invocation through the shared child runtime. Check materialized arguments, source flags, inline compatibility, result delivery, child-local inline narrowing and nested-fork rejection."
+      "note": "Drive slash and model invocation through the shared child runtime. Check materialized arguments, source flags, inline compatibility, result delivery, child-local inline narrowing and nested-fork rejection. Implement the focused acceptance fixtures at the paths named in factory_checks; those checks must exercise the scenarios above, not just smoke tests.",
+      "factory_checks": {
+        "fork": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/forkedSkills.test.ts"
+          ]
+        ]
+      }
     },
     {
       "id": "consumer-verification",
@@ -122,7 +225,19 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Run the packed public consumer and compiled CLI against deterministic fixtures. Verify subsequent parent requests, restored state, denied-tool counters and exported trace linkage. Document the supported authoring contract."
+      "note": "Run the packed public consumer and compiled CLI against deterministic fixtures. Verify subsequent parent requests, restored state, denied-tool counters and exported trace linkage. Document the supported authoring contract. Implement the focused acceptance fixtures at the paths named in factory_checks; those checks must exercise the scenarios above, not just smoke tests.",
+      "factory_checks": {
+        "workflow": [
+          [
+            "npm",
+            "test",
+            "--",
+            "--runInBand",
+            "--runTestsByPath",
+            "src/__tests__/subagentsWorkflow.test.ts"
+          ]
+        ]
+      }
     }
   ]
 }
