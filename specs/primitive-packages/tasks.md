@@ -23,3 +23,5 @@ The providers root already has explicit exports. Use the existing provider packa
 After release-workflow merges, use its preview to identify exact versions, commit, integrity, and expected tag changes for the release decision. If the manual publish is pending, keep registry-receipt open with the release action recorded. Complete normal factory verification and cleanup after registry evidence is recorded.
 
 During release staging, strip the development-only `propio-source` export conditions from every publishable manifest. Fallow uses these conditions to resolve workspace source consistently before and after builds, but their TypeScript targets are absent from production tarballs. Verify every retained conditional export target exists in the staged artifact, while preserving source resolution for local analysis.
+
+Carry forward the consumer review's browser-tooling follow-up during release preparation: regenerate its independent lockfile with registry integrity for the unchanged Playwright version, and use the locked tooling for CI browser setup. Preserve the pinned Chromium revision and isolated runtime/type tooling.
