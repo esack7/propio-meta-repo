@@ -46,6 +46,10 @@ Phases 10–12 are complete: [project configuration](../project-config/delivery.
 
 Phase 13 covers delegated tasks and forked skills in `propio-agent`. Its first planned slice moves inline skill invocation state out of the context subsystem. See the [Phase 13 requirements](../subagents-and-skills/requirements.md) and [delivery plan](../subagents-and-skills/delivery.json).
 
+### Deferred follow-up
+
+Revisit the per-turn iteration limit for long-running work after Phase 13. Review the default and whether operators should be able to select unlimited iterations.
+
 ### Historical handoff (2026-11-15)
 
 Phases 1–3 were complete. `tool-permissions`

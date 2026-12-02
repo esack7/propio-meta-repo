@@ -4,7 +4,7 @@
   "working_agreement": "Create and commit the Phase 13 specification and delivery plan. Implementation and delivery require a subsequent instruction for this spec.",
   "criteria": {
     "isolation": "A child starts with the delegated input and approved instructions in a fresh conversation. Only its bounded final result and status enter the parent conversation.",
-    "lifecycle": "Parent and child spend one foreground turn's iteration budget. Exhaustion before a final child answer returns its run ID, limit_reached and a bounded diagnostic. Parent cancellation stops child work and pending interactions. Each child terminates once and recovery never replays its work.",
+    "lifecycle": "Each child starts with its own counter and the configured iteration limit. The parent counts the round that requests delegation and retains its remaining rounds. A child that exhausts its limit before a final answer returns its run ID, limit_reached and a bounded diagnostic. Parent cancellation stops child work and pending interactions. Each child terminates once and recovery never replays its work.",
     "ceiling": "Child calls obey the parent's scope and argument-level policy. Foreground bash obeys that policy and managed job operations are denied. Task lists, MCP selections and inline skill state are child-local. Operator questions use a child-scoped channel or return unavailable. Delegation approval and operator answers grant no child tool approval.",
     "allowlist": "Inline and forked skills narrow the effective tool set in every mode. Omission adds no restriction. A fresh explicit empty list exposes zero schemas and denies every call, including MCP discovery. Nonempty scopes preserve discovery over eligible deferred tools. Listing or selecting a tool grants no approval.",
     "task": "The task tool delegates one explicit instruction to a foreground child. Existing conversation task-list tools retain their behavior.",
@@ -41,7 +41,7 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Use distinct parent, child and sibling markers. Run two children in succession against one turn budget and assert the remaining parent balance. Exercise success on the last iteration and limit_reached with partial text kept private. Check bounded results, the shared nesting guard, cancellation before and during dispatch, and failure cleanup."
+      "note": "Use distinct parent, child and sibling markers. With the limit set to four, delegate on parent rounds two and three. Have the first child exhaust all four rounds and the second succeed on its fourth. Assert the parent receives both outcomes and finishes on its own fourth round. Exercise success on the last iteration and limit_reached with partial text kept private. Check bounded results, the shared nesting guard, cancellation before and during dispatch, and failure cleanup."
     },
     {
       "id": "permission-ceiling",
