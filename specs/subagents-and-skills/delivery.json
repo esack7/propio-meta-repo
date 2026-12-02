@@ -4,14 +4,14 @@
   "working_agreement": "Create and commit the Phase 13 specification and delivery plan. Implementation and delivery require a subsequent instruction for this spec.",
   "criteria": {
     "isolation": "A child starts with the delegated input and approved instructions in a fresh conversation. Only its bounded final result and status enter the parent conversation.",
-    "lifecycle": "Cancelling the parent stops child work and pending approvals. A failed or interrupted child has one terminal outcome and recovery never replays its work.",
-    "ceiling": "A child can dispatch only calls within the parent's effective scope and argument-level policy. Parent approval to delegate grants no child tool approval.",
-    "allowlist": "Inline and forked skills apply allowed-tools as an intersection in every mode. Omission adds no restriction, an empty list permits zero tools, and listing a tool grants no approval.",
+    "lifecycle": "Parent and child spend one foreground turn's iteration budget. Exhaustion before a final child answer returns its run ID, limit_reached and a bounded diagnostic. Parent cancellation stops child work and pending interactions. Each child terminates once and recovery never replays its work.",
+    "ceiling": "Child calls obey the parent's scope and argument-level policy. Foreground bash obeys that policy and managed job operations are denied. Task lists, MCP selections and inline skill state are child-local. Operator questions use a child-scoped channel or return unavailable. Delegation approval and operator answers grant no child tool approval.",
+    "allowlist": "Inline and forked skills narrow the effective tool set in every mode. Omission adds no restriction. A fresh explicit empty list exposes zero schemas and denies every call, including MCP discovery. Nonempty scopes preserve discovery over eligible deferred tools. Listing or selecting a tool grants no approval.",
     "task": "The task tool delegates one explicit instruction to a foreground child. Existing conversation task-list tools retain their behavior.",
     "fork": "Both the user /skill command and the model skill tool execute a forked skill once, enforce invocation-source restrictions, and deliver the child result.",
     "lineage": "Every traced child run can be joined to its parent run and initiating operation, including failed and cancelled runs. Standard capture omits child content.",
     "boundary": "Production context code has no skill-record dependency. The application owns inline invocation records, prompt rendering and their persistence adapter.",
-    "compatibility": "Historical session versions 1–4 and recovery data restore with the same inline prompt content, effective restrictions and stable invocation identities, subject to the documented allowlist change.",
+    "compatibility": "Versions 1–4 and legacy recovery data retain inline prompt content and stable invocation identities. An active legacy empty list adds no restriction. A fresh explicit empty list permits zero tools. Both meanings survive save and restore.",
     "workflow": "An installed package consumer and the CLI exercise delegation with a deterministic provider. The integrated workflow verifies isolation, permission enforcement and trace lineage."
   },
   "slices": [
@@ -27,7 +27,7 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Use historical snapshot and recovery fixtures. Compare prompt rendering, invocation identity, clear and round-trip behavior. Check the production import boundary."
+      "note": "Load v1–v4 snapshots and recovery fixtures. Round-trip legacy active and freshly recorded empty lists twice, checking their distinct restriction semantics, prompt content, stable IDs and clearing. Check the production import boundary."
     },
     {
       "id": "child-runtime",
@@ -41,7 +41,7 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Use a scripted provider with distinct parent, child and sibling sentinels. Cover cancellation before dispatch and during execution, bounded output and failure cleanup."
+      "note": "Use distinct parent, child and sibling markers. Run two children in succession against one turn budget and assert the remaining parent balance. Exercise success on the last iteration and limit_reached with partial text kept private. Check bounded results, the shared nesting guard, cancellation before and during dispatch, and failure cleanup."
     },
     {
       "id": "permission-ceiling",
@@ -58,7 +58,7 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Use dispatch counters for allow, ask, deny, missing approval, plan-file argument constraints, empty lists, deferred MCP tools and stale scopes. Check both schema exposure and execution."
+      "note": "Count dispatches for allow, ask, deny, absent approval, plan-file constraints and stale scopes. In each mode, check empty schema exposure and a direct discovery denial. With a nonempty scope and eligible deferred MCP tools, verify filtered discovery and selection. Exercise the child tool table, including managed job starts and parent job IDs, sibling state isolation, inline narrowing and operator channels present, absent and cancelled."
     },
     {
       "id": "child-tracing",
@@ -89,7 +89,7 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Drive real tool registration, argument validation, result projection and permission admission. Verify task_create, task_list and task_update still operate on the parent list."
+      "note": "Inspect the registered delegation description and drive argument validation, result projection and permission admission. Verify task_create, task_list and task_update still operate on the parent list."
     },
     {
       "id": "forked-skills",
@@ -97,8 +97,7 @@
       "depends_on": [
         "invocation-state",
         "permission-ceiling",
-        "child-tracing",
-        "task-tool"
+        "child-tracing"
       ],
       "criteria": [
         "fork"
@@ -107,7 +106,7 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Test slash-command and model invocation, materialized arguments, invocation flags, inline compatibility, summary delivery and nested-fork rejection."
+      "note": "Drive slash and model invocation through the shared child runtime. Check materialized arguments, source flags, inline compatibility, result delivery, child-local inline narrowing and nested-fork rejection."
     },
     {
       "id": "consumer-verification",
