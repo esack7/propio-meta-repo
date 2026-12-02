@@ -9,10 +9,16 @@
     "isolation": "Importing and constructing each primitive with supplied fakes performs zero application filesystem reads/writes, process launches or network requests. Two concurrent owners in one process keep conversations, approvals, credentials, MCP selections and trace state independent.",
     "headless": "A production-only install of the server package set excludes the CLI, local tools, terminal UI, local shell execution and their runtime dependencies, including transitive or optional dependencies installed by default. The server can execute a remote MCP tool using this install.",
     "runtime": "Headless consumers can submit, steer, interrupt, approve and resume through the public session protocol. Replay sequence numbers, child permission ceilings, bounded child results and trace lineage retain their Phase 13 behavior.",
-    "cli": "Installing the CLI tarball provides the propio executable and sandbox assets. Existing documented install, help/version, one-shot, interactive, session restore, forked skill and trace workflows pass using public primitive imports. Existing saved sessions load without a package-layout migration.",
-    "consumer": "In an isolated production install a browser completes an MCP turn, denies then approves a tool and observes numbered events. Two owners remain isolated. Runtime imports and type declarations resolve using only declared dependencies.",
+    "cli": "Installing the CLI tarball provides the propio executable and sandbox assets. Existing documented install, help/version, one-shot, interactive, session restore, forked skill and trace workflows pass using public primitive imports. Existing saved sessions load without a package-layout migration. The new CLI major declares Node 22 as its minimum and passes installed CLI tests on Node 22 and 24.",
+    "consumer": "In an isolated production install a browser completes an MCP turn, denies then approves a tool and observes numbered events. Two owners remain isolated. Runtime imports and type declarations resolve using only declared dependencies. Run ordinary and linked production installs with a pinned npm version. Pin Playwright and its matching Chromium revision on Ubuntu 24.04.",
     "release": "A dry run at a pinned revision produces a versioned artifact inventory, dependency order, migration notes and a safe partial-release retry procedure. Each published package has a tested public entry and explicit compatibility policy.",
-    "published": "After an authorized release, clean registry-only installs of the exact released versions pass the CLI and server acceptance workflows. Record package names, versions, integrity digests, source revisions, workflow URLs and results."
+    "published": "After an authorized release, clean registry-only installs of the exact released versions pass the CLI and server acceptance workflows. Record package names, versions, integrity digests, source revisions, workflow URLs and results.",
+    "baseline": "A clean checkout installs the private root and CLI workspace from the root lockfile, builds and packs the CLI, and refuses publication of the root. CI exercises the new CLI major on Node 22 and 24.",
+    "mcp-feasibility": "An isolated production install of an exact remote MCP client candidate completes a remote tool call and passes the existing OAuth and cancellation scenarios. Its installed tree excludes shell and terminal dependencies. Record the candidate version or SHA, integrity and dependency paths so the result can be reproduced.",
+    "leaf-contracts": "The packed policy, skills, trace and context packages resolve their declared ESM and type entries, obey the package graph, construct without application I/O and isolate state between two owners.",
+    "tool-split": "Portable tools validate and dispatch registered calls in a production install free of tools-local and shell dependencies. A separate local-tools install exercises file access and shell job control through its public entries.",
+    "mcp-contracts": "The packed MCP library exercises remote OAuth, discovery, cancellation, typed results and independent owners in a clean remote-only install. The local host adapter separately passes its stdio parity tests.",
+    "cli-pins": "The CLI tarball contains a production npm-shrinkwrap.json generated with its final dependency versions. An ordinary clean installation resolves the same production versions and integrity digests as the release manifest for the tested platform."
   },
   "slices": [
     {
@@ -47,25 +53,52 @@
         "provider-contract"
       ],
       "criteria": [
-        "workspace"
+        "baseline"
       ],
       "status": "planned",
       "branch": null,
       "pr": null,
       "evidence": {},
       "factory_checks": {
-        "workspace": [
+        "baseline": [
           [
             "npm",
             "run",
             "verify:primitive-packages",
             "--",
             "workspace-baseline",
-            "workspace"
+            "baseline"
           ]
         ]
       },
-      "note": "Introduce the private root and CLI workspace, preserve root CI commands and inventory all existing public subpaths, consumers, dependency edges and release assumptions. Establish a reproducible pack/install harness."
+      "note": "Introduce the private root and CLI workspace, preserve root CI commands and inventory all existing public subpaths, consumers, dependency edges and release assumptions. Establish a reproducible pack/install harness. Set the new CLI engine floor to Node 22, test 22 and 24, and establish a staging recipe for a publishable CLI shrinkwrap."
+    },
+    {
+      "id": "mcp-feasibility",
+      "repo": "propio-agent",
+      "depends_on": [
+        "workspace-baseline"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "criteria": [
+        "mcp-feasibility"
+      ],
+      "factory_checks": {
+        "mcp-feasibility": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "mcp-feasibility",
+            "mcp-feasibility"
+          ]
+        ]
+      },
+      "note": "Install an exact client candidate in a disposable consumer, inspect its full production tree and run the remote tool, OAuth and cancellation probes. If only a maintained custom client appears viable, record the failed paths, implementation and maintenance estimate, and obtain a scope decision before building it. Keep the headless criterion in force."
     },
     {
       "id": "leaf-packages",
@@ -74,32 +107,21 @@
         "workspace-baseline"
       ],
       "criteria": [
-        "boundary",
-        "isolation"
+        "leaf-contracts"
       ],
       "status": "planned",
       "branch": null,
       "pr": null,
       "evidence": {},
       "factory_checks": {
-        "boundary": [
+        "leaf-contracts": [
           [
             "npm",
             "run",
             "verify:primitive-packages",
             "--",
             "leaf-packages",
-            "boundary"
-          ]
-        ],
-        "isolation": [
-          [
-            "npm",
-            "run",
-            "verify:primitive-packages",
-            "--",
-            "leaf-packages",
-            "isolation"
+            "leaf-contracts"
           ]
         ]
       },
@@ -112,32 +134,21 @@
         "leaf-packages"
       ],
       "criteria": [
-        "boundary",
-        "headless"
+        "tool-split"
       ],
       "status": "planned",
       "branch": null,
       "pr": null,
       "evidence": {},
       "factory_checks": {
-        "boundary": [
+        "tool-split": [
           [
             "npm",
             "run",
             "verify:primitive-packages",
             "--",
             "tool-packages",
-            "boundary"
-          ]
-        ],
-        "headless": [
-          [
-            "npm",
-            "run",
-            "verify:primitive-packages",
-            "--",
-            "tool-packages",
-            "headless"
+            "tool-split"
           ]
         ]
       },
@@ -147,35 +158,25 @@
       "id": "mcp-package",
       "repo": "propio-agent",
       "depends_on": [
-        "tool-packages"
+        "tool-packages",
+        "mcp-feasibility"
       ],
       "criteria": [
-        "headless",
-        "isolation"
+        "mcp-contracts"
       ],
       "status": "planned",
       "branch": null,
       "pr": null,
       "evidence": {},
       "factory_checks": {
-        "headless": [
+        "mcp-contracts": [
           [
             "npm",
             "run",
             "verify:primitive-packages",
             "--",
             "mcp-package",
-            "headless"
-          ]
-        ],
-        "isolation": [
-          [
-            "npm",
-            "run",
-            "verify:primitive-packages",
-            "--",
-            "mcp-package",
-            "isolation"
+            "mcp-contracts"
           ]
         ]
       },
@@ -188,9 +189,7 @@
         "mcp-package"
       ],
       "criteria": [
-        "runtime",
-        "boundary",
-        "isolation"
+        "runtime"
       ],
       "status": "planned",
       "branch": null,
@@ -206,26 +205,6 @@
             "runtime-package",
             "runtime"
           ]
-        ],
-        "boundary": [
-          [
-            "npm",
-            "run",
-            "verify:primitive-packages",
-            "--",
-            "runtime-package",
-            "boundary"
-          ]
-        ],
-        "isolation": [
-          [
-            "npm",
-            "run",
-            "verify:primitive-packages",
-            "--",
-            "runtime-package",
-            "isolation"
-          ]
         ]
       },
       "note": "Extract headless runtime and session contracts. Move or inject remaining application, local-tool and transport dependencies. Run protocol, resume, approval, subagent and trace tests through installed entry points."
@@ -237,8 +216,7 @@
         "runtime-package"
       ],
       "criteria": [
-        "cli",
-        "boundary"
+        "cli"
       ],
       "status": "planned",
       "branch": null,
@@ -254,19 +232,9 @@
             "cli-composition",
             "cli"
           ]
-        ],
-        "boundary": [
-          [
-            "npm",
-            "run",
-            "verify:primitive-packages",
-            "--",
-            "cli-composition",
-            "boundary"
-          ]
         ]
       },
-      "note": "Finish application decomposition, launchers, asset paths and explicit compatibility exports. Remove the wildcard, document the major migration, exercise saved v1–v4 and current sessions, and smoke-test the installed bin and sandbox launcher."
+      "note": "Finish application decomposition, launchers, asset paths and explicit compatibility exports. Remove the wildcard, document the major migration, exercise saved v1–v4 and current sessions, and smoke-test the installed bin and sandbox launcher. Provide the deep-import migration table and Node 22 upgrade instructions before the major release."
     },
     {
       "id": "consumer-install",
@@ -277,7 +245,9 @@
       "criteria": [
         "consumer",
         "headless",
-        "workspace"
+        "workspace",
+        "boundary",
+        "isolation"
       ],
       "status": "planned",
       "branch": null,
@@ -313,9 +283,29 @@
             "consumer-install",
             "workspace"
           ]
+        ],
+        "boundary": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "consumer-install",
+            "boundary"
+          ]
+        ],
+        "isolation": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "consumer-install",
+            "isolation"
+          ]
         ]
       },
-      "note": "Drive the strict clean server browser scenario, CLI install and NodeNext type consumer from exact candidate tarballs. Record installed dependency paths, source SHAs and digests; compare to the spike findings."
+      "note": "Drive the strict clean server browser scenario, CLI install and NodeNext type consumer from exact candidate tarballs. Record installed dependency paths, source SHAs and digests; compare to the spike findings. Run all-package boundary and isolation checks and the complete headless check. Use ordinary and linked installs, a pinned npm version, Ubuntu 24.04 and locked Playwright/Chromium. Compare the remote MCP scenario with the spike’s stdio scenario."
     },
     {
       "id": "release-workflow",
@@ -324,7 +314,8 @@
         "consumer-install"
       ],
       "criteria": [
-        "release"
+        "release",
+        "cli-pins"
       ],
       "status": "planned",
       "branch": null,
@@ -340,9 +331,19 @@
             "release-workflow",
             "release"
           ]
+        ],
+        "cli-pins": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "release-workflow",
+            "cli-pins"
+          ]
         ]
       },
-      "note": "Adapt main-build and manual release to the workspace. Run a dry publication against a disposable registry including partial failure, matching rerun, digest conflict and tag restoration. Produce a reviewable release manifest."
+      "note": "Adapt main-build and manual release to the workspace. Run a dry publication against a disposable registry including partial failure, matching rerun, digest conflict and tag restoration. Produce a reviewable release manifest. Generate and inspect the CLI shrinkwrap at final versions; compare an ordinary install of the packed CLI to the release manifest."
     },
     {
       "id": "registry-receipt",
@@ -351,7 +352,8 @@
         "release-workflow"
       ],
       "criteria": [
-        "published"
+        "published",
+        "cli-pins"
       ],
       "status": "planned",
       "branch": null,
@@ -367,9 +369,19 @@
             "registry-receipt",
             "published"
           ]
+        ],
+        "cli-pins": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "registry-receipt",
+            "cli-pins"
+          ]
         ]
       },
-      "note": "After the authorized manual release from the integrated release-workflow revision, commit its receipts and migration guide links. Verify exact registry versions with the same clean consumers, compare integrity/provenance and record maturity evidence per package. Leave this slice pending while release authority or registry evidence is outstanding."
+      "note": "After the authorized manual release from the integrated release-workflow revision, commit its receipts and migration guide links. Verify exact registry versions with the same clean consumers, compare integrity/provenance and record maturity evidence per package. Leave this slice pending while release authority or registry evidence is outstanding. Repeat the pinned CLI dependency comparison from the public registry."
     }
   ]
 }
