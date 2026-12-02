@@ -13,3 +13,5 @@
 | consumer-evidence | Exercise the shipped start path from a clean checkout, document operator setup and recovery, and record package-by-package adoption against the exact tested server revision. |
 
 For each slice, retain the command, result and relevant fixture at the reviewed commit. Re-run the integrated reconnect and restart scenarios at the final server revision. Use the Phase 14 release receipt for the package baseline and the server's own CI for independent adoption evidence.
+
+[Closeout evidence and retained review observations](evidence/README.md) records the final CI artifact, verified delivery state and normal worktree cleanup.

@@ -1,0 +1,76 @@
+{
+  "revision": "62b514c745336715288598b126d29529c521fa60",
+  "runtime": "v22.23.5",
+  "platform": "linux",
+  "lockSha256": "10b2417b3095c969fd17f84b3e841e5078449826f42a6c4f7b43ed509d68f637",
+  "packages": {
+    "@propio-ai/agent-core": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/@propio-ai/agent-core/-/agent-core-2.0.0.tgz",
+      "integrity": "sha512-SMlotv+yoSa2BRQDQ/I23OOCGLISDjlqs99Zi6m7qr5GW5Vd6n57gIpP31IYOvju0MltPcwM81UCPW4Q8QhTPg=="
+    },
+    "@propio-ai/context": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/@propio-ai/context/-/context-2.0.0.tgz",
+      "integrity": "sha512-2Sgbq+zPbmTyO5RHXP6B1cEo699rFrxlL0iti6JQ8j37jAd39VXR/BSAO42KEjm32b+usj+BtiLDTZaoSTR/Vw=="
+    },
+    "@propio-ai/mcp": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/@propio-ai/mcp/-/mcp-2.0.0.tgz",
+      "integrity": "sha512-nAdfFQLX43pH/4mlxDR0Xa2ir3z3KVqe3V9saZWwZIplmfKoWVNe8Lh7Iiyl02M/+UeJGOiDNpmS65BeHiil1w=="
+    },
+    "@propio-ai/tools": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/@propio-ai/tools/-/tools-2.0.0.tgz",
+      "integrity": "sha512-tSzYIec6u64TUhKEpa9fkPWEKByE9uXPN/HepeaMlQrxcBRwfoaomd9WlyLda3OsM/DFis7okrZiFvBuh2LI5g=="
+    },
+    "@propio-ai/policy": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/@propio-ai/policy/-/policy-2.0.0.tgz",
+      "integrity": "sha512-x/4Q0XJ6zjvkcEVzvfqGpZKVt36wQhQBWkkwDrHs91hdHxxW+hu4omR7F7oNqPqfOYEsSJXQEJ3uJ4cPUgkpcg=="
+    },
+    "@propio-ai/trace": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/@propio-ai/trace/-/trace-2.0.0.tgz",
+      "integrity": "sha512-A61IcZEC8fVDlKgaqxwQg+1I2CB2wyvPbjqP4Hg74w74Xu4UhLVIcU1TQ3SK10ds+qgPRd6goga2A0Ol0avkWQ=="
+    },
+    "@propio-ai/providers": {
+      "version": "0.9.0",
+      "resolved": "https://registry.npmjs.org/@propio-ai/providers/-/providers-0.9.0.tgz",
+      "integrity": "sha512-2GiNkgh1tZKOtnrsSSooFVU49iu7Mj7Yn8q97MQ4/r1kiy/xrBXipZMunKBKny7dlNEy3yMcZ9EqFueHaV74Ig=="
+    }
+  },
+  "checks": [
+    {
+      "command": [
+        "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "scripts/check-boundaries.mjs"
+      ],
+      "code": 0,
+      "signal": null,
+      "log": "boundaries.log"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "--test",
+        "test/browser.test.mjs",
+        "test/isolation.test.mjs",
+        "test/mcp-oauth.test.mjs",
+        "test/measurements.test.mjs",
+        "test/persistence.test.mjs",
+        "test/registry.test.mjs",
+        "test/remote-tools.test.mjs",
+        "test/replay.test.mjs"
+      ],
+      "code": 0,
+      "signal": null,
+      "log": "application.log"
+    }
+  ],
+  "passed": true,
+  "maturity": {
+    "skills": "Phase 14 unchanged; not exercised",
+    "localTools": "Phase 14 unchanged; not exercised"
+  }
+}

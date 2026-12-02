@@ -1,0 +1,16 @@
+{
+  "profile": "mixed",
+  "post_merge_builds": {
+    "propio-server": {
+      "attempt": 1,
+      "conclusion": "success",
+      "databaseId": 46990586963,
+      "event": "workflow_dispatch",
+      "headBranch": "main",
+      "headSha": "62b514c745336715288598b126d29529c521fa60",
+      "status": "completed",
+      "url": "https://github.com/esack7/propio-server/actions/runs/46990586963",
+      "workflow": "ci.yml"
+    }
+  }
+}

@@ -1,0 +1,267 @@
+TAP version 13
+# (node:2944) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Chromium retries a transient initial state read before attaching
+ok 1 - Chromium retries a transient initial state read before attaching
+  ---
+  duration_ms: 2338.980921
+  type: 'test'
+  ...
+# Subtest: Chromium reattaches the last page during approval and active execution with stable diagnostics
+ok 2 - Chromium reattaches the last page during approval and active execution with stable diagnostics
+  ---
+  duration_ms: 1362.770207
+  type: 'test'
+  ...
+# Subtest: Chromium recovers from a transient drop, expired cursor, duplicate and gap
+ok 3 - Chromium recovers from a transient drop, expired cursor, duplicate and gap
+  ---
+  duration_ms: 2680.340572
+  type: 'test'
+  ...
+# Subtest: Chromium never displays a failed append and identical retry cannot invoke a tool
+ok 4 - Chromium never displays a failed append and identical retry cannot invoke a tool
+  ---
+  duration_ms: 476.348347
+  type: 'test'
+  ...
+# Subtest: Chromium distinguishes a missing usage metric from measured zero
+ok 5 - Chromium distinguishes a missing usage metric from measured zero
+  ---
+  duration_ms: 938.785903
+  type: 'test'
+  ...
+# Subtest: shipped page denies without invocation and then approves exactly one remote call
+ok 6 - shipped page denies without invocation and then approves exactly one remote call
+  ---
+  duration_ms: 1941.00882
+  type: 'test'
+  ...
+# Subtest: an open Chromium page reconnects after a transient network loss
+ok 7 - an open Chromium page reconnects after a transient network loss
+  ---
+  duration_ms: 1130.151934
+  type: 'test'
+  ...
+# Subtest: Chromium retries a failed terminal diagnostic read without another event
+ok 8 - Chromium retries a failed terminal diagnostic read without another event
+  ---
+  duration_ms: 1100.488549
+  type: 'test'
+  ...
+# Subtest: slow diagnostics cannot block application of terminal stream records
+ok 9 - slow diagnostics cannot block application of terminal stream records
+  ---
+  duration_ms: 1685.201991
+  type: 'test'
+  ...
+# Subtest: Chromium reconnects an established SSE response while the approval page stays open
+ok 10 - Chromium reconnects an established SSE response while the approval page stays open
+  ---
+  duration_ms: 1183.972693
+  type: 'test'
+  ...
+# (node:3611) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: application scopes isolate identical session, request and command IDs on disk
+ok 11 - application scopes isolate identical session, request and command IDs on disk
+  ---
+  duration_ms: 357.424599
+  type: 'test'
+  ...
+# Subtest: interleaved application sessions keep approvals and histories separate
+ok 12 - interleaved application sessions keep approvals and histories separate
+  ---
+  duration_ms: 290.841989
+  type: 'test'
+  ...
+# (node:3619) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: credential revisions, clear and locks isolate full credential keys
+ok 13 - credential revisions, clear and locks isolate full credential keys
+  ---
+  duration_ms: 27.231854
+  type: 'test'
+  ...
+# Subtest: callbacks are single-use and cancellation immediately releases pending state
+ok 14 - callbacks are single-use and cancellation immediately releases pending state
+  ---
+  duration_ms: 1.000311
+  type: 'test'
+  ...
+# Subtest: browser loopback login, invalid state, cancellation, durable reuse and separate owners
+ok 15 - browser loopback login, invalid state, cancellation, durable reuse and separate owners
+  ---
+  duration_ms: 1308.293058
+  type: 'test'
+  ...
+# (node:3681) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: growing diagnostics never loads history inside measurement writes; restart preserves zero usage
+ok 16 - growing diagnostics never loads history inside measurement writes; restart preserves zero usage
+  ---
+  duration_ms: 40.22806
+  type: 'test'
+  ...
+# (node:3688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: crash before result checkpoint restores exactly one result
+ok 17 - crash before result checkpoint restores exactly one result
+  ---
+  duration_ms: 161.386238
+  type: 'test'
+  ...
+# Subtest: crash after result checkpoint restores exactly one result
+ok 18 - crash after result checkpoint restores exactly one result
+  ---
+  duration_ms: 193.168508
+  type: 'test'
+  ...
+# Subtest: append rollback fences only its session; receipts and owner scopes isolate
+ok 19 - append rollback fences only its session; receipts and owner scopes isolate
+  ---
+  duration_ms: 46.910778
+  type: 'test'
+  ...
+# Subtest: writer lock refuses a competing process and releases on close
+ok 20 - writer lock refuses a competing process and releases on close
+  ---
+  duration_ms: 154.746917
+  type: 'test'
+  ...
+# Subtest: HTTP server crash before result checkpoint
+ok 21 - HTTP server crash before result checkpoint
+  ---
+  duration_ms: 1414.687288
+  type: 'test'
+  ...
+# Subtest: HTTP server crash after result checkpoint
+ok 22 - HTTP server crash after result checkpoint
+  ---
+  duration_ms: 1741.75207
+  type: 'test'
+  ...
+# Subtest: synchronous command rejection has a stable definite receipt
+ok 23 - synchronous command rejection has a stable definite receipt
+  ---
+  duration_ms: 224.263217
+  type: 'test'
+  ...
+# Subtest: refused server never opens application database; process exit releases writer
+ok 24 - refused server never opens application database; process exit releases writer
+  ---
+  duration_ms: 888.60975
+  type: 'test'
+  ...
+# Subtest: HTTP append fault with a durable call fences commands and closes committed-only stream
+ok 25 - HTTP append fault with a durable call fences commands and closes committed-only stream
+  ---
+  duration_ms: 340.644459
+  type: 'test'
+  ...
+# (node:3800) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Public imports, registry production closure and browser module graph verified
+# Subtest: public imports, production closure and browser module graph
+ok 26 - public imports, production closure and browser module graph
+  ---
+  duration_ms: 63.080629
+  type: 'test'
+  ...
+# Subtest: application opens, writes, closes and reopens an on-disk DatabaseSync database
+ok 27 - application opens, writes, closes and reopens an on-disk DatabaseSync database
+  ---
+  duration_ms: 616.992146
+  type: 'test'
+  ...
+# Subtest: operator configuration rejects local tools and memory databases
+ok 28 - operator configuration rejects local tools and memory databases
+  ---
+  duration_ms: 0.6031
+  type: 'test'
+  ...
+# (node:3835) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shipped server denies without invocation and returns one approved remote result to Ollama
+ok 29 - shipped server denies without invocation and returns one approved remote result to Ollama
+  ---
+  duration_ms: 339.34742
+  type: 'test'
+  ...
+# (node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict cursor grammar distinguishes malformed positions
+ok 30 - strict cursor grammar distinguishes malformed positions
+  ---
+  duration_ms: 0.832257
+  type: 'test'
+  ...
+# Subtest: measured pages obey row and UTF-8 byte budgets across three pages
+ok 31 - measured pages obey row and UTF-8 byte budgets across three pages
+  ---
+  duration_ms: 1.638254
+  type: 'test'
+  ...
+# Subtest: committed replay hands off in sequence; stalled subscriber is bounded
+ok 32 - committed replay hands off in sequence; stalled subscriber is bounded
+  ---
+  duration_ms: 8.300945
+  type: 'test'
+  ...
+# Subtest: append fault and oversized record never notify readers or persist payload
+ok 33 - append fault and oversized record never notify readers or persist payload
+  ---
+  duration_ms: 1.345792
+  type: 'test'
+  ...
+# Subtest: HTTP cursor responses and idle expiry preserve pending approval
+ok 34 - HTTP cursor responses and idle expiry preserve pending approval
+  ---
+  duration_ms: 531.895854
+  type: 'test'
+  ...
+# Subtest: unread HTTP socket is disconnected while healthy readers finish turns in two sessions
+ok 35 - unread HTTP socket is disconnected while healthy readers finish turns in two sessions
+  ---
+  duration_ms: 1149.488893
+  type: 'test'
+  ...
+# Subtest: state lists have independent progress and reject an oversized entry
+ok 36 - state lists have independent progress and reject an oversized entry
+  ---
+  duration_ms: 81.514048
+  type: 'test'
+  ...
+# Subtest: post-commit observer errors do not fence a session or skip another observer
+ok 37 - post-commit observer errors do not fence a session or skip another observer
+  ---
+  duration_ms: 0.817575
+  type: 'test'
+  ...
+# Subtest: a reduced replay budget explicitly rejects stored records without fencing
+ok 38 - a reduced replay budget explicitly rejects stored records without fencing
+  ---
+  duration_ms: 0.905387
+  type: 'test'
+  ...
+# Subtest: HTTP guide and question answers correlate once with explicit unresolved state
+ok 39 - HTTP guide and question answers correlate once with explicit unresolved state
+  ---
+  duration_ms: 139.415266
+  type: 'test'
+  ...
+# Subtest: pending request pages use indexed lifecycle keys and respect the original watermark
+ok 40 - pending request pages use indexed lifecycle keys and respect the original watermark
+  ---
+  duration_ms: 1.47666
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27191.962652

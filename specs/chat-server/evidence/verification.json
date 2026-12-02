@@ -1,0 +1,344 @@
+{
+  "spec": "chat-server",
+  "verified": true,
+  "verified_slices": [
+    "registry-app",
+    "durable-sessions",
+    "http-replay",
+    "remote-approvals",
+    "mcp-oauth",
+    "web-chat",
+    "consumer-evidence"
+  ],
+  "eligible_predecessors": [
+    "registry-app",
+    "durable-sessions",
+    "http-replay",
+    "remote-approvals",
+    "mcp-oauth",
+    "web-chat",
+    "consumer-evidence"
+  ],
+  "total_slices": 7,
+  "waiting": {},
+  "issues": {},
+  "acceptance_gaps": [],
+  "evidence": {
+    "registry-app": {
+      "merge": {
+        "head": "0e583611cacafd38104ce45b53ad5e67cc040470",
+        "base": "main",
+        "commit": "649fdf16ebeae9ae9d869ba1413e4646946f4762",
+        "method": "pull_request",
+        "pr": 2
+      },
+      "criteria": {
+        "registry": {
+          "commit": "0e583611cacafd38104ce45b53ad5e67cc040470",
+          "criterion": "From the server checkout alone, a locked install builds and starts the app on its minimum supported Node version. Each direct import is declared and uses a public export. The production closure excludes the Propio CLI, skills and local tools. The browser consumes HTTP JSON and SSE with zero Propio runtime imports.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:registry"
+            ]
+          ],
+          "check": "Passed: npm run test:registry"
+        }
+      },
+      "packages": []
+    },
+    "durable-sessions": {
+      "merge": {
+        "head": "ea515c3249da53a37295ff00939f514a95d65ca4",
+        "base": "main",
+        "commit": "6e01e83afaf6ed89913fa9bfbec340981c3a14e3",
+        "method": "pull_request",
+        "pr": 3
+      },
+      "criteria": {
+        "persistence": {
+          "commit": "ea515c3249da53a37295ff00939f514a95d65ca4",
+          "criterion": "After restart, the server restores committed history, session policy and trace/usage data and continues the event sequence. Each interrupted tool call has one correlated result in restored context, carrying either the committed result or an explicit unknown outcome. Neither case repeats the call. CI inspects the next request from the published Ollama adapter. A second writer is refused.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:persistence"
+            ]
+          ],
+          "check": "Passed: npm run test:persistence"
+        },
+        "isolation": {
+          "commit": "ea515c3249da53a37295ff00939f514a95d65ca4",
+          "criterion": "Two interleaved sessions retain their own history, approvals and trace data. Addressing the wrong session rejects the answer. Injected stores, credentials and connection ownership pass a two-owner isolation test with the same logical IDs.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:isolation"
+            ]
+          ],
+          "check": "Passed: npm run test:isolation"
+        }
+      },
+      "packages": []
+    },
+    "http-replay": {
+      "merge": {
+        "head": "5fb2cab38f17ec9a99f3ea28c7b75350f3d20877",
+        "base": "main",
+        "commit": "a053e48e8e680f7ea45545b5468f32b3115f7406",
+        "method": "pull_request",
+        "pr": 4
+      },
+      "criteria": {
+        "commands": {
+          "commit": "5fb2cab38f17ec9a99f3ea28c7b75350f3d20877",
+          "criterion": "A client creates or reopens a session, submits text, guides or interrupts a turn, and answers a pending request through the typed JSON protocol. Invalid input, busy turns and stale answers yield explicit results. Retrying a command cannot start a second turn or tool call.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:commands"
+            ]
+          ],
+          "check": "Passed: npm run test:commands"
+        },
+        "stream": {
+          "commit": "5fb2cab38f17ec9a99f3ea28c7b75350f3d20877",
+          "criterion": "Replay and live SSE serve only committed records after a validated session cursor. An append fault fences the session and closes its streams. The failed record never reaches the browser and an identical retry causes no additional invocation. The browser applies each sequence once across the replay/live handoff. Malformed, future and expired cursors have distinct documented recovery behavior.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:stream"
+            ]
+          ],
+          "check": "Passed: npm run test:stream"
+        },
+        "bounds": {
+          "commit": "5fb2cab38f17ec9a99f3ea28c7b75350f3d20877",
+          "criterion": "Indexed replay reads enforce row and encoded-byte limits before loading event payloads. Subscriber buffers stay bounded. A stalled reader cannot stall a turn or a second session. Idle expiry releases session resources while a running turn or pending approval remains reachable.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:bounds"
+            ]
+          ],
+          "check": "Passed: npm run test:bounds"
+        }
+      },
+      "packages": []
+    },
+    "remote-approvals": {
+      "merge": {
+        "head": "d1095be14abd6785331c6675caf973460eba848b",
+        "base": "main",
+        "commit": "a8da67b39e3c9a407468a7895753cc440475df25",
+        "method": "pull_request",
+        "pr": 5
+      },
+      "criteria": {
+        "remote-tools": {
+          "commit": "d1095be14abd6785331c6675caf973460eba848b",
+          "criterion": "The actual server uses the published MCP manager with an operator-configured HTTP endpoint and the public policy/tool path. Denial invokes nothing. An approved request executes once and returns its result to the model.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:remote-tools"
+            ]
+          ],
+          "check": "Passed: npm run test:remote-tools"
+        },
+        "isolation": {
+          "commit": "d1095be14abd6785331c6675caf973460eba848b",
+          "criterion": "Two interleaved sessions retain their own history, approvals and trace data. Addressing the wrong session rejects the answer. Injected stores, credentials and connection ownership pass a two-owner isolation test with the same logical IDs.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:isolation"
+            ]
+          ],
+          "check": "Passed: npm run test:isolation"
+        },
+        "persistence": {
+          "commit": "d1095be14abd6785331c6675caf973460eba848b",
+          "criterion": "After restart, the server restores committed history, session policy and trace/usage data and continues the event sequence. Each interrupted tool call has one correlated result in restored context, carrying either the committed result or an explicit unknown outcome. Neither case repeats the call. CI inspects the next request from the published Ollama adapter. A second writer is refused.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:persistence"
+            ]
+          ],
+          "check": "Passed: npm run test:persistence"
+        }
+      },
+      "packages": []
+    },
+    "mcp-oauth": {
+      "merge": {
+        "head": "94670c462035bffa500f43dc0e8102a7f7ac527a",
+        "base": "main",
+        "commit": "e9f6fc614cdfa9d49e7bd02d2b80afe45072091a",
+        "method": "pull_request",
+        "pr": 6
+      },
+      "criteria": {
+        "mcp-oauth": {
+          "commit": "94670c462035bffa500f43dc0e8102a7f7ac527a",
+          "criterion": "A browser authorizes a protected MCP endpoint through a loopback callback. A fresh connection after server restart reuses the saved grant without another login. A second owner addressing the same server and resource must authorize independently.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:mcp-oauth"
+            ]
+          ],
+          "check": "Passed: npm run test:mcp-oauth"
+        },
+        "isolation": {
+          "commit": "94670c462035bffa500f43dc0e8102a7f7ac527a",
+          "criterion": "Two interleaved sessions retain their own history, approvals and trace data. Addressing the wrong session rejects the answer. Injected stores, credentials and connection ownership pass a two-owner isolation test with the same logical IDs.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:isolation"
+            ]
+          ],
+          "check": "Passed: npm run test:isolation"
+        }
+      },
+      "packages": []
+    },
+    "web-chat": {
+      "merge": {
+        "head": "b52f163316d033bf2a920433dca1ebe82e44c979",
+        "base": "main",
+        "commit": "8bda3d47548e62beb728581587920e09b4ae7620",
+        "method": "pull_request",
+        "pr": 7
+      },
+      "criteria": {
+        "browser": {
+          "commit": "b52f163316d033bf2a920433dca1ebe82e44c979",
+          "criterion": "In Chromium, close the last chat page during an active turn and reopen the same session. The page reconstructs the transcript and live state, including a pending approval. Resolving it delivers one tool result and one final answer. Also exercise a transient stream drop with the page open.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:browser"
+            ]
+          ],
+          "check": "Passed: npm run test:browser"
+        },
+        "views": {
+          "commit": "b52f163316d033bf2a920433dca1ebe82e44c979",
+          "criterion": "The browser displays the transcript, tool and approval status, scoped trace detail and usage. Reopening restores the same totals and trace relationships. Missing usage is distinguishable from zero. Private credentials never appear in served data.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:views"
+            ]
+          ],
+          "check": "Passed: npm run test:views"
+        },
+        "stream": {
+          "commit": "b52f163316d033bf2a920433dca1ebe82e44c979",
+          "criterion": "Replay and live SSE serve only committed records after a validated session cursor. An append fault fences the session and closes its streams. The failed record never reaches the browser and an identical retry causes no additional invocation. The browser applies each sequence once across the replay/live handoff. Malformed, future and expired cursors have distinct documented recovery behavior.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:stream"
+            ]
+          ],
+          "check": "Passed: npm run test:stream"
+        }
+      },
+      "packages": []
+    },
+    "consumer-evidence": {
+      "merge": {
+        "head": "48dfe36935b793a841cd27ce9c88cb4a01ede3a4",
+        "base": "main",
+        "commit": "62b514c745336715288598b126d29529c521fa60",
+        "method": "pull_request",
+        "pr": 8
+      },
+      "criteria": {
+        "adoption": {
+          "commit": "48dfe36935b793a841cd27ce9c88cb4a01ede3a4",
+          "criterion": "Standalone CI exercises the shipped application with the published Ollama adapter, a deterministic loopback model endpoint and real remote MCP transport. Record the server commit, locked versions and behavioral evidence for each primitive actually used. Skills and local tools retain their Phase 14 maturity.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:adoption"
+            ]
+          ],
+          "check": "Passed: npm run test:adoption"
+        },
+        "registry": {
+          "commit": "48dfe36935b793a841cd27ce9c88cb4a01ede3a4",
+          "criterion": "From the server checkout alone, a locked install builds and starts the app on its minimum supported Node version. Each direct import is declared and uses a public export. The production closure excludes the Propio CLI, skills and local tools. The browser consumes HTTP JSON and SSE with zero Propio runtime imports.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:registry"
+            ]
+          ],
+          "check": "Passed: npm run test:registry"
+        }
+      },
+      "packages": []
+    }
+  },
+  "criteria": {
+    "registry": [
+      "registry-app",
+      "consumer-evidence"
+    ],
+    "commands": [
+      "http-replay"
+    ],
+    "isolation": [
+      "durable-sessions",
+      "remote-approvals",
+      "mcp-oauth"
+    ],
+    "persistence": [
+      "durable-sessions",
+      "remote-approvals"
+    ],
+    "stream": [
+      "http-replay",
+      "web-chat"
+    ],
+    "bounds": [
+      "http-replay"
+    ],
+    "remote-tools": [
+      "remote-approvals"
+    ],
+    "mcp-oauth": [
+      "mcp-oauth"
+    ],
+    "browser": [
+      "web-chat"
+    ],
+    "views": [
+      "web-chat"
+    ],
+    "adoption": [
+      "consumer-evidence"
+    ]
+  }
+}

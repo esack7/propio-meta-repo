@@ -23,11 +23,24 @@
       "criteria": [
         "registry"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Verify public imports, the production closure and on-disk DatabaseSync operations on the minimum Node runtime.",
+      "status": "verified",
+      "branch": "codex/chat-server-registry-app",
+      "pr": 2,
+      "evidence": {
+        "registry": {
+          "commit": "0e583611cacafd38104ce45b53ad5e67cc040470",
+          "criterion": "From the server checkout alone, a locked install builds and starts the app on its minimum supported Node version. Each direct import is declared and uses a public export. The production closure excludes the Propio CLI, skills and local tools. The browser consumes HTTP JSON and SSE with zero Propio runtime imports.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:registry"
+            ]
+          ],
+          "check": "Passed: npm run test:registry"
+        }
+      },
+      "note": "Local checks passed. claude approved: **Approve: registry-app (0e58361 against base 8a3c0ce).** This change meets the `registry` criterion. The remaining findings below are small and don't block merge.\n\n**Why it's ready**\n\n- **Locked install, build and start on the minimum Node version.** Nothing is downloaded from source any more: `scripts/setup.mjs`, the curl/tar step and the `.cache` build are gone. `package.json` pins agent-core, context, mcp, policy, tools and trace at 2.0.0 and providers at 0.9.0 as exact `dependencies`. `package-lock.json` is committed, every entry resolves from registry.npmjs.org, and Playwright is marked dev-only. CI pins `node-version: 22.23.5`, matching `engines >=22.23.5`. It runs `npm ci`, the build, `npm test` and `test:registry`. It then runs `npm prune --omit=dev` and repeats the build and `test:registry`, which proves the app runs from the production install alone. `test/registry.test.mjs` starts the real `src/server.mjs` as a separate process with `PROPIO_CONFIG` and gets a 200 from the served page.\n- **Declared, public imports.** `scripts/check-boundaries.mjs` scans every `src/**/*.mjs` import. It requires each non-builtin package to appear in `dependencies`, and it calls `import.meta.resolve`, which fails on any subpath the package doesn't export. The server's imports moved from `@propio-ai/agent/<sub>` to the individual package roots.\n- **Production closure excludes the CLI, skills and local tools.** The same script fails on any non-dev lockfile entry that matches the CLI, skills or local-tools packages. In the shipped code, `src/echo.mjs` (the stdio child) is deleted, and `validateConfig` rejects any MCP entry with `command`/`args` or a transport other than `streamable-http`; a test covers this. I confirmed that `transport: \"streamable-http\"` matches the published `@propio-ai/mcp` types.\n- **Browser has no Propio runtime imports.** The script starts at `src/page.html` and follows every script/import reference. It requires each one to be relative and fails on any `@propio-ai/` text. The page uses only `fetch` and `EventSource`.\n- **Built-in SQLite on disk.** `src/database.mjs` opens `node:sqlite` `DatabaseSync` and writes and checks a schema row; `:memory:` is rejected. The registry test starts the app, closes it, reopens the file, starts the app again, then starts and stops the spawned entry point. Finally it confirms that a marker row written between runs survived. It also completes one real turn through the published Ollama adapter against the loopback fixture.\n- **Ollama host setting.** The workaround that hid ambient `OLLAMA_HOST`/`IS_SANDBOX` is removed. That is correct: in providers 0.9.0, `ollama.js` takes `options.host ?? process.env.OLLAMA_HOST`, so a configured host wins, which matches the README claim.\n- **Reported checks:** `npm test` and `npm run test:registry` both exited 0.\n- **Intended files:** all 18 belong to this change.\n\n**Non-blocking findings**\n\n1. **Turn and isolation tests no longer exercise the shipped server.** `test/turn.test.mjs` and `test/isolation.test.mjs` now run against `test/fixtures/spike.mjs`. That is a near-copy of the old server with a fake in-process `McpConnectionManager`. They still check the real `page.html` in Chromium, but the shipped server's approval path isn't covered until remote-approvals. The change is disclosed in the README and the renamed test titles. Since the design retires the stdio echo, this is acceptable here, but remote-approvals should move these assertions back onto `src/server.mjs` and delete the copy.\n2. **Node version of the reported runs is unknown.** The slice note asks for verification on Node 22.23.5. The reported runs don't record which Node they used, and I couldn't reach the check logs from this worktree. The pinned CI job is the authoritative proof, so confirm it passes before merging.\n3. **The only database write the app makes is the one-time schema insert.** The marker row is written by the test, not the app. That's enough to set up this slice; real writes through the app arrive with durable-sessions.\n4. **Forbidden-package check is name-based.** It only matches a fixed list of names, so a CLI dependency under a different name would slip through. Consider also rejecting packages with a `bin` field in the production closure.\n5. **Cleanups:**\n   - `src/http.mjs` imports `createServer` but never uses it.\n   - `clientIdentity` is still `'http-spike'`.\n   - `validateConfig` doesn't check `provider.name`.\n   - The import scanner is regex-based and only looks at `.mjs` files under `src/`.\nReady for your review: https://github.com/esack7/propio-server/pull/2",
       "factory_checks": {
         "registry": [
           [
@@ -36,6 +49,14 @@
             "test:registry"
           ]
         ]
+      },
+      "start_order": 1,
+      "merge_evidence": {
+        "head": "0e583611cacafd38104ce45b53ad5e67cc040470",
+        "base": "main",
+        "commit": "649fdf16ebeae9ae9d869ba1413e4646946f4762",
+        "method": "pull_request",
+        "pr": 2
       }
     },
     {
@@ -48,11 +69,36 @@
         "persistence",
         "isolation"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Inject append faults and crash around the result checkpoint. Verify committed history, correlated unknown results, writer exclusion and identical retries.",
+      "status": "verified",
+      "branch": "codex/chat-server-durable-sessions",
+      "pr": 3,
+      "evidence": {
+        "persistence": {
+          "commit": "ea515c3249da53a37295ff00939f514a95d65ca4",
+          "criterion": "After restart, the server restores committed history, session policy and trace/usage data and continues the event sequence. Each interrupted tool call has one correlated result in restored context, carrying either the committed result or an explicit unknown outcome. Neither case repeats the call. CI inspects the next request from the published Ollama adapter. A second writer is refused.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:persistence"
+            ]
+          ],
+          "check": "Passed: npm run test:persistence"
+        },
+        "isolation": {
+          "commit": "ea515c3249da53a37295ff00939f514a95d65ca4",
+          "criterion": "Two interleaved sessions retain their own history, approvals and trace data. Addressing the wrong session rejects the answer. Injected stores, credentials and connection ownership pass a two-owner isolation test with the same logical IDs.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:isolation"
+            ]
+          ],
+          "check": "Passed: npm run test:isolation"
+        }
+      },
+      "note": "Local checks passed. claude approved: **Approve: durable-sessions (ea515c3 against 649fdf1).** All three checks exit 0: `npm test`, `npm run test:persistence` and `npm run test:isolation`. I didn't find any test that was weakened in a way that matters. All eight `intended_files` belong to this change: two source files, a comment-only edit to `src/database.mjs`, a new test fixture, two test suites, `package.json` (it adds the `test:persistence` script) and the README.\n\n## Why it's ready\n**Persistence, checked through the real app across real process restarts.**\n- **Crash windows.** `test/persistence.test.mjs` \"HTTP server crash before/after result checkpoint\" starts the shipped `startServer` in a child process. It uses a real Streamable HTTP MCP fixture that counts calls, and the published Ollama adapter talks to a loopback `/api/chat` fixture.\n  - The `before` hook runs inside the open `BEGIN IMMEDIATE` and sends SIGKILL after the remote call but before COMMIT. The `after` hook sends SIGKILL right after COMMIT.\n  - After each crash the app restarts twice and reopens the session by its URL alone. Each time the test checks:\n    - exactly one tool call and one tool result, correlated by call ID, holding either `committed result` or the unknown-outcome text\n    - the original command returns its recorded receipt unchanged\n    - the event sequence is contiguous with exactly one `session_turn_ended`\n    - earlier traces are still present\n    - the restored state is identical on the second recovery\n    - the session's saved policy survives\n  - A new turn then checks the adapter's next outgoing request: one `tool_calls` entry and one `tool` message with the right content. The remote call count is still 1.\n- **Indeterminate receipt.** A store-level crash test kills the process inside dispatch and confirms the retry returns `indeterminate` without running again.\n- **Writer exclusion.** A separate `.writer` SQLite file holds an exclusive lock, and `startServer` takes it before opening the application database. The test puts a trigger in the database that fires on any insert into the `application` table. It shows a competing server fails with \"Database already has a writer\" without touching that table, and that a new server starts once the holder is killed with SIGKILL.\n- **Append fault (slice note).** A fault is injected on `tool_finished` with a live SSE reader attached and the remote call already done. The session is fenced, its stream closes, and the failed record appears in neither the live stream nor the committed rows (live output equals the durable rows). Retrying the command returns 503 with no new invocation, the call intent is in the checkpoint, and a second session still finishes. After restart, the identical retry causes no further call.\n\n**Isolation.**\n- **Two owners, same IDs.** The same session, command and request IDs are used under two injected owners on one on-disk database. The test shows owner-scoped 404s, a rejected cross-owner answer, separate transcripts, traces and policy, identical results after restart, and that replaying `same-command` returns each owner's own receipt.\n- **Interleaved sessions.** Two sessions run in one process: answering the wrong session's approval is rejected, there is exactly one remote call per session, and neither history leaks into the other.\n\n**Removed test is not a weakening.** The deleted isolation test (with its environment-variable checks) exercised the spike fixture, which hides `OLLAMA_HOST`/`IS_SANDBOX` itself, not the shipped server.\n\n## Non-blocking findings to carry forward\n1. **Isolation is only partly covered here.** The criterion includes credential and connection ownership under two owners, and nothing tests that. The README hands it to the remote-approvals and mcp-oauth slices; their checks must cover it before the criterion is called met.\n2. **`recover()` ignores the saved checkpoint `sequence`.** It doesn't reconcile events committed after the checkpoint, unlike the design. If a result event is committed before the checkpoint and the process dies in between, recovery reports \"unknown\" even though a result was recorded. That's safe (no repeated call), but say so in the docs or reconcile it later.\n3. **Calls that never ran are also marked \"Outcome unknown\".** A call still waiting for approval at crash time has no tool-call record of its own, so it gets the same text. Conservative but imprecise.\n4. **Receipt status and the result checkpoint are saved in separate transactions, not the single one the design describes.** This is acceptable because the command's outcome is decided synchronously when it is accepted.\n5. **The model fixture doesn't itself reject missing or duplicate tool results**, as the design asks. The test assertions cover the same thing.\n6. **Some tests write to the database outside the writer lock while a server is running**, and `openDatabase` sets no `busy_timeout`. This could cause occasional SQLITE_BUSY failures in CI.\n7. **Restored policy is checked by reading the store, not by behaviour after restart.** Usage totals are never asserted directly; only traces are compared.\n8. **`GET /sessions/:id` returns the whole history in one response**, and test imports are scattered through the persistence file. Bounded reads belong to http-replay.\nReady for your review: https://github.com/esack7/propio-server/pull/3",
       "factory_checks": {
         "persistence": [
           [
@@ -68,6 +114,14 @@
             "test:isolation"
           ]
         ]
+      },
+      "start_order": 2,
+      "merge_evidence": {
+        "head": "ea515c3249da53a37295ff00939f514a95d65ca4",
+        "base": "main",
+        "commit": "6e01e83afaf6ed89913fa9bfbec340981c3a14e3",
+        "method": "pull_request",
+        "pr": 3
       }
     },
     {
@@ -81,11 +135,48 @@
         "stream",
         "bounds"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Verify committed-only SSE, measured row and byte limits before materialization, replay handoff, stalled readers and idle expiry.",
+      "status": "verified",
+      "branch": "codex/chat-server-http-replay",
+      "pr": 4,
+      "evidence": {
+        "commands": {
+          "commit": "5fb2cab38f17ec9a99f3ea28c7b75350f3d20877",
+          "criterion": "A client creates or reopens a session, submits text, guides or interrupts a turn, and answers a pending request through the typed JSON protocol. Invalid input, busy turns and stale answers yield explicit results. Retrying a command cannot start a second turn or tool call.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:commands"
+            ]
+          ],
+          "check": "Passed: npm run test:commands"
+        },
+        "stream": {
+          "commit": "5fb2cab38f17ec9a99f3ea28c7b75350f3d20877",
+          "criterion": "Replay and live SSE serve only committed records after a validated session cursor. An append fault fences the session and closes its streams. The failed record never reaches the browser and an identical retry causes no additional invocation. The browser applies each sequence once across the replay/live handoff. Malformed, future and expired cursors have distinct documented recovery behavior.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:stream"
+            ]
+          ],
+          "check": "Passed: npm run test:stream"
+        },
+        "bounds": {
+          "commit": "5fb2cab38f17ec9a99f3ea28c7b75350f3d20877",
+          "criterion": "Indexed replay reads enforce row and encoded-byte limits before loading event payloads. Subscriber buffers stay bounded. A stalled reader cannot stall a turn or a second session. Idle expiry releases session resources while a running turn or pending approval remains reachable.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:bounds"
+            ]
+          ],
+          "check": "Passed: npm run test:bounds"
+        }
+      },
+      "note": "Local checks passed. claude approved: **Approve: http-replay (6e01e83..5fb2cab)**\n\nThis change meets the commands, stream and bounds criteria, and its checks exercise the server-side behavior they describe. All four checks exit 0: `npm test`, `test:commands`, `test:stream` and `test:bounds`. Every file in `intended_files` belongs in the source change.\n\n**Why it is ready**\n\n*Stream: only committed records reach readers.*\n- `log.append` (`src/durable.mjs:40-50`) notifies listeners only after `COMMIT`. A failed append rolls back, fences the store and calls `onFailure`, which stops the runner and ends the client responses.\n- `streamCommitted` (`src/replay.mjs`) never forwards payloads it receives in memory. Each reader keeps only a cursor and pulls pages from committed rows on `setImmediate`. A rolled-back write therefore can't reach SSE, and replay, the boundary event and live delivery come from one ordered source.\n- Evidence:\n  - The unit test injects an append fault and an oversized event; neither notifies readers or persists.\n  - The HTTP append-fault test in `persistence.test.mjs` checks that `tool_finished` is absent from both live SSE and durable rows.\n  - It also checks that the retry gets a 503 with `fixture.calls` still at 1, that another session progresses, and that no call repeats after restart.\n  - A three-page handoff test commits event 7 mid-replay and the healthy reader receives 1..10 in order.\n\n*Cursors.*\n- `cursorValue` accepts only canonical safe-integer strings.\n- The events route returns:\n  - 400 `invalid_cursor` for a malformed cursor\n  - 409 `future_cursor` for a position past the high-water mark\n  - 410 `resync_required` with `highWater` for a cursor outside the replay window\n- `Last-Event-ID` takes precedence over the query. Tests cover all four cases, including a valid header winning over `after=bad`. The README documents how to recover from each.\n\n*Bounds.*\n- `log.page` selects `seq,bytes` with a row `LIMIT` and applies the byte budget before fetching any body by primary key `(scope,id,seq)`.\n- Sizes are measured in UTF-8 at append. Events larger than `pageBytes` go through the recording-failure path. Existing rows are backfilled with their byte lengths.\n- Recovery now uses `json_extract` instead of the whole-suffix `log.after`.\n- The instrumented database proxy counts the rows and bytes actually fetched. The HTTP test asserts that every body read is a `seq=?` point lookup (a suffix query would fail this), at most 2 payload reads per page, page bytes within budget, at least 3 pages and full continuity.\n- A deliberately paused HTTP socket hits the backlog limit and is disconnected. Its measured `writableLength` stays within two pages, and healthy readers on both sessions still receive `session_turn_ended`.\n\n*Idle expiry.*\n- With a fake clock, the idle session's handle closes and the session with a pending approval stays running.\n- The idle session reopens from durable storage with the same transcript, and the pending approval can still be answered afterwards.\n\n*Commands.*\n- Covered over HTTP: create, reopen, submit, interrupt (isolation test), answering an approval, a 400 for invalid input, a busy rejection, a stale answer and a conflicting reuse of a command ID.\n- The persistence suite asserts that retries never trigger another remote invocation.\n\n**Test changes**\n- In the persistence append-fault test, the exact `live == durable` assertion became \"delivered is a prefix of durable and includes `approval_requested`\". This follows from the switch to asynchronous pull-based delivery, where the stream can close before trailing committed rows are pumped. The criterion that matters, that the failed record is never delivered, is still asserted directly.\n- The helper and fixture edits only parse the new `id:` line and let the stalled-reader model fixture accept larger requests. Application limits are unchanged, so nothing was weakened.\n\n**Non-blocking findings to carry forward**\n1. **Browser coverage is deferred.** The browser logic for applying each sequence once (`page.html`: ignore repeats, rebuild on a gap or 409/410) has no test yet; the README defers Chromium coverage to the web-chat slice. That slice must cover the browser half of the stream criterion.\n2. **The state read is thinner than the design.** `GET /sessions/:id` returns `running` but no explicit active turn or list of unresolved requests. A new tab rebuilds them by paging events. The transcript and trace previews reflect the moment of the read, not the `through` high-water mark, and the transcript page is sliced from a full in-memory snapshot.\n3. **Lowering `pageBytes` below a stored event's size stalls readers.** `page()` returns nothing, so SSE closes immediately and the state read never reaches `complete`; the browser's rebuild would loop. Consider an explicit error.\n4. **Listener errors can fence a healthy session.** Listener and `onBuffer` callbacks run synchronously inside `append` after the commit. An exception there would surface as a protocol error and fence the session even though the record committed. Isolate listener errors.\n5. **Coverage gaps worth closing in later slices:**\n   - The replay test's identical-retry check asserts only `accepted`; the single-invocation guarantee is covered by the persistence suite.\n   - `guide` and `answer_question` are not exercised over HTTP.\n6. **Retention is a window, not deletion.** `retentionRows` only sets the 410 window relative to the high-water mark, and durable rows are never deleted. This is documented and consistent with the design.\nReady for your review: https://github.com/esack7/propio-server/pull/4",
       "factory_checks": {
         "commands": [
           [
@@ -108,6 +199,14 @@
             "test:bounds"
           ]
         ]
+      },
+      "start_order": 3,
+      "merge_evidence": {
+        "head": "5fb2cab38f17ec9a99f3ea28c7b75350f3d20877",
+        "base": "main",
+        "commit": "a053e48e8e680f7ea45545b5468f32b3115f7406",
+        "method": "pull_request",
+        "pr": 4
       }
     },
     {
@@ -121,11 +220,48 @@
         "isolation",
         "persistence"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Use the published Ollama adapter and remote MCP fixture. Inspect outgoing recovered history after both crash windows and count external calls.",
+      "status": "verified",
+      "branch": "codex/chat-server-remote-approvals",
+      "pr": 5,
+      "evidence": {
+        "remote-tools": {
+          "commit": "d1095be14abd6785331c6675caf973460eba848b",
+          "criterion": "The actual server uses the published MCP manager with an operator-configured HTTP endpoint and the public policy/tool path. Denial invokes nothing. An approved request executes once and returns its result to the model.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:remote-tools"
+            ]
+          ],
+          "check": "Passed: npm run test:remote-tools"
+        },
+        "isolation": {
+          "commit": "d1095be14abd6785331c6675caf973460eba848b",
+          "criterion": "Two interleaved sessions retain their own history, approvals and trace data. Addressing the wrong session rejects the answer. Injected stores, credentials and connection ownership pass a two-owner isolation test with the same logical IDs.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:isolation"
+            ]
+          ],
+          "check": "Passed: npm run test:isolation"
+        },
+        "persistence": {
+          "commit": "d1095be14abd6785331c6675caf973460eba848b",
+          "criterion": "After restart, the server restores committed history, session policy and trace/usage data and continues the event sequence. Each interrupted tool call has one correlated result in restored context, carrying either the committed result or an explicit unknown outcome. Neither case repeats the call. CI inspects the next request from the published Ollama adapter. A second writer is refused.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:persistence"
+            ]
+          ],
+          "check": "Passed: npm run test:persistence"
+        }
+      },
+      "note": "Local checks passed. claude approved: **Approve.** This slice connects the running server to the published remote tool path, and each of the three criteria is backed by a check against the real application. All four checks passed (exit 0): `npm test`, `test:remote-tools`, `test:isolation` and `test:persistence`. No test was weakened; the diff only adds assertions.\n\n**remote-tools.** The server creates a `McpConnectionManager` from operator-configured Streamable HTTP servers for each session handle. It registers each remote tool through `ToolRegistry`/`createExecutableTool`, passing the abort signal through to `executeToolWithStatus`. Every tool call goes through `PolicyEngine.evaluate`/`answer`, which now receives `sessionId`, `toolCallId` and the abort signal, and the decision records the policy's own `actor` instead of a hard-coded `'user'` (`src/server.mjs:36-53`). The new `test/remote-tools.test.mjs` starts the real server against the counting MCP fixture and the published Ollama adapter:\n- After a denial the remote call counter stays at 0, and the model receives a \"denied\" tool result.\n- After `allow_once` the counter is exactly 1. The model receives `committed result`, and the fixture builds its final reply from that tool result, so the result provably reached the model.\n- An identical retry of the approval returns the recorded receipt.\n- The new history validator reports no errors.\n\n**isolation.**\n- **Two owners, same IDs:** two owners use the same session, command and request IDs against one on-disk database. Through the new `createStore`/`createMcpConnection` injection points, the test confirms that every store, manager and OAuth option receives the server-selected owner. The `owner: 'must-be-overridden'` value the caller injects is replaced by the server's choice.\n- **Credentials:** the shared credential store keeps each owner's grant separately, and served state never contains `private`.\n- **Wrong session:** answering one session's request through another session is rejected, as before.\n- **Interleaved sessions:** two sessions keep separate histories, and the remote call counter is 2. Session A is now closed with DELETE before B's approved call runs, which shows that per-handle managers don't share transports.\n\n**persistence.** For both crash windows (killed before and after the result checkpoint), the child-process HTTP test now gives the fixture the expected recovered content. The Ollama fixture rejects any recovered request with missing, duplicate or incorrect tool results. Across two restarts the test confirms:\n- exactly one correlated call/result pair holds the committed content or the \"Outcome unknown\" text;\n- resubmitting the original command returns the same receipt;\n- event numbering continues without gaps, and traces and policy survive;\n- the published adapter's next request carries exactly one tool call and one tool response;\n- the remote call count stays at 1 in total.\n\nRefusal of a second writer is still covered by the existing competing-process test.\n\n**Files.** All seven `intended_files` belong to this change: the server wiring, the new test script, the fixture's history validation and recording, the three test files, and the README updates.\n\n**Non-blocking findings:**\n1. **Credential isolation stops at the injection boundary.** The published manager sends the stored bearer token on initialize and `tools/list`, but the fixture doesn't record `Authorization` headers. Recording them and asserting `Bearer ALPHA-private` vs `Bearer BRAVO-private` would prove isolation end to end (natural for the mcp-oauth slice).\n2. **Closing a session is only weakly tested.** Session A is deleted after its turn ends and before B is approved. That doesn't show a close leaving another session's *in-flight* call intact; a barrier on the fixture's `tools/call` would.\n3. **One assertion is always true.** `assert.equal(managers.has(manager), false)` in `test/isolation.test.mjs` checks an object that was just created.\n4. **No cleanup when an approval request is cancelled.** If `approvalChannel.request` rejects (interrupt or abort), `policy.abandon(requestId)` isn't called, so the engine keeps a stale pending entry until the handle closes.\n5. **The history validator only counts.** The fixture compares the number of calls and results; matching by ID is checked separately through the transcript assertions.\n6. **Restored policy isn't used yet.** The turn after restart makes no tool call, so the restored `allow_always` policy is never applied to a call. `tasks.md` already assigns this to final verification.\n7. **Production has no OAuth path yet.** OAuth options exist only when injected; production wiring belongs to the mcp-oauth slice.\n8. **README line wrapping.** Two edited paragraphs in `README.md` have uneven line wraps.\nReady for your review: https://github.com/esack7/propio-server/pull/5",
       "factory_checks": {
         "remote-tools": [
           [
@@ -148,6 +284,14 @@
             "test:persistence"
           ]
         ]
+      },
+      "start_order": 4,
+      "merge_evidence": {
+        "head": "d1095be14abd6785331c6675caf973460eba848b",
+        "base": "main",
+        "commit": "a8da67b39e3c9a407468a7895753cc440475df25",
+        "method": "pull_request",
+        "pr": 5
       }
     },
     {
@@ -160,11 +304,36 @@
         "mcp-oauth",
         "isolation"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Drive a loopback callback with local OAuth and MCP servers. Prove durable grant reuse, state validation, cancellation and owner isolation.",
+      "status": "verified",
+      "branch": "codex/chat-server-mcp-oauth",
+      "pr": 6,
+      "evidence": {
+        "mcp-oauth": {
+          "commit": "94670c462035bffa500f43dc0e8102a7f7ac527a",
+          "criterion": "A browser authorizes a protected MCP endpoint through a loopback callback. A fresh connection after server restart reuses the saved grant without another login. A second owner addressing the same server and resource must authorize independently.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:mcp-oauth"
+            ]
+          ],
+          "check": "Passed: npm run test:mcp-oauth"
+        },
+        "isolation": {
+          "commit": "94670c462035bffa500f43dc0e8102a7f7ac527a",
+          "criterion": "Two interleaved sessions retain their own history, approvals and trace data. Addressing the wrong session rejects the answer. Injected stores, credentials and connection ownership pass a two-owner isolation test with the same logical IDs.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:isolation"
+            ]
+          ],
+          "check": "Passed: npm run test:isolation"
+        }
+      },
+      "note": "Local checks passed. claude approved: I recommend approving. The change meets the mcp-oauth criterion and keeps the isolation criterion passing. All three checks exited 0: `npm test`, `npm run test:mcp-oauth` and `npm run test:isolation`. No existing tests were weakened: the only test file in the diff is the new `test/mcp-oauth.test.mjs`, and `test/isolation.test.mjs` is unchanged. That isolation test still asserts that injected OAuth options get the server-selected owner and the shared store.\n\n**What the change does**\n- **Credential storage** (`src/oauth.mjs`): `credentialStore` implements the published McpCredentialStore contract. Records live in SQLite, keyed by the full owner, server name and resource.\n  - Compare-and-set is a single statement. A record that doesn't exist yet only accepts revision 0, and an existing record only updates when its revision matches. `clear` increments the revision.\n  - `withLock` queues callers per key and supports aborting.\n  - The database file is set to mode 0600.\n- **Browser sign-in flow** (`loopbackOAuth`): this implements McpOAuthInteraction with the redirect pointing at `<app url>/oauth/callback`.\n  - A callback is accepted only for a pending, non-aborted request with the same state.\n  - A matched callback can't be used again, because the handler is cleared once it has been matched.\n  - Cancelling clears the pending state and URL immediately.\n  - Each sign-in uses its own McpConnectionManager, which is closed afterwards. The published SDK adds its own protection: in `node_modules/@propio-ai/mcp/dist/oauth.js:201` it re-checks `signal.aborted` and `callback.state !== state`, and before committing tokens it checks the abort signal again. So a cancelled or mismatched sign-in can't save credentials.\n- **Routes** (`src/server.mjs`): new routes are `/mcp` (sign-in page), `/mcp/servers`, `POST /mcp/:name/login`, `GET` and `DELETE /oauth/requests/:id`, and `GET /oauth/callback`.\n  - They sit behind the existing Host and Origin checks.\n  - The callback rejects repeated `state` or `code` parameters and any `error` parameter.\n  - Tokens are exchanged and stored on the server only. The status route returns just the status and the authorization URL.\n  - Every session's MCP manager now gets OAuth options with `owner` taken from the server-selected scope, so the injected-owner override that isolation depends on is kept.\n  - Shutdown cancels pending sign-ins.\n\n**How the checks cover the mcp-oauth criterion**\n- **Browser authorization through the loopback callback:** Chromium opens the authorization link. A local authorization server checks the PKCE S256 challenge and the redirect_uri, then redirects to the app's loopback callback. A protected MCP proxy returns 401 without a valid bearer token, and after sign-in the approved protected tool call reaches the counting fixture.\n- **Reuse after restart:** after `app.close()` and a restart with the same owner, a fresh session calls the protected tool. `count` (the number of authorizations) stays at 1 while the remote call count rises to 2.\n- **Independent second owner:** owner-b uses the same database, server name and resource. Its process can't see owner-a's request ID (404), and all stored credential rows belong to owner-a until owner-b signs in itself, which raises `count` to 2.\n- **State validation and cancellation:**\n  - A wrong state returns 400.\n  - After a DELETE, the cancelled request ends `failed` and its stale state is rejected.\n  - Replaying a callback that already completed is rejected.\n  - Since the authorization count is exactly 1 after the real sign-in, neither the cancelled flow nor the wrong-state attempt produced a grant.\n  - The unit tests also cover single-use callbacks, immediate release on cancellation, and that every sign-in manager is closed.\n- **Redaction:** the test asserts that `private-token` never appears in session reads.\n- **Store contract:** a unit test covers compare-and-set rejecting stale revisions, isolation by owner and by resource, lock ordering, `clear` incrementing the revision, and the 0600 file mode.\n\n**Intended files:** all six belong in this change: the README operator documentation, the `test:mcp-oauth` script, the new module and its test, the page link and the server wiring.\n\n**Non-blocking findings for follow-up (web-chat or final verification)**\n1. Chromium drives only the authorization page and the redirect. Starting and cancelling sign-in go through `fetch`, so the inline UI on `/mcp` (Sign in, Open authorization, Cancel) isn't exercised in a browser. Add Chromium coverage of that page in web-chat.\n2. Pending sign-ins never expire, and new sign-ins are refused once 32 are pending. Someone who abandons the `/mcp` tab loses the request ID, since nothing lists pending requests. After 32 abandoned sign-ins, sign-in fails until restart. Consider a timeout or a listing and cancel route.\n3. The 0600 mode is applied only to the main database file, and only after it is opened. SQLite's temporary rollback journal and a database directory that already existed keep the default umask permissions. The README's \"protected with mode 0600\" wording slightly overstates this.\n4. A sign-in that ends `failed` drops the error reason, and the callback says \"Authorization received\" before the token exchange finishes. Showing the failure reason on `/mcp` would help operators.\n5. `request.done` closes the manager inside `finally`. If `manager.close()` rejects, `oauthFlow.close()` rejects during shutdown and skips the rest of the shutdown work.\n6. Sessions created for a protected server before anyone signs in aren't covered by a test here. The README tells users to open a fresh session after sign-in, which matches the behaviour that is tested.\nReady for your review: https://github.com/esack7/propio-server/pull/6",
       "factory_checks": {
         "mcp-oauth": [
           [
@@ -180,6 +349,14 @@
             "test:isolation"
           ]
         ]
+      },
+      "start_order": 5,
+      "merge_evidence": {
+        "head": "94670c462035bffa500f43dc0e8102a7f7ac527a",
+        "base": "main",
+        "commit": "e9f6fc614cdfa9d49e7bd02d2b80afe45072091a",
+        "method": "pull_request",
+        "pr": 6
       }
     },
     {
@@ -193,11 +370,48 @@
         "views",
         "stream"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Check browser runtime imports. Exercise page closure, reattachment, stream faults, approval and trace/usage rendering in Chromium.",
+      "status": "verified",
+      "branch": "codex/chat-server-web-chat",
+      "pr": 7,
+      "evidence": {
+        "browser": {
+          "commit": "b52f163316d033bf2a920433dca1ebe82e44c979",
+          "criterion": "In Chromium, close the last chat page during an active turn and reopen the same session. The page reconstructs the transcript and live state, including a pending approval. Resolving it delivers one tool result and one final answer. Also exercise a transient stream drop with the page open.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:browser"
+            ]
+          ],
+          "check": "Passed: npm run test:browser"
+        },
+        "views": {
+          "commit": "b52f163316d033bf2a920433dca1ebe82e44c979",
+          "criterion": "The browser displays the transcript, tool and approval status, scoped trace detail and usage. Reopening restores the same totals and trace relationships. Missing usage is distinguishable from zero. Private credentials never appear in served data.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:views"
+            ]
+          ],
+          "check": "Passed: npm run test:views"
+        },
+        "stream": {
+          "commit": "b52f163316d033bf2a920433dca1ebe82e44c979",
+          "criterion": "Replay and live SSE serve only committed records after a validated session cursor. An append fault fences the session and closes its streams. The failed record never reaches the browser and an identical retry causes no additional invocation. The browser applies each sequence once across the replay/live handoff. Malformed, future and expired cursors have distinct documented recovery behavior.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:stream"
+            ]
+          ],
+          "check": "Passed: npm run test:stream"
+        }
+      },
+      "note": "Local checks passed. claude approved: **Approve: web-chat slice (base e9f6fc6 \u2192 candidate b52f163)**\n\nThe slice is ready to merge. The checks below drive the actual served application in Chromium for each criterion. No test was weakened in a way that hides a defect, and all 12 files in `intended_files` belong in this source change.\n\n**Browser runtime imports.** Browser code moved from the inline script in `src/page.html` to `src/chat.mjs`, which is served at `/chat.mjs`. It has no module imports and uses only `fetch`, SSE parsing and the DOM. `scripts/check-boundaries.mjs` skips `chat.mjs` in the server dependency check, which is correct because it's browser code. It now follows absolute `/\u2026` script sources into `src/`, so the browser graph walk still covers `page.html \u2192 chat.mjs`, including transitive imports and the `@propio-ai/` string check. CI runs `npm run build` before and after `npm prune --omit=dev`.\n\n**Criterion browser (`test:browser`, exit 0).**\n- *Reattach during approval and execution:* the test closes the last page with an approval pending, reopens the same `/sessions/:id` URL in a new page and checks that the same request is rebuilt. It allows the tool, closes again while the provider fixture is paused after the tool result, and reopens to \"Turn active\". After release it checks exactly one `tool_finished`, one `session_turn_ended`, no unresolved requests, `fixture.calls === 1` and no history errors in the Ollama fixture.\n- *Stream drop with the page open:* `context.setOffline` reconnects and keeps the pending approval and contiguous sequences.\n- *Reopened-page recovery:* a separate test covers a connection reset, a 410 `resync_required`, a duplicate record (ignored) and a future record (gap, which triggers a rebuild), and finishes with contiguous sequences and one call.\n- *Deny then allow:* the shipped page denies with zero invocations, then allows exactly one remote call whose result reaches the transcript.\n\n**Criterion views (`test:views`, the same suite).**\n- The page shows transcript, tool and approval status, trace envelopes (run, sequence, type) and usage. Reopening produces identical transcript, usage and trace text.\n- `GET /sessions/:id/usage` uses the published `summarizeProviderMeasurements` over provider traces, which are now emitted through `withProviderTracing`.\n- A dedicated test separates missing usage (`completeness: 'unavailable'`, usage undefined) from measured zero (`outputTokens: 0`, `partial`).\n- Seeded credential strings are checked against replayed SSE bytes, every non-SSE response, `chat.mjs`, the state and usage JSON, and the DOM.\n\n**Criterion stream (`test:stream` and the browser fault test).**\n- With a page attached, an injected append fault on `approval_resolved` closes the stream (the page shows \"Reconnecting\"). The failed record never appears, and posting the identical command twice produces zero invocations.\n- The client applies each sequence once (`seq <= cursor` is ignored, a gap triggers a rebuild). The browser rebuilds on 409 and 410; malformed cursors still return 400 `invalid_cursor` on the server.\n- Carried-forward http-replay findings are addressed:\n  - HTTP guide and `answer_question` correlate once.\n  - The state read returns `unresolvedRequests` at its `highWater`, using indexed, paged and byte-bounded `request_index` lookups.\n  - A reduced `pageBytes` returns a recoverable 400 without fencing; the SSE route checks this before sending headers.\n  - Post-commit observer and listener errors are isolated from persistence.\n\n**Test changes reviewed.**\n- The deleted `turn.test.mjs` browser test used the legacy default-config server. It is replaced by the stronger deny/allow test in `browser.test.mjs`.\n- In `replay.test.mjs`, the payload-read limit rises from \u22642 reads within one budget to \u22644 reads within two budgets. This is justified: the state read now adds an independently bounded pending-request page, and every payload read still uses a single `seq=?` key.\n\n**Non-blocking findings to carry into consumer-evidence or final verification:**\n1. **Stream-drop path not isolated.** `chat.mjs` aborts its own stream on the `offline` event, so the open-page drop test can't tell a real mid-stream network failure (an error from `reader.read()`) from the listener's own abort. The slow-diagnostics test also fires `offline` by hand. Add an open-page test where the server or a route ends an established SSE response mid-stream.\n2. **Usage summary cost.** `traces.record` re-reads and re-summarizes every trace in the session inside the write transaction for each provider trace event, which grows quadratically. The one-time backfill when a store opens also reads the whole trace history. Make the update incremental, or keep the transaction short, to stay consistent with the bounds design.\n3. **Weak credential seed.** The seeded credential belongs to an unrelated owner that the app never loads, so the no-leak assertion is weak. The real bearer-credential check at the protected MCP endpoint remains assigned to final integration, per the remote-approvals review.\n4. **Append-fault timing.** The browser append fault fires before a tool intent exists. The outstanding-intent fault case relies on the earlier persistence suite.\n5. **Small client and header gaps.**\n   - The page CSP still allows `'unsafe-inline'` scripts, although none remain.\n   - The `pagehide` abort leaves a page restored from the back/forward cache inert.\n   - The client rebuilds from replayed events and doesn't use `unresolvedRequests`.\n   - `test:views` is an alias of `test:browser`.\nReady for your review: https://github.com/esack7/propio-server/pull/7",
       "factory_checks": {
         "browser": [
           [
@@ -220,6 +434,14 @@
             "test:stream"
           ]
         ]
+      },
+      "start_order": 6,
+      "merge_evidence": {
+        "head": "b52f163316d033bf2a920433dca1ebe82e44c979",
+        "base": "main",
+        "commit": "8bda3d47548e62beb728581587920e09b4ae7620",
+        "method": "pull_request",
+        "pr": 7
       }
     },
     {
@@ -232,11 +454,36 @@
         "adoption",
         "registry"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
-      "note": "Capture independent application behavior, locked package versions, clean CI and the operator run path.",
+      "status": "verified",
+      "branch": "codex/chat-server-consumer-evidence",
+      "pr": 8,
+      "evidence": {
+        "adoption": {
+          "commit": "48dfe36935b793a841cd27ce9c88cb4a01ede3a4",
+          "criterion": "Standalone CI exercises the shipped application with the published Ollama adapter, a deterministic loopback model endpoint and real remote MCP transport. Record the server commit, locked versions and behavioral evidence for each primitive actually used. Skills and local tools retain their Phase 14 maturity.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:adoption"
+            ]
+          ],
+          "check": "Passed: npm run test:adoption"
+        },
+        "registry": {
+          "commit": "48dfe36935b793a841cd27ce9c88cb4a01ede3a4",
+          "criterion": "From the server checkout alone, a locked install builds and starts the app on its minimum supported Node version. Each direct import is declared and uses a public export. The production closure excludes the Propio CLI, skills and local tools. The browser consumes HTTP JSON and SSE with zero Propio runtime imports.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "test:registry"
+            ]
+          ],
+          "check": "Passed: npm run test:registry"
+        }
+      },
+      "note": "Local checks passed. claude approved: Approve. This slice changes the shipped start path, CI and the evidence for package adoption. The checks behind both criteria actually run the behavior, and no tests were weakened.\n\n**registry**\n- `test/registry.test.mjs` already started `src/server.mjs` with a real `PROPIO_CONFIG`. It now also runs a full turn against the shipped entry point: the deterministic loopback `/api/chat` fixture checks the outgoing request from the published Ollama adapter, and the test asserts `Registry OK`.\n- CI is unchanged in the parts that matter: it pins Node 22.23.5, runs `npm ci`, the boundary build (declared/public imports, production closure, browser module graph), and then `npm prune --omit=dev`, another build and `test:registry`. That still proves the production closure works on its own.\n\n**adoption**\n- `scripts/adoption.mjs` runs the boundary check plus every `test/*.test.mjs` file in one `node --test` run. That is the same set `npm test` covered, so replacing `npm test` with `test:adoption` in CI loses no coverage.\n- It writes a receipt containing:\n  - the revision (`GITHUB_SHA`)\n  - the runtime\n  - the lockfile SHA-256\n  - the locked version, resolved URL and integrity for each direct dependency\n  - per-check exit codes and logs\n  - skills and local tools recorded as \"Phase 14 unchanged; not exercised\"\n- CI uploads the receipt even on failure, and fails if no files are found.\n- `evidence/README.md` maps each primitive to its production call path and the suite that exercises it. Every import in `src/server.mjs` maps to a declared `@propio-ai` package in that table. It doesn't claim a CI pass that hasn't happened.\n- Adding `push` to the triggers produces the run on the default branch that the working agreement asks for.\n- In the local worktree receipt, all 40 tests passed with no failures or skips, and all three supplied checks exited 0.\n\n**Carried-forward findings resolved**\n- **Measurement writes:** the web-chat finding is fixed. Provider trace writes no longer reload all trace history inside the write transaction. Measurement inputs are stored incrementally in `measurement_inputs`, and the usage reducer runs outside transactions with a cache that is cleared on each new measurement.\n  - `test/measurements.test.mjs` seeds 1,000 diagnostic rows. It asserts the reducer runs only outside a transaction, reads only the 3 measurement rows, keeps 0 output tokens distinct from missing usage, and returns the same totals after reopening.\n  - Each session handle has a single store, so the per-instance cache can't go stale.\n- **Established stream closing:** the new Chromium test takes an SSE response that is already established offline through the Chrome DevTools Protocol while the approval page stays open. It then checks reconnection, a single remote call and continuous sequence numbers.\n- **Spike retired:** the design asked for the spike to be removed once its replacements pass. `test/fixtures/spike.mjs` and `test/turn.test.mjs` are deleted. Their denial-then-approval-with-count-1 assertion is kept in `test/remote-tools.test.mjs` (it asserts `fixture.calls === index` across deny and then allow_once), and `test:turn` now points to that suite.\n\n**intended_files:** every listed file belongs to this slice. The two deleted spike files aren't in the list but are in scope, as above.\n\n**Non-blocking findings**\n1. On `pull_request` runs, `GITHUB_SHA` is GitHub's temporary merge commit, not the PR head. Only the receipt from the push run on the default branch identifies the exact server commit. Either cite that run in the closeout or record `github.event.pull_request.head.sha` as well.\n2. The migration copies every row where `component='provider'` into `measurement_inputs`, but live writes keep only the six measurement event types. If the reducer ignores the other types this is harmless, but using the same filter in both places would be cleaner.\n3. Old databases keep an unused `usage_summary` table.\n4. The local receipt was produced on Node v22.23.3 with `revision: null`, which is below the 22.23.5 minimum. It can't serve as adoption evidence; only the CI artifact on 22.23.5 counts.\n5. `findings.md` still mentions `test/turn.test.mjs` and `npm run test:turn`. That's acceptable as a historical record, since `evidence/README.md` says the spike is retired.\nReady for your review: https://github.com/esack7/propio-server/pull/8",
       "factory_checks": {
         "adoption": [
           [
@@ -252,6 +499,14 @@
             "test:registry"
           ]
         ]
+      },
+      "start_order": 7,
+      "merge_evidence": {
+        "head": "48dfe36935b793a841cd27ce9c88cb4a01ede3a4",
+        "base": "main",
+        "commit": "62b514c745336715288598b126d29529c521fa60",
+        "method": "pull_request",
+        "pr": 8
       }
     }
   ]
