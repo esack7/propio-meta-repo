@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "chat-server",
-  "working_agreement": "The user requested a Phase 15 specification and confirmed propio-server as the sole repository. This agreement covers planning and committing the specification. Implementation, PRs, merges, release and deployment require subsequent authorization.",
+  "working_agreement": "The user authorized factory complete for the reviewed Phase 15 chat-server spec on 2026-12-02. Implement all seven planned slices in propio-server, fix in-scope review findings, push branches, create PRs, post factory review rationale, merge verified PRs, verify the integrated application and default-branch CI, and perform normal closeout. The confirmed repository is propio-server. Package publication and deployment require separate authorization.",
   "criteria": {
     "registry": "From the server checkout alone, a locked install builds and starts the app on its minimum supported Node version. Each direct import is declared and uses a public export. The production closure excludes the Propio CLI, skills and local tools. The browser consumes HTTP JSON and SSE with zero Propio runtime imports.",
     "commands": "A client creates or reopens a session, submits text, guides or interrupts a turn, and answers a pending request through the typed JSON protocol. Invalid input, busy turns and stale answers yield explicit results. Retrying a command cannot start a second turn or tool call.",
@@ -27,7 +27,16 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Verify public imports, the production closure and on-disk DatabaseSync operations on the minimum Node runtime."
+      "note": "Verify public imports, the production closure and on-disk DatabaseSync operations on the minimum Node runtime.",
+      "factory_checks": {
+        "registry": [
+          [
+            "npm",
+            "run",
+            "test:registry"
+          ]
+        ]
+      }
     },
     {
       "id": "durable-sessions",
@@ -43,7 +52,23 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Inject append faults and crash around the result checkpoint. Verify committed history, correlated unknown results, writer exclusion and identical retries."
+      "note": "Inject append faults and crash around the result checkpoint. Verify committed history, correlated unknown results, writer exclusion and identical retries.",
+      "factory_checks": {
+        "persistence": [
+          [
+            "npm",
+            "run",
+            "test:persistence"
+          ]
+        ],
+        "isolation": [
+          [
+            "npm",
+            "run",
+            "test:isolation"
+          ]
+        ]
+      }
     },
     {
       "id": "http-replay",
@@ -60,7 +85,30 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Verify committed-only SSE, measured row and byte limits before materialization, replay handoff, stalled readers and idle expiry."
+      "note": "Verify committed-only SSE, measured row and byte limits before materialization, replay handoff, stalled readers and idle expiry.",
+      "factory_checks": {
+        "commands": [
+          [
+            "npm",
+            "run",
+            "test:commands"
+          ]
+        ],
+        "stream": [
+          [
+            "npm",
+            "run",
+            "test:stream"
+          ]
+        ],
+        "bounds": [
+          [
+            "npm",
+            "run",
+            "test:bounds"
+          ]
+        ]
+      }
     },
     {
       "id": "remote-approvals",
@@ -77,7 +125,30 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Use the published Ollama adapter and remote MCP fixture. Inspect outgoing recovered history after both crash windows and count external calls."
+      "note": "Use the published Ollama adapter and remote MCP fixture. Inspect outgoing recovered history after both crash windows and count external calls.",
+      "factory_checks": {
+        "remote-tools": [
+          [
+            "npm",
+            "run",
+            "test:remote-tools"
+          ]
+        ],
+        "isolation": [
+          [
+            "npm",
+            "run",
+            "test:isolation"
+          ]
+        ],
+        "persistence": [
+          [
+            "npm",
+            "run",
+            "test:persistence"
+          ]
+        ]
+      }
     },
     {
       "id": "mcp-oauth",
@@ -93,7 +164,23 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Drive a loopback callback with local OAuth and MCP servers. Prove durable grant reuse, state validation, cancellation and owner isolation."
+      "note": "Drive a loopback callback with local OAuth and MCP servers. Prove durable grant reuse, state validation, cancellation and owner isolation.",
+      "factory_checks": {
+        "mcp-oauth": [
+          [
+            "npm",
+            "run",
+            "test:mcp-oauth"
+          ]
+        ],
+        "isolation": [
+          [
+            "npm",
+            "run",
+            "test:isolation"
+          ]
+        ]
+      }
     },
     {
       "id": "web-chat",
@@ -110,7 +197,30 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Check browser runtime imports. Exercise page closure, reattachment, stream faults, approval and trace/usage rendering in Chromium."
+      "note": "Check browser runtime imports. Exercise page closure, reattachment, stream faults, approval and trace/usage rendering in Chromium.",
+      "factory_checks": {
+        "browser": [
+          [
+            "npm",
+            "run",
+            "test:browser"
+          ]
+        ],
+        "views": [
+          [
+            "npm",
+            "run",
+            "test:views"
+          ]
+        ],
+        "stream": [
+          [
+            "npm",
+            "run",
+            "test:stream"
+          ]
+        ]
+      }
     },
     {
       "id": "consumer-evidence",
@@ -126,7 +236,23 @@
       "branch": null,
       "pr": null,
       "evidence": {},
-      "note": "Capture independent application behavior, locked package versions, clean CI and the operator run path."
+      "note": "Capture independent application behavior, locked package versions, clean CI and the operator run path.",
+      "factory_checks": {
+        "adoption": [
+          [
+            "npm",
+            "run",
+            "test:adoption"
+          ]
+        ],
+        "registry": [
+          [
+            "npm",
+            "run",
+            "test:registry"
+          ]
+        ]
+      }
     }
   ]
 }
