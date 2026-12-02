@@ -42,7 +42,9 @@ and note which behaviors are the most disruptive.
 
 ## Starting the next session
 
-Phases 10–12 are complete: [project configuration](../project-config/delivery.json), [tools hardening](../tools-hardening/delivery.json), and [MCP maturity](../mcp-maturity/delivery.json). Phase 12's nine slices merged as PRs #149–#157, all fifteen criteria verified, the integrated main build passed, and its worktree was removed. See its [completion receipt](../mcp-maturity/tasks.md#completion-receipt). The next planned phase is Phase 13, [`subagents-and-skills`](design.md#subagents-and-skills), covering forked skills. Create its specification before preparing new feature worktrees.
+Phases 10–12 are complete: [project configuration](../project-config/delivery.json), [tools hardening](../tools-hardening/delivery.json), and [MCP maturity](../mcp-maturity/delivery.json). Phase 12's nine slices merged as PRs #149–#157, all fifteen criteria verified, the integrated main build passed, and its worktree was removed. See its [completion receipt](../mcp-maturity/tasks.md#completion-receipt).
+
+Phase 13 covers delegated tasks and forked skills in `propio-agent`. Its first planned slice moves inline skill invocation state out of the context subsystem. See the [Phase 13 requirements](../subagents-and-skills/requirements.md) and [delivery plan](../subagents-and-skills/delivery.json).
 
 ### Historical handoff (2026-11-15)
 

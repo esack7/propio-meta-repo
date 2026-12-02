@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "spec": "subagents-and-skills",
+  "working_agreement": "Create and commit the Phase 13 specification and delivery plan. Implementation and delivery require a subsequent instruction for this spec.",
+  "criteria": {
+    "isolation": "A child starts with the delegated input and approved instructions in a fresh conversation. Only its bounded final result and status enter the parent conversation.",
+    "lifecycle": "Cancelling the parent stops child work and pending approvals. A failed or interrupted child has one terminal outcome and recovery never replays its work.",
+    "ceiling": "A child can dispatch only calls within the parent's effective scope and argument-level policy. Parent approval to delegate grants no child tool approval.",
+    "allowlist": "Inline and forked skills apply allowed-tools as an intersection in every mode. Omission adds no restriction, an empty list permits zero tools, and listing a tool grants no approval.",
+    "task": "The task tool delegates one explicit instruction to a foreground child. Existing conversation task-list tools retain their behavior.",
+    "fork": "Both the user /skill command and the model skill tool execute a forked skill once, enforce invocation-source restrictions, and deliver the child result.",
+    "lineage": "Every traced child run can be joined to its parent run and initiating operation, including failed and cancelled runs. Standard capture omits child content.",
+    "boundary": "Production context code has no skill-record dependency. The application owns inline invocation records, prompt rendering and their persistence adapter.",
+    "compatibility": "Historical session versions 1–4 and recovery data restore with the same inline prompt content, effective restrictions and stable invocation identities, subject to the documented allowlist change.",
+    "workflow": "An installed package consumer and the CLI exercise delegation with a deterministic provider. The integrated workflow verifies isolation, permission enforcement and trace lineage."
+  },
+  "slices": [
+    {
+      "id": "invocation-state",
+      "repo": "propio-agent",
+      "depends_on": [],
+      "criteria": [
+        "boundary",
+        "compatibility"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Use historical snapshot and recovery fixtures. Compare prompt rendering, invocation identity, clear and round-trip behavior. Check the production import boundary."
+    },
+    {
+      "id": "child-runtime",
+      "repo": "propio-agent",
+      "depends_on": [],
+      "criteria": [
+        "isolation",
+        "lifecycle"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Use a scripted provider with distinct parent, child and sibling sentinels. Cover cancellation before dispatch and during execution, bounded output and failure cleanup."
+    },
+    {
+      "id": "permission-ceiling",
+      "repo": "propio-agent",
+      "depends_on": [
+        "child-runtime",
+        "invocation-state"
+      ],
+      "criteria": [
+        "ceiling",
+        "allowlist"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Use dispatch counters for allow, ask, deny, missing approval, plan-file argument constraints, empty lists, deferred MCP tools and stale scopes. Check both schema exposure and execution."
+    },
+    {
+      "id": "child-tracing",
+      "repo": "propio-agent",
+      "depends_on": [
+        "child-runtime"
+      ],
+      "criteria": [
+        "lineage"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Join actual trace records across two invocations. Exercise success, failure, cancellation, standard export and degraded tracing."
+    },
+    {
+      "id": "task-tool",
+      "repo": "propio-agent",
+      "depends_on": [
+        "permission-ceiling",
+        "child-tracing"
+      ],
+      "criteria": [
+        "task"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Drive real tool registration, argument validation, result projection and permission admission. Verify task_create, task_list and task_update still operate on the parent list."
+    },
+    {
+      "id": "forked-skills",
+      "repo": "propio-agent",
+      "depends_on": [
+        "invocation-state",
+        "permission-ceiling",
+        "child-tracing",
+        "task-tool"
+      ],
+      "criteria": [
+        "fork"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Test slash-command and model invocation, materialized arguments, invocation flags, inline compatibility, summary delivery and nested-fork rejection."
+    },
+    {
+      "id": "consumer-verification",
+      "repo": "propio-agent",
+      "depends_on": [
+        "task-tool",
+        "forked-skills"
+      ],
+      "criteria": [
+        "workflow"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "note": "Run the packed public consumer and compiled CLI against deterministic fixtures. Verify subsequent parent requests, restored state, denied-tool counters and exported trace linkage. Document the supported authoring contract."
+    }
+  ]
+}
