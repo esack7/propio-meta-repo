@@ -1,0 +1,375 @@
+{
+  "version": 1,
+  "spec": "primitive-packages",
+  "working_agreement": "Create and commit the Phase 14 specification and delivery plan for the confirmed repositories propio-agent and propio-providers. Implementation, PR delivery and npm publication require subsequent authorization.",
+  "criteria": {
+    "provider": "A clean ESM/TypeScript consumer imports the existing providers package, constructs two isolated adapters with explicit options and completes a deterministic request. Its public declarations and runtime have no dependency on the agent workspace.",
+    "workspace": "A clean checkout can install from one root lock, build in dependency order and pack each public workspace independently. Every tarball resolves its declared JavaScript and type entries on supported Node versions. The private workspace root cannot be published.",
+    "boundary": "Source, emitted JavaScript, declarations and manifests respect the package graph. Every public primitive has explicit exports, a documented API and versioning policy. Undocumented deep imports fail.",
+    "isolation": "Importing and constructing each primitive with supplied fakes performs zero application filesystem reads/writes, process launches or network requests. Two concurrent owners in one process keep conversations, approvals, credentials, MCP selections and trace state independent.",
+    "headless": "A production-only install of the server package set excludes the CLI, local tools, terminal UI, local shell execution and their runtime dependencies, including transitive or optional dependencies installed by default. The server can execute a remote MCP tool using this install.",
+    "runtime": "Headless consumers can submit, steer, interrupt, approve and resume through the public session protocol. Replay sequence numbers, child permission ceilings, bounded child results and trace lineage retain their Phase 13 behavior.",
+    "cli": "Installing the CLI tarball provides the propio executable and sandbox assets. Existing documented install, help/version, one-shot, interactive, session restore, forked skill and trace workflows pass using public primitive imports. Existing saved sessions load without a package-layout migration.",
+    "consumer": "In an isolated production install a browser completes an MCP turn, denies then approves a tool and observes numbered events. Two owners remain isolated. Runtime imports and type declarations resolve using only declared dependencies.",
+    "release": "A dry run at a pinned revision produces a versioned artifact inventory, dependency order, migration notes and a safe partial-release retry procedure. Each published package has a tested public entry and explicit compatibility policy.",
+    "published": "After an authorized release, clean registry-only installs of the exact released versions pass the CLI and server acceptance workflows. Record package names, versions, integrity digests, source revisions, workflow URLs and results."
+  },
+  "slices": [
+    {
+      "id": "provider-contract",
+      "repo": "propio-providers",
+      "depends_on": [],
+      "criteria": [
+        "provider"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "provider": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "provider-contract",
+            "provider"
+          ]
+        ]
+      },
+      "note": "Verify public ESM types, explicit configuration, instance isolation and the packed providers artifact. Document the existing version policy and preserve provider API compatibility."
+    },
+    {
+      "id": "workspace-baseline",
+      "repo": "propio-agent",
+      "depends_on": [
+        "provider-contract"
+      ],
+      "criteria": [
+        "workspace"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "workspace": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "workspace-baseline",
+            "workspace"
+          ]
+        ]
+      },
+      "note": "Introduce the private root and CLI workspace, preserve root CI commands and inventory all existing public subpaths, consumers, dependency edges and release assumptions. Establish a reproducible pack/install harness."
+    },
+    {
+      "id": "leaf-packages",
+      "repo": "propio-agent",
+      "depends_on": [
+        "workspace-baseline"
+      ],
+      "criteria": [
+        "boundary",
+        "isolation"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "boundary": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "leaf-packages",
+            "boundary"
+          ]
+        ],
+        "isolation": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "leaf-packages",
+            "isolation"
+          ]
+        ]
+      },
+      "note": "Extract policy, skills, trace and context. Verify individual packed entry points, pure construction and two-owner isolation, including type-level imports. Preserve temporary forwarding exports."
+    },
+    {
+      "id": "tool-packages",
+      "repo": "propio-agent",
+      "depends_on": [
+        "leaf-packages"
+      ],
+      "criteria": [
+        "boundary",
+        "headless"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "boundary": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "tool-packages",
+            "boundary"
+          ]
+        ],
+        "headless": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "tool-packages",
+            "headless"
+          ]
+        ]
+      },
+      "note": "Split portable tools from local shell, files and job control. Assert registry behavior, JSON validation and dependency closure using separate portable and local consumer installs."
+    },
+    {
+      "id": "mcp-package",
+      "repo": "propio-agent",
+      "depends_on": [
+        "tool-packages"
+      ],
+      "criteria": [
+        "headless",
+        "isolation"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "headless": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "mcp-package",
+            "headless"
+          ]
+        ],
+        "isolation": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "mcp-package",
+            "isolation"
+          ]
+        ]
+      },
+      "note": "Separate portable remote MCP from process-spawning stdio. Test remote OAuth and capabilities, deferred schemas, cancellation, two owners, local adapter parity and the production install graph."
+    },
+    {
+      "id": "runtime-package",
+      "repo": "propio-agent",
+      "depends_on": [
+        "mcp-package"
+      ],
+      "criteria": [
+        "runtime",
+        "boundary",
+        "isolation"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "runtime": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "runtime-package",
+            "runtime"
+          ]
+        ],
+        "boundary": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "runtime-package",
+            "boundary"
+          ]
+        ],
+        "isolation": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "runtime-package",
+            "isolation"
+          ]
+        ]
+      },
+      "note": "Extract headless runtime and session contracts. Move or inject remaining application, local-tool and transport dependencies. Run protocol, resume, approval, subagent and trace tests through installed entry points."
+    },
+    {
+      "id": "cli-composition",
+      "repo": "propio-agent",
+      "depends_on": [
+        "runtime-package"
+      ],
+      "criteria": [
+        "cli",
+        "boundary"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "cli": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "cli-composition",
+            "cli"
+          ]
+        ],
+        "boundary": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "cli-composition",
+            "boundary"
+          ]
+        ]
+      },
+      "note": "Finish application decomposition, launchers, asset paths and explicit compatibility exports. Remove the wildcard, document the major migration, exercise saved v1–v4 and current sessions, and smoke-test the installed bin and sandbox launcher."
+    },
+    {
+      "id": "consumer-install",
+      "repo": "propio-agent",
+      "depends_on": [
+        "cli-composition"
+      ],
+      "criteria": [
+        "consumer",
+        "headless",
+        "workspace"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "consumer": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "consumer-install",
+            "consumer"
+          ]
+        ],
+        "headless": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "consumer-install",
+            "headless"
+          ]
+        ],
+        "workspace": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "consumer-install",
+            "workspace"
+          ]
+        ]
+      },
+      "note": "Drive the strict clean server browser scenario, CLI install and NodeNext type consumer from exact candidate tarballs. Record installed dependency paths, source SHAs and digests; compare to the spike findings."
+    },
+    {
+      "id": "release-workflow",
+      "repo": "propio-agent",
+      "depends_on": [
+        "consumer-install"
+      ],
+      "criteria": [
+        "release"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "release": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "release-workflow",
+            "release"
+          ]
+        ]
+      },
+      "note": "Adapt main-build and manual release to the workspace. Run a dry publication against a disposable registry including partial failure, matching rerun, digest conflict and tag restoration. Produce a reviewable release manifest."
+    },
+    {
+      "id": "registry-receipt",
+      "repo": "propio-agent",
+      "depends_on": [
+        "release-workflow"
+      ],
+      "criteria": [
+        "published"
+      ],
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "evidence": {},
+      "factory_checks": {
+        "published": [
+          [
+            "npm",
+            "run",
+            "verify:primitive-packages",
+            "--",
+            "registry-receipt",
+            "published"
+          ]
+        ]
+      },
+      "note": "After the authorized manual release from the integrated release-workflow revision, commit its receipts and migration guide links. Verify exact registry versions with the same clean consumers, compare integrity/provenance and record maturity evidence per package. Leave this slice pending while release authority or registry evidence is outstanding."
+    }
+  ]
+}

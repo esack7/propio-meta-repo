@@ -1,0 +1,18 @@
+# Phase 14 · Primitive packages
+
+An application developer can install the Propio runtime, connect an MCP server and run a resumable tool-using session using documented npm imports. A CLI user can install the CLI and run the same `propio` command. Each application owns its configuration, stores, credentials and tool surface. The [roadmap](../maturity-audit-roadmap/design.md#primitive-packages) defines the dependency direction. The [server spike](../chat-server-spike/findings.md) supplies the browser acceptance scenario.
+
+| ID | Observable acceptance |
+| --- | --- |
+| provider | A clean ESM/TypeScript consumer imports the existing providers package, constructs two isolated adapters with explicit options and completes a deterministic request. Its public declarations and runtime have no dependency on the agent workspace. |
+| workspace | A clean checkout can install from one root lock, build in dependency order and pack each public workspace independently. Every tarball resolves its declared JavaScript and type entries on supported Node versions. The private workspace root cannot be published. |
+| boundary | Source, emitted JavaScript, declarations and manifests respect the package graph. Every public primitive has explicit exports, a documented API and versioning policy. Undocumented deep imports fail. |
+| isolation | Importing and constructing each primitive with supplied fakes performs zero application filesystem reads/writes, process launches or network requests. Two concurrent owners in one process keep conversations, approvals, credentials, MCP selections and trace state independent. |
+| headless | A production-only install of the server package set excludes the CLI, local tools, terminal UI, local shell execution and their runtime dependencies, including transitive or optional dependencies installed by default. The server can execute a remote MCP tool using this install. |
+| runtime | Headless consumers can submit, steer, interrupt, approve and resume through the public session protocol. Replay sequence numbers, child permission ceilings, bounded child results and trace lineage retain their Phase 13 behavior. |
+| cli | Installing the CLI tarball provides the propio executable and sandbox assets. Existing documented install, help/version, one-shot, interactive, session restore, forked skill and trace workflows pass using public primitive imports. Existing saved sessions load without a package-layout migration. |
+| consumer | In an isolated production install a browser completes an MCP turn, denies then approves a tool and observes numbered events. Two owners remain isolated. Runtime imports and type declarations resolve using only declared dependencies. |
+| release | A dry run at a pinned revision produces a versioned artifact inventory, dependency order, migration notes and a safe partial-release retry procedure. Each published package has a tested public entry and explicit compatibility policy. |
+| published | After an authorized release, clean registry-only installs of the exact released versions pass the CLI and server acceptance workflows. Record package names, versions, integrity digests, source revisions, workflow URLs and results. |
+
+The implementation spans `propio-agent` and `propio-providers`. The production chat server belongs to Phase 15. The roadmap's level-4 rating also requires real use outside the CLI. Track that evidence per primitive. A synthetic consumer proves installability and API behavior. The Phase 15 server supplies production evidence for the primitives it actually adopts; skills and tools-local need their own second consumer.
