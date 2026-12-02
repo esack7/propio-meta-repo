@@ -458,7 +458,7 @@
               "consumer"
             ]
           ],
-          "check": "Passed: npm run verify:primitive-packages -- consumer-install consumer"
+          "check": "Passed: npm run verify:primitive-packages -- consumer-install consumer Retained CI evidence: evidence/consumer-install-37eb62d/verification.json and final-gate.json; accepted run46849007687, final gate46850874754 attempt2, reviewed source37eb62de6305eb1f048dafafa5cbf1b24d798bc7, tested PR merge snapshot65db88883418bf8b6f60ed999f7c3672c32914f4. All9 tarballs verified against receipts; bytes identical across Node22/24."
         },
         "headless": {
           "commit": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
@@ -473,7 +473,7 @@
               "headless"
             ]
           ],
-          "check": "Passed: npm run verify:primitive-packages -- consumer-install headless"
+          "check": "Passed: npm run verify:primitive-packages -- consumer-install headless Retained CI evidence: evidence/consumer-install-37eb62d/verification.json and final-gate.json; accepted run46849007687, final gate46850874754 attempt2, reviewed source37eb62de6305eb1f048dafafa5cbf1b24d798bc7, tested PR merge snapshot65db88883418bf8b6f60ed999f7c3672c32914f4. All9 tarballs verified against receipts; bytes identical across Node22/24."
         },
         "workspace": {
           "commit": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
@@ -488,7 +488,7 @@
               "workspace"
             ]
           ],
-          "check": "Passed: npm run verify:primitive-packages -- consumer-install workspace"
+          "check": "Passed: npm run verify:primitive-packages -- consumer-install workspace Retained CI evidence: evidence/consumer-install-37eb62d/verification.json and final-gate.json; accepted run46849007687, final gate46850874754 attempt2, reviewed source37eb62de6305eb1f048dafafa5cbf1b24d798bc7, tested PR merge snapshot65db88883418bf8b6f60ed999f7c3672c32914f4. All9 tarballs verified against receipts; bytes identical across Node22/24."
         },
         "boundary": {
           "commit": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
@@ -503,7 +503,7 @@
               "boundary"
             ]
           ],
-          "check": "Passed: npm run verify:primitive-packages -- consumer-install boundary"
+          "check": "Passed: npm run verify:primitive-packages -- consumer-install boundary Retained CI evidence: evidence/consumer-install-37eb62d/verification.json and final-gate.json; accepted run46849007687, final gate46850874754 attempt2, reviewed source37eb62de6305eb1f048dafafa5cbf1b24d798bc7, tested PR merge snapshot65db88883418bf8b6f60ed999f7c3672c32914f4. All9 tarballs verified against receipts; bytes identical across Node22/24."
         },
         "isolation": {
           "commit": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
@@ -518,7 +518,7 @@
               "isolation"
             ]
           ],
-          "check": "Passed: npm run verify:primitive-packages -- consumer-install isolation"
+          "check": "Passed: npm run verify:primitive-packages -- consumer-install isolation Retained CI evidence: evidence/consumer-install-37eb62d/verification.json and final-gate.json; accepted run46849007687, final gate46850874754 attempt2, reviewed source37eb62de6305eb1f048dafafa5cbf1b24d798bc7, tested PR merge snapshot65db88883418bf8b6f60ed999f7c3672c32914f4. All9 tarballs verified against receipts; bytes identical across Node22/24."
         }
       },
       "factory_checks": {
@@ -593,10 +593,41 @@
         "release",
         "cli-pins"
       ],
-      "status": "implementing",
+      "status": "verified",
       "branch": "codex/primitive-packages-release-workflow",
-      "pr": null,
-      "evidence": {},
+      "pr": 173,
+      "evidence": {
+        "release": {
+          "commit": "be3a388792cb7399d95c4dcbf8af4214d4483f7e",
+          "criterion": "A dry run at a pinned revision produces a versioned artifact inventory, dependency order, migration notes and a safe partial-release retry procedure. Each published package has a tested public entry and explicit compatibility policy.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "release-workflow",
+              "release"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- release-workflow release Retained evidence: evidence/release-workflow/README.md, source-review.json, release-manifest.json and dry-run-verification.json. PR173 sourcebe3a388792cb7399d95c4dcbf8af4214d4483f7e mergedbe61edae23de48601fc865a8d3d3b9090f320f01; CI46867496431, main-build46869249870 and manual Release dry-run46869998079 passed. All9 final2.0.0 tarball identities/source/digests verified; bytes identical across main and manual dry-run. Disposable registry acceptance only; no public publication."
+        },
+        "cli-pins": {
+          "commit": "be3a388792cb7399d95c4dcbf8af4214d4483f7e",
+          "criterion": "The CLI tarball contains a production npm-shrinkwrap.json generated with its final dependency versions. An ordinary clean installation resolves the same production versions and integrity digests as the release manifest for the tested platform.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "release-workflow",
+              "cli-pins"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- release-workflow cli-pins Retained evidence: evidence/release-workflow/README.md, source-review.json, release-manifest.json and dry-run-verification.json. PR173 sourcebe3a388792cb7399d95c4dcbf8af4214d4483f7e mergedbe61edae23de48601fc865a8d3d3b9090f320f01; CI46867496431, main-build46869249870 and manual Release dry-run46869998079 passed. All9 final2.0.0 tarball identities/source/digests verified; bytes identical across main and manual dry-run. Disposable registry acceptance only; no public publication."
+        }
+      },
       "factory_checks": {
         "release": [
           [
@@ -619,8 +650,15 @@
           ]
         ]
       },
-      "note": "Adapt main-build and manual release to the workspace. Run a dry publication against a disposable registry including partial failure, matching rerun, digest conflict and tag restoration. Produce a reviewable release manifest. Generate and inspect the CLI shrinkwrap at final versions; compare an ordinary install of the packed CLI to the release manifest.",
-      "start_order": 10
+      "note": "Local checks passed. claude approved: **Approve.** This change replaces the old single-package Semantic Release flow with a workspace release flow. It packs all nine packages in dependency order, does a dry publication to a disposable registry, and only publishes after a separate manual step. All required checks passed: `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit`, and `verify:primitive-packages -- release-workflow release` and `cli-pins`. I reviewed the diff and the workflow files; I did not re-run anything.\n\n**release criterion**\n- `scripts/release-workspace.mjs` builds a staging copy of each package. It checks the coordinated 2.0.0 version, exact sibling dependencies and the repository and directory fields. It removes the `propio-source` export condition and checks that every remaining export target exists, before packing with a pinned npm 10.9.9.\n- It writes `release-manifest.json`, which records:\n  - the source revision, npm/Node version and platform\n  - each artifact's file contents, SHA-256 and npm integrity\n  - the dependency order and production closure\n  - the public entry points, migration notes and compatibility policy\n  - the registry preflight results (baseline version and gitHead checked against the `v<version>` git tag, maintainers, name availability, collisions and previous dist-tags)\n- Each recovery case runs the real code in `scripts/release-operations.mjs`, not a mock:\n  - **Partial failure:** a failure is injected on the 4th upload, and the check asserts exactly 3 packages exist.\n  - **Matching rerun:** the retry reuses those 3 packages.\n  - **Digest conflict:** a mismatched integrity is rejected.\n  - **Tag restoration:** a failure is injected on the 4th promotion. The check asserts the dist-tags afterwards equal the snapshot taken before promotion, including restoring the earlier `latest` of 1.0.0.\n- `verify-registry-release.mjs` then installs the exact versions from the registry and runs the server (hoisted and linked layouts), browser, NodeNext type and CLI checks. Every public entry point is imported from an installed consumer.\n- The docs (`docs/workspace-release.md`) give the retry procedure. The two release workflows keep the expected-main-SHA, enablement and provenance checks, plus a trusted-publisher confirmation. Main-build now archives the full set of verified candidates.\n\n**cli-pins criterion**\n- The CLI's `npm-shrinkwrap.json` is generated against the staged sibling packages at their final versions. The check confirms there are no workspace links and every URL is https on the public npm registry, and that the copy inside the tarball is identical to the generated file.\n- An ordinary clean install of the packed CLI is checked to use the packed CLI bytes, and its packages must be a subset of the shrinkwrap.\n- `verify-registry-release` also checks that the full set of production packages applicable to this platform matches the manifest by name, version and integrity, allowing for platform-specific optional packages.\n\n**Tests and files**\n- No tests were weakened. The old fixed `v1.1.4` baseline check is replaced by a dynamic registry-to-tag check. Main-build and release both check out with `fetch-depth: 0`, so the tags are available.\n- New unit tests cover the preflight, release tag, tag adapter and registry shrinkwrap detection. The `installed-artifact` test now covers nested and hoisted lookups.\n- All files in `intended_files` belong to this slice:\n  - the lockfile changes come from removing Semantic Release, plus key reordering\n  - the browser-tooling lock now has the registry integrity, which tasks.md asks for\n  - the repository `directory` fields are needed for provenance and trusted publishing\n\n**Non-blocking findings**\n1. When a GitHub SHA isn't set, `release-workspace.mjs` records `git rev-parse HEAD` without checking for uncommitted changes. A local preview from a dirty tree would therefore record the wrong source revision. Consider refusing to run when the tree is dirty.\n2. The `release` and `cli-pins` criteria run the same exercise. That's acceptable because both sets of assertions run either way, but the verifier doesn't treat them differently.\n3. The two new `upload-artifact` steps in `release.yml` lack the `# v4.6.2` comment used elsewhere.\n4. Tag restoration uses the previous tags captured at preview time. If a retained bundle is reused much later, this could restore tags that are out of date; the docs mention this. Brand-new names keep `latest` after a failure, which is also documented and recorded in the receipt.\n5. Publishing is deliberately blocked while any of the eight new names doesn't exist on npm. Their first publication needs a separate owner decision, so the registry-receipt slice stays pending, as the working agreement requires.\nReady for your review: https://github.com/esack7/propio-agent/pull/173",
+      "start_order": 10,
+      "merge_evidence": {
+        "head": "be3a388792cb7399d95c4dcbf8af4214d4483f7e",
+        "base": "main",
+        "commit": "be61edae23de48601fc865a8d3d3b9090f320f01",
+        "method": "pull_request",
+        "pr": 173
+      }
     },
     {
       "id": "registry-receipt",
@@ -632,8 +670,8 @@
         "published",
         "cli-pins"
       ],
-      "status": "planned",
-      "branch": null,
+      "status": "blocked",
+      "branch": "codex/primitive-packages-registry-receipt",
       "pr": null,
       "evidence": {},
       "factory_checks": {
@@ -658,7 +696,8 @@
           ]
         ]
       },
-      "note": "After the authorized manual release from the integrated release-workflow revision, commit its receipts and migration guide links. Verify exact registry versions with the same clean consumers, compare integrity/provenance and record maturity evidence per package. Leave this slice pending while release authority or registry evidence is outstanding. Repeat the pinned CLI dependency comparison from the public registry."
+      "note": "Ten slices verified. Integrated exact release bundle retained in evidence/release-workflow/release-manifest.json and raw .factory-runs/release-workflow/accepted-dry-run-46869998079. Source be61edae23de48601fc865a8d3d3b9090f320f01; Release dry-run46869998079 and main-build46869249870 passed, all9 tarball digests and byte equality verified. Await the distinct npm publication decision and a first-publication authentication/provenance plan for eight new names; public versions/receipts do not yet exist. No usable local npm auth was found. See evidence/release-workflow/README.md for exact versions, tag exposure and prerequisites. After authorized publication, verify exact registry versions, provenance and CLI closure, then rerun factory complete for final verification and normal close.",
+      "start_order": 11
     }
   ]
 }

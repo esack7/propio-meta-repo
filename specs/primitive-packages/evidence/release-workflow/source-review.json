@@ -1,0 +1,48 @@
+{
+  "reviewedSourceRevision": "be3a388792cb7399d95c4dcbf8af4214d4483f7e",
+  "pr": "https://github.com/esack7/propio-agent/pull/173",
+  "localChecks": {
+    "commit": "be3a388792cb7399d95c4dcbf8af4214d4483f7e",
+    "results": {
+      "npm test": {
+        "exit": 0,
+        "log": "check-1.log"
+      },
+      "npm run build": {
+        "exit": 0,
+        "log": "check-2.log"
+      },
+      "npm run format:check": {
+        "exit": 0,
+        "log": "check-3.log"
+      },
+      "npx fallow audit": {
+        "exit": 0,
+        "log": "check-4.log"
+      },
+      "npm run verify:primitive-packages -- release-workflow release": {
+        "exit": 0,
+        "log": "check-5.log"
+      },
+      "npm run verify:primitive-packages -- release-workflow cli-pins": {
+        "exit": 0,
+        "log": "check-6.log"
+      }
+    }
+  },
+  "review": {
+    "outcome": "approve",
+    "summary": "**Approve.** This change replaces the old single-package Semantic Release flow with a workspace release flow. It packs all nine packages in dependency order, does a dry publication to a disposable registry, and only publishes after a separate manual step. All required checks passed: `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit`, and `verify:primitive-packages -- release-workflow release` and `cli-pins`. I reviewed the diff and the workflow files; I did not re-run anything.\n\n**release criterion**\n- `scripts/release-workspace.mjs` builds a staging copy of each package. It checks the coordinated 2.0.0 version, exact sibling dependencies and the repository and directory fields. It removes the `propio-source` export condition and checks that every remaining export target exists, before packing with a pinned npm 10.9.9.\n- It writes `release-manifest.json`, which records:\n  - the source revision, npm/Node version and platform\n  - each artifact's file contents, SHA-256 and npm integrity\n  - the dependency order and production closure\n  - the public entry points, migration notes and compatibility policy\n  - the registry preflight results (baseline version and gitHead checked against the `v<version>` git tag, maintainers, name availability, collisions and previous dist-tags)\n- Each recovery case runs the real code in `scripts/release-operations.mjs`, not a mock:\n  - **Partial failure:** a failure is injected on the 4th upload, and the check asserts exactly 3 packages exist.\n  - **Matching rerun:** the retry reuses those 3 packages.\n  - **Digest conflict:** a mismatched integrity is rejected.\n  - **Tag restoration:** a failure is injected on the 4th promotion. The check asserts the dist-tags afterwards equal the snapshot taken before promotion, including restoring the earlier `latest` of 1.0.0.\n- `verify-registry-release.mjs` then installs the exact versions from the registry and runs the server (hoisted and linked layouts), browser, NodeNext type and CLI checks. Every public entry point is imported from an installed consumer.\n- The docs (`docs/workspace-release.md`) give the retry procedure. The two release workflows keep the expected-main-SHA, enablement and provenance checks, plus a trusted-publisher confirmation. Main-build now archives the full set of verified candidates.\n\n**cli-pins criterion**\n- The CLI's `npm-shrinkwrap.json` is generated against the staged sibling packages at their final versions. The check confirms there are no workspace links and every URL is https on the public npm registry, and that the copy inside the tarball is identical to the generated file.\n- An ordinary clean install of the packed CLI is checked to use the packed CLI bytes, and its packages must be a subset of the shrinkwrap.\n- `verify-registry-release` also checks that the full set of production packages applicable to this platform matches the manifest by name, version and integrity, allowing for platform-specific optional packages.\n\n**Tests and files**\n- No tests were weakened. The old fixed `v1.1.4` baseline check is replaced by a dynamic registry-to-tag check. Main-build and release both check out with `fetch-depth: 0`, so the tags are available.\n- New unit tests cover the preflight, release tag, tag adapter and registry shrinkwrap detection. The `installed-artifact` test now covers nested and hoisted lookups.\n- All files in `intended_files` belong to this slice:\n  - the lockfile changes come from removing Semantic Release, plus key reordering\n  - the browser-tooling lock now has the registry integrity, which tasks.md asks for\n  - the repository `directory` fields are needed for provenance and trusted publishing\n\n**Non-blocking findings**\n1. When a GitHub SHA isn't set, `release-workspace.mjs` records `git rev-parse HEAD` without checking for uncommitted changes. A local preview from a dirty tree would therefore record the wrong source revision. Consider refusing to run when the tree is dirty.\n2. The `release` and `cli-pins` criteria run the same exercise. That's acceptable because both sets of assertions run either way, but the verifier doesn't treat them differently.\n3. The two new `upload-artifact` steps in `release.yml` lack the `# v4.6.2` comment used elsewhere.\n4. Tag restoration uses the previous tags captured at preview time. If a retained bundle is reused much later, this could restore tags that are out of date; the docs mention this. Brand-new names keep `latest` after a failure, which is also documented and recorded in the receipt.\n5. Publishing is deliberately blocked while any of the eight new names doesn't exist on npm. Their first publication needs a separate owner decision, so the registry-receipt slice stays pending, as the working agreement requires."
+  },
+  "publisherRuntime": {
+    "name": "npm",
+    "version": "11.21.3",
+    "engines": {
+      "node": "^20.17.0 || >=22.9.0"
+    },
+    "integrity": "sha512-5Cf+jE+XctbhH/zjOOqXC+ity7eec/Tkk4Ql38tf6w+1htp2wYPHmE4c1R1Es3DY227Ac14+SLrlYJwkBicbTg==",
+    "sha256": "ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514",
+    "inspection": "Packed npm11.21.3 lib/commands/dist-tag.js invokes #oidc for add/remove. No registry write was used to inspect this.",
+    "documentation": "https://docs.npmjs.com/trusted-publishers/#managing-dist-tags-with-trusted-publishing"
+  }
+}

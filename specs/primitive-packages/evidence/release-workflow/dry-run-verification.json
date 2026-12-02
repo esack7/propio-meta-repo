@@ -1,0 +1,41 @@
+{
+  "sourceRevision": "be61edae23de48601fc865a8d3d3b9090f320f01",
+  "workflow": "https://github.com/esack7/propio-agent/actions/runs/46869998079",
+  "dispatch": {
+    "mode": "dry-run",
+    "expected_sha": "be61edae23de48601fc865a8d3d3b9090f320f01",
+    "bundle_run_id": ""
+  },
+  "artifact": {
+    "id": 15597412351,
+    "name": "workspace-release-be61edae23de48601fc865a8d3d3b9090f320f01",
+    "digest": "sha256:21b38f03aa71c275d5a8cef7e79f492c0191fb0fe8bf64dbcdf70b2345905f4b",
+    "expired": false,
+    "size_in_bytes": 745786
+  },
+  "tarballsVerified": 9,
+  "allTarballsByteIdenticalToMainBuild": 46869249870,
+  "acceptance": {
+    "passed": true,
+    "strategies": [
+      "hoisted",
+      "linked"
+    ],
+    "browser": true,
+    "types": true
+  },
+  "recovery": {
+    "matchingRerun": true,
+    "digestConflictRejected": true,
+    "tagsRestored": true,
+    "firstPublicationPolicy": "New names retain latest; existing pre-upload latest targets restored",
+    "partialArtifacts": [
+      "@propio-ai/policy",
+      "@propio-ai/skills",
+      "@propio-ai/trace"
+    ]
+  },
+  "publicPublicationPerformed": false,
+  "rawBundleDirectory": "specs/primitive-packages/.factory-runs/release-workflow/accepted-dry-run-46869998079",
+  "releaseManifestSha256": "1bd509a631ef0fdb22c814fbe95fe1f8e2f0b362fe6ab8624388ea6cb15ebecb"
+}
