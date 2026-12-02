@@ -47,5 +47,11 @@
     }
   ],
   "localArtifactDirectory": "specs/primitive-packages/.factory-runs/consumer-install/accepted-ci-46849007687",
-  "crossMatrixTarballsIdentical": true
+  "crossMatrixTarballsIdentical": true,
+  "finalGate": {
+    "runId": 46850874754,
+    "attempt": 2,
+    "result": "passed",
+    "mergeCommit": "df135a6305c2188662274fb72fb8c493de1eda10"
+  }
 }

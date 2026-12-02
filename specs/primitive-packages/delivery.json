@@ -441,7 +441,7 @@
         "boundary",
         "isolation"
       ],
-      "status": "review",
+      "status": "verified",
       "branch": "codex/primitive-packages-consumer-install",
       "pr": 172,
       "evidence": {
@@ -574,7 +574,14 @@
         ]
       },
       "note": "Local checks passed. claude approved: **Approve.** All five consumer-install criteria are covered by checks that actually test them. No test was weakened; several were tightened. Every file in intended_files belongs to the change.\n\n**consumer.** `server-consumer.mjs` drives Chromium through the browser-tooling install (Playwright Core 1.51.1 locked, Chromium revision 1161 asserted). Two owners run against a remote Streamable HTTP echo MCP server. It checks that:\n- a denial dispatches zero remote calls, and approval dispatches exactly one per owner;\n- one owner cannot answer the other owner's approval request;\n- approval events, the provider answer and turn end arrive in order;\n- every protocol event's `seq` is contiguous (`protocolSchemas.ts:245`);\n- conversation histories don't leak between owners, including after owner one is disposed.\n\nThe scenario runs in both the ordinary (hoisted) and linked layouts, with npm 10.9.9 pinned and asserted. The linked consumer proves an undeclared `ajv` import fails. NodeNext type checking runs from separate tooling without skipLibCheck. A new CI job pins `ubuntu-24.04` and Node 22 and 24.10.0, and the verifier itself refuses non-Ubuntu-24.04 hosts under GitHub Actions. Local macOS receipts are marked `acceptanceEnvironment: false`.\n\n**headless.** The server set installs with `--omit=dev` and the default optional dependencies. It is checked against a forbidden list (agent, tools-local, cross-spawn, the MCP SDK, shell and terminal packages) in two ways: by lock location, and by scanning the packages physically installed, including linked `.store` entries. Before that scan, missing libc constraints in npm 10 locks are filled in, but only from manifests in optional tarballs whose integrity was verified. Without the browser, the server consumer runs a remote MCP tool call successfully.\n\n**workspace.** A copied clean checkout runs `npm ci`, then the root build. The root build builds the workspaces in dependency order: policy \u2192 skills \u2192 trace \u2192 context \u2192 tools \u2192 tools-local \u2192 mcp \u2192 agent-core \u2192 CLI. The check asserts the root is private and that `npm publish --dry-run` fails. Each workspace is packed separately and every exported entry is imported at runtime and type-checked, on both Node versions in CI.\n\n**boundary.** `package-boundaries.mjs` encodes the design table as a fixed graph rather than reading it from current manifests. It parses static, type-only, dynamic, `require` and import-type specifiers. It covers `src`, `dist`, declarations and the vendored `protocol`, as well as manifest dependencies, safe and existing export targets, and the ban on wildcard exports. Two source changes bring the code into line with the design:\n- tools now depends only on policy;\n- trace has no Propio dependencies.\n\nThey replace the provider and context imports with local structural copies of those types. `contract-parity.mts` checks, in both directions, that those copies are assignable to and from the providers and context types, so drift fails. Each package README now states that compatibility subpaths stay supported throughout 2.x and for at least twelve months, and the migration guide documents the same policy. Deep `dist/` imports are asserted to fail with `ERR_PACKAGE_PATH_NOT_EXPORTED`.\n\n**isolation.** `io-traps.mjs` blocks sync, callback and promise filesystem calls, process launches, fetch, and http/https/net. During import, the only allowed reads are module files read by Node's own loader. Six negative probes confirm that application reads at import time are caught, including through a captured `readFileSync`. Construction traps allow no I/O at all. Construction is covered for every primitive:\n- `leaf-consumer` covers policy, skills, trace and context;\n- `tools-construction local` covers tools and tools-local;\n- `runtime-construction` covers agent-core, MCP and session stores, with two owners disposed independently.\n\nIndependence of state between owners is checked by the leaf assertions and by the installed runtime suites and MCP owner/OAuth suites, which run in both layouts.\n\n**Weakened tests.** None found. The I/O traps are broader than before. The skill isolation check now tests path-scoped activation instead of an empty list. The MCP source digest now covers the whole package instead of one file. Switching `npm ls` to `--package-lock-only` is offset by a new check of the packages physically installed. Runtime verification now uses its own Jest and TypeScript tooling instead of the producer's `node_modules`.\n\n**Reported checks.** `npm test`, build, `format:check`, Fallow, and all five criterion commands exited 0.\n\n**Non-blocking findings:**\n1. `scripts/browser-tooling/package-lock.json` pins `playwright-core@1.51.1` by version and URL but has no `integrity` field, so `npm ci` won't verify those bytes. Regenerate the lock with integrity.\n2. The workspace criterion packs from the producer root, not from the clean copied checkout it just installed and built. In CI the root is itself a fresh checkout, so the gap matters only for local runs. Packing from `checkout` would make the check self-contained.\n3. `verify-mcp-feasibility.mjs` now falls back to `mcp-package`/`mcp-contracts` when no arguments are given. This only affects receipt labels, but an explicit argument check would be stricter.\n4. The verifier runs `scripts/stage-cli.mjs` inside the source tree, which writes there. This is existing behaviour, worth noting because it modifies the developer's checkout.\nReady for your review: https://github.com/esack7/propio-agent/pull/172",
-      "start_order": 9
+      "start_order": 9,
+      "merge_evidence": {
+        "head": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+        "base": "main",
+        "commit": "df135a6305c2188662274fb72fb8c493de1eda10",
+        "method": "pull_request",
+        "pr": 172
+      }
     },
     {
       "id": "release-workflow",
@@ -586,8 +593,8 @@
         "release",
         "cli-pins"
       ],
-      "status": "planned",
-      "branch": null,
+      "status": "implementing",
+      "branch": "codex/primitive-packages-release-workflow",
       "pr": null,
       "evidence": {},
       "factory_checks": {
@@ -612,7 +619,8 @@
           ]
         ]
       },
-      "note": "Adapt main-build and manual release to the workspace. Run a dry publication against a disposable registry including partial failure, matching rerun, digest conflict and tag restoration. Produce a reviewable release manifest. Generate and inspect the CLI shrinkwrap at final versions; compare an ordinary install of the packed CLI to the release manifest."
+      "note": "Adapt main-build and manual release to the workspace. Run a dry publication against a disposable registry including partial failure, matching rerun, digest conflict and tag restoration. Produce a reviewable release manifest. Generate and inspect the CLI shrinkwrap at final versions; compare an ordinary install of the packed CLI to the release manifest.",
+      "start_order": 10
     },
     {
       "id": "registry-receipt",

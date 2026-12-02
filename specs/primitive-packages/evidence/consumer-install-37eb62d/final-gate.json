@@ -1,0 +1,76 @@
+{
+  "run": {
+    "id": 46850874754,
+    "html_url": "https://github.com/esack7/propio-agent/actions/runs/46850874754",
+    "head_sha": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+    "run_attempt": 2,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "jobs": [
+    {
+      "id": 143367410320,
+      "name": "primitive consumers (Node.js 22)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T09:47:14Z",
+      "completed_at": "2026-12-02T09:57:00Z"
+    },
+    {
+      "id": 143367412535,
+      "name": "commit convention",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T09:25:44Z",
+      "completed_at": "2026-12-02T09:25:47Z"
+    },
+    {
+      "id": 143367413327,
+      "name": "fallow",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T09:25:45Z",
+      "completed_at": "2026-12-02T09:26:34Z"
+    },
+    {
+      "id": 143367413641,
+      "name": "primitive consumers (Node.js 24.10.0)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T09:25:44Z",
+      "completed_at": "2026-12-02T09:33:10Z"
+    },
+    {
+      "id": 143367487219,
+      "name": "test (Node.js 22)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T09:25:45Z",
+      "completed_at": "2026-12-02T09:29:49Z"
+    },
+    {
+      "id": 143367491468,
+      "name": "test (Node.js 24.10.0)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T09:25:45Z",
+      "completed_at": "2026-12-02T09:29:24Z"
+    },
+    {
+      "id": 143373152061,
+      "name": "required",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-02T09:57:04Z",
+      "completed_at": "2026-12-02T09:57:09Z"
+    }
+  ],
+  "pullRequest": {
+    "number": 172,
+    "url": "https://github.com/esack7/propio-agent/pull/172",
+    "sourceHead": "37eb62de6305eb1f048dafafa5cbf1b24d798bc7",
+    "merged": true,
+    "mergeCommit": "df135a6305c2188662274fb72fb8c493de1eda10"
+  },
+  "retryReason": "Attempt1 Node22 timed out while downloading isolated npm/typescript tooling. Failed jobs were rerun at the unchanged reviewed commit; no assertion was skipped."
+}
