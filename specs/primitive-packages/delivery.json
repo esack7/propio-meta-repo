@@ -127,10 +127,26 @@
       "depends_on": [
         "workspace-baseline"
       ],
-      "status": "implementing",
+      "status": "verified",
       "branch": "codex/primitive-packages-mcp-feasibility",
-      "pr": null,
-      "evidence": {},
+      "pr": 166,
+      "evidence": {
+        "mcp-feasibility": {
+          "commit": "fc70f0c03d737f1cc87f55af69f22e3deb75d16e",
+          "criterion": "An isolated production install of an exact remote MCP client candidate completes a remote tool call and passes the existing OAuth and cancellation scenarios. Its installed tree excludes shell and terminal dependencies. Record the candidate version or SHA, integrity and dependency paths so the result can be reproduced.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "mcp-feasibility",
+              "mcp-feasibility"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- mcp-feasibility mcp-feasibility"
+        }
+      },
       "criteria": [
         "mcp-feasibility"
       ],
@@ -146,8 +162,15 @@
           ]
         ]
       },
-      "note": "Owner authorized the custom remote MCP client after reviewing both failed upstream candidates. Implement and pack a shell-free custom remote candidate, retaining the failed receipts. Reuse verified portable protocol contracts where possible and keep the existing local stdio adapter operational. Exercise the production remote entry with the existing OAuth, cancellation, capability, discovery, owner-isolation and typed-result scenarios from a clean production install. Record the exact local candidate SHA and tarball integrity. Keep shell/terminal dependencies absent including default optionals. Deliver a passing candidate for subsequent mcp-package extraction.",
-      "start_order": 3
+      "note": "Local checks passed. claude approved: **Approve: the change meets the mcp-feasibility criterion and is ready to merge.**\n\n**What the change delivers**\n- **The custom candidate meets the criterion.** `scripts/pack-mcp-candidate.mjs` stages and packs `@propio-ai/mcp-remote-candidate@0.0.0-feasibility.1`. The package contains:\n  - the production MCP manager source;\n  - a new, small `RemoteClient` (`src/mcp/remoteClient.ts`), built on the SDK's `Protocol` base class with strict capability checks;\n  - only the portable parts of SDK 1.29.0 that its static imports reach. The packing script asserts that none of these is stdio, `client/index` or a `child_process`/`readline`/`tty` module, and it records the SDK's MIT licence and a SHA-256 for every file.\n  - It declares the external dependencies at exact versions and includes the SDK's licence.\n- **The production install check is strict.** `scripts/verify-mcp-feasibility.mjs` installs the exact tarball into an empty consumer with npm 10.9.9, a fresh cache, `--omit=dev` and default optionals left on. It then asserts that:\n  - the lockfile integrity matches what `npm pack` reported (`sha512`);\n  - no `@modelcontextprotocol/sdk` is installed;\n  - no shell or terminal package is in the lock (cross-spawn, execa, node-pty, chalk, ora, ink, …). If any is found, its `npm explain` path is recorded.\n- **The scenarios run through the installed public entry.**\n  - The whole existing `scopedOAuth.test.ts` suite is transpiled. Its client imports point at the installed candidate, and the private `../oauth.js` probe resolves inside the installed package. The SDK from the separate tooling install is used only by the OAuth server fixture.\n  - A port of the existing HTTP cancellation scenario checks: no request sent when cancelled before dispatch, unknown completion when cancelled after dispatch, no replay, and the connection kept.\n  - `contracts.test.mjs` covers paginated discovery, HTTP session isolation, SSE list-change notifications, capability gating (the bare server receives zero requests), resource/prompt authorisation, typed image and structured results, independently disposed owners, and refusal of stdio config at the remote entry.\n- **The local stdio adapter still works.** The CLI path now loads `ExplicitStdioTransport` and the SDK `Client` only when needed. `createConnection` closes an unstarted transport if shutdown or replacement happens while it loads. A new test in `cleanup.test.ts` covers that race.\n- **The failed upstream receipts are kept.** `docs/mcp-feasibility.md` records the earlier failed results and the cross-spawn dependency paths.\n\n**Checks**\n- `npm test`, `build`, `format:check`, `npx fallow audit` and `verify:primitive-packages -- mcp-feasibility mcp-feasibility` all exited 0.\n- No tests were weakened:\n  - `catalogUpdates.test.ts` now waits on an explicit \"discovery started\" signal instead of counting microtasks. That is more reliable with the lazy import.\n  - `cleanup.test.ts` only gains a test.\n- Every file in intended_files belongs to the change. `.fallowrc.json` only adds the remote entry and ignores the fixture-only candidate dependency.\n\n**Non-blocking findings to carry into later slices**\n1. **The receipt is not committed.** It is written to disk only when `MCP_FEASIBILITY_OUTPUT` is set, and `reviewedRevision` stays null unless `MCP_FEASIBILITY_REVISION` is set. Otherwise it exists only in stdout and the check log, which I couldn't open from this worktree. The runner needs to keep a copy with the reviewed SHA for the delivery record.\n2. **The packed `connectionManager.js` still has an unreachable reference to an undeclared package.** It dynamically imports `@modelcontextprotocol/sdk/client/index.js` and `./stdioTransport.js`, neither of which is in the package. The remote entry rejects stdio config, so this can't be reached today, but mcp-package should remove these from the portable build.\n3. **External dependencies are found only from static imports.** The packing script doesn't look at dynamic `import()` calls in the SDK files it copies. The clean install and the PKCE/OAuth probes passed, so nothing is currently missing. The linked-install check in consumer-install should still confirm the declared dependency set.\n4. **`RemoteClient` deliberately leaves out some SDK `Client` behaviour.** It has no tool output-schema caching and no task handling. The manager-level validation and task handling cover this, but mcp-package should test that explicitly.\n5. **The README is out of date in one place.** It still says the MCP entry requires Node 20+, while the candidate declares `>=22`. Fix this during mcp-package or cli-composition.\nReady for your review: https://github.com/esack7/propio-agent/pull/166",
+      "start_order": 3,
+      "merge_evidence": {
+        "head": "fc70f0c03d737f1cc87f55af69f22e3deb75d16e",
+        "base": "main",
+        "commit": "dc3352b4251a47b073d24ea36e14246c2fbf7ad3",
+        "method": "pull_request",
+        "pr": 166
+      }
     },
     {
       "id": "leaf-packages",
@@ -158,10 +181,26 @@
       "criteria": [
         "leaf-contracts"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
+      "status": "verified",
+      "branch": "codex/primitive-packages-leaf-packages",
+      "pr": 167,
+      "evidence": {
+        "leaf-contracts": {
+          "commit": "e52e5ecd85c537a5368aef7607cf1e09b12137d5",
+          "criterion": "The packed policy, skills, trace and context packages resolve their declared ESM and type entries, obey the package graph, construct without application I/O and isolate state between two owners.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "leaf-packages",
+              "leaf-contracts"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- leaf-packages leaf-contracts"
+        }
+      },
       "factory_checks": {
         "leaf-contracts": [
           [
@@ -174,7 +213,15 @@
           ]
         ]
       },
-      "note": "Extract policy, skills, trace and context. Verify individual packed entry points, pure construction and two-owner isolation, including type-level imports. Preserve temporary forwarding exports."
+      "note": "Local checks passed. claude approved: Approve: the leaf-packages slice meets the leaf-contracts criterion.\n\n**Ready to merge.**\n- **Clean extraction.** Policy, skills, trace and context now live in their own `@propio-ai/*` 2.0.0 packages under `packages/`. Each has a Node 22 engine floor, an MIT license, a README with the versioning policy, a `files` allowlist, and explicit `exports` with `types` listed before `import`. Their `dist` directories are gitignored (the root `dist` pattern), so no build output is committed. The implementation files are byte-for-byte moves. The only real changes remove cross-leaf edges:\n  - Context's `summaryManager` no longer imports `trace/revisions`. Its inline `JSON.stringify({content, coveredTurnIds})` gives the same key order as the old canonicalized hash, so stored summary revision IDs stay stable.\n  - `protocolJson` and the MCP content types move into context, and context gets its own local `JsonValue` instead of importing policy.\n  - `syncDirectory` moves into trace.\n- **Forwarding exports kept.** Every old `src/{policy,skills,trace,context}` module, plus `src/agent-core/protocolJson.ts`, `src/syncDirectory.ts` and `src/tools/contentTypes.ts`, is now a one-line forward to the matching package path. The historic named subpaths and the wildcard paths keep working during the migration window. The README documents this.\n- **The criterion check covers each part of leaf-contracts** (`verify-leaf-packages.mjs`, run by `verify:primitive-packages -- leaf-packages leaf-contracts`, exit 0):\n  1. **Packed entry points:** it builds and packs each workspace on its own with npm pinned to 10.9.9, installs the four tarballs into a fresh consumer (`--omit=dev`, empty NODE_PATH), and dynamically imports every declared export subpath.\n  2. **Type entries:** it compiles `import type * as` of every subpath, plus value and type uses of each package root, under strict TypeScript with NodeNext module resolution.\n  3. **Package graph:** a TypeScript AST walk over `src` and the emitted `dist` (`.js` and `.d.ts`) covers static, type-only, `import()`/`require`, `import(\"…\")` types and `export from`. It also checks manifest dependencies, rejects relative paths that leave the package and non-literal specifiers, and has negative regression fixtures for each of these forms.\n  4. **Pure construction:** after module loading it traps the fs, child_process and fetch functions, then constructs each primitive.\n  5. **Two-owner isolation:** it uses two ConversationManagers, two PolicyEngines with different owners on one store, two SkillRegistries, and two RunTraceRecorders with independent sinks and sequence numbers.\n  6. **Undocumented deep imports:** `dist/index.js` imports must fail with `ERR_PACKAGE_PATH_NOT_EXPORTED`.\n- **No tests were weakened.** The policy and context boundary tests now point at the new package sources. The agent-core and tools boundary allowlists gain only the specific new public subpaths the design permits: `context/protocolJson`, `context/contentTypes` and `policy/capabilities`. `maturityWorkflow.test.ts` and the baseline verifier now install the leaf tarballs next to the CLI tarball, which the new exact sibling dependencies require. `pretest` now runs the build first so the workspace `dist` directories exist.\n- **Repository checks:** `npm test`, `npm run build`, `npm run format:check` and `npx fallow audit` all exit 0.\n- **Every file in `intended_files` belongs to this change:** the package sources and manifests, the forwarders, the verifiers and fixtures, the lockfile and manifest dependency edges, the docs and the fallow config.\n\n**Non-blocking findings to carry forward:**\n1. **Fallow health baseline.** `docs/leaf-health-baseline.json` records the moved files' existing complexity findings as inherited debt so the audit doesn't treat them as new. The reasoning and the reproduction steps are documented. The baseline only compares counts per file, so someone should track a follow-up to reduce those counts.\n2. **Thin skills isolation check.** `recordFileTouch` on one registry is compared with `list()` on the other, but `list()` never depends on touches. A path-scoped skill checked with `listModelInvocable()` would actually test this.\n3. **I/O trap gaps.** The trap misses the async and promise fs APIs, `http`/`https`/`net`, and `fs.existsSync`/`lstatSync`. That is enough for the current constructors, but it should be widened before the consumer-install slice.\n4. **Install is not fully isolated yet.** The consumer still gets third-party dependencies and providers 0.9.0 from the public registry, not an isolated registry. That stricter setup is owned by consumer-install.\n5. **CLI tarball needs the leaves.** The CLI tarball now requires unpublished `@propio-ai/{policy,skills,trace,context}@2.0.0`. A registry install of the CLI on its own will fail until these are released together; release-workflow and cli-pins must stage them.\n6. **Extra public subpaths.** `syncDirectory`, `providerPayload`, `shared` and `turnUtils` are now public subpaths, so they need a decision in the cli-composition migration table: keep them or mark them internal.\nReady for your review: https://github.com/esack7/propio-agent/pull/167",
+      "start_order": 4,
+      "merge_evidence": {
+        "head": "e52e5ecd85c537a5368aef7607cf1e09b12137d5",
+        "base": "main",
+        "commit": "f9ba8fdf7839e256166498808b8e72a36d79ad3e",
+        "method": "pull_request",
+        "pr": 167
+      }
     },
     {
       "id": "tool-packages",
@@ -185,10 +232,26 @@
       "criteria": [
         "tool-split"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
+      "status": "verified",
+      "branch": "codex/primitive-packages-tool-packages",
+      "pr": 168,
+      "evidence": {
+        "tool-split": {
+          "commit": "d365eb92f06f102955a8058eadaec68766da9e3e",
+          "criterion": "Portable tools validate and dispatch registered calls in a production install free of tools-local and shell dependencies. A separate local-tools install exercises file access and shell job control through its public entries.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "tool-packages",
+              "tool-split"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- tool-packages tool-split"
+        }
+      },
       "factory_checks": {
         "tool-split": [
           [
@@ -201,7 +264,15 @@
           ]
         ]
       },
-      "note": "Split portable tools from local shell, files and job control. Assert registry behavior, JSON validation and dependency closure using separate portable and local consumer installs."
+      "note": "Local checks passed. claude approved: **Approve.** This change satisfies the `tool-split` criterion. All five required checks exit 0: `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit` and `npm run verify:primitive-packages -- tool-packages tool-split`.\n\n**Why it's ready**\n- **The package split matches the design.**\n  - `@propio-ai/tools` now holds the registry, JSON-schema validation (Ajv), the execution and display contracts, operator questions, conversation tasks and `web_fetch`. Its only dependencies are providers, policy, context and ajv.\n  - `@propio-ai/tools-local` holds the filesystem tools, shell execution, process groups and `BackgroundJobs`. It depends on tools, policy, providers, minimatch and `@types/node`.\n  - The relocated function bodies are carried over unchanged.\n  - The old `src/tools/*` and `src/sessions/taskList.ts` modules are now one-line `export *` forwards, so the historic `/tools`, `/tools/core` and `/tools/local` entries keep working through the migration window.\n- **The verifier actually exercises the criterion.** `scripts/verify-tool-packages.mjs` does the following:\n  - Pins npm 10.9.9 with an empty cache and `NODE_PATH` cleared.\n  - Builds, then walks both packages' `src` and `dist` with the TypeScript AST, covering static, export, `import()` type, dynamic `import()` and `require` references. Imports outside the package directory and undeclared dependencies fail, and portable `tools` may not import `fs` or `child_process`.\n  - Packs policy, context, tools and tools-local, then installs separate portable and local consumers with `--omit=dev`, each in both hoisted and linked layouts.\n  - Checks every lockfile for forbidden packages (agent, cross-spawn, execa, pty, the terminal UI libraries, fast-glob, the MCP SDK, and tools-local in the portable consumer).\n  - In the linked layout, confirms the consumer cannot import ajv, which proves undeclared imports are detected.\n  - Runs a construction fixture that traps fs, child_process and fetch after module loading, using two registries and two job owners.\n  - Runs the portable fixture: schema-invalid arguments return `invalid_arguments` with zero invocations, plus valid dispatch, disable, not-found and registry isolation.\n  - Runs the local fixture through the public entries: write and read, foreground bash, then a background job's start, status and stop. A job ID is rejected by a different `BackgroundJobs` owner, and both owners are closed.\n  - Imports every exported entry at runtime, confirms a `dist/` deep import is rejected, and type-checks every entry with NodeNext in a separate step after the production checks.\n- **The unknown slice/criterion guard is preserved**, and the baseline and MCP maturity harnesses now pack tools and tools-local alongside the earlier leaf packages.\n- **Every file in `intended_files` belongs in this change**: new package sources and manifests, forwarding stubs, lockfile and manifest updates, verifier and fixtures, docs, and the test path and boundary adjustments. Nothing unrelated was included.\n\n**Test changes reviewed for weakening**\n- In `exit.test.ts`, a synchronous `isAlive(pid) === false` became a bounded `waitFor` (10 s). It still asserts the process dies; it only allows for the race between the parent exiting and the operating system finishing the kill. I don't count this as a weakening.\n- `display.test.ts` and `toolImportBoundary.test.ts` now point at the package sources. The boundary test follows `@propio-ai/tools/*` declarations instead of skipping them, so the checks are equivalent or stronger.\n\n**Non-blocking findings**\n1. **The fallow health baseline was raised** for 20 relocated files. The diff explains this as estimated coverage dropping because the function bodies moved away from their tests, with the bodies unchanged. That's plausible, but it means the Fallow (code-health) baseline now tolerates these counts. Adding tests next to the packages, or a coverage mapping, would let the counts come back down later.\n2. **`@types/node` is now a production dependency of tools-local.** The lockfile also drops `dev: true` from `@types/node` and `undici-types`, so the CLI's production closure grows. This is documented and justified because the public declarations expose Node types, but it is worth confirming when the CLI shrinkwrap is generated in cli-pins.\n3. **Third-party packages still come from the public registry.** That includes providers 0.9.0, and `minimatch ^10.2.5` is a range rather than a pinned version. The isolated registry or locked-tarball requirement in the design applies to consumer-install, so this is acceptable here but must be addressed there.\n4. **tools-local re-exports the portable `WebFetchTool` and `createQuestionTool`** from its `./local` entry for compatibility. This is harmless, but it blurs which package owns those exports. Consider documenting that the canonical import is `@propio-ai/tools`.\n5. **There is no independent production consumer yet** for tools or tools-local. The READMEs say so correctly, and the maturity evidence remains pending.\nReady for your review: https://github.com/esack7/propio-agent/pull/168",
+      "start_order": 5,
+      "merge_evidence": {
+        "head": "d365eb92f06f102955a8058eadaec68766da9e3e",
+        "base": "main",
+        "commit": "039bd7e9f5e6e76318659da12592f9fa6fae1de5",
+        "method": "pull_request",
+        "pr": 168
+      }
     },
     {
       "id": "mcp-package",
@@ -213,10 +284,26 @@
       "criteria": [
         "mcp-contracts"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
+      "status": "verified",
+      "branch": "codex/primitive-packages-mcp-package",
+      "pr": 169,
+      "evidence": {
+        "mcp-contracts": {
+          "commit": "777b5205af6c217c8c23a84eaf3ee1d591552b45",
+          "criterion": "The packed MCP library exercises remote OAuth, discovery, cancellation, typed results and independent owners in a clean remote-only install. The local host adapter separately passes its stdio parity tests.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "mcp-package",
+              "mcp-contracts"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- mcp-package mcp-contracts"
+        }
+      },
       "factory_checks": {
         "mcp-contracts": [
           [
@@ -229,7 +316,15 @@
           ]
         ]
       },
-      "note": "Separate portable remote MCP from process-spawning stdio. Test remote OAuth and capabilities, deferred schemas, cancellation, two owners, local adapter parity and the production install graph."
+      "note": "Local checks passed. claude approved: Approve. This change meets mcp-contracts: the portable remote MCP library is now its own package, and the local stdio host adapter is tested on its own.\n\n**Why it is ready**\n- **Package boundary.** `packages/mcp` (`@propio-ai/mcp@2.0.0`) now owns the connection manager, the custom `RemoteClient`, OAuth, catalog, resources, prompts, content projection, validation and deferred schemas.\n  - Its manifest lists explicit `exports` with types, requires Node >=22 and pins sibling versions exactly.\n  - It ships a vendored `protocol/` closure from SDK 1.29.0 with PROTOCOL-LICENSE and a hash receipt (`protocol-source.json`). It does not depend on `@modelcontextprotocol/sdk`.\n- **Stdio stays in the host.** The base manager rejects stdio entries at construction, including disabled ones, unless a subclass opts in through the protected `supportsStdio` getter. Only the CLI adapter (`src/mcp/connectionManager.ts`) opts in and creates `ExplicitStdioTransport`.\n  - `remoteBoundary.test.ts` mocks `stdioTransport.js` to throw on load. It then confirms that the `src/mcp/remote` compatibility entry never loads it and rejects stdio config.\n- **The criterion check tests the packed artifact.** `verify:primitive-packages -- mcp-package mcp-contracts` packs `packages/mcp` plus its policy, context and tools siblings, then installs them into a fresh consumer with npm 10.9.9 and default optionals.\n  - It asserts that the lock's integrity matches the packed tarball and that the SDK is absent.\n  - It fails if any shell or terminal package (cross-spawn, execa, node-pty and similar) is in the installed tree.\n  - It type-checks a NodeNext consumer against the published declarations, including the `/deferredSchemas` entry.\n  - Through the installed package entry, it runs the existing scoped OAuth suite, the remote cancellation and no-replay test, the contracts fixture (discovery, capabilities, typed results, two owners) and a new packed deferred-schema test covering per-owner isolation, next-request selection and revocation.\n- **Local adapter parity.** The same command then runs `connectionContext`, `cleanup`, `remoteBoundary` and `maturityWorkflow`. The last one packs the full graph, now including `mcp`, and drives the compiled CLI against a stdio server.\n- **Tests were not weakened.** Existing tests changed only their imports, from the SDK `Client` to the packaged `RemoteClient`. The feasibility fixtures now point at `@propio-ai/mcp`. The `mcp-feasibility` route still works because it imports the same verifier.\n- **Checks.** `npm test`, the build, `format:check`, `npx fallow audit` and the criterion command all exited 0.\n- **Scope.** Every file in `intended_files` belongs to this extraction: the package, its vendored protocol, the forwarders, the verifier and fixtures, the lock and manifests, docs, and the fallow/prettier/gitignore config. Removing `scripts/pack-mcp-candidate.mjs` makes sense because the candidate became a real workspace.\n\n**Non-blocking findings**\n1. **Internal subpaths are public.** The manifest exports `./internalTypes`, `./cleanup`, `./catalog`, `./remoteClient`, `./prompts` and `./resources`, which makes internals versioned public API just so the CLI forwarders keep working. Consider marking them compatibility-only in the docs, or narrowing them before the release slice.\n2. **Weak source identity in the receipt.** `source.sourceSha` now hashes only `src/connectionManager.ts`. The tarball integrity is the real identity, so drop this field or hash the whole package source.\n3. **No linked install for MCP.** Only the default npm layout is exercised here; the tools slice also ran `--install-strategy=linked`. The consumer-install slice must cover that.\n4. **Stale leftovers.** `.fallowrc.json` still ignores `@propio-ai/mcp-remote-candidate`, and `docs/mcp-feasibility.md` still introduces that candidate as the current artifact in its opening lines. Clean both up.\n5. **Receipt fields depend on argv.** The receipt's `slice` and `criterion` come from the parent's `process.argv`, so running `verify-mcp-feasibility.mjs` directly records `undefined` for both.\n6. **No dependency isolation for providers.** `@propio-ai/providers@0.9.0` installs from the public registry rather than an isolated registry. That matches earlier slices, but the consumer-install slice still owns strict isolation.\nReady for your review: https://github.com/esack7/propio-agent/pull/169",
+      "start_order": 6,
+      "merge_evidence": {
+        "head": "777b5205af6c217c8c23a84eaf3ee1d591552b45",
+        "base": "main",
+        "commit": "b1f0f57b37e4b4d0408b3f43d7436d6045707bd3",
+        "method": "pull_request",
+        "pr": 169
+      }
     },
     {
       "id": "runtime-package",
@@ -240,10 +335,26 @@
       "criteria": [
         "runtime"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
+      "status": "verified",
+      "branch": "codex/primitive-packages-runtime-package",
+      "pr": 170,
+      "evidence": {
+        "runtime": {
+          "commit": "df8e86d0a99202b35fcfeac80edf9d48ecc98009",
+          "criterion": "Headless consumers can submit, steer, interrupt, approve and resume through the public session protocol. Replay sequence numbers, child permission ceilings, bounded child results and trace lineage retain their Phase 13 behavior.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "runtime-package",
+              "runtime"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- runtime-package runtime"
+        }
+      },
       "factory_checks": {
         "runtime": [
           [
@@ -256,7 +367,15 @@
           ]
         ]
       },
-      "note": "Extract headless runtime and session contracts. Move or inject remaining application, local-tool and transport dependencies. Run protocol, resume, approval, subagent and trace tests through installed entry points."
+      "note": "Local checks passed. claude approved: Approve. This change moves the headless runtime and the session contracts into a new public package, `@propio-ai/agent-core` 2.0.0. The `runtime` criterion is met, and the checks exercise it through installed package entries rather than source paths.\n\n**Why it is ready to merge**\n- **The runtime is a straight move.** `runtime.ts`, `session.ts`, `commands.ts`, `protocol.ts`, `protocolSchemas.ts`, `childBoundary.ts`, `toolOutput.ts`, `types.ts`, `events.ts`, `input.ts` and `diagnostics.ts` are copied byte-for-byte into `packages/agent-core/src`. The only edits rewrite relative imports into public package subpaths (context, tools, policy, trace, providers). So replay sequence numbers, child permission ceilings, the 50 KiB bounded child result and trace lineage keep their Phase 13 code paths.\n- **The application dependencies the design called out are removed.**\n  - `childBoundary` now uses `DeferredMcpSchemas` from the tools package (`@propio-ai/tools/deferredSchemas`) instead of MCP discovery state.\n  - It takes `SessionTaskList` from `@propio-ai/tools/taskList` instead of application session tasks.\n  - `isSafeSessionId`, the store contracts and `InMemorySessionStore` move into agent-core.\n  - File-backed stores stay application-owned.\n  - The agent-core manifest depends only on providers, context, tools, policy, trace and zod, so there is no edge to mcp, tools-local or the CLI.\n- **Moving deferred schemas into tools keeps the dependency graph correct.** Tools already declares providers, which the moved file uses only for types. MCP's direct providers dependency is dropped safely: a grep of `packages/mcp/src` finds no remaining providers import, and `packages/mcp/src/deferredSchemas.ts` now just forwards to tools.\n- **The checks run through installed packages.** `verify:primitive-packages runtime-package runtime` does the following:\n  - Pins npm 10.9.9 and builds.\n  - Packs policy, context, trace, tools and agent-core.\n  - Installs those tarballs with `--omit=dev` into fresh consumers, once with the default (hoisted) layout and once with `--install-strategy=linked`, with `NODE_PATH` empty and an isolated npm cache.\n  - Rewrites every relative import in six existing suites to public package specifiers, then runs those suites against the installed packages.\n\n  I checked that each relative import in those suites is either rewritten or type-only. The six suites and what they cover:\n  - `protocol`: numbered events, and resuming from `eventLog`/`firstSequence` with a contiguous `lastSequence`.\n  - `steering`: submit, guide and interrupt.\n  - `registryApprovalBatch`: approvals.\n  - `childRuntime`: child runs.\n  - `childContracts`: a new suite (see below).\n  - `runtime`: trace records.\n- **No tests were weakened.** The new `childContracts` suite adds four ceiling cases: a finite launch ceiling the child cannot widen, a zero-tool scope, revocation after an asynchronous approval, and a parent deny overriding a child allow. It also asserts that trace lineage links the child run to the parent operation that launched it (`initiatingOperationId`, `parentRunId`). The `session.test` boundary regex was updated to the new package specifier, and it is no looser than before. The `protocol.test` edit only adds a `jest` import.\n- **All required checks passed:** `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit` and the criterion verifier. The historic `/agent-core`, `/sessions` and `src/diagnostics` paths become explicit forwarding modules during the migration window. The new Fallow baseline counts the original source at the base commit, so it records inherited complexity rather than resetting the gate to the extracted code.\n- **Every file in `intended_files` belongs in this change:** package scaffolding, the moved sources, forwarding stubs, the verifier, documentation and the baseline, and lockfile and manifest wiring. The `maturityWorkflow` test change adds agent-core to the set of staged tarballs.\n\n**Non-blocking findings**\n1. `package-lock.json` looks hand-edited: entries are appended out of npm's usual sorted order and the `node_modules/@propio-ai/agent-core` link sits at the end. Regenerate it with `npm install` before a later slice so diffs stay normal.\n2. The verifier runs Jest and `@jest/globals` from the producer's `node_modules`. That is test tooling only, and the runtime packages still resolve from the consumer, but a fully isolated harness, as consumer-install will need, should install its test runner separately.\n3. The verifier adds `@propio-ai/providers` as a direct consumer dependency because the copied suites import provider errors directly. This is correct for the linked layout, but it also means a missing providers dependency on agent-core itself would only show up through agent-core's own manifest, which does declare it.\n4. The tools package now owns the `runtime.mcpSchemaBudgetBytes` setting name, an application config key, in its `oversize` message. This was inherited from the moved code, but it is a small application leak in a portable package.\nReady for your review: https://github.com/esack7/propio-agent/pull/170",
+      "start_order": 7,
+      "merge_evidence": {
+        "head": "df8e86d0a99202b35fcfeac80edf9d48ecc98009",
+        "base": "main",
+        "commit": "ac2c7275dea37a506415cbc589e2c00ad1891c3f",
+        "method": "pull_request",
+        "pr": 170
+      }
     },
     {
       "id": "cli-composition",
@@ -267,10 +386,26 @@
       "criteria": [
         "cli"
       ],
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "evidence": {},
+      "status": "review",
+      "branch": "codex/primitive-packages-cli-composition",
+      "pr": 171,
+      "evidence": {
+        "cli": {
+          "commit": "ac21ebc083676b19511b601060adedfb76d0064e",
+          "criterion": "Installing the CLI tarball provides the propio executable and sandbox assets. Existing documented install, help/version, one-shot, interactive, session restore, forked skill and trace workflows pass using public primitive imports. Existing saved sessions load without a package-layout migration. The new CLI major declares Node 22 as its minimum and passes installed CLI tests on Node 22 and 24.",
+          "commands": [
+            [
+              "npm",
+              "run",
+              "verify:primitive-packages",
+              "--",
+              "cli-composition",
+              "cli"
+            ]
+          ],
+          "check": "Passed: npm run verify:primitive-packages -- cli-composition cli"
+        }
+      },
       "factory_checks": {
         "cli": [
           [
@@ -283,7 +418,8 @@
           ]
         ]
       },
-      "note": "Finish application decomposition, launchers, asset paths and explicit compatibility exports. Remove the wildcard, document the major migration, exercise saved v1–v4 and current sessions, and smoke-test the installed bin and sandbox launcher. Provide the deep-import migration table and Node 22 upgrade instructions before the major release. Carry forward workspace-baseline review follow-ups: distinguish root publish refusal from arbitrary network failure; give the private root a distinct package name; remove temporary duplicate staging dependency declarations/exclusions after source extraction; update remaining Node 20 references in devcontainer and docs; prove the sandbox builds from an installed CLI with its shipped assets."
+      "note": "Local checks passed. claude approved: **Approve: cli-composition (candidate ac21ebc vs base ac2c727)**\n\n**Why it's ready to merge**\n\nThe `cli` criterion is checked end to end by `npm run verify:primitive-packages -- cli-composition cli`. CI now runs that command on ubuntu-24.04 for both Node 22 and Node 24.10.0, so the \"Node 22 and 24\" part is covered.\n\nWhat the verifier exercises:\n- **Install from the tarball.** It packs the CLI and all eight primitive workspaces with pinned npm 10.9.9 into an isolated cache. Then it does an `--omit=dev` install into a fresh consumer. It asserts that the tarball contains `bin/propio.cjs`, `bin/propio-sandbox`, `Dockerfile`, `docker-compose.yml`, `dist/index.js` and the declarations, and that `engines.node` is `>=22`.\n- **Help, version and compatibility entries.** It runs the installed `node_modules/.bin/propio --help` and `--version`. It imports every remaining named compatibility subpath with Node ESM. It also type-checks all of those subpaths in one NodeNext `tsc` run against the shipped declarations.\n- **Wildcard removal.** The `./*` export is gone from the CLI manifest, and the verifier asserts that. A deep `dist/` import now fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`, also asserted.\n- **Sandbox from an installed CLI.** It runs `bin/stage-sandbox.cjs` from the installed package and `docker build`s with the shipped Dockerfile. It then runs `--version` inside the container. It drives the installed `bin/propio-sandbox --version` with an isolated HOME. It repeats the same build from a checkout and asserts that source, scripts, evidence and `.env` are not copied in. This settles the earlier follow-up to prove the sandbox builds from an installed CLI with its shipped assets. The Dockerfile's `node -e \"require('os-lock')\"` refuses an image without session locking.\n- **Workflows.** It runs the existing suites for:\n  - saved session versions 1–4 plus the current format (`context/persistence`, `sessions/sessionRestore`)\n  - forked skills and one-shot `--json` (`subagentsWorkflow` packs the compiled CLI and drives it against a scripted provider)\n  - interactive mode (`interactiveBashSession`)\n  - offline trace (`traceCommand`)\n\n  The CLI source imports the public `@propio-ai/*` packages.\n\n**Workspace-baseline follow-ups carried forward**\n- The private root is renamed `@propio-ai/agent-workspace`, and the verifier asserts its name differs from the CLI's.\n- The publish refusal is now checked by matching stderr against `The workspace root is private`, so an unrelated network failure no longer counts as a pass.\n- The duplicated runtime dependencies on the root are gone; the root keeps only build and test dependencies. The CLI workspace owns its production and optional dependencies, and `packages/agent/src` now owns the CLI source.\n- Fallow's ignore entry for the CLI manifest is removed, and the now-obsolete root/CLI dependency-sync assertion is dropped.\n- Node 20 references are updated in the devcontainer, `docs/fallow.md`, `docs/openai-subscription.md` and the README. The only remaining hits are third-party lockfile engine ranges and test fixtures.\n\n**Docs and dependencies**\n- `docs/primitive-packages-migration.md` ships in the tarball and is linked from the README. It has the Node 22 upgrade steps and a table covering every historic entry, `dist/*` deep import and wildcard pattern, with its replacement.\n- `ajv`, `yaml` and `minimatch` were dropped from the CLI's runtime dependencies. A grep confirms no non-test source imports them; `ajv` is only used by one test and is now a dev dependency.\n\n**Test integrity:** No tests were deleted or loosened. The only test edits are relative-path depth fixes after the move to `packages/agent/src`.\n\n**Checks:** All reported as exit 0: `npm test`, `npm run build`, `npm run format:check`, `npx fallow audit` and the `cli` criterion verifier.\n\n**intended_files:** Every listed file belongs to this change.\n\n**Non-blocking findings (follow-ups)**\n1. **`intended_files` is incomplete.** The commit also adds the root `src` symlink to `packages/agent/src`, and deletes `src/context/tokenEstimator.ts` and `src/tools/contentTypes.ts`. None of the three is listed. The symlink is required: root developer commands and fixtures that resolve `src/...` depend on it. Add all three to the manifest.\n2. **Some workflows aren't run from the isolated install.**\n   - Interactive, trace and session-restore suites run from source under ts-jest.\n   - `subagentsWorkflow` extracts the packed CLI but symlinks the repo's `node_modules` instead of doing an isolated install.\n\n   Running one-shot and trace against the strictly installed `propio` bin would tighten the evidence. consumer-install is the natural place.\n3. **Keyring in the sandbox image.** The Dockerfile's `npm rebuild @napi-rs/keyring` can't produce an Alpine binary, because keyring ships prebuilt per-platform packages. A macOS host stages only its darwin binary. The sandbox normally uses the broker rather than the keyring, so this is low impact. Still, document it or drop keyring from the rebuild.\n4. **Docs and compose nits.**\n   - The README's \"image not found\" troubleshooting row and its local-rebuild note now say `docker image rm propio-agent-sandbox`. That doesn't help when the image is missing; point to `propio --sandbox` / `bin/propio-sandbox`.\n   - Running `docker compose run agent` directly now depends on the image already existing locally. Consider `pull_policy: never` or a note.\n5. **Leftovers on the private root.** It still carries `main`/`exports` and a runtime `dependencies` entry for `@propio-ai/providers`. That's harmless, but it contradicts the baseline doc's statement that the root declares only dev dependencies.\n6. **Over-copying in the sandbox stager.** `stage-sandbox.cjs` copies each dependency's whole directory except `node_modules`/`.git`. From a checkout that pulls workspace `src`/tests into the image. It also follows only `dependencies`/`optionalDependencies`, not peers. That works today but is worth hardening.\nDraft PR: https://github.com/esack7/propio-agent/pull/171",
+      "start_order": 8
     },
     {
       "id": "consumer-install",
@@ -354,7 +490,7 @@
           ]
         ]
       },
-      "note": "Drive the strict clean server browser scenario, CLI install and NodeNext type consumer from exact candidate tarballs. Record installed dependency paths, source SHAs and digests; compare to the spike findings. Run all-package boundary and isolation checks and the complete headless check. Use ordinary and linked installs, a pinned npm version, Ubuntu 24.04 and locked Playwright/Chromium. Compare the remote MCP scenario with the spike’s stdio scenario."
+      "note": "Drive the strict clean server browser scenario, CLI install and NodeNext type consumer from exact candidate tarballs. Record installed dependency paths, source SHAs and digests; compare to the spike findings. Run all-package boundary and isolation checks and the complete headless check. Use ordinary and linked installs, a pinned npm version, Ubuntu 24.04 and locked Playwright/Chromium. Compare the remote MCP scenario with the spike’s stdio scenario. Close prior review follow-ups during full acceptance: compare every source, type-only, dynamic, emitted and manifest edge against the agreed design and roadmap, never an allow-list inferred from the current manifests. In particular tools currently depends on context/providers and trace on providers; examine and resolve these against the stated graph. Use neutral structural contracts with assignability/parity checks where necessary; do not silently amend the graph to fit the implementation. Widen construction/import I/O traps to fs promises, async fs, exists/lstat and http/https/net in addition to sync fs, process spawning and fetch, accounting only for module-loader infrastructure. Prove skills isolation with path-scoped skills and listModelInvocable rather than list() after touches. Install test tooling independently from the producer. Run all MCP and runtime public entries under linked isolation; retain real child ceiling, approval/revocation and lineage assertions. Track the whole package source or drop the misleading connectionManager-only sourceSha in MCP receipts and give direct verifier invocations explicit slice/criterion defaults. Remove stale mcp-remote-candidate exclusions and documentation after extraction. Public compatibility-only internals need an explicit documented migration-window policy. Keep the accepted custom candidate receipt in evidence/mcp-custom-fc70f0c as historical proof, and create new exact-artifact receipts for the integrated package graph. Preserve installed/check-out sandbox regressions and Node 22/24 coverage."
     },
     {
       "id": "release-workflow",
