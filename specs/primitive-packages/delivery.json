@@ -1,7 +1,7 @@
 {
   "version": 1,
   "spec": "primitive-packages",
-  "working_agreement": "Implement primitive-packages using factory complete, as authorized by the user in this session. Build and independently review the planned slices, fix in-scope findings, push branches, create PRs and merge after required checks, verify integration and perform normal closeout when all criteria are met. The agreed MCP feasibility slice returns a maintained-custom-client scope decision to the owner if needed. Prepare the exact release manifest and dry-run evidence before requesting the distinct npm publication decision required by the design; registry-receipt remains pending until an authorized release exists. Preserve unrelated existing work.",
+  "working_agreement": "Implement primitive-packages using factory complete, as authorized by the user in this session. Build and independently review the planned slices, fix in-scope findings, push branches, create PRs and merge after required checks, verify integration and perform normal closeout when all criteria are met. The agreed MCP feasibility slice returns a maintained-custom-client scope decision to the owner if needed. Prepare the exact release manifest and dry-run evidence before requesting the distinct npm publication decision required by the design; registry-receipt remains pending until an authorized release exists. Preserve unrelated existing work. The user subsequently authorized implementing and maintaining a custom remote MCP client after both SDK 1.29.0 and client 2.4.0 failed the installed dependency requirement. Continue the custom client implementation, existing OAuth/cancellation regression coverage, extraction and all remaining authorized slices without another custom-client scope confirmation.",
   "criteria": {
     "provider": "A clean ESM/TypeScript consumer imports the existing providers package, constructs two isolated adapters with explicit options and completes a deterministic request. Its public declarations and runtime have no dependency on the agent workspace.",
     "workspace": "A clean checkout can install from one root lock, build in dependency order and pack each public workspace independently. Every tarball resolves its declared JavaScript and type entries on supported Node versions. The private workspace root cannot be published.",
@@ -127,7 +127,7 @@
       "depends_on": [
         "workspace-baseline"
       ],
-      "status": "blocked",
+      "status": "implementing",
       "branch": "codex/primitive-packages-mcp-feasibility",
       "pr": null,
       "evidence": {},
@@ -146,7 +146,7 @@
           ]
         ]
       },
-      "note": "SDK 1.29.0 passed 10/10 isolated OAuth/cancellation tests but its installed production tree contains cross-spawn. Exact client 2.4.0 also installs cross-spawn. Failed candidate receipts, locks and trees are retained in evidence/mcp-sdk-1.29.0 and evidence/mcp-client-2.4.0. No acceptance evidence is claimed. Next action: owner decides whether to authorize maintaining a custom remote client, nominate another exact maintained candidate, or wait for an upstream dependency split before continuing MCP extraction.",
+      "note": "Owner authorized the custom remote MCP client after reviewing both failed upstream candidates. Implement and pack a shell-free custom remote candidate, retaining the failed receipts. Reuse verified portable protocol contracts where possible and keep the existing local stdio adapter operational. Exercise the production remote entry with the existing OAuth, cancellation, capability, discovery, owner-isolation and typed-result scenarios from a clean production install. Record the exact local candidate SHA and tarball integrity. Keep shell/terminal dependencies absent including default optionals. Deliver a passing candidate for subsequent mcp-package extraction.",
       "start_order": 3
     },
     {
