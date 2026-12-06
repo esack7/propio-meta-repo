@@ -146,13 +146,13 @@ def post_merge_workflows(config, slices):
     return workflows
 
 
-def verify_main_builds(d, workflows, timeout):
+def verify_main_builds(d, workflows, timeout, *, integration=False):
     if type(timeout) is not int or timeout <= 0:
         raise FactoryError("timeout_seconds must be a positive integer")
     evidence = {}
     for repo, gate in workflows.items():
         target = d.repos[repo]["url"]
-        base = d.repos[repo]["default"]
+        base = d.target(repo) if integration else d.repos[repo]["default"]
         ref, _ = d.paths(repo)
         # reconcile has freshly fetched this ref and proved every integration is reachable.
         head = git(ref, "rev-parse", "refs/remotes/origin/" + base)
@@ -183,7 +183,7 @@ def merge_reviewed(d, j, s, reference, rationale, validate):
     st = j.state
     head = st["head"]
     target = d.repos[s["repo"]]["url"]
-    base = d.repos[s["repo"]]["default"]
+    base = d.target(s["repo"])
     host = urlsplit(reference["url"]).hostname
     node = reference["id"]
     workflow_gates = [g for g in st["ready_checks"] if " / " in g]

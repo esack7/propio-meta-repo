@@ -12,12 +12,13 @@ import tempfile
 
 from agents import AgentUnavailable, BuilderFeedback, FactoryError, invoke, process, tail
 from completion import merge_reviewed, post_merge_workflows, reviewed_description, verify_main_builds
-from delivery import Delivery, atomic_json, eligible_predecessor, exclusive, git, run
+from delivery import Delivery, atomic_json, eligible_predecessor, exclusive, git, integration_identity, run
 from drafts import ChecksIncomplete, lookup, post_review_comment, promote, publish, verify_pr
 from journal import Journal, run_root
 from package_evidence import require_reports
 from spec_delivery import fetch_base, package_reports, package_sources, reconcile, show_verification
 from planning import config_for, context_files, helper, plan, print_plan
+from spec_integration import finish_integration
 
 BUILD = """Implement only this slice in the current worktree. You own source edits.
 The runner commits, runs the listed checks, and invokes the reviewer. Leave git,
@@ -126,6 +127,10 @@ def refresh_snapshot(d, j, mode):
         return
     prior = st["expected"]
     actual = d.load()
+    old_branch, old_bases = integration_identity(prior)
+    new_branch, new_bases = integration_identity(actual)
+    if old_branch != new_branch or any(new_bases.get(repo) != commit for repo, commit in old_bases.items()):
+        raise FactoryError("spec integration target changed since the run; inspect the delivery record")
     sid = st["plan"]["slice"]
     s = slice_in(prior, sid)
     live = slice_in(actual, sid)
@@ -403,6 +408,7 @@ def finish_review(d, j, wt):
 
     mode = st["pr_mode"]
     repo = d.repos[s["repo"]]
+    base = d.target(s["repo"])
     phase = st["phase"]
 
     def validate():
@@ -425,7 +431,7 @@ def finish_review(d, j, wt):
         fields = st["fields"]
         recorded = dict(s, pr=fields["pr"])
         pr = lookup(repo["url"], recorded)
-        verify_pr(pr, recorded, repo["default"], head, draft=False if phase == "attach-ready" else None)
+        verify_pr(pr, recorded, base, head, draft=False if phase == "attach-ready" else None)
         expected = record(d, j, "record-pr", fields)
         j.save("ready" if phase == "attach-ready" else "drafted", expected=expected)
         return False
@@ -452,19 +458,19 @@ def finish_review(d, j, wt):
         package_checks()
         approved_review(st, s)
         j.save("ci")
-        pr = promote(repo["url"], s, repo["default"], head, st["ready_checks"], st["ci_timeout"], validate)
+        pr = promote(repo["url"], s, base, head, st["ready_checks"], st["ci_timeout"], validate)
         fields = dict(pr=pr["number"], note=remote_pr_note(s["note"], pr, "Ready for your review"))
         j.save("attach-ready", fields=fields)
         return False
     else:
         pr = lookup(repo["url"], s)
-        verify_pr(pr, s, repo["default"], head, draft=False if mode == "ready" else None)
+        verify_pr(pr, s, base, head, draft=False if mode == "ready" else None)
         if mode == "ready" and not st.get("review_comment_url"):
             validate()
             reviewer, rationale = approved_review(st, s)
             try:
                 comment_url = post_review_comment(
-                    repo["url"], s, repo["default"], head, pr, reviewer, rationale, validate,
+                    repo["url"], s, base, head, pr, reviewer, rationale, validate,
                     st.get("review_comment_authors", []),
                     lambda authors: j.save("ready", review_comment_authors=authors),
                 )
@@ -546,6 +552,17 @@ def status(d, sid, remote, as_json):
     records = {s["id"]: s for s in d.load()["slices"]}
     if remote:
         report["freshness"] = "GitHub lookup requested; local refs not fetched"
+        for repo, receipt in (report.get("integration") or {}).get("repositories", {}).items():
+            if receipt.get("pr") and receipt.get("head"):
+                try:
+                    receipt["remote_pr"] = d.pull_request(repo, d.target(repo), None,
+                                                          receipt["pr"], d.repos[repo]["default"])
+                    observed = receipt["remote_pr"]["headRefOid"]
+                    current = receipt.get("merge_evidence", {}).get("head") or receipt.get("current_head") or receipt["head"]
+                    if observed != current:
+                        receipt["warning"] = "Final PR head changed since verification; rerun factory complete"
+                except (OSError, ValueError) as exc:
+                    receipt["warning"] = f"final PR state unverified: {exc}"
     if sid:
         report["slices"] = [s for s in report["slices"] if s["id"] == sid]
         if not report["slices"]:
@@ -565,7 +582,7 @@ def status(d, sid, remote, as_json):
                 if pr:
                     ref, _ = d.paths(s["repo"])
                     if (pr["isCrossRepository"] or pr["headRefName"] != s["branch"]
-                            or pr["baseRefName"] != d.repos[s["repo"]]["default"]
+                            or pr["baseRefName"] != d.target(s["repo"])
                             or pr["headRefOid"] != git(ref, "rev-parse", "refs/heads/" + s["branch"])):
                         s["warning"] = "PR repository, branch, base or commit differs from the local slice"
             except (OSError, ValueError) as exc:
@@ -573,6 +590,20 @@ def status(d, sid, remote, as_json):
     if as_json:
         print(json.dumps(report, indent=2))
     else:
+        integration = report.get("integration") or {}
+        if integration:
+            print("Spec integration branch:", integration["branch"])
+            for repo, receipt in integration["repositories"].items():
+                state = receipt.get("remote_pr", {}).get("state", "human review pending" if receipt.get("pr") else "not opened")
+                print(f"{repo} final PR: {receipt.get('url') or '-'} ({state})")
+                proof = receipt.get("merge_evidence", {})
+                current = receipt.get("remote_pr", {}).get("headRefOid") or proof.get("head") or receipt.get("current_head") or receipt.get("ci", {}).get("headSha") or receipt.get("head")
+                print(f"  Reviewed head: {receipt.get('head') or '-'}; current head: {current or '-'}")
+                resolutions = proof.get("human_resolutions", receipt.get("human_resolutions", []))
+                if resolutions:
+                    print("  Human-reviewed conflict resolutions:", ", ".join(resolutions))
+                if receipt.get("warning"):
+                    print(receipt["warning"])
         for s in report["slices"]:
             progress = s.get("factory") or {}
             print(f"{s['id']}: {s['status']} | factory: {progress.get('phase', 'no journal')} | "
@@ -677,7 +708,7 @@ def renew_changed_review(d, s, j):
         pr = lookup(d.repos[s["repo"]]["url"], s)
         if pr["state"] != "OPEN" or pr["headRefOid"] == st["head"]:
             return
-        verify_pr(pr, s, d.repos[s["repo"]]["default"], draft=None)
+        verify_pr(pr, s, d.target(s["repo"]), draft=None)
         refresh_snapshot(d, j, "ready")
         st = j.state
         if not st.get("base") or not st.get("packet"):
@@ -697,7 +728,7 @@ def renew_changed_review(d, s, j):
         previous_description = reviewed_description(s, st["expected"]["criteria"], st["head"], rationale)
         fetch_base(d, s["repo"])
         ref, _ = d.paths(s["repo"])
-        base = git(ref, "merge-base", new, "refs/remotes/origin/" + d.repos[s["repo"]]["default"])
+        base = git(ref, "merge-base", new, d.target_ref(s["repo"]))
         j.save("renew-review", base=base, previous_head=st["head"], head=new, review_comment_url=None,
                completion_edit=None, approval=None, previous_description=previous_description)
     refresh_snapshot(d, j, "ready")
@@ -721,13 +752,12 @@ def renew_changed_review(d, s, j):
 
 def completion_scope(data):
     fields = ("id", "repo", "depends_on", "criteria", "factory_checks", "package_checks", "pr_title")
-    return (data["working_agreement"], data["criteria"],
+    return (data["working_agreement"], data["criteria"], integration_identity(data),
             [{key: s.get(key) for key in fields} for s in data["slices"]])
 
 
 def complete_spec(d, profile):
     original = d.load()
-    scope = completion_scope(original)
     settings = run_root(d) / ".complete.json"
     if settings.is_symlink():
         raise FactoryError("unsafe completion settings path")
@@ -742,6 +772,8 @@ def complete_spec(d, profile):
     workflows = post_merge_workflows(config, original["slices"])
     for repo in {s["repo"] for s in original["slices"] if s["status"] not in {"verified", "merged"}}:
         handoff_options(d, {"repository": repo}, "ready")
+    print(run("sh", helper("spec-status"), d.project_map, d.spec, "prepare-integration"))
+    scope = completion_scope(d.load())
     while True:
         data = d.load()
         if completion_scope(data) != scope:
@@ -755,17 +787,26 @@ def complete_spec(d, profile):
         data = d.load()
         if completion_scope(data) != scope:
             raise FactoryError("the spec plan changed during verification")
-        if report["verified"]:
-            show_verification(report)
+        if report["slices_verified"]:
             for s in data["slices"]:
                 proof = report["evidence"][s["id"]]["merge"]
                 print(f"{s['repo']} {s['id']}: integrated {proof['commit']} (PR {s.get('pr') or 'unrecorded'})")
+            if not finish_integration(d, workflows, config, settings, profile):
+                return 0  # Human review is the intended handoff, not a failed completion.
+            # Reconcile final human merges before certifying completion and cleanup.
+            report = reconcile(d)
+            data = d.load()
+            if not report["verified"]:
+                show_verification(report)
+                return 1
+            show_verification(report)
             builds = verify_main_builds(d, workflows, config["timeout_seconds"])
             tested_heads = {repo: row["headSha"] for repo, row in builds.items()}
             with exclusive(d.directory):
                 if d.load() != data or Delivery(d.project_map, d.spec).repos != d.repos:
                     raise FactoryError("the delivery record or repository selection changed before close")
-                atomic_json(settings, {"profile": profile, "post_merge_builds": builds})
+                saved = json.loads(settings.read_text())
+                atomic_json(settings, dict(saved, profile=profile, post_merge_builds=builds))
                 print(run("sh", helper("close-spec"), d.project_map, d.spec,
                           "--tested-base-heads=" + json.dumps(tested_heads)))
             print(f"Closed spec {d.spec}.")
@@ -814,7 +855,7 @@ def complete_spec(d, profile):
         reference = lookup(d.repos[s["repo"]]["url"], s)
         if reference["state"] == "MERGED" or reference["headRefOid"] != st["head"]:
             continue
-        verify_pr(reference, s, d.repos[s["repo"]]["default"], st["head"], draft=False)
+        verify_pr(reference, s, d.target(s["repo"]), st["head"], draft=False)
         merge_reviewed(d, j, s, reference, rationale, validate)
 
 
@@ -823,7 +864,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("plan", "run", "resume", "status", "verify", "complete"):
         cmd = sub.add_parser(name, description=(
-            "Authorize building, reviewing, merging and closing this one prepared spec."
+            "Merge slices into spec branches, validate CI, and open final PRs for human review. Never merge final PRs."
             if name == "complete" else None))
         cmd.add_argument("spec")
         if name not in {"verify", "complete"}:

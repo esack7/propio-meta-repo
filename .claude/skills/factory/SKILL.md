@@ -20,10 +20,22 @@ after preparation and after each merge. Use `bin/factory verify <spec> [--json]`
 to reconcile current merges, package compatibility and acceptance across the
 spec. Report any blocked dependency and the outstanding action.
 
-When the user authorizes merging the planned PRs and closing one named spec,
+For specs intended for completion mode, start with `complete` before the first
+slice. Without an integration record, `plan`/`run` warn that their slices target
+the default branch and cannot later be adopted by completion mode.
+
+When the user authorizes completing one named spec,
 run `bin/factory complete <spec> [--profile <profile>]`. Rerun the same
-command after an interruption. It verifies GitHub integration and acceptance
-before starting dependent slices and requires successful default-branch test runs at the integrated tips before normal close.
+command after an interruption. It creates remote `spec/<spec>/main` branches,
+targets slice PRs and dependency proofs there, and merges reviewed slices only
+into those branches. After integrated acceptance and CI pass in every repository,
+it opens final PRs to the configured default branches with the spec and human
+validation instructions. Report that handoff and leave the final PRs for human
+review and merge. Completion never merges those final PRs. Worktrees remain until
+the human merges are confirmed and default-branch CI passes on a later rerun.
+CI workflows must accept slice PRs targeting `spec/**` and run on the integrated
+spec tips. Existing default-targeted runs require explicit migration; do not
+retarget their PRs or rewrite merge evidence automatically.
 Report a required review, release, scope change, or other blocker to the user.
 
 Use the preview to explain missing prerequisites. Preserve the working

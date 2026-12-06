@@ -24,7 +24,7 @@ elif args[:2] == ["api", "graphql"]:
     assert "--paginate" not in args and "--slurp" not in args
     assert args[args.index("--hostname") + 1] == "github.example"
     node_id, = [arg[3:] for arg in args if arg.startswith("id=")]
-    origin = Path(os.environ["FIXTURE_ORIGIN"]).with_name(node_id + ".git")
+    origin = Path(os.environ["FIXTURE_ORIGIN"]).with_name(node_id.split(":")[0] + ".git")
 else:
     origin = Path(args[args.index("--repo") + 1])
 assert origin.parent == Path(os.environ["FIXTURE_ORIGIN"]).parent
@@ -33,6 +33,25 @@ state = Path(os.environ["FAKE_PR"])
 if origin.name == "b.git":
     state = state.with_name("pr-b.json")
 log = state.with_suffix(".calls")
+number = 17
+if args[:2] == ["api", "graphql"]:
+    number = int(node_id.split(":")[1]) if ":" in node_id else 17
+elif args[0] == "api" and any(arg.startswith("branch=") for arg in args):
+    branch, = [arg.removeprefix("branch=") for arg in args if arg.startswith("branch=")]
+    if branch.startswith("spec/"):
+        number = 18
+    elif state.exists() and json.loads(state.read_text())["headRefName"] != branch:
+        number = 19
+elif args[0] == "pr" and args[1] in {"view", "edit", "ready", "comment"}:
+    number = int(args[2])
+elif args[0] == "pr" and args[1] in {"list", "create"}:
+    branch = args[args.index("--head")+1]
+    if branch.startswith("spec/"):
+        number = 18
+    elif state.exists() and json.loads(state.read_text())["headRefName"] != branch:
+        number = 19
+if number != 17:
+    state = state.with_name(state.stem + "-" + str(number) + ".json")
 with log.open("a") as f:
     print(json.dumps(args), file=f)
 target = "https://github.example/owner/" + origin.stem
@@ -55,9 +74,9 @@ if args[:2] == ["api", "graphql"] and any("expectedHeadOid:" in arg for arg in a
         assert "method=SQUASH" in args
         # Squash into a distinct integration commit on the configured base.
         commit = subprocess.check_output(["git", "--git-dir", origin, "commit-tree", head + "^{tree}",
-                                          "-p", remote_head("main"), "-m", "Squash PR"], text=True).strip()
-        pr.update(state="MERGED", mergeCommit={"oid": commit})
-        subprocess.run(["git", "--git-dir", origin, "update-ref", "refs/heads/main", commit], check=True)
+                                          "-p", remote_head(pr["baseRefName"]), "-m", "Squash PR"], text=True).strip()
+        pr.update(state="MERGED", headRefOid=head, mergeCommit={"oid": commit})
+        subprocess.run(["git", "--git-dir", origin, "update-ref", "refs/heads/"+pr["baseRefName"], commit], check=True)
     state.write_text(json.dumps(pr))
     if os.environ.get("KILL_AFTER_MERGE"):
         os.kill(os.getppid(), signal.SIGKILL)
@@ -66,10 +85,10 @@ elif args[:2] == ["api", "graphql"] and any("mergeStateStatus" in arg for arg in
     pr = json.loads(state.read_text())
     if pr.get("queued") and os.environ.get("DRAIN_QUEUE"):
         head = remote_head(pr["headRefName"])
-        subprocess.run(["git", "--git-dir", origin, "update-ref", "refs/heads/main", head], check=True)
-        pr.update(state="MERGED", queued=False, mergeCommit={"oid": head})
+        subprocess.run(["git", "--git-dir", origin, "update-ref", "refs/heads/"+pr["baseRefName"], head], check=True)
+        pr.update(state="MERGED", headRefOid=head, queued=False, mergeCommit={"oid": head})
         state.write_text(json.dumps(pr))
-    pr.update(headRefOid=remote_head(pr["headRefName"]), lastEditedAt=None,
+    pr.update(headRefOid=pr["headRefOid"] if pr["state"] == "MERGED" else remote_head(pr["headRefName"]), lastEditedAt=None,
               isMergeQueueEnabled=bool(os.environ.get("QUEUE")), isInMergeQueue=pr.get("queued", False),
               reviewDecision=os.environ.get("DECISION"), mergeStateStatus=os.environ.get("MERGE_STATE", "CLEAN"),
               repository=dict(nameWithOwner="owner/"+origin.stem, squashMergeAllowed=True, mergeCommitAllowed=True, rebaseMergeAllowed=True))
@@ -80,15 +99,17 @@ elif args[:1] == ["api"] and "graphql" not in args:
     assert "head_sha="+head in args and "event=pull_request" in args
     run_id = 2 if pr.get("edited") and not os.environ.get("OLD_RUN_ONLY") else 1
     row = dict(id=run_id, head_sha=head, event="pull_request", name="CI",
-               pull_requests=[dict(number=17)], created_at="2099-01-01T00:00:00Z",
+               pull_requests=[dict(number=pr["number"])], created_at="2099-01-01T00:00:00Z",
                status="completed", conclusion="success", html_url=target+"/actions/runs/"+str(run_id))
     if run_id == 2 and os.environ.get("FAIL_FINAL"):
+        row["conclusion"] = "failure"
+    if number == 18 and os.environ.get("FAIL_SPEC_FINAL"):
         row["conclusion"] = "failure"
     print(json.dumps(dict(workflow_runs=[row])))
 elif args[:2] == ["run", "list"]:
     base = args[args.index("--branch")+1]
     head = args[args.index("--commit")+1]
-    assert base == "main" and head == remote_head(base)
+    assert head == remote_head(base)
     assert args[args.index("--workflow")+1] == "main-build.yml"
     event = args[args.index("--event")+1]
     assert event == "push"
@@ -101,7 +122,7 @@ elif args[:2] == ["run", "list"]:
     if os.environ.get("POST_MERGE") == "advance":
         commit = subprocess.check_output(["git", "--git-dir", origin, "commit-tree", head+"^{tree}",
                                           "-p", head, "-m", "Advance base"], text=True).strip()
-        subprocess.run(["git", "--git-dir", origin, "update-ref", "refs/heads/main", commit], check=True)
+        subprocess.run(["git", "--git-dir", origin, "update-ref", "refs/heads/"+base, commit], check=True)
     print(json.dumps([row]))
 elif args[:2] == ["run", "view"]:
     print(json.dumps(dict(jobs=[dict(name="required", conclusion="success")])))
@@ -120,12 +141,12 @@ elif args[:2] == ["api", "graphql"]:
     print(json.dumps(dict(data=dict(viewer=dict(login=viewer), node=dict(comments=page)))))
 elif args[:2] == ["pr", "comment"]:
     pr = json.loads(state.read_text())
-    assert not pr["isDraft"] and args[2] == "17" and args[args.index("--body-file")+1] == "-"
+    assert not pr["isDraft"] and args[2] == str(pr["number"]) and args[args.index("--body-file")+1] == "-"
     if os.environ.get("COMMENT_FORBIDDEN"):
         sys.exit("GitHub refused the comment (HTTP 403)")
     body = sys.stdin.read()
     assert len(body.encode()) <= 65536
-    url = target + "/pull/17#issuecomment-" + str(len(comments)+1)
+    url = target + "/pull/" + str(pr["number"]) + "#issuecomment-" + str(len(comments)+1)
     comments.append(dict(body=body, author=dict(login=viewer), url=url))
     comments_file.write_text(json.dumps(comments))
     if os.environ.get("KILL_AFTER_COMMENT"):
@@ -134,10 +155,11 @@ elif args[:2] == ["pr", "comment"]:
 elif args[:2] == ["pr", "list"]:
     print("[" + state.read_text() + "]" if state.exists() else "[]")
 elif args[:2] == ["pr", "view"]:
-    assert state.exists() and args[2] == "17"
+    assert state.exists() and args[2] == str(number)
     pr = json.loads(state.read_text())
-    pr["id"] = origin.stem
-    pr["headRefOid"] = remote_head(pr["headRefName"])
+    pr["id"] = origin.stem if number == 17 else origin.stem + ":" + str(number)
+    if pr["state"] != "MERGED":
+        pr["headRefOid"] = remote_head(pr["headRefName"])
     if state.with_suffix(".head-changed").exists():
         pr["headRefOid"] = "0" * 40
     lag = state.with_suffix(".lag")
@@ -163,7 +185,7 @@ elif args[:2] == ["pr", "view"]:
     print(json.dumps(pr))
 elif args[:2] == ["pr", "ready"]:
     pr = json.loads(state.read_text())
-    assert args[2] == "17" and pr["isDraft"]
+    assert args[2] == str(pr["number"]) and pr["isDraft"]
     pr["isDraft"] = False
     state.write_text(json.dumps(pr))
     if os.environ.get("DELAY_READY_READ"):
@@ -173,17 +195,21 @@ elif args[:2] == ["pr", "ready"]:
 
 elif args[:2] == ["pr", "create"]:
     assert not state.exists() or json.loads(state.read_text())["state"] == "CLOSED"
-    assert "--draft" in args
     branch = args[args.index("--head")+1]
-    title = "feat(example): implement " + branch.rsplit("-", 1)[1]
+    final = branch.startswith("spec/")
+    assert ("--draft" in args) != final
+    title = "feat(example): integrate specification" if final else "feat(example): implement " + branch.rsplit("-", 1)[1]
     assert args[args.index("--title")+1] == os.environ.get("EXPECT_TITLE", title)
     body = Path(args[args.index("--body-file")+1]).read_text()
-    assert "Reviewed commit:" in body and "Create greeting.txt" in body
+    assert ("Human validation before merging" if final else "Reviewed commit:") in body
+    if not final:
+        assert "Create greeting.txt" in body
     base = args[args.index("--base")+1]
     head = remote_head(branch)
-    state.write_text(json.dumps(dict(number=17, url=target+"/pull/17", state="OPEN",
-        isDraft=True, body=body, isCrossRepository=False, headRefOid=head, headRefName=branch, baseRefName=base)))
-    if os.environ.get("KILL_AFTER_CREATE"):
+    state.write_text(json.dumps(dict(id=origin.stem if number == 17 else origin.stem+":"+str(number),
+        number=number, url=target+"/pull/"+str(number), state="OPEN",
+        isDraft=not final, body=body, isCrossRepository=False, headRefOid=head, headRefName=branch, baseRefName=base)))
+    if os.environ.get("KILL_AFTER_CREATE") or (final and os.environ.get("KILL_AFTER_FINAL_CREATE")):
         os.kill(os.getppid(), signal.SIGKILL)
     print(target+"/pull/17")
 else:
@@ -240,6 +266,58 @@ class RecoveryTests(FactoryFixture):
         return self.call("sh", "-c", 'export FIXTURE_RUNNER_PID=$$; exec "$@"', "sh", binary,
                          "run", "example", "--slice", "first", *options, ok=ok, cwd=self.root)
 
+    def final_pr(self, repo="a"):
+        return self.pr.with_name("pr-18.json" if repo == "a" else "pr-b-18.json")
+
+    def human_merge(self, repo="a", delete_branch=False, method="squash"):
+        state = self.final_pr(repo)
+        pr = json.loads(state.read_text())
+        origin = self.base / (repo + ".git")
+        head = self.git(origin, "rev-parse", "refs/heads/" + pr["headRefName"])
+        parent = self.git(origin, "rev-parse", "refs/heads/" + pr["baseRefName"])
+        parents = ["-p", parent, "-p", head] if method == "merge" else ["-p", parent]
+        commit = self.git(origin, "commit-tree", head + "^{tree}", *parents, "-m", "Human integrates spec")
+        self.git(origin, "update-ref", "refs/heads/" + pr["baseRefName"], commit)
+        self.git(origin, "update-ref", f"refs/pull/{pr['number']}/head", head)
+        pr.update(state="MERGED", headRefOid=head, mergeCommit={"oid": commit})
+        state.write_text(json.dumps(pr))
+        if delete_branch:
+            self.git(origin, "update-ref", "-d", "refs/heads/" + pr["headRefName"])
+        return commit
+
+    def update_spec_from_default(self, repo="a"):
+        seed = self.seeds[repo]
+        self.git(seed, "checkout", "main")
+        (seed / "upstream.txt").write_text(self.git(seed, "rev-parse", "HEAD"))
+        self.git(seed, "add", "upstream.txt")
+        self.git(seed, "commit", "-m", "Independent default branch change")
+        self.git(seed, "push", "origin", "main")
+        self.git(seed, "fetch", "origin", "spec/example/main")
+        self.git(seed, "checkout", "-B", "update-spec", "FETCH_HEAD")
+        self.git(seed, "merge", "--no-edit", "main")
+        head = self.git(seed, "rev-parse", "HEAD")
+        self.git(seed, "push", "origin", "HEAD:refs/heads/spec/example/main")
+        return head
+
+    def resolve_default_branch_conflict(self):
+        seed = self.seeds["a"]
+        self.git(seed, "checkout", "main")
+        (seed / "greeting.txt").write_text("upstream greeting")
+        self.git(seed, "add", "greeting.txt")
+        self.git(seed, "commit", "-m", "Add competing default greeting")
+        self.git(seed, "push", "origin", "main")
+        self.git(seed, "fetch", "origin", "spec/example/main")
+        self.git(seed, "checkout", "-B", "resolve-spec", "FETCH_HEAD")
+        output = self.call("git", "-C", seed, "merge", "--no-edit", "main", ok=False)
+        self.assertIn("CONFLICT", output)
+        (seed / "greeting.txt").write_text("hello!")
+        (seed / "human-resolution-note.txt").write_text("Human-owned resolution content")
+        self.git(seed, "add", "greeting.txt", "human-resolution-note.txt")
+        self.git(seed, "commit", "--no-edit")
+        head = self.git(seed, "rev-parse", "HEAD")
+        self.git(seed, "push", "origin", "HEAD:refs/heads/spec/example/main")
+        return head
+
     def test_complete_resumes_after_merge_and_closes_dependent_spec(self):
         self.data["slices"].append(dict(self.slice("second", "b", ["first"]),
                                        factory_checks=self.data["slices"][0]["factory_checks"]))
@@ -254,9 +332,13 @@ class RecoveryTests(FactoryFixture):
         self.assertEqual(json.loads(self.pr.read_text())["state"], "MERGED")
         self.assertEqual([s["status"] for s in self.data["slices"]], ["review", "planned"])
         del self.env["KILL_AFTER_MERGE"]
-        self.assertIn("Closed spec example", self.factory("complete"))
+        self.assertIn("Final PRs await human review", self.factory("complete"))
         self.reload()
         self.assertEqual([s["status"] for s in self.data["slices"]], ["verified", "verified"])
+        for repo in ("a", "b"):
+            self.assertTrue(self.wt(repo).is_dir())
+            self.human_merge(repo)
+        self.assertIn("Closed spec example", self.factory("complete"))
         for s in self.data["slices"]:
             self.assertFalse(self.wt(s["repo"]).exists())
             self.assertEqual(self.git(self.ref(s["repo"]), "rev-parse", s["branch"]), s["merge_evidence"]["head"])
@@ -268,6 +350,7 @@ class RecoveryTests(FactoryFixture):
             self.assertNotEqual(row["merge_evidence"]["head"], row["merge_evidence"]["commit"])
 
     def test_complete_waits_for_final_ci_and_review_then_resumes_queue(self):
+        self.engine("prepare-integration")
         self.start_run("--ready-pr")
         cfg = json.loads(self.cfg_path.read_text())
         cfg["timeout_seconds"] = 1
@@ -290,6 +373,8 @@ class RecoveryTests(FactoryFixture):
         self.assertIn("still waiting for the merge queue", self.factory("complete", ok=False))
         self.assertTrue(self.wt().is_dir())
         self.env["DRAIN_QUEUE"] = "1"
+        self.assertIn("Final PRs await human review", self.factory("complete"))
+        self.human_merge()
         self.assertIn("Closed spec example", self.factory("complete"))
         self.assertEqual(self.pr.with_suffix(".calls").read_text().count("enqueuePullRequest(input:"), 1)
 
@@ -304,16 +389,23 @@ class RecoveryTests(FactoryFixture):
         self.env["POST_MERGE"] = "wrong-head"
         self.assertIn("still waiting for push run", self.factory("complete", ok=False))
         self.env["POST_MERGE"] = "advance"
-        self.assertIn("main changed after post-merge CI", self.factory("complete", ok=False))
+        self.reload()
+        spec_head = self.data["slices"][0]["merge_evidence"]["commit"]
+        self.assertIn("spec branch changed after integration CI", self.factory("complete", ok=False))
         self.assertTrue(self.wt().is_dir())
+        self.git(self.base / "a.git", "update-ref", "refs/heads/spec/example/main", spec_head)
         del self.env["POST_MERGE"]
+        self.assertIn("Final PRs await human review", self.factory("complete"))
+        self.human_merge()
         self.assertIn("Closed spec example", self.factory("complete"))
         receipt = json.loads((self.directory / ".factory-runs/.complete.json").read_text())
         self.assertEqual(receipt["post_merge_builds"]["a"]["headSha"], self.git(self.ref(), "rev-parse", "origin/main"))
         self.assertEqual(self.pr.with_suffix(".calls").read_text().count("mergePullRequest(input:"), 1)
 
     def test_complete_reviews_clean_advanced_head(self):
+        self.engine("prepare-integration")
         self.start_run("--ready-pr")
+        original_base = self.journal()["base"]
         # Advance main independently, then update the PR with that integration.
         seed = self.seeds["a"]
         (seed / "unrelated.txt").write_text("other work")
@@ -335,13 +427,16 @@ class RecoveryTests(FactoryFixture):
         self.assertEqual(self.journal()["phase"], "renew-review")
         self.reload()
         # Simulate an independent delivery edit between the crash and recovery.
-        self.data["slices"].append(self.slice("other", "b"))
+        self.data["slices"].append(self.slice("other", "a"))
         self.save()
         self.factory("resume", "--slice", "first", "--ready-pr")
-        self.assertEqual(self.journal()["base"], integrated_base)
+        self.assertNotEqual(integrated_base, original_base)
+        self.assertEqual(self.journal()["base"], original_base)
         self.reload()
         self.data["slices"].pop()
         self.save()
+        self.assertIn("Final PRs await human review", self.factory("complete"))
+        self.human_merge()
         self.assertIn("Closed spec example", self.factory("complete"))
         self.assertEqual(self.journal()["approval"]["head"], head)
         self.assertEqual(len(json.loads(self.pr.with_suffix(".comments").read_text())), 2)
@@ -352,6 +447,8 @@ class RecoveryTests(FactoryFixture):
         # participates in the normal two-phase close preflight.
         user_file = self.wt("b") / "manual-notes"
         user_file.write_text("retain this work")
+        self.assertIn("Final PRs await human review", self.factory("complete"))
+        self.human_merge()
         self.assertIn("working tree is not clean", self.factory("complete", ok=False))
         self.reload()
         self.assertEqual(self.data["slices"][0]["status"], "verified")
@@ -367,7 +464,326 @@ class RecoveryTests(FactoryFixture):
         self.save()
         self.assertIn("unknown profile", self.factory("complete", "--profile", "mixd", ok=False))
         self.assertFalse((self.directory / ".factory-runs/.complete.json").exists())
+        self.assertIn("Final PRs await human review", self.factory("complete"))
+        self.human_merge()
         self.assertIn("Closed spec example", self.factory("complete"))
+
+    def test_spec_handoff_leaves_main_unchanged_and_reuses_final_pr(self):
+        main = self.git(self.ref(), "rev-parse", "origin/main")
+        (self.directory / "validation.md").write_text("Try the greeting and verify exactly hello!.")
+        self.factory("complete")
+        self.assertEqual(self.git(self.base / "a.git", "rev-parse", "main"), main)
+        self.assertTrue(self.wt().is_dir())
+        final = json.loads(self.final_pr().read_text())
+        self.assertEqual((final["baseRefName"], final["headRefName"], final["state"], final["isDraft"]),
+                         ("main", "spec/example/main", "OPEN", False))
+        self.assertEqual(json.loads(self.pr.read_text())["baseRefName"], "spec/example/main")
+        for text in ("Human validation before merging", "git switch --detach", "Try the greeting", "PR #17"):
+            self.assertIn(text, final["body"])
+        self.assertIn("awaits human", self.factory("verify", "--json", ok=False))
+        self.assertIn("delivery is incomplete", self.helper("close-spec", "example", ok=False))
+        calls = self.pr.with_suffix(".calls").read_text()
+        self.factory("complete")
+        self.assertEqual(self.pr.with_suffix(".calls").read_text().count('["pr", "create"'), calls.count('["pr", "create"'))
+        self.assertEqual(self.pr.with_suffix(".calls").read_text().count("mergePullRequest(input:"), 1)
+        self.human_merge(delete_branch=True)
+        self.git(self.ref(), "fetch", "origin", "--prune")
+        self.assertIn("Closed spec example", self.factory("complete"))
+        self.assertFalse(self.wt().exists())
+
+    def test_second_slice_starts_from_the_integrated_spec_tip(self):
+        self.data["slices"].append(dict(self.slice("second", "a", ["first"]),
+                                       factory_checks=self.data["slices"][0]["factory_checks"]))
+        self.save()
+        builder = self.bin / "codex"
+        builder.write_text(builder.read_text().replace('if builder:\n',
+            'if builder:\n    Path("round-marker.txt").write_text("second" if \'"slice": "second"\' in prompt else "first")\n', 1))
+        main = self.git(self.ref(), "rev-parse", "origin/main")
+        self.factory("complete")
+        self.reload()
+        first, second = self.data["slices"]
+        journal, = self.directory.glob(".factory-runs/second/run-*/journal.json")
+        self.assertEqual(json.loads(journal.read_text())["base"], first["merge_evidence"]["commit"])
+        self.assertEqual(second["merge_evidence"]["base"], "spec/example/main")
+        self.assertEqual(self.git(self.base / "a.git", "rev-parse", "main"), main)
+        self.assertTrue(all(s["status"] == "verified" for s in self.data["slices"]))
+
+    def test_final_pr_creation_response_loss_is_recoverable(self):
+        self.env["KILL_AFTER_FINAL_CREATE"] = "1"
+        self.factory("complete", ok=False)
+        self.assertTrue(self.final_pr().exists())
+        del self.env["KILL_AFTER_FINAL_CREATE"]
+        self.factory("complete")
+        self.reload()
+        self.assertEqual(self.data["integration"]["repositories"]["a"]["pr"], 18)
+        self.assertEqual(self.pr.with_suffix(".calls").read_text().count('["pr", "create"'), 2)
+
+    def test_final_pr_ci_failure_keeps_human_handoff_unfinished(self):
+        self.env["FAIL_SPEC_FINAL"] = "1"
+        self.assertIn("failure on", self.factory("complete", ok=False))
+        self.assertEqual(json.loads(self.final_pr().read_text())["state"], "OPEN")
+        self.assertTrue(self.wt().is_dir())
+        del self.env["FAIL_SPEC_FINAL"]
+        self.factory("complete")
+        self.assertEqual(self.pr.with_suffix(".calls").read_text().count("mergePullRequest(input:"), 1)
+        self.human_merge()
+        self.env["POST_MERGE"] = "failure"
+        self.assertIn("post-merge CI finished with failure", self.factory("complete", ok=False))
+        self.assertTrue(self.wt().is_dir())
+        del self.env["POST_MERGE"]
+        self.assertIn("Closed spec example", self.factory("complete"))
+
+    def test_spec_branch_collision_and_legacy_run_require_inspection(self):
+        self.git(self.ref(), "push", "origin", "HEAD:refs/heads/spec/example/main")
+        before = self.state_path.read_bytes()
+        self.assertIn("without an ownership record", self.factory("complete", ok=False))
+        self.assertEqual(self.state_path.read_bytes(), before)
+        self.git(self.base / "a.git", "update-ref", "-d", "refs/heads/spec/example/main")
+        self.start_run("--ready-pr")
+        self.assertIn("explicit migration is required", self.factory("complete", ok=False))
+        self.assertEqual(json.loads(self.pr.read_text())["baseRefName"], "main")
+
+    def test_integration_branch_creation_is_resumable_and_drift_is_rejected(self):
+        self.crash_git("push")
+        self.factory("complete", ok=False)
+        self.reload()
+        self.assertIn("integration", self.data)
+        self.assertEqual(self.data["slices"][0]["status"], "planned")
+        self.factory("complete")
+        origin = self.base / "a.git"
+        head = self.git(origin, "rev-parse", "spec/example/main")
+        extra = self.git(origin, "commit-tree", head+"^{tree}", "-p", head, "-m", "unreviewed change")
+        self.git(origin, "update-ref", "refs/heads/spec/example/main", extra)
+        self.assertIn("only merges from the configured default", self.factory("complete", ok=False))
+
+    def test_configured_default_branch_is_used_for_final_pr(self):
+        for repo in self.seeds:
+            self.git(self.ref(repo), "push", "origin", "HEAD:refs/heads/trunk")
+        self.map.write_text(self.map.read_text().replace("default_branch: main", "default_branch: trunk"))
+        self.factory("complete")
+        self.assertEqual(json.loads(self.final_pr().read_text())["baseRefName"], "trunk")
+        self.human_merge()
+        self.assertIn("Closed spec example", self.factory("complete"))
+
+    def test_final_description_preserves_human_text_and_requires_new_ci(self):
+        self.factory("complete")
+        final = json.loads(self.final_pr().read_text())
+        final["body"] += "\n\nHuman testing notes."
+        self.final_pr().write_text(json.dumps(final))
+        (self.directory / "validation.md").write_text("Check the updated validation instructions.")
+        cfg = json.loads(self.cfg_path.read_text())
+        cfg["timeout_seconds"] = 1
+        self.cfg_path.write_text(json.dumps(cfg))
+        self.env["OLD_RUN_ONLY"] = "1"
+        self.assertIn("still waiting for CI / required", self.factory("complete", ok=False))
+        self.assertIn("Human testing notes.", json.loads(self.final_pr().read_text())["body"])
+        del self.env["OLD_RUN_ONLY"]
+        self.factory("complete")
+        body = json.loads(self.final_pr().read_text())["body"]
+        self.assertEqual(body.count("<!-- factory-spec -->"), 1)
+        self.assertIn("updated validation instructions", body)
+        self.assertEqual(self.pr.with_suffix(".calls").read_text().count("mergePullRequest(input:"), 1)
+
+    def test_wrong_final_pr_base_or_head_blocks_close(self):
+        self.factory("complete")
+        final = json.loads(self.final_pr().read_text())
+        final["baseRefName"] = "other"
+        self.final_pr().write_text(json.dumps(final))
+        self.assertIn("mismatch", self.factory("complete", ok=False))
+        self.assertTrue(self.wt().is_dir())
+        final["baseRefName"] = "main"
+        self.final_pr().write_text(json.dumps(final))
+        self.human_merge()
+        final = json.loads(self.final_pr().read_text())
+        final["headRefOid"] = "0" * 40
+        self.final_pr().write_text(json.dumps(final))
+        self.assertIn("head differs", self.factory("complete", ok=False))
+
+    def test_missing_integration_workflow_run_reports_dispatch_instructions(self):
+        cfg = json.loads(self.cfg_path.read_text())
+        cfg["integration_workflows"] = {"a": {"workflow": "integration.yml", "event": "workflow_dispatch"}}
+        self.cfg_path.write_text(json.dumps(cfg))
+        gh = self.bin / "gh"
+        gh.write_text(gh.read_text().replace('assert args[args.index("--workflow")+1] == "main-build.yml"',
+            'if args[args.index("--workflow")+1] == "integration.yml":\n        print("[]"); sys.exit(0)'))
+        self.assertIn("Run integration.yml on a/spec/example/main", self.factory("complete", ok=False))
+        self.assertFalse(self.final_pr().exists())
+        self.assertTrue(self.wt().exists())
+
+    def test_human_default_branch_update_can_merge_and_close_after_source_pruning(self):
+        self.factory("complete")
+        self.reload()
+        reviewed = self.data["integration"]["repositories"]["a"]["head"]
+        actual = self.update_spec_from_default()
+        self.assertNotEqual(reviewed, actual)
+        self.human_merge(delete_branch=True)
+        self.git(self.ref(), "fetch", "origin", "--prune")
+        self.assertIn("Closed spec example", self.factory("complete"))
+        self.reload()
+        receipt = self.data["integration"]["repositories"]["a"]
+        self.assertEqual(receipt["head"], reviewed)
+        self.assertEqual(receipt["merge_evidence"]["head"], actual)
+        self.assertEqual(receipt["merge_evidence"]["reviewed_head"], reviewed)
+
+    def test_open_final_pr_default_update_gets_fresh_ci_and_description(self):
+        self.factory("complete")
+        actual = self.update_spec_from_default()
+        self.env["POST_MERGE"] = "failure"
+        self.assertIn("post-merge CI finished with failure", self.factory("complete", ok=False))
+        self.assertNotIn(actual, json.loads(self.final_pr().read_text())["body"])
+        del self.env["POST_MERGE"]
+        self.assertIn("Final PRs await human review", self.factory("complete"))
+        self.reload()
+        receipt = self.data["integration"]["repositories"]["a"]
+        self.assertEqual(receipt["ci"]["headSha"], actual)
+        self.assertIn(actual, json.loads(self.final_pr().read_text())["body"])
+        self.human_merge()
+        self.assertIn("Closed spec example", self.factory("complete"))
+
+    def test_human_new_edits_are_rejected_even_after_final_merge(self):
+        self.factory("complete")
+        origin = self.base / "a.git"
+        head = self.git(origin, "rev-parse", "spec/example/main")
+        extra = self.git(origin, "commit-tree", head + "^{tree}", "-p", head, "-m", "New unreviewed edit")
+        self.git(origin, "update-ref", "refs/heads/spec/example/main", extra)
+        self.human_merge(method="merge")
+        self.assertIn("only merges from the configured default", self.factory("complete", ok=False))
+        self.assertTrue(self.wt().exists())
+
+    def test_merging_an_unrelated_branch_is_not_a_default_branch_update(self):
+        self.factory("complete")
+        origin = self.base / "a.git"
+        head = self.git(origin, "rev-parse", "spec/example/main")
+        base = self.git(origin, "rev-parse", "main")
+        unrelated = self.git(origin, "commit-tree", head + "^{tree}", "-p", base, "-m", "Unreviewed side branch")
+        extra = self.git(origin, "commit-tree", head + "^{tree}", "-p", head, "-p", unrelated, "-m", "Wrong merge")
+        self.git(origin, "update-ref", "refs/heads/spec/example/main", extra)
+        self.human_merge(method="merge")
+        self.assertIn("only merges from the configured default", self.factory("complete", ok=False))
+        self.assertTrue(self.wt().exists())
+
+    def test_clean_merge_with_hidden_tree_edits_is_rejected(self):
+        self.factory("complete")
+        clean = self.update_spec_from_default()
+        seed = self.seeds["a"]
+        (seed / "unreviewed.txt").write_text("not part of the clean merge")
+        self.git(seed, "add", "unreviewed.txt")
+        tree = self.git(seed, "write-tree")
+        default = self.git(seed, "rev-parse", "main")
+        malicious = self.git(seed, "commit-tree", tree, "-p", clean, "-p", default, "-m", "Hide edits in merge")
+        self.git(seed, "push", "origin", malicious + ":refs/heads/spec/example/main")
+        self.assertIn("beyond Git's clean merge tree", self.factory("complete", ok=False))
+        self.human_merge(method="merge")
+        self.assertIn("beyond Git's clean merge tree", self.factory("complete", ok=False))
+        self.assertTrue(self.wt().is_dir())
+
+    def test_conflict_resolutions_are_visible_in_handoff_and_merge_evidence(self):
+        self.factory("complete")
+        actual = self.resolve_default_branch_conflict()
+        self.factory("complete")
+        self.reload()
+        receipt = self.data["integration"]["repositories"]["a"]
+        self.assertEqual(receipt["current_head"], actual)
+        self.assertEqual(receipt["ci"]["headSha"], actual)
+        self.assertEqual(receipt["human_resolutions"], [actual])
+        body = json.loads(self.final_pr().read_text())["body"]
+        self.assertIn("Human-reviewed conflict resolutions", body)
+        self.assertIn("full contents require human review", body)
+        self.assertIn(actual, body)
+        status = self.factory("status", "--remote")
+        self.assertIn("current head: " + actual, status)
+        self.assertIn("Human-reviewed conflict resolutions: " + actual, status)
+        self.human_merge(delete_branch=True)
+        self.git(self.ref(), "fetch", "origin", "--prune")
+        self.assertIn("Closed spec example", self.factory("complete"))
+        self.reload()
+        self.assertEqual(self.data["integration"]["repositories"]["a"]["merge_evidence"]["human_resolutions"], [actual])
+
+    def test_conflict_resolutions_merged_before_refresh_are_still_attributed(self):
+        self.factory("complete")
+        actual = self.resolve_default_branch_conflict()
+        self.human_merge(delete_branch=True)
+        self.git(self.ref(), "fetch", "origin", "--prune")
+        output = self.factory("complete")
+        self.assertIn("Closed spec example", output)
+        self.assertIn("Human-reviewed conflict resolutions: " + actual, output)
+        self.reload()
+        receipt = self.data["integration"]["repositories"]["a"]
+        self.assertEqual(receipt["current_head"], actual)
+        self.assertEqual(receipt["merge_evidence"]["human_resolutions"], [actual])
+
+    def test_fetching_base_invalidates_cached_pr_state(self):
+        from unittest.mock import patch
+        root = Path(__file__).resolve().parents[1]
+        sys.path.insert(0, str(root / "factory"))
+        from delivery import Delivery
+        from spec_delivery import fetch_base
+        self.engine("prepare-integration")
+        self.start_run("--ready-pr")
+        self.reload()
+        d = Delivery(self.map, "example")
+        with patch.dict(os.environ, self.env, clear=True):
+            fetch_base(d, "a")
+            self.assertEqual(d.pr_state(self.data["slices"][0])["state"], "OPEN")
+            pr = json.loads(self.pr.read_text())
+            pr["state"] = "CLOSED"
+            self.pr.write_text(json.dumps(pr))
+            fetch_base(d, "a")
+            self.assertEqual(d.pr_state(self.data["slices"][0])["state"], "CLOSED")
+
+    def test_merge_tree_errors_do_not_become_human_resolutions(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from delivery import merge_tree
+        for code, output in ((1, "not a tree\n"), (129, "")):
+            result = SimpleNamespace(returncode=code, stdout=output, stderr="unsupported merge-tree mode")
+            with self.subTest(code=code), patch("delivery.subprocess.run", return_value=result):
+                with self.assertRaisesRegex(ValueError, "cannot verify the default-branch merge tree"):
+                    merge_tree(self.ref(), "a" * 40, "b" * 40)
+
+    def test_adding_first_slice_in_selected_repository_is_recoverable(self):
+        self.engine("prepare-integration")
+        self.reload()
+        before = self.data["integration"]["repositories"]["a"]
+        self.data["slices"].append(dict(self.slice("second", "b", ["first"]),
+                                       factory_checks=self.data["slices"][0]["factory_checks"]))
+        self.save()
+        self.assertIn("spec integration branch is not prepared", self.engine("status", "--json"))
+        preview = json.loads(self.factory("plan", "--slice", "second", "--json"))
+        self.assertEqual(preview["base_branch"], "spec/example/main")
+        self.assertIn("spec integration branch", " ".join(preview["blockers"]))
+        self.engine("prepare-integration")
+        self.reload()
+        self.assertEqual(self.data["integration"]["repositories"]["a"], before)
+        self.assertEqual(set(self.data["integration"]["repositories"]), {"a", "b"})
+        self.assertEqual(self.git(self.ref("b"), "rev-parse", "origin/main"),
+                         self.git(self.ref("b"), "rev-parse", "origin/spec/example/main"))
+
+    def test_receipt_updates_do_not_invalidate_slice_routing(self):
+        self.engine("prepare-integration")
+        self.start_run("--local-only")
+        self.reload()
+        self.data["integration"]["repositories"]["a"]["ci"] = {"note": "Receipt metadata"}
+        self.save()
+        self.factory("resume", "--slice", "first", "--local-only")
+        self.reload()
+        self.data["integration"]["repositories"]["a"]["base_commit"] = "0" * 40
+        self.save()
+        self.assertIn("integration target changed", self.factory("resume", "--slice", "first", "--local-only", ok=False))
+
+    def test_default_targeted_run_warns_before_starting(self):
+        preview = json.loads(self.factory("plan", "--json"))
+        self.assertIn("cannot adopt", " ".join(preview["warnings"]))
+        self.assertIn("use factory complete before starting", self.start_run("--local-only").lower())
+
+    def test_reconcile_reuses_each_pr_observation(self):
+        self.factory("complete")
+        log = self.pr.with_suffix(".calls")
+        before = len(log.read_text().splitlines())
+        self.factory("verify", "--json", ok=False)
+        calls = [json.loads(line) for line in log.read_text().splitlines()[before:]]
+        views = [args[2] for args in calls if args[:2] == ["pr", "view"]]
+        self.assertEqual(sorted(views), ["17", "18"])
 
     def test_interrupted_unregistered_checkout(self):
         self.crash_git("checkout")
@@ -897,7 +1313,7 @@ class CompletionDescriptionTests(unittest.TestCase):
                   headRefName="slice", headRefOid="a"*40, baseRefName="main",
                   reviewDecision=None, isInMergeQueue=False, url="https://example/pr/1",
                   mergeStateStatus="UNSTABLE", isMergeQueueEnabled=False, body="current")
-        d = SimpleNamespace(spec="spec", repos={"repo": {"url": "target", "default": "main"}})
+        d = SimpleNamespace(spec="spec", target=lambda repo: "main", repos={"repo": {"url": "target", "default": "main"}})
         st = dict(head="a"*40, ready_checks=[], ci_timeout=10, expected={"criteria": {}}, review_comment_url="url")
         j = SimpleNamespace(state=st)
         s = {"repo": "repo", "branch": "slice", "pr": 1}
@@ -921,7 +1337,7 @@ class CompletionDescriptionTests(unittest.TestCase):
                   headRefName="slice", headRefOid="a"*40, baseRefName="main",
                   reviewDecision=None, isInMergeQueue=False, url="https://example/pr/1",
                   mergeStateStatus="UNSTABLE", isMergeQueueEnabled=False, body="current")
-        d = SimpleNamespace(spec="spec", repos={"repo": {"url": "target", "default": "main"}})
+        d = SimpleNamespace(spec="spec", target=lambda repo: "main", repos={"repo": {"url": "target", "default": "main"}})
         st = dict(head="a"*40, ready_checks=[], ci_timeout=1, expected={"criteria": {}}, review_comment_url="url")
         j = SimpleNamespace(state=st)
         s = {"repo": "repo", "branch": "slice", "pr": 1}
@@ -950,7 +1366,7 @@ class CompletionDescriptionTests(unittest.TestCase):
                   headRefName="slice", headRefOid="a"*40, baseRefName="main",
                   reviewDecision=None, isInMergeQueue=True, url="https://example/pr/1")
         states = [pr, dict(pr, isInMergeQueue=False), dict(pr, state="MERGED")]
-        d = SimpleNamespace(repos={"repo": {"url": "target", "default": "main"}})
+        d = SimpleNamespace(target=lambda repo: "main", repos={"repo": {"url": "target", "default": "main"}})
         j = SimpleNamespace(state={"head": "a"*40, "ready_checks": ["CI / required"], "ci_timeout": 10})
         with patch.object(c, "graphql", side_effect=[{"node": p} for p in states]), patch.object(c, "wait_for") as wait:
             c.merge_reviewed(d, j, {"repo": "repo", "branch": "slice", "pr": 1}, {"url": pr["url"], "id": "id"}, "", lambda: None)

@@ -89,6 +89,12 @@ def plan(d, sid, profile, continuing=False):
     report = json.loads(run("sh", helper("spec-status"), d.project_map, d.spec, "status", "--json"))
     row = next(r for r in report["repositories"] if r["repo"] == repo)
     blockers = []
+    warnings = []
+    if not data.get("integration"):
+        warnings.append("This run targets the configured default branch. Factory complete cannot adopt a started "
+                        "default-targeted spec; use factory complete before starting slices for spec integration.")
+    elif repo not in data["integration"]["repositories"]:
+        blockers.append(f"prepare the {repo} spec integration branch with factory complete")
     if not continuing and (s["status"] != "planned" or s.get("branch")):
         blockers.append(f"{sid} is already {s['status']}; run requires a new planned slice")
     if not data["working_agreement"].strip():
@@ -122,17 +128,19 @@ def plan(d, sid, profile, continuing=False):
     docs = {name: read_file(d.directory, name) for name in ("requirements.md", "design.md", "tasks.md")}
     repo_context = context_files(d, repo, blockers)
     packet = {"spec": d.spec, "slice": sid, "repository": repo, "slice_note": s.get("note", ""),
+              "base_branch": d.target(repo, data),
               "working_agreement": data["working_agreement"],
               "criteria": {c: data["criteria"][c] for c in s["criteria"]},
               "documents": docs, "repository_context": repo_context, "checks": checks,
               "package_checks": s.get("package_checks", [])}
     preview = {"spec": d.spec, "slice": sid, "repository": repo,
+               "base_branch": d.target(repo, data),
                "worktree": str(d.directory / "repos" / repo), "depends_on": s["depends_on"],
                "profile": profile, "roles": roles, "criteria": packet["criteria"],
                "working_agreement": data["working_agreement"],
                "documents": list(docs), "repository_context": list(repo_context),
                "checks": checks, "package_checks": packet["package_checks"], "max_build_rounds": cfg["max_build_rounds"],
-               "timeout_seconds": cfg["timeout_seconds"], "blockers": blockers,
+               "timeout_seconds": cfg["timeout_seconds"], "blockers": blockers, "warnings": warnings,
                "handoff": "Local commit, check evidence, independent review. Inspect the branch for PR preparation."}
     return data, packet, preview
 
@@ -140,6 +148,9 @@ def plan(d, sid, profile, continuing=False):
 def print_plan(p):
     print(f"{p['spec']} / {p['slice']} in {p['repository']}\nWorktree: {p['worktree']}")
     print("Dependencies:", ", ".join(p["depends_on"]) or "none")
+    print("PR base:", p["base_branch"])
+    for warning in p.get("warnings", []):
+        print("Warning:", warning)
     print("Working agreement:", p["working_agreement"] or "(missing)")
     for role, cfg in p["roles"].items():
         print(f"{role.capitalize()}: {cfg['agent']}" + (f" ({cfg['model']})" if "model" in cfg else ""))
