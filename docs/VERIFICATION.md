@@ -81,6 +81,11 @@ and unrelated side-branch merges, preparation of newly planned repositories,
 receipt metadata changes, default-targeted run warnings, and one GitHub PR
 observation per verification snapshot.
 
+Merge-content coverage rejects hidden edits in an otherwise clean default-branch
+merge, attributes actual conflicting resolutions in open-PR handoffs and final
+merge receipts (including source pruning), rejects merge-tree tool errors, and
+confirms that fetching a repository invalidates its cached PR state.
+
 Run `python3 tests/test-factory-spec.py` for the multi-repository pilot. It exercises
 dependency ordering, exact PR-head and squash proof, offline npm candidate installation,
 the published-package gate, and invalidation of stale acceptance evidence.

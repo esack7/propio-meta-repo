@@ -555,8 +555,12 @@ def status(d, sid, remote, as_json):
         for repo, receipt in (report.get("integration") or {}).get("repositories", {}).items():
             if receipt.get("pr") and receipt.get("head"):
                 try:
-                    receipt["remote_pr"] = d.pull_request(repo, d.target(repo), receipt["head"],
+                    receipt["remote_pr"] = d.pull_request(repo, d.target(repo), None,
                                                           receipt["pr"], d.repos[repo]["default"])
+                    observed = receipt["remote_pr"]["headRefOid"]
+                    current = receipt.get("merge_evidence", {}).get("head") or receipt.get("current_head") or receipt["head"]
+                    if observed != current:
+                        receipt["warning"] = "Final PR head changed since verification; rerun factory complete"
                 except (OSError, ValueError) as exc:
                     receipt["warning"] = f"final PR state unverified: {exc}"
     if sid:
@@ -592,6 +596,12 @@ def status(d, sid, remote, as_json):
             for repo, receipt in integration["repositories"].items():
                 state = receipt.get("remote_pr", {}).get("state", "human review pending" if receipt.get("pr") else "not opened")
                 print(f"{repo} final PR: {receipt.get('url') or '-'} ({state})")
+                proof = receipt.get("merge_evidence", {})
+                current = receipt.get("remote_pr", {}).get("headRefOid") or proof.get("head") or receipt.get("current_head") or receipt.get("ci", {}).get("headSha") or receipt.get("head")
+                print(f"  Reviewed head: {receipt.get('head') or '-'}; current head: {current or '-'}")
+                resolutions = proof.get("human_resolutions", receipt.get("human_resolutions", []))
+                if resolutions:
+                    print("  Human-reviewed conflict resolutions:", ", ".join(resolutions))
                 if receipt.get("warning"):
                     print(receipt["warning"])
         for s in report["slices"]:

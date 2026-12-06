@@ -158,8 +158,12 @@ is the spec branch; the separate final PR proof establishes default-branch
 integration. Default-branch merges into a final PR preserve the original receipt
 head; the final merge proof records the actual head plus `reviewed_head` when
 different. Only first-parent default-branch merge chains are accepted; new edits
-and rebases require review. Verification reuses GitHub observations within one
-fetched snapshot and resets them at the next run/iteration. This supports squash
+and rebases require review. Clean merge trees must match Git's computed tree.
+Conflicting merge commits are listed in `human_resolutions`: their entire contents
+are attributed to human review and are not independently certified by the factory.
+Receipts retain `head` as the original review anchor and expose `current_head`
+separately from the CI commit in `ci.headSha`. Verification reuses GitHub observations within one
+fetched snapshot and resets them at the next run/iteration and on each repository fetch. This supports squash
 merges even when GitHub deleted the source branch. Extra local commits invalidate
 that proof. `gh` authentication is needed for squash-merge evidence.
 

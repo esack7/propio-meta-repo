@@ -299,6 +299,25 @@ class RecoveryTests(FactoryFixture):
         self.git(seed, "push", "origin", "HEAD:refs/heads/spec/example/main")
         return head
 
+    def resolve_default_branch_conflict(self):
+        seed = self.seeds["a"]
+        self.git(seed, "checkout", "main")
+        (seed / "greeting.txt").write_text("upstream greeting")
+        self.git(seed, "add", "greeting.txt")
+        self.git(seed, "commit", "-m", "Add competing default greeting")
+        self.git(seed, "push", "origin", "main")
+        self.git(seed, "fetch", "origin", "spec/example/main")
+        self.git(seed, "checkout", "-B", "resolve-spec", "FETCH_HEAD")
+        output = self.call("git", "-C", seed, "merge", "--no-edit", "main", ok=False)
+        self.assertIn("CONFLICT", output)
+        (seed / "greeting.txt").write_text("hello!")
+        (seed / "human-resolution-note.txt").write_text("Human-owned resolution content")
+        self.git(seed, "add", "greeting.txt", "human-resolution-note.txt")
+        self.git(seed, "commit", "--no-edit")
+        head = self.git(seed, "rev-parse", "HEAD")
+        self.git(seed, "push", "origin", "HEAD:refs/heads/spec/example/main")
+        return head
+
     def test_complete_resumes_after_merge_and_closes_dependent_spec(self):
         self.data["slices"].append(dict(self.slice("second", "b", ["first"]),
                                        factory_checks=self.data["slices"][0]["factory_checks"]))
@@ -642,6 +661,85 @@ class RecoveryTests(FactoryFixture):
         self.human_merge(method="merge")
         self.assertIn("only merges from the configured default", self.factory("complete", ok=False))
         self.assertTrue(self.wt().exists())
+
+    def test_clean_merge_with_hidden_tree_edits_is_rejected(self):
+        self.factory("complete")
+        clean = self.update_spec_from_default()
+        seed = self.seeds["a"]
+        (seed / "unreviewed.txt").write_text("not part of the clean merge")
+        self.git(seed, "add", "unreviewed.txt")
+        tree = self.git(seed, "write-tree")
+        default = self.git(seed, "rev-parse", "main")
+        malicious = self.git(seed, "commit-tree", tree, "-p", clean, "-p", default, "-m", "Hide edits in merge")
+        self.git(seed, "push", "origin", malicious + ":refs/heads/spec/example/main")
+        self.assertIn("beyond Git's clean merge tree", self.factory("complete", ok=False))
+        self.human_merge(method="merge")
+        self.assertIn("beyond Git's clean merge tree", self.factory("complete", ok=False))
+        self.assertTrue(self.wt().is_dir())
+
+    def test_conflict_resolutions_are_visible_in_handoff_and_merge_evidence(self):
+        self.factory("complete")
+        actual = self.resolve_default_branch_conflict()
+        self.factory("complete")
+        self.reload()
+        receipt = self.data["integration"]["repositories"]["a"]
+        self.assertEqual(receipt["current_head"], actual)
+        self.assertEqual(receipt["ci"]["headSha"], actual)
+        self.assertEqual(receipt["human_resolutions"], [actual])
+        body = json.loads(self.final_pr().read_text())["body"]
+        self.assertIn("Human-reviewed conflict resolutions", body)
+        self.assertIn("full contents require human review", body)
+        self.assertIn(actual, body)
+        status = self.factory("status", "--remote")
+        self.assertIn("current head: " + actual, status)
+        self.assertIn("Human-reviewed conflict resolutions: " + actual, status)
+        self.human_merge(delete_branch=True)
+        self.git(self.ref(), "fetch", "origin", "--prune")
+        self.assertIn("Closed spec example", self.factory("complete"))
+        self.reload()
+        self.assertEqual(self.data["integration"]["repositories"]["a"]["merge_evidence"]["human_resolutions"], [actual])
+
+    def test_conflict_resolutions_merged_before_refresh_are_still_attributed(self):
+        self.factory("complete")
+        actual = self.resolve_default_branch_conflict()
+        self.human_merge(delete_branch=True)
+        self.git(self.ref(), "fetch", "origin", "--prune")
+        output = self.factory("complete")
+        self.assertIn("Closed spec example", output)
+        self.assertIn("Human-reviewed conflict resolutions: " + actual, output)
+        self.reload()
+        receipt = self.data["integration"]["repositories"]["a"]
+        self.assertEqual(receipt["current_head"], actual)
+        self.assertEqual(receipt["merge_evidence"]["human_resolutions"], [actual])
+
+    def test_fetching_base_invalidates_cached_pr_state(self):
+        from unittest.mock import patch
+        root = Path(__file__).resolve().parents[1]
+        sys.path.insert(0, str(root / "factory"))
+        from delivery import Delivery
+        from spec_delivery import fetch_base
+        self.engine("prepare-integration")
+        self.start_run("--ready-pr")
+        self.reload()
+        d = Delivery(self.map, "example")
+        with patch.dict(os.environ, self.env, clear=True):
+            fetch_base(d, "a")
+            self.assertEqual(d.pr_state(self.data["slices"][0])["state"], "OPEN")
+            pr = json.loads(self.pr.read_text())
+            pr["state"] = "CLOSED"
+            self.pr.write_text(json.dumps(pr))
+            fetch_base(d, "a")
+            self.assertEqual(d.pr_state(self.data["slices"][0])["state"], "CLOSED")
+
+    def test_merge_tree_errors_do_not_become_human_resolutions(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from delivery import merge_tree
+        for code, output in ((1, "not a tree\n"), (129, "")):
+            result = SimpleNamespace(returncode=code, stdout=output, stderr="unsupported merge-tree mode")
+            with self.subTest(code=code), patch("delivery.subprocess.run", return_value=result):
+                with self.assertRaisesRegex(ValueError, "cannot verify the default-branch merge tree"):
+                    merge_tree(self.ref(), "a" * 40, "b" * 40)
 
     def test_adding_first_slice_in_selected_repository_is_recoverable(self):
         self.engine("prepare-integration")

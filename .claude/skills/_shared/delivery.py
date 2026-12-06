@@ -62,6 +62,16 @@ def is_ancestor(path, commit, ref):
     return p.returncode == 0
 
 
+def merge_tree(path, first, second):
+    result = subprocess.run(["git", "-C", path, "merge-tree", "--write-tree", first, second],
+                            text=True, capture_output=True, pass_fds=tuple(HELD_LOCKS))
+    lines = result.stdout.splitlines()
+    if result.returncode not in (0, 1) or not lines or not re.fullmatch(r"[0-9a-f]{40}", lines[0]):
+        raise ValueError("cannot verify the default-branch merge tree; Git with merge-tree --write-tree support "
+                         "is required: " + (result.stderr.strip() or "unexpected merge-tree output")[:1000])
+    return lines[0], result.returncode == 1
+
+
 def eligible_predecessor(s):
     # Manually managed delivery records can advance immediately after merge.
     return s["status"] == "verified" or (s["status"] == "merged" and
@@ -148,8 +158,13 @@ class Delivery:
                     raise ValueError("integration requires the original full base commit")
                 if receipt.get("pr") is not None and (type(receipt["pr"]) is not int or receipt["pr"] <= 0):
                     raise ValueError("integration PR must be a positive integer")
-                if receipt.get("head") is not None and not re.fullmatch(r"[0-9a-f]{40}", receipt["head"]):
-                    raise ValueError("integration head must be a full commit")
+                for field in ("head", "current_head"):
+                    if receipt.get(field) is not None and not re.fullmatch(r"[0-9a-f]{40}", receipt[field]):
+                        raise ValueError(f"integration {field} must be a full commit")
+                resolutions = receipt.get("human_resolutions", [])
+                if (not isinstance(resolutions, list) or any(not isinstance(h, str) or not re.fullmatch(r"[0-9a-f]{40}", h)
+                                                            for h in resolutions)):
+                    raise ValueError("human_resolutions must list full conflict-resolution commit IDs")
                 if not isinstance(receipt.get("merge_evidence", {}), dict):
                     raise ValueError("integration merge_evidence must be an object")
         for key, description in data["criteria"].items():
@@ -250,10 +265,10 @@ class Delivery:
         integration = data.get("integration")
         return integration["branch"] if integration else self.repos[repo]["default"]
 
-    def reset_observations(self):
+    def reset_observations(self, repo=None):
         # One fetched verification snapshot, never a cache across complete's iterations.
-        self._pr_observations = {}
-        self._final_observations = {}
+        self._pr_observations = {k: v for k, v in getattr(self, "_pr_observations", {}).items() if repo and k[0] != repo}
+        self._final_observations = {k: v for k, v in getattr(self, "_final_observations", {}).items() if repo and k[0] != repo}
 
     def target_ref(self, repo):
         data = self.load()
@@ -316,10 +331,12 @@ class Delivery:
         # Exclude the final integration itself when establishing which commits came
         # from the default branch. Its current tip would also contain unreviewed PR edits.
         trusted_default = git(ref, "rev-parse", commit + "^1")
-        self.check_default_merges(repo, receipt["head"], p["headRefOid"], trusted_default, receipt["pr"])
+        resolutions = self.check_default_merges(repo, receipt["head"], p["headRefOid"], trusted_default, receipt["pr"])
         proof = dict(head=p["headRefOid"], base=base, commit=commit, method="pull_request", pr=receipt["pr"])
         if p["headRefOid"] != receipt["head"]:
             proof["reviewed_head"] = receipt["head"]
+        if resolutions:
+            proof["human_resolutions"] = resolutions
         if receipt.get("merge_evidence") and receipt["merge_evidence"] != proof:
             raise ValueError(f"{repo}: final spec merge proof changed")
         self._final_observations[key] = proof
@@ -327,7 +344,7 @@ class Delivery:
 
     def check_default_merges(self, repo, reviewed, actual, trusted_default=None, pr=None):
         if actual == reviewed:
-            return
+            return []
         ref, _ = self.paths(repo)
         if not re.fullmatch(r"[0-9a-f]{40}", actual):
             raise ValueError(f"{repo}: final PR head differs from the reviewed head and is invalid")
@@ -343,12 +360,21 @@ class Delivery:
                                  f"cannot be verified: {exc}") from exc
         trusted_default = trusted_default or "refs/remotes/origin/" + self.repos[repo]["default"]
         cursor = actual
+        resolutions = []
         for _ in range(256):
             if cursor == reviewed:
-                return
+                return list(reversed(resolutions))
             parents = git(ref, "rev-list", "--parents", "-n", "1", cursor).split()[1:]
             if len(parents) != 2 or not is_ancestor(ref, parents[1], trusted_default):
                 break
+            expected, conflict = merge_tree(ref, *parents)
+            if conflict:
+                # The entire resolution commit is attributed to the human reviewer,
+                # not certified as preserving the independently reviewed content.
+                resolutions.append(cursor)
+            elif git(ref, "rev-parse", cursor + "^{tree}") != expected:
+                raise ValueError(f"{repo}: merge {cursor} contains changes beyond Git's clean merge tree; "
+                                 "new edits require fresh review")
             cursor = parents[0]
         raise ValueError(f"{repo}: final PR head differs from the reviewed head; only merges from the configured "
                          "default branch are accepted. New edits or rebases require fresh review.")

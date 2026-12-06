@@ -155,9 +155,19 @@ are supported. A human may merge the configured default branch into the spec
 branch to update it or resolve conflicts. The factory accepts only a first-parent
 chain of two-parent merges from the handed-off head, with each second parent on
 the default branch. For an already merged final PR, that ancestry is checked
-against the default tip before the final integration, so the integration itself
-cannot make unrelated edits trusted. Regular commits, rebases, and merges from
-other branches still require fresh review.
+against the default tip before the final integration. Each clean merge must also
+have exactly the tree produced by `git merge-tree --write-tree`; extra edits in a
+clean merge are rejected. Git must support that command to verify an updated final
+PR. Execution errors and unsupported output stop verification.
+
+If Git reports conflicts, the resolution commit's **entire contents are attributed
+to human review**, not certified as preserving the earlier reviewed content. The
+factory records those commit IDs in `human_resolutions` on the handoff receipt
+and final `merge_evidence`, and lists them in the final PR's validation instructions.
+Human reviewers must inspect those whole commits, including changes outside the
+conflicted paths. This permits conflict resolution without claiming that the
+factory independently reviewed the new content. Regular commits, rebases, and
+merges from other branches still require fresh review.
 
 Rerunning `complete` while the final PR is open tests the updated integrated tip
 and refreshes its description and PR CI. If the human merged first, closeout
@@ -165,6 +175,13 @@ records the original handed-off `head` and the actual merged head in
 `merge_evidence`, with `reviewed_head` linking the two. Deleted source branches
 can be recovered from the final PR's head ref. A failed CI run or dirty worktree
 preserves the worktrees for repair. Package publication remains a separate authorization.
+
+`current_head` records the latest handoff or confirmed final PR head; `head`
+retains the original review anchor. `ci.headSha` identifies the integration CI
+observation and may be older when a human merged before refreshing the handoff.
+Text status shows both heads and any human-reviewed resolution commits. A fetch
+invalidates cached GitHub observations for that repository; subsequent verification
+cannot reuse its earlier PR state.
 
 Adding the first slice for another already-selected repository remains readable
 by status and preview commands. `complete` (or the bundled `prepare-integration`

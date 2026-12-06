@@ -27,7 +27,7 @@ def save_receipt(d, repo, expected, **fields):
         return data
 
 
-def spec_description(d, data, repo, head, build, config):
+def spec_description(d, data, repo, head, build, config, human_resolutions=()):
     default = d.repos[repo]["default"]
     branch = data["integration"]["branch"]
     requirements = (d.directory / "requirements.md").read_text().strip()
@@ -50,7 +50,13 @@ def spec_description(d, data, repo, head, build, config):
         section.extend(["", "Coordinated repositories: " + ", ".join(peers) +
                         ". Review their final spec PRs and any package release requirements before merging."])
     section.extend(["", "## Verification", "", f"Integrated commit: `{head}`", "",
-                    f"[Integrated branch CI]({build['url']}) passed at this exact commit.", "",
+                    f"[Integrated branch CI]({build['url']}) passed at this exact commit."])
+    if human_resolutions:
+        section.extend(["", "### Human-reviewed conflict resolutions", "",
+                        "The following merge commits resolved conflicts. Their full contents require human "
+                        "review; the factory does not certify them as preserving the earlier reviewed content.", ""])
+        section.extend(f"- `{commit}`" for commit in human_resolutions)
+    section.extend(["",
                     "## Human validation before merging", "",
                     f"1. Fetch and check out `{branch}` at `{head}` in a disposable checkout:", "",
                     "```sh", f"git fetch origin {branch}", f"git switch --detach {head}", "```", "",
@@ -66,7 +72,9 @@ def spec_description(d, data, repo, head, build, config):
                     "branch into the spec branch without rebasing or adding unrelated commits. Rerun "
                     f"`bin/factory complete {d.spec}` to refresh integrated CI and these instructions before "
                     f"human approval and merge into `{default}`. Human merges at a head containing only those "
-                    "default-branch merges are also recognized during closeout. New edits need fresh slice review.", "",
+                    "default-branch merges are also recognized during closeout. Clean merges must match Git's "
+                    "computed tree. Conflict resolutions are recorded explicitly as human-reviewed content; "
+                    "inspect the entire resolution commits before merging. Other edits need fresh slice review.", "",
                     f"After merging every repository's final PR, rerun `bin/factory complete {d.spec}` "
                     "in the meta-repo to verify default-branch CI and clean up the worktrees.", END])
     return START + "\n" + neutralize_markdown("\n".join(section[1:-1])) + "\n" + END
@@ -149,13 +157,15 @@ def finish_integration(d, workflows, config, settings, profile):
         data = d.load()
         receipt = data["integration"]["repositories"][repo]
         head, target = build["headSha"], d.repos[repo]["url"]
+        resolutions = []
         if receipt.get("head") and receipt["head"] != head:
-            d.check_default_merges(repo, receipt["head"], head, pr=receipt.get("pr"))
+            resolutions = d.check_default_merges(repo, receipt["head"], head, pr=receipt.get("pr"))
         s = dict(branch=data["integration"]["branch"], pr=receipt.get("pr"))
         pr = lookup(target, s)
-        section = spec_description(d, data, repo, head, build, config)
+        section = spec_description(d, data, repo, head, build, config, resolutions)
         unchanged_tip(d, repo, head)
-        data = save_receipt(d, repo, data, head=receipt.get("head", head), ci=build)
+        data = save_receipt(d, repo, data, head=receipt.get("head", head), current_head=head,
+                            human_resolutions=resolutions, ci=build)
         if pr is None:
             body = final_description("", section)
             try:

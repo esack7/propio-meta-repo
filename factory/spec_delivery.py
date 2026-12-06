@@ -13,6 +13,7 @@ from package_evidence import gates, inputs, passed
 
 
 def fetch_base(d, repo):
+    d.reset_observations(repo)
     ref, _ = d.paths(repo)
     base = d.target(repo)
     try:
@@ -156,7 +157,9 @@ def reconcile(d):
         slices_verified = bool(slices) and len(checked) == len(slices) and not d.completion_errors(data, include_integration=False)
         for repo, receipt in data.get("integration", {}).get("repositories", {}).items():
             try:
-                receipt["merge_evidence"] = d.confirm_integration(repo, data)
+                proof = d.confirm_integration(repo, data)
+                receipt.update(merge_evidence=proof, current_head=proof["head"],
+                               human_resolutions=proof.get("human_resolutions", []))
             except AwaitingMerge:
                 pass
             except ValueError as exc:
@@ -165,6 +168,7 @@ def reconcile(d):
         if data != original:
             atomic_json(d.path, data)
     return {"spec": d.spec, "verified": bool(slices) and len(checked) == len(slices) and not gaps and not issues,
+            "integration": data.get("integration"),
             "slices_verified": slices_verified and not issues,
             "verified_slices": checked, "eligible_predecessors": list(ready), "total_slices": len(slices), "waiting": waiting,
             "issues": issues, "acceptance_gaps": gaps,
@@ -185,3 +189,7 @@ def show_verification(report):
     if report["verified"]:
         for criterion, covered in report["criteria"].items():
             print(f"{criterion}: verified by {', '.join(covered)}")
+    for repo, receipt in (report.get("integration") or {}).get("repositories", {}).items():
+        resolutions = receipt.get("merge_evidence", {}).get("human_resolutions", [])
+        if resolutions:
+            print(f"{repo}: Human-reviewed conflict resolutions: {', '.join(resolutions)}")
