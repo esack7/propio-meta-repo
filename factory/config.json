@@ -7,7 +7,7 @@
     "claude": {"builder": "claude", "reviewer": "claude"},
     "codex": {"builder": "codex", "reviewer": "codex"}
   },
-  "max_build_rounds": 3,
+  "max_build_rounds": 20,
   "timeout_seconds": 1200,
   "post_merge_workflows": {
     "propio-agent": {"workflow": "main-build.yml", "event": "push"},
