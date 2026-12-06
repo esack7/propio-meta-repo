@@ -144,7 +144,7 @@ already accepted by GitHub is reconciled before work advances. Once every slice
 and criterion verifies, completion checks the default-branch test workflow in
 `post_merge_workflows` for every repository with slices. Each entry names the
 workflow filename and its event (`push` or `workflow_dispatch`). The agent and
-providers run `main-build.yml` on push.
+providers run `main-build.yml` on push. The server runs `ci.yml` on manual dispatch.
 The newest matching run must succeed at the freshly fetched default-branch tip
 containing the spec changes. Missing or pending push runs wait up to
 `timeout_seconds`. A missing manual run reports what to dispatch.

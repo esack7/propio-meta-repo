@@ -11,13 +11,16 @@
   "timeout_seconds": 1200,
   "post_merge_workflows": {
     "propio-agent": {"workflow": "main-build.yml", "event": "push"},
-    "propio-providers": {"workflow": "main-build.yml", "event": "push"}
+    "propio-providers": {"workflow": "main-build.yml", "event": "push"},
+    "propio-server": {"workflow": "ci.yml", "event": "workflow_dispatch"}
   },
   "ready_checks": {
+    "propio-server": ["CI / required"],
     "propio-agent": ["CI / required"],
     "propio-providers": ["CI / required"]
   },
   "repo_checks": {
+    "propio-server": [["npm", "test"]],
     "propio-agent": [["npm", "test"], ["npm", "run", "build"], ["npm", "run", "format:check"], ["npx", "fallow", "audit"]],
     "propio-providers": [["npm", "test"], ["npm", "run", "build"], ["npm", "run", "format:check"], ["npx", "fallow", "audit"]]
   }
