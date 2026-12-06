@@ -33,7 +33,7 @@ repositories:
       - README.md
     key_directories:
       - path: src/providers
-        description: Concrete Anthropic, Bedrock, Ollama, OpenRouter, OpenAI, Gemini, xAI, and Cloudflare adapters
+        description: Concrete Anthropic, Ollama, OpenRouter, OpenAI, Gemini, xAI, Cloudflare, and Meta adapters
       - path: src/internal
         description: Shared streaming, retry, capability, and provider infrastructure
       - path: src/__tests__
