@@ -7,11 +7,12 @@
     "claude": { "builder": "claude", "reviewer": "claude" },
     "codex": { "builder": "codex", "reviewer": "codex" }
   },
-  "max_build_rounds": 12,
+  "max_build_rounds": 20,
   "timeout_seconds": 1200,
   "post_merge_workflows": {
-    "propio-agent": {"workflow": "main-build.yml", "event": "push"},
-    "propio-providers": {"workflow": "main-build.yml", "event": "push"}
+    "propio-agent": { "workflow": "main-build.yml", "event": "push" },
+    "propio-providers": { "workflow": "main-build.yml", "event": "push" },
+    "propio-server": { "workflow": "ci.yml", "event": "workflow_dispatch" }
   },
   "ready_checks": {
     "propio-server": ["CI / required"],
