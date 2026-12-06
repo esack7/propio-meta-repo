@@ -43,3 +43,14 @@ repositories:
     selection:
       use_for: Provider adapters, provider-specific API behavior, shared streaming events, capabilities, retries, diagnostics, and reusable provider configuration
       avoid_for: CLI agent orchestration, built-in tools, MCP integration, sessions, terminal UX, and Docker sandbox behavior
+
+  - name: propio-server
+    description: Backend exposing the Propio session protocol over HTTP to a web chat client with MCP tools
+    git:
+      clone_url: https://github.com/esack7/propio-server.git
+      default_branch: main
+    context:
+      - README.md
+    selection:
+      use_for: HTTP transport for agent sessions, server-side stores, MCP use, and the web chat interface
+      avoid_for: Reusable primitives, the CLI, terminal UX, local file and shell tools, and provider adapters
