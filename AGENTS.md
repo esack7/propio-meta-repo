@@ -96,9 +96,13 @@ when resuming or asking what remains; use `--remote` when current PR state matte
 Use `start-slice` for each new PR branch, and keep branch/evidence history through
 closeout. Do not suggest completion until every criterion and slice is verified.
 
-When the user authorizes merging and closing one named spec, use
-`bin/factory complete <spec>` to carry its planned slices through merge, verification,
-and normal close. Rerun that command after resolving a blocker. A ready-PR
+When the user authorizes factory completion of one named spec, use
+`bin/factory complete <spec>` to merge its planned slice PRs into remote
+`spec/<spec>/main` branches. After integrated acceptance and CI pass, it opens
+one final PR per repository to the configured default branch, with the spec and
+human validation instructions. Leave those final PRs for human review and merge;
+never merge them through factory completion. Rerun after the human merges to
+verify default-branch CI and perform normal close. Rerun after resolving a blocker. A ready-PR
 handoff uses the existing factory run or resume workflow.
 
 ### setup-repositories
@@ -144,7 +148,8 @@ Contexts must not be mixed: linking a feature worktree to a reference clone sile
 
 ## Branches and base refs
 
-- Slice branches: `codex/<spec-name>-<slice-id>` registered by `start-slice`; retain them for evidence and reopening.
+- Spec integration branches: `spec/<spec-name>/main`, recorded and created remotely by `factory complete` before any slices start. Slice PRs and dependency proofs target this branch; the final PR targets `git.default_branch`.
+- Slice branches: `codex/<spec-name>-<slice-id>` registered by `start-slice`; retain them for evidence and reopening. They start from the recorded spec integration branch, or the configured default branch for specs outside completion mode.
 - Initial feature branches: `feature/<spec-name>` created from `origin/<git.default_branch>` at prepare time.
 - Helpers never guess `main`, `master`, or another base branch; they use only `git.default_branch` from the project map.
 - Spec names are durable identifiers. Reopening an existing spec means running `prepare-spec` against its existing directory with explicit authorization to reuse retained feature branches. A new iteration uses a new spec name.

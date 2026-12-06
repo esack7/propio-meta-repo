@@ -122,11 +122,13 @@ def plan(d, sid, profile, continuing=False):
     docs = {name: read_file(d.directory, name) for name in ("requirements.md", "design.md", "tasks.md")}
     repo_context = context_files(d, repo, blockers)
     packet = {"spec": d.spec, "slice": sid, "repository": repo, "slice_note": s.get("note", ""),
+              "base_branch": d.target(repo, data),
               "working_agreement": data["working_agreement"],
               "criteria": {c: data["criteria"][c] for c in s["criteria"]},
               "documents": docs, "repository_context": repo_context, "checks": checks,
               "package_checks": s.get("package_checks", [])}
     preview = {"spec": d.spec, "slice": sid, "repository": repo,
+               "base_branch": d.target(repo, data),
                "worktree": str(d.directory / "repos" / repo), "depends_on": s["depends_on"],
                "profile": profile, "roles": roles, "criteria": packet["criteria"],
                "working_agreement": data["working_agreement"],
@@ -140,6 +142,7 @@ def plan(d, sid, profile, continuing=False):
 def print_plan(p):
     print(f"{p['spec']} / {p['slice']} in {p['repository']}\nWorktree: {p['worktree']}")
     print("Dependencies:", ", ".join(p["depends_on"]) or "none")
+    print("PR base:", p["base_branch"])
     print("Working agreement:", p["working_agreement"] or "(missing)")
     for role, cfg in p["roles"].items():
         print(f"{role.capitalize()}: {cfg['agent']}" + (f" ({cfg['model']})" if "model" in cfg else ""))

@@ -67,6 +67,14 @@ commit, and draft PR creation. They check worktree preservation, worker exclusio
 using local Git remotes and a simulated GitHub CLI. Run them with
 `python3 tests/test-factory-recovery.py`.
 
+Completion coverage includes remote spec branch ownership and interrupted creation,
+slice PRs and dependent branches based on the integrated spec tip, multiple repositories,
+unchanged default branches until human merge, final PR descriptions and human validation,
+final PR reuse after response loss, CI failure and description-edit gates, unexpected
+branch movement, non-`main` default branches, and cleanup after human squash merges
+with source-branch deletion. These are deterministic local fixtures; live GitHub
+branch protections and product workflow branch filters still need operator validation.
+
 Run `python3 tests/test-factory-spec.py` for the multi-repository pilot. It exercises
 dependency ordering, exact PR-head and squash proof, offline npm candidate installation,
 the published-package gate, and invalidation of stale acceptance evidence.

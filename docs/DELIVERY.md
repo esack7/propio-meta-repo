@@ -103,7 +103,9 @@ upstream code; avoid repeatedly refreshing unchanged code during a single slice.
 Start requires prepared, clean worktrees and a planned slice. It fetches the
 selected repository and dependencies, verifies the previous slice and dependencies
 have actually merged, creates `codex/<spec>-<slice>` from the configured remote
-default branch, and atomically records the branch and status. Failed state writes
+target branch, and atomically records the branch and status. The target is the
+recorded spec integration branch in completion mode, otherwise the configured
+default branch. Failed state writes
 restore the prior checkout and remove only the newly created branch. Collisions,
 unregistered branches, unfinished dependencies, or dirty worktrees are refused.
 Delivery mutations use a per-spec operating-system lock that releases when the operation exits.
@@ -130,9 +132,28 @@ for the exact producer and consumer commits. Use `bin/factory run <spec>` to
 advance slices whose dependencies have verified. [Multi-repo factory usage](software-factory.md#advance-and-verify-a-whole-spec)
 
 Completion requires every planned slice verified and every criterion covered.
+`factory complete` first records `integration.branch` as `spec/<spec>/main` and
+`integration.repositories` keyed by repositories with slices. Each entry retains
+the original `base_commit`, then the final `head`, PR number/URL, integration CI,
+and confirmed final `merge_evidence`. The project map still owns default branch
+names. Remote branches are created with a create-only lease; an unowned branch,
+unexpected tip, missing active branch, or previously started default-targeted spec
+requires inspection instead of adoption or retargeting.
+
+Slice PRs, dependency checks, package receipts and slice merge evidence use the
+spec branch. All slices and criteria can verify there while whole-spec completion
+is still pending. `factory verify` reports `slices_verified` separately from
+`verified`; final PRs must merge into the configured default branches before the
+whole spec verifies. Final PRs include the spec, slice evidence, integrated CI and
+human validation steps. The factory never requests their merge. Rerunning after
+human merges confirms exact final PR heads and default-branch reachability, then
+checks default-branch CI before cleanup. Normal close refuses pending final PRs.
+
 Normal close additionally verifies the retained branch head is in the fetched
-default branch, or that a GitHub PR with that exact head and expected base merged
-and its merge commit is in the fetched default branch. This supports squash
+target branch, or that a GitHub PR with that exact head and expected base merged
+and its merge commit is in the fetched target branch. For integration specs this
+is the spec branch; the separate final PR proof establishes default-branch
+integration. This supports squash
 merges even when GitHub deleted the source branch. Extra local commits invalidate
 that proof. `gh` authentication is needed for squash-merge evidence.
 

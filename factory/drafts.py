@@ -57,7 +57,7 @@ def publish(d, s, wt, head, criteria, validate, *, ready=False, description_text
     """Re-query before every retry, including after an ambiguous create result."""
     # gh accepts the canonical GitHub clone URL as an explicit --repo target.
     target = d.repos[s["repo"]]["url"]
-    base = d.repos[s["repo"]]["default"]
+    base = d.target(s["repo"])
     branch = s["branch"]
     remote_ref = "refs/heads/" + branch
     pr = lookup(target, s, for_publish=True)

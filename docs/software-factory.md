@@ -115,46 +115,71 @@ The report names waiting slices, missing criteria, and failed checks. It exits s
 bin/factory complete <spec> --profile mixed
 ```
 
-Invoke this command when the working agreement authorizes PR creation, merging,
-and normal worktree cleanup for the named spec. The factory processes the planned
-slices in dependency order. A newly opened PR carries the review summary, criterion
-checks, and reviewed SHA before CI runs. For an existing PR, the factory preserves
-maintainer prose and replaces its marked review section with the current summary,
-checks, reviewed SHA, and review link. Newly created descriptions are already final
-before CI, so the completion loop can merge them after that run. Long rationales are shortened to fit the
-description limit, with the full rationale available in the review comment.
+Invoke this command when the working agreement authorizes implementing the spec,
+creating PRs, and merging its slices. Completion creates a remote
+`spec/<spec>/main` branch in each repository with slices, starting at that
+repository's configured default branch. It records the original commit before
+pushing with a create-only lease. Existing unowned branches are refused. Each
+slice starts from the latest spec branch, opens one PR against it, and goes through
+checks and independent review. Repairs stay on that slice's branch and PR.
+Dependent slices start only after their predecessors merge and verify there.
+The default branches stay unchanged throughout this work.
 
-For each configured Actions gate (`Workflow / job`), completion checks the latest
-`pull_request` run for that workflow, PR number, and head SHA. After a description
-edit it waits for a new run and checks the named job. Repositories where the factory
-edits an existing description need the workflow to run on PR edits. Standalone
-gates use the PR's check rollup. A required human review or failed gate produces
-a blocker with the PR URL.
+The command preserves the existing exact-head merge, required-review, merge-queue,
+package-evidence and interrupted-run safeguards. It refuses to convert a spec
+that already started against the default branch; migrate its plan and journals
+explicitly instead of silently retargeting PRs or replacing merge evidence.
+Rerun the same command after an interruption. Remote branch creation, slice merge
+and final PR creation can be recovered without duplicating branches or PRs.
 
-The merge request includes the reviewed SHA. The factory uses the repository's
-merge queue when enabled and otherwise prefers squash, then merge commit, then
-rebase among the enabled methods. After GitHub confirms integration, the factory
-fetches the mapped base and verifies acceptance and package evidence. A clean
-fast-forward to a changed PR head goes back through checks and independent review.
+After every slice and criterion verifies on the spec branches, completion requires
+successful CI at the exact integrated tip in every repository. Only then does it
+open one final PR per repository from `spec/<spec>/main` to the configured default
+branch. The description includes the spec requirements, slice PRs and reviewed
+commits, integrated CI, concrete check commands, the spec's `validation.md` when
+present, and human validation steps. Existing maintainer prose is preserved outside
+the marked factory section. Final PR CI must pass at that same head, including any
+new run triggered by editing the description. A successful handoff returns 0 and
+reports that human review is pending; it does not certify whole-spec completion.
 
-Rerun `bin/factory complete <spec>` after an interruption or after resolving a
-blocker. Existing journals retain their profile and repair budget. The selected
-completion profile applies to new slices and is remembered for retries. A merge
-already accepted by GitHub is reconciled before work advances. Once every slice
-and criterion verifies, completion checks the default-branch test workflow in
-`post_merge_workflows` for every repository with slices. Each entry names the
-workflow filename and its event (`push` or `workflow_dispatch`). The agent and
-providers run `main-build.yml` on push. The server runs `ci.yml` on manual dispatch.
-The newest matching run must succeed at the freshly fetched default-branch tip
-containing the spec changes. Missing or pending push runs wait up to
-`timeout_seconds`. A missing manual run reports what to dispatch.
-A failed run leaves the worktrees open. After a successful retry or a merged fix,
-rerun `complete`. The factory records each run URL and SHA under
-`.factory-runs/.complete.json`. Normal `close-spec` confirms the fetched tips
-still match before removing any worktrees. It reports
-merged commits and worktree cleanup separately and retains the spec documents
-and local branches. Package publication and starting another spec require their
-own instructions.
+**The factory never merges the final spec PRs.** It leaves the worktrees and
+branches in place for human validation and review. After humans merge all final
+PRs, rerun `complete`. It confirms each exact final head, merge commit and
+reachability in the fetched default branch, then requires default-branch CI before
+normal `close-spec`. Squash merges and GitHub deletion of the final source branch
+are supported. A failed CI run or dirty worktree preserves the worktrees for
+repair. Package publication remains a separate authorization.
+
+#### Configure CI for spec branches
+
+Slice `ready_checks` still name required PR gates, such as `CI / required`.
+Repository PR workflows must accept bases matching `spec/**`, including PR edits,
+in addition to the configured default branch. Integrated CI must run on pushes to
+`spec/**`, or support manual dispatch at that branch. The factory requires an exact
+branch and SHA match, so a successful run from `main` cannot satisfy this gate.
+
+By default, `post_merge_workflows` also supplies the integrated-branch workflow.
+If that job is specific to default branches, configure a separate entry:
+
+```json
+"integration_workflows": {
+  "api-service": {"workflow": "integration.yml", "event": "push"}
+}
+```
+
+Each entry names a workflow filename and `push` or `workflow_dispatch`. A missing
+manual run reports the workflow, branch and SHA to dispatch, then stops. Missing
+or pending push runs wait within `timeout_seconds`. Failed or unsupported gates
+leave the spec open. The current Propio workflows filter their PR and push events
+to `main`; enable `spec/**` in the product repositories before using completion
+with them. Changing this meta-repo does not change those product workflows.
+
+`post_merge_workflows` continues to gate cleanup after human integration into the
+configured default branches. `.factory-runs/.complete.json` retains both
+`integration_builds` and `post_merge_builds`, while `delivery.json` owns the spec
+branch and final PR receipts. `factory status --remote` reports the slice targets
+and final handoff; `factory verify` distinguishes integrated slices from a spec
+that has actually reached every default branch.
 
 ### Check a producer package against a consumer
 

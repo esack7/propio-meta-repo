@@ -26,8 +26,12 @@ Use `--ready-pr` for a CI-checked PR ready for review, or `--draft-pr` for a dra
 `mixed` for the agent roles. To advance eligible slices across repositories, use
 `bin/factory run <spec>` after each merge. Use `bin/factory verify <spec> --json`
 for current merge, criterion, and package evidence across the whole spec.
-Use `bin/factory complete <spec>` to authorize merging its reviewed PRs, advancing
-its remaining slices, and closing its worktrees after acceptance and default-branch CI pass. [Factory guide](docs/software-factory.md)
+Use `bin/factory complete <spec>` to build and merge reviewed slice PRs into a
+remote `spec/<spec>/main` branch in each participating repository. After acceptance
+and integration CI pass, it opens final PRs to the configured default branches
+with a spec summary and human validation instructions. Those PRs await human
+review and merge. Rerun after merging them to verify default-branch CI and close
+the worktrees. [Factory guide](docs/software-factory.md)
 
 ## Prerequisites
 

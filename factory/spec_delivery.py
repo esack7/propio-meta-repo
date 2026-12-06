@@ -14,11 +14,20 @@ from package_evidence import gates, inputs, passed
 
 def fetch_base(d, repo):
     ref, _ = d.paths(repo)
-    base = d.repos[repo]["default"]
+    base = d.target(repo)
     try:
+        if base != d.repos[repo]["default"]:
+            default = d.repos[repo]["default"]
+            git(ref, "fetch", "--no-tags", "origin", f"+refs/heads/{default}:refs/remotes/origin/{default}")
+            if not git(ref, "ls-remote", "--heads", "origin", "refs/heads/" + base):
+                d.confirm_integration(repo)
+                return
         git(ref, "fetch", "--no-tags", "origin", f"+refs/heads/{base}:refs/remotes/origin/{base}")
+        if base != d.repos[repo]["default"]:
+            from integration import check_tip
+            check_tip(d, repo, git(ref, "rev-parse", "refs/remotes/origin/" + base))
     except ValueError as exc:
-        raise FactoryError(f"could not fetch the configured default branch: {exc}") from exc
+        raise FactoryError(f"could not fetch the configured target branch: {exc}") from exc
 
 
 def package_sources(d, consumer, delivery, refresh=False):
@@ -140,10 +149,19 @@ def reconcile(d):
             if git(ref, "rev-parse", "refs/heads/" + s["branch"]) != head:
                 raise FactoryError(f"{sid}: head changed during verification; retry")
         d.validate(data)
+        slices_verified = bool(slices) and len(checked) == len(slices) and not d.completion_errors(data, include_integration=False)
+        for repo, receipt in data.get("integration", {}).get("repositories", {}).items():
+            try:
+                receipt["merge_evidence"] = d.confirm_integration(repo, data)
+            except AwaitingMerge:
+                pass
+            except ValueError as exc:
+                issues["integration-" + repo] = str(exc)
         gaps = d.completion_errors(data)
         if data != original:
             atomic_json(d.path, data)
-    return {"spec": d.spec, "verified": bool(slices) and len(checked) == len(slices) and not gaps,
+    return {"spec": d.spec, "verified": bool(slices) and len(checked) == len(slices) and not gaps and not issues,
+            "slices_verified": slices_verified and not issues,
             "verified_slices": checked, "eligible_predecessors": list(ready), "total_slices": len(slices), "waiting": waiting,
             "issues": issues, "acceptance_gaps": gaps,
             "evidence": {sid: {"merge": slices[sid]["merge_evidence"], "criteria": slices[sid]["evidence"],
