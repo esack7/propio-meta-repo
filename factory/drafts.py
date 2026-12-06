@@ -90,7 +90,7 @@ def publish(d, s, wt, head, criteria, validate, *, ready=False, description_text
         title = s.get("pr_title", f"feat({d.spec}): implement {s['id'].replace('-', ' ')}")
         try:
             with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8") as description:
-                description.write((description_text or draft_description(d.spec, s, head, criteria)))
+                description.write((description_text or draft_description(d.spec, s, head, criteria)) + "\n")
                 description.flush()
                 run("gh", "pr", "create", "--repo", target, "--draft", "--head", branch,
                     "--base", base, "--title", title, "--body-file", description.name)

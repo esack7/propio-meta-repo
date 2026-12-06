@@ -1,18 +1,18 @@
 {
   "profiles": {
     "mixed": {
-      "builder": { "agent": "codex", "model": "gpt-6.1-sol" },
-      "reviewer": { "agent": "claude", "model": "claude-opus-5-5" }
+      "builder": {"agent": "codex", "model": "gpt-6.1-sol"},
+      "reviewer": {"agent": "claude", "model": "claude-opus-5-5"}
     },
-    "claude": { "builder": "claude", "reviewer": "claude" },
-    "codex": { "builder": "codex", "reviewer": "codex" }
+    "claude": {"builder": "claude", "reviewer": "claude"},
+    "codex": {"builder": "codex", "reviewer": "codex"}
   },
   "max_build_rounds": 20,
   "timeout_seconds": 1200,
   "post_merge_workflows": {
-    "propio-agent": { "workflow": "main-build.yml", "event": "push" },
-    "propio-providers": { "workflow": "main-build.yml", "event": "push" },
-    "propio-server": { "workflow": "ci.yml", "event": "workflow_dispatch" }
+    "propio-agent": {"workflow": "main-build.yml", "event": "push"},
+    "propio-providers": {"workflow": "main-build.yml", "event": "push"},
+    "propio-server": {"workflow": "ci.yml", "event": "workflow_dispatch"}
   },
   "ready_checks": {
     "propio-server": ["CI / required"],
@@ -21,17 +21,7 @@
   },
   "repo_checks": {
     "propio-server": [["npm", "test"]],
-    "propio-agent": [
-      ["npm", "test"],
-      ["npm", "run", "build"],
-      ["npm", "run", "format:check"],
-      ["npx", "fallow", "audit"]
-    ],
-    "propio-providers": [
-      ["npm", "test"],
-      ["npm", "run", "build"],
-      ["npm", "run", "format:check"],
-      ["npx", "fallow", "audit"]
-    ]
+    "propio-agent": [["npm", "test"], ["npm", "run", "build"], ["npm", "run", "format:check"], ["npx", "fallow", "audit"]],
+    "propio-providers": [["npm", "test"], ["npm", "run", "build"], ["npm", "run", "format:check"], ["npx", "fallow", "audit"]]
   }
 }
