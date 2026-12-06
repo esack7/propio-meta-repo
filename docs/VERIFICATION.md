@@ -75,6 +75,12 @@ branch movement, non-`main` default branches, and cleanup after human squash mer
 with source-branch deletion. These are deterministic local fixtures; live GitHub
 branch protections and product workflow branch filters still need operator validation.
 
+Review regressions also cover default-branch updates to open and merged final
+PRs, fresh CI and description updates at the new tip, rejection of ordinary edits
+and unrelated side-branch merges, preparation of newly planned repositories,
+receipt metadata changes, default-targeted run warnings, and one GitHub PR
+observation per verification snapshot.
+
 Run `python3 tests/test-factory-spec.py` for the multi-repository pilot. It exercises
 dependency ordering, exact PR-head and squash proof, offline npm candidate installation,
 the published-package gate, and invalidation of stale acceptance evidence.

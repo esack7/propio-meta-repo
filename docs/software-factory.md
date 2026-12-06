@@ -9,6 +9,10 @@ bin/factory run <spec> --slice <slice> --profile mixed
 
 The preview also accepts `--json`. Omit `--slice` on a preview to inspect the first eligible planned slice, or the earliest outstanding plan if none is eligible. It reads local state and lists any prerequisites, including unmerged dependencies. The existing `start-slice` helper fetches and checks the current base and actual merges when the run starts. The default handoff is local review. Use the same handoff option on the preview and run: `--draft-pr` for a draft or `--ready-pr` for a PR ready for review after CI.
 
+Without an integration record, `plan`, `run`, and standalone `start-slice` warn
+that their slices target the configured default branch and cannot later be
+adopted by `complete`. Start with `complete` when you want spec-branch delivery.
+
 ## Prepare the inputs
 
 1. Use the existing spec and worktree workflows. For a legacy spec, initialize its delivery record with `sh .claude/skills/spec-status/scripts/spec-status.sh project-repositories.yaml <spec> init` and populate the plan. Record the authorized scope in the working agreement. [Delivery record format](DELIVERY.md)
@@ -147,8 +151,27 @@ branches in place for human validation and review. After humans merge all final
 PRs, rerun `complete`. It confirms each exact final head, merge commit and
 reachability in the fetched default branch, then requires default-branch CI before
 normal `close-spec`. Squash merges and GitHub deletion of the final source branch
-are supported. A failed CI run or dirty worktree preserves the worktrees for
-repair. Package publication remains a separate authorization.
+are supported. A human may merge the configured default branch into the spec
+branch to update it or resolve conflicts. The factory accepts only a first-parent
+chain of two-parent merges from the handed-off head, with each second parent on
+the default branch. For an already merged final PR, that ancestry is checked
+against the default tip before the final integration, so the integration itself
+cannot make unrelated edits trusted. Regular commits, rebases, and merges from
+other branches still require fresh review.
+
+Rerunning `complete` while the final PR is open tests the updated integrated tip
+and refreshes its description and PR CI. If the human merged first, closeout
+records the original handed-off `head` and the actual merged head in
+`merge_evidence`, with `reviewed_head` linking the two. Deleted source branches
+can be recovered from the final PR's head ref. A failed CI run or dirty worktree
+preserves the worktrees for repair. Package publication remains a separate authorization.
+
+Adding the first slice for another already-selected repository remains readable
+by status and preview commands. `complete` (or the bundled `prepare-integration`
+delivery operation) adds that repository's integration entry and creates its
+branch without replacing existing ownership receipts. Starting its slice remains
+blocked until this preparation succeeds. Changes to repository selection itself
+continue to use the existing `repos.txt` workflow.
 
 #### Configure CI for spec branches
 

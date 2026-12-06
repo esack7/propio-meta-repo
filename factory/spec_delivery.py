@@ -20,6 +20,9 @@ def fetch_base(d, repo):
             default = d.repos[repo]["default"]
             git(ref, "fetch", "--no-tags", "origin", f"+refs/heads/{default}:refs/remotes/origin/{default}")
             if not git(ref, "ls-remote", "--heads", "origin", "refs/heads/" + base):
+                receipt = d.load()["integration"]["repositories"].get(repo, {})
+                if not receipt.get("pr"):
+                    raise FactoryError(f"{repo}: active spec branch disappeared; refusing to recreate it")
                 d.confirm_integration(repo)
                 return
         git(ref, "fetch", "--no-tags", "origin", f"+refs/heads/{base}:refs/remotes/origin/{base}")
@@ -76,6 +79,7 @@ def package_reports(d, consumer, slices, commit, directory, timeout, cached=()):
 
 
 def reconcile(d):
+    d.reset_observations()
     original = d.load()
     data = deepcopy(original)
     slices = {s["id"]: s for s in data["slices"]}

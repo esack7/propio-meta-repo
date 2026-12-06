@@ -269,19 +269,35 @@ class RecoveryTests(FactoryFixture):
     def final_pr(self, repo="a"):
         return self.pr.with_name("pr-18.json" if repo == "a" else "pr-b-18.json")
 
-    def human_merge(self, repo="a", delete_branch=False):
+    def human_merge(self, repo="a", delete_branch=False, method="squash"):
         state = self.final_pr(repo)
         pr = json.loads(state.read_text())
         origin = self.base / (repo + ".git")
         head = self.git(origin, "rev-parse", "refs/heads/" + pr["headRefName"])
         parent = self.git(origin, "rev-parse", "refs/heads/" + pr["baseRefName"])
-        commit = self.git(origin, "commit-tree", head + "^{tree}", "-p", parent, "-m", "Human integrates spec")
+        parents = ["-p", parent, "-p", head] if method == "merge" else ["-p", parent]
+        commit = self.git(origin, "commit-tree", head + "^{tree}", *parents, "-m", "Human integrates spec")
         self.git(origin, "update-ref", "refs/heads/" + pr["baseRefName"], commit)
-        pr.update(state="MERGED", mergeCommit={"oid": commit})
+        self.git(origin, "update-ref", f"refs/pull/{pr['number']}/head", head)
+        pr.update(state="MERGED", headRefOid=head, mergeCommit={"oid": commit})
         state.write_text(json.dumps(pr))
         if delete_branch:
             self.git(origin, "update-ref", "-d", "refs/heads/" + pr["headRefName"])
         return commit
+
+    def update_spec_from_default(self, repo="a"):
+        seed = self.seeds[repo]
+        self.git(seed, "checkout", "main")
+        (seed / "upstream.txt").write_text(self.git(seed, "rev-parse", "HEAD"))
+        self.git(seed, "add", "upstream.txt")
+        self.git(seed, "commit", "-m", "Independent default branch change")
+        self.git(seed, "push", "origin", "main")
+        self.git(seed, "fetch", "origin", "spec/example/main")
+        self.git(seed, "checkout", "-B", "update-spec", "FETCH_HEAD")
+        self.git(seed, "merge", "--no-edit", "main")
+        head = self.git(seed, "rev-parse", "HEAD")
+        self.git(seed, "push", "origin", "HEAD:refs/heads/spec/example/main")
+        return head
 
     def test_complete_resumes_after_merge_and_closes_dependent_spec(self):
         self.data["slices"].append(dict(self.slice("second", "b", ["first"]),
@@ -519,7 +535,7 @@ class RecoveryTests(FactoryFixture):
         head = self.git(origin, "rev-parse", "spec/example/main")
         extra = self.git(origin, "commit-tree", head+"^{tree}", "-p", head, "-m", "unreviewed change")
         self.git(origin, "update-ref", "refs/heads/spec/example/main", extra)
-        self.assertIn("unrecorded head", self.factory("complete", ok=False))
+        self.assertIn("only merges from the configured default", self.factory("complete", ok=False))
 
     def test_configured_default_branch_is_used_for_final_pr(self):
         for repo in self.seeds:
@@ -557,9 +573,10 @@ class RecoveryTests(FactoryFixture):
         self.assertIn("mismatch", self.factory("complete", ok=False))
         self.assertTrue(self.wt().is_dir())
         final["baseRefName"] = "main"
-        final["state"] = "MERGED"
+        self.final_pr().write_text(json.dumps(final))
+        self.human_merge()
+        final = json.loads(self.final_pr().read_text())
         final["headRefOid"] = "0" * 40
-        final["mergeCommit"] = {"oid": self.git(self.ref(), "rev-parse", "origin/main")}
         self.final_pr().write_text(json.dumps(final))
         self.assertIn("head differs", self.factory("complete", ok=False))
 
@@ -573,6 +590,102 @@ class RecoveryTests(FactoryFixture):
         self.assertIn("Run integration.yml on a/spec/example/main", self.factory("complete", ok=False))
         self.assertFalse(self.final_pr().exists())
         self.assertTrue(self.wt().exists())
+
+    def test_human_default_branch_update_can_merge_and_close_after_source_pruning(self):
+        self.factory("complete")
+        self.reload()
+        reviewed = self.data["integration"]["repositories"]["a"]["head"]
+        actual = self.update_spec_from_default()
+        self.assertNotEqual(reviewed, actual)
+        self.human_merge(delete_branch=True)
+        self.git(self.ref(), "fetch", "origin", "--prune")
+        self.assertIn("Closed spec example", self.factory("complete"))
+        self.reload()
+        receipt = self.data["integration"]["repositories"]["a"]
+        self.assertEqual(receipt["head"], reviewed)
+        self.assertEqual(receipt["merge_evidence"]["head"], actual)
+        self.assertEqual(receipt["merge_evidence"]["reviewed_head"], reviewed)
+
+    def test_open_final_pr_default_update_gets_fresh_ci_and_description(self):
+        self.factory("complete")
+        actual = self.update_spec_from_default()
+        self.env["POST_MERGE"] = "failure"
+        self.assertIn("post-merge CI finished with failure", self.factory("complete", ok=False))
+        self.assertNotIn(actual, json.loads(self.final_pr().read_text())["body"])
+        del self.env["POST_MERGE"]
+        self.assertIn("Final PRs await human review", self.factory("complete"))
+        self.reload()
+        receipt = self.data["integration"]["repositories"]["a"]
+        self.assertEqual(receipt["ci"]["headSha"], actual)
+        self.assertIn(actual, json.loads(self.final_pr().read_text())["body"])
+        self.human_merge()
+        self.assertIn("Closed spec example", self.factory("complete"))
+
+    def test_human_new_edits_are_rejected_even_after_final_merge(self):
+        self.factory("complete")
+        origin = self.base / "a.git"
+        head = self.git(origin, "rev-parse", "spec/example/main")
+        extra = self.git(origin, "commit-tree", head + "^{tree}", "-p", head, "-m", "New unreviewed edit")
+        self.git(origin, "update-ref", "refs/heads/spec/example/main", extra)
+        self.human_merge(method="merge")
+        self.assertIn("only merges from the configured default", self.factory("complete", ok=False))
+        self.assertTrue(self.wt().exists())
+
+    def test_merging_an_unrelated_branch_is_not_a_default_branch_update(self):
+        self.factory("complete")
+        origin = self.base / "a.git"
+        head = self.git(origin, "rev-parse", "spec/example/main")
+        base = self.git(origin, "rev-parse", "main")
+        unrelated = self.git(origin, "commit-tree", head + "^{tree}", "-p", base, "-m", "Unreviewed side branch")
+        extra = self.git(origin, "commit-tree", head + "^{tree}", "-p", head, "-p", unrelated, "-m", "Wrong merge")
+        self.git(origin, "update-ref", "refs/heads/spec/example/main", extra)
+        self.human_merge(method="merge")
+        self.assertIn("only merges from the configured default", self.factory("complete", ok=False))
+        self.assertTrue(self.wt().exists())
+
+    def test_adding_first_slice_in_selected_repository_is_recoverable(self):
+        self.engine("prepare-integration")
+        self.reload()
+        before = self.data["integration"]["repositories"]["a"]
+        self.data["slices"].append(dict(self.slice("second", "b", ["first"]),
+                                       factory_checks=self.data["slices"][0]["factory_checks"]))
+        self.save()
+        self.assertIn("spec integration branch is not prepared", self.engine("status", "--json"))
+        preview = json.loads(self.factory("plan", "--slice", "second", "--json"))
+        self.assertEqual(preview["base_branch"], "spec/example/main")
+        self.assertIn("spec integration branch", " ".join(preview["blockers"]))
+        self.engine("prepare-integration")
+        self.reload()
+        self.assertEqual(self.data["integration"]["repositories"]["a"], before)
+        self.assertEqual(set(self.data["integration"]["repositories"]), {"a", "b"})
+        self.assertEqual(self.git(self.ref("b"), "rev-parse", "origin/main"),
+                         self.git(self.ref("b"), "rev-parse", "origin/spec/example/main"))
+
+    def test_receipt_updates_do_not_invalidate_slice_routing(self):
+        self.engine("prepare-integration")
+        self.start_run("--local-only")
+        self.reload()
+        self.data["integration"]["repositories"]["a"]["ci"] = {"note": "Receipt metadata"}
+        self.save()
+        self.factory("resume", "--slice", "first", "--local-only")
+        self.reload()
+        self.data["integration"]["repositories"]["a"]["base_commit"] = "0" * 40
+        self.save()
+        self.assertIn("integration target changed", self.factory("resume", "--slice", "first", "--local-only", ok=False))
+
+    def test_default_targeted_run_warns_before_starting(self):
+        preview = json.loads(self.factory("plan", "--json"))
+        self.assertIn("cannot adopt", " ".join(preview["warnings"]))
+        self.assertIn("use factory complete before starting", self.start_run("--local-only").lower())
+
+    def test_reconcile_reuses_each_pr_observation(self):
+        self.factory("complete")
+        log = self.pr.with_suffix(".calls")
+        before = len(log.read_text().splitlines())
+        self.factory("verify", "--json", ok=False)
+        calls = [json.loads(line) for line in log.read_text().splitlines()[before:]]
+        views = [args[2] for args in calls if args[:2] == ["pr", "view"]]
+        self.assertEqual(sorted(views), ["17", "18"])
 
     def test_interrupted_unregistered_checkout(self):
         self.crash_git("checkout")

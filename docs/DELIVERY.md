@@ -133,7 +133,9 @@ advance slices whose dependencies have verified. [Multi-repo factory usage](soft
 
 Completion requires every planned slice verified and every criterion covered.
 `factory complete` first records `integration.branch` as `spec/<spec>/main` and
-`integration.repositories` keyed by repositories with slices. Each entry retains
+`integration.repositories` keyed by prepared repositories with slices. A newly
+planned repository may be absent until the next preparation; status remains
+readable and its slice cannot start against an unprepared spec branch. Each entry retains
 the original `base_commit`, then the final `head`, PR number/URL, integration CI,
 and confirmed final `merge_evidence`. The project map still owns default branch
 names. Remote branches are created with a create-only lease; an unowned branch,
@@ -153,7 +155,11 @@ Normal close additionally verifies the retained branch head is in the fetched
 target branch, or that a GitHub PR with that exact head and expected base merged
 and its merge commit is in the fetched target branch. For integration specs this
 is the spec branch; the separate final PR proof establishes default-branch
-integration. This supports squash
+integration. Default-branch merges into a final PR preserve the original receipt
+head; the final merge proof records the actual head plus `reviewed_head` when
+different. Only first-parent default-branch merge chains are accepted; new edits
+and rebases require review. Verification reuses GitHub observations within one
+fetched snapshot and resets them at the next run/iteration. This supports squash
 merges even when GitHub deleted the source branch. Extra local commits invalidate
 that proof. `gh` authentication is needed for squash-merge evidence.
 

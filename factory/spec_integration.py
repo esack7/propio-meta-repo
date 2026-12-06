@@ -62,8 +62,11 @@ def spec_description(d, data, repo, head, build, config):
     validation = d.directory / "validation.md"
     if validation.is_file():
         section.extend(["", "### Spec validation procedure", "", validation.read_text().strip()])
-    section.extend(["", f"4. Confirm this PR's CI is green at `{head}`, resolve any conflicts with `{default}`, "
-                    f"and merge into `{default}` only after human approval. The factory leaves this decision to you.", "",
+    section.extend(["", f"4. Confirm this PR's CI is green at `{head}`. If `{default}` moves, merge that default "
+                    "branch into the spec branch without rebasing or adding unrelated commits. Rerun "
+                    f"`bin/factory complete {d.spec}` to refresh integrated CI and these instructions before "
+                    f"human approval and merge into `{default}`. Human merges at a head containing only those "
+                    "default-branch merges are also recognized during closeout. New edits need fresh slice review.", "",
                     f"After merging every repository's final PR, rerun `bin/factory complete {d.spec}` "
                     "in the meta-repo to verify default-branch CI and clean up the worktrees.", END])
     return START + "\n" + neutralize_markdown("\n".join(section[1:-1])) + "\n" + END
@@ -103,6 +106,7 @@ def final_ci(d, repo, s, head, config):
     while True:
         reference = lookup(target, s, checks=True)
         if reference["state"] == "MERGED":
+            d.reset_observations()
             d.confirm_integration(repo)
             return
         verify_pr(reference, s, d.repos[repo]["default"], head, draft=False)
@@ -120,6 +124,7 @@ def final_ci(d, repo, s, head, config):
 
 
 def finish_integration(d, workflows, config, settings, profile):
+    d.reset_observations()
     data = d.load()
     pending = {}
     for repo, receipt in data["integration"]["repositories"].items():
@@ -145,12 +150,12 @@ def finish_integration(d, workflows, config, settings, profile):
         receipt = data["integration"]["repositories"][repo]
         head, target = build["headSha"], d.repos[repo]["url"]
         if receipt.get("head") and receipt["head"] != head:
-            raise FactoryError(f"{repo}: final spec head changed since handoff; inspect the final PR")
+            d.check_default_merges(repo, receipt["head"], head, pr=receipt.get("pr"))
         s = dict(branch=data["integration"]["branch"], pr=receipt.get("pr"))
         pr = lookup(target, s)
         section = spec_description(d, data, repo, head, build, config)
         unchanged_tip(d, repo, head)
-        data = save_receipt(d, repo, data, head=head, ci=build)
+        data = save_receipt(d, repo, data, head=receipt.get("head", head), ci=build)
         if pr is None:
             body = final_description("", section)
             try:

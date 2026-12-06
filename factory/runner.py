@@ -12,7 +12,7 @@ import tempfile
 
 from agents import AgentUnavailable, BuilderFeedback, FactoryError, invoke, process, tail
 from completion import merge_reviewed, post_merge_workflows, reviewed_description, verify_main_builds
-from delivery import Delivery, atomic_json, eligible_predecessor, exclusive, git, run
+from delivery import Delivery, atomic_json, eligible_predecessor, exclusive, git, integration_identity, run
 from drafts import ChecksIncomplete, lookup, post_review_comment, promote, publish, verify_pr
 from journal import Journal, run_root
 from package_evidence import require_reports
@@ -127,7 +127,9 @@ def refresh_snapshot(d, j, mode):
         return
     prior = st["expected"]
     actual = d.load()
-    if actual.get("integration") != prior.get("integration"):
+    old_branch, old_bases = integration_identity(prior)
+    new_branch, new_bases = integration_identity(actual)
+    if old_branch != new_branch or any(new_bases.get(repo) != commit for repo, commit in old_bases.items()):
         raise FactoryError("spec integration target changed since the run; inspect the delivery record")
     sid = st["plan"]["slice"]
     s = slice_in(prior, sid)
@@ -740,9 +742,7 @@ def renew_changed_review(d, s, j):
 
 def completion_scope(data):
     fields = ("id", "repo", "depends_on", "criteria", "factory_checks", "package_checks", "pr_title")
-    integration = data.get("integration", {})
-    return (data["working_agreement"], data["criteria"], integration.get("branch"),
-            {repo: row["base_commit"] for repo, row in integration.get("repositories", {}).items()},
+    return (data["working_agreement"], data["criteria"], integration_identity(data),
             [{key: s.get(key) for key in fields} for s in data["slices"]])
 
 

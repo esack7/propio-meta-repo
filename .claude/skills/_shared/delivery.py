@@ -68,6 +68,12 @@ def eligible_predecessor(s):
                                          not (s.get("merge_evidence") or s.get("package_checks")))
 
 
+def integration_identity(data):
+    integration = data.get("integration", {})
+    return integration.get("branch"), {repo: row["base_commit"]
+                                      for repo, row in integration.get("repositories", {}).items()}
+
+
 def atomic_json(path, value):
     fd, tmp = tempfile.mkstemp(prefix=".delivery-", dir=path.parent)
     try:
@@ -104,6 +110,7 @@ class Delivery:
             self.project_map,
         ).splitlines()
         self.repos = {}
+        self.reset_observations()
         for name in names:
             record = run(
                 "sh", SHARED / "extract-project-map.sh", self.project_map, "--get", name
@@ -132,8 +139,8 @@ class Delivery:
         if integration is not None:
             if (not isinstance(integration, dict) or integration.get("branch") != f"spec/{self.spec}/main"
                     or not isinstance(integration.get("repositories"), dict)
-                    or set(integration["repositories"]) != {s["repo"] for s in data["slices"]}):
-                raise ValueError("integration must record the spec branch and every repository with slices")
+                    or not set(integration["repositories"]).issubset({s["repo"] for s in data["slices"]})):
+                raise ValueError("integration must record the spec branch and only repositories with slices")
             for repo, receipt in integration["repositories"].items():
                 if repo not in self.repos or integration["branch"] == self.repos[repo]["default"]:
                     raise ValueError("spec integration branch cannot be the configured default branch")
@@ -241,7 +248,12 @@ class Delivery:
     def target(self, repo, data=None):
         data = self.load() if data is None else data
         integration = data.get("integration")
-        return integration["branch"] if integration and repo in integration["repositories"] else self.repos[repo]["default"]
+        return integration["branch"] if integration else self.repos[repo]["default"]
+
+    def reset_observations(self):
+        # One fetched verification snapshot, never a cache across complete's iterations.
+        self._pr_observations = {}
+        self._final_observations = {}
 
     def target_ref(self, repo):
         data = self.load()
@@ -249,22 +261,26 @@ class Delivery:
         # A human-merged final PR may have had its source branch deleted by GitHub.
         if receipt.get("pr") and receipt.get("head"):
             try:
-                self.confirm_integration(repo, data)
+                proof = self.confirm_integration(repo, data)
             except AwaitingMerge:
                 if receipt.get("merge_evidence"):
                     raise ValueError(f"{repo}: recorded final merge is no longer confirmed")
             else:
-                return receipt["head"]
+                return proof["head"]
         return "refs/remotes/origin/" + self.target(repo, data)
 
     def integration_errors(self, data):
         errors = []
+        integration = data.get("integration", {})
+        pending = {s["repo"] for s in data["slices"]} - set(integration.get("repositories", {})) if integration else set()
+        for repo in sorted(pending):
+            errors.append(f"{repo}: spec integration branch is not prepared; rerun factory complete")
         for repo, receipt in data.get("integration", {}).get("repositories", {}).items():
             if not receipt.get("merge_evidence"):
                 errors.append(f"{repo}: final spec PR awaits human review and merge into {self.repos[repo]['default']}")
             else:
                 proof = receipt["merge_evidence"]
-                if (proof.get("head") != receipt.get("head") or proof.get("pr") != receipt.get("pr")
+                if (proof.get("reviewed_head", proof.get("head")) != receipt.get("head") or proof.get("pr") != receipt.get("pr")
                         or proof.get("base") != self.repos[repo]["default"]):
                     errors.append(f"{repo}: final spec merge evidence is stale")
         return errors
@@ -276,19 +292,66 @@ class Delivery:
         if not receipt.get("pr") or not receipt.get("head"):
             raise AwaitingMerge(f"{repo}: final spec PR has not been opened")
         base = self.repos[repo]["default"]
-        p = self.pull_request(repo, integration["branch"], receipt["head"], receipt["pr"], base)
+        ref, _ = self.paths(repo)
+        default_tip = git(ref, "rev-parse", "refs/remotes/origin/" + base)
+        key = (repo, receipt["head"], receipt["pr"], default_tip)
+        if key in self._final_observations:
+            proof = self._final_observations[key]
+            if isinstance(proof, str):
+                raise AwaitingMerge(proof)
+            if receipt.get("merge_evidence") and receipt["merge_evidence"] != proof:
+                raise ValueError(f"{repo}: final spec merge proof changed")
+            return proof
+        p = self.pull_request(repo, integration["branch"], None, receipt["pr"], base)
         if p["state"] == "OPEN":
-            raise AwaitingMerge(f"{repo}: final spec PR #{receipt['pr']} awaits human merge")
+            self.check_default_merges(repo, receipt["head"], p["headRefOid"], default_tip, receipt["pr"])
+            reason = f"{repo}: final spec PR #{receipt['pr']} awaits human merge"
+            self._final_observations[key] = reason
+            raise AwaitingMerge(reason)
         if p["state"] != "MERGED" or not p.get("mergeCommit"):
             raise ValueError(f"{repo}: final spec PR is not merged")
         commit = p["mergeCommit"]["oid"]
-        ref, _ = self.paths(repo)
-        if not re.fullmatch(r"[0-9a-f]{40}", commit) or not is_ancestor(ref, commit, "refs/remotes/origin/" + base):
+        if not re.fullmatch(r"[0-9a-f]{40}", commit) or not is_ancestor(ref, commit, default_tip):
             raise ValueError(f"{repo}: final spec merge is absent from the fetched default branch")
-        proof = dict(head=receipt["head"], base=base, commit=commit, method="pull_request", pr=receipt["pr"])
+        # Exclude the final integration itself when establishing which commits came
+        # from the default branch. Its current tip would also contain unreviewed PR edits.
+        trusted_default = git(ref, "rev-parse", commit + "^1")
+        self.check_default_merges(repo, receipt["head"], p["headRefOid"], trusted_default, receipt["pr"])
+        proof = dict(head=p["headRefOid"], base=base, commit=commit, method="pull_request", pr=receipt["pr"])
+        if p["headRefOid"] != receipt["head"]:
+            proof["reviewed_head"] = receipt["head"]
         if receipt.get("merge_evidence") and receipt["merge_evidence"] != proof:
             raise ValueError(f"{repo}: final spec merge proof changed")
+        self._final_observations[key] = proof
         return proof
+
+    def check_default_merges(self, repo, reviewed, actual, trusted_default=None, pr=None):
+        if actual == reviewed:
+            return
+        ref, _ = self.paths(repo)
+        if not re.fullmatch(r"[0-9a-f]{40}", actual):
+            raise ValueError(f"{repo}: final PR head differs from the reviewed head and is invalid")
+        try:
+            git(ref, "cat-file", "-e", actual + "^{commit}")
+        except ValueError:
+            try:
+                if pr:
+                    git(ref, "fetch", "--no-tags", "origin", f"refs/pull/{pr}/head")
+                git(ref, "cat-file", "-e", actual + "^{commit}")
+            except ValueError as exc:
+                raise ValueError(f"{repo}: final PR head differs from the reviewed head and its exact history "
+                                 f"cannot be verified: {exc}") from exc
+        trusted_default = trusted_default or "refs/remotes/origin/" + self.repos[repo]["default"]
+        cursor = actual
+        for _ in range(256):
+            if cursor == reviewed:
+                return
+            parents = git(ref, "rev-list", "--parents", "-n", "1", cursor).split()[1:]
+            if len(parents) != 2 or not is_ancestor(ref, parents[1], trusted_default):
+                break
+            cursor = parents[0]
+        raise ValueError(f"{repo}: final PR head differs from the reviewed head; only merges from the configured "
+                         "default branch are accepted. New edits or rebases require fresh review.")
 
     def paths(self, name):
         ref = self.root / "repos" / name
@@ -366,35 +429,37 @@ class Delivery:
         )
         return errors
 
-    def pr_state(self, s):
+    def pr_state(self, s, *, allow_open_head=False):
         if not s.get("pr"):
             raise ValueError(f"{s['id']}: no PR recorded")
         ref, _ = self.paths(s["repo"])
         head = git(ref, "rev-parse", "refs/heads/" + s["branch"])
-        return self.pull_request(s["repo"], s["branch"], head, s["pr"], self.target(s["repo"]), s["id"])
+        p = self.pull_request(s["repo"], s["branch"], None if allow_open_head else head,
+                              s["pr"], self.target(s["repo"]), s["id"])
+        if allow_open_head and p["state"] != "OPEN" and p["headRefOid"] != head:
+            raise ValueError(f"{s['id']}: PR head differs from retained local branch")
+        return p
 
     def pull_request(self, repo, branch, head, number, base, label=None):
         ref, _ = self.paths(repo)
         label = label or repo
-        p = json.loads(
-            run(
-                "gh",
-                "pr",
-                "view",
-                str(number),
-                "--repo",
-                self.repos[repo]["url"],
-                "--json",
-                "state,isCrossRepository,headRefName,headRefOid,baseRefName,mergeCommit,url",
-                cwd=ref,
+        key = (repo, branch, number, base)
+        p = self._pr_observations.get(key)
+        if p is None:
+            p = json.loads(
+                run(
+                    "gh", "pr", "view", str(number), "--repo", self.repos[repo]["url"],
+                    "--json", "state,isCrossRepository,headRefName,headRefOid,baseRefName,mergeCommit,url",
+                    cwd=ref,
+                )
             )
-        )
+            self._pr_observations[key] = p
         if (
             p["isCrossRepository"] or p["headRefName"] != branch
             or p["baseRefName"] != base
         ):
             raise ValueError(f"{label}: PR branch/base mismatch")
-        if p["headRefOid"] != head:
+        if head is not None and p["headRefOid"] != head:
             raise ValueError(f"{label}: PR head differs from retained local branch or integrated head")
         return p
 
@@ -666,6 +731,11 @@ def execute(args):
             raise ValueError(
                 "start requires a planned slice with branch=null; register existing branches explicitly in delivery.json"
             )
+        if data.get("integration") and s["repo"] not in data["integration"]["repositories"]:
+            raise ValueError(f"{s['repo']}: spec integration branch is not prepared; run factory complete first")
+        if not data.get("integration"):
+            print("warning: starting against the default branch; factory complete cannot adopt this run. "
+                  "Use factory complete before starting slices for spec integration.", file=sys.stderr)
         if any(
             x["status"] not in {"merged", "verified"}
             for x in data["slices"]
@@ -831,4 +901,7 @@ def main():
 
 
 if __name__ == "__main__":
+    # Helper modules must share exception types and inherited lock descriptors
+    # with this entry point instead of loading a second copy as `delivery`.
+    sys.modules["delivery"] = sys.modules[__name__]
     sys.exit(main())

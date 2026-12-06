@@ -20,6 +20,10 @@ after preparation and after each merge. Use `bin/factory verify <spec> [--json]`
 to reconcile current merges, package compatibility and acceptance across the
 spec. Report any blocked dependency and the outstanding action.
 
+For specs intended for completion mode, start with `complete` before the first
+slice. Without an integration record, `plan`/`run` warn that their slices target
+the default branch and cannot later be adopted by completion mode.
+
 When the user authorizes completing one named spec,
 run `bin/factory complete <spec> [--profile <profile>]`. Rerun the same
 command after an interruption. It creates remote `spec/<spec>/main` branches,
